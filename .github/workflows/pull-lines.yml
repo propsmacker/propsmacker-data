@@ -1,0 +1,42 @@
+name: Pull Hard Rock lines
+
+# Times are UTC. In Eastern time (EST) these run at about:
+# 11:00a, 3:00p, 5:00p, 6:30p, 7:00p, 7:45p, 9:30p  (7 runs/day ~ 215/month)
+# More checks near tip-off, fewer in the morning, to stay under the 250/month free plan.
+on:
+  schedule:
+    - cron: "0 16 * * *"
+    - cron: "0 20 * * *"
+    - cron: "0 22 * * *"
+    - cron: "30 23 * * *"
+    - cron: "0 0 * * *"
+    - cron: "45 0 * * *"
+    - cron: "30 2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pull-lines
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pull lines
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+        run: node scripts/pull-lines.mjs
+      - name: Save lines.json
+        if: always()
+        run: |
+          git config user.name "propsmacker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for f in lines.json usage.json tournaments.json; do [ ! -f "$f" ] || git add "$f"; done
+          git diff --cached --quiet || (git commit -m "Update Hard Rock lines" && git push)
