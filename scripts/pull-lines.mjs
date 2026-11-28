@@ -65,12 +65,14 @@ async function refreshTeams(sportIds) {
 
 async function refreshMarkets(sportIds) {
   const all = await api("markets");
+  lookups.markets = {};
   for (const m of all) {
     if (!sportIds.includes(m.sportId)) continue;
     lookups.markets[m.marketId] = {
       name: m.marketName,
       prop: !!m.playerProp,
       period: m.period,
+      line: m.handicap ?? null,
       outcomes: Object.fromEntries((m.outcomes || []).map(o => [o.outcomeId, o.outcomeName])),
     };
   }
@@ -100,13 +102,15 @@ try {
     await refreshTeams(teamGaps);
     lookups.teamsChecked = today;
   }
-  const missingMarket = live.some(f => Object.keys(f.bookmakerOdds[BOOK].markets || {}).some(id => !lookups.markets[id]));
-  if (missingMarket && lookups.marketsChecked !== today) {
+  const missingMarket = live.some(f => Object.keys(f.bookmakerOdds[BOOK].markets || {})
+    .some(id => !lookups.markets[id] || !("line" in lookups.markets[id])));
+  const oldFormat = Object.values(lookups.markets).some(m => !("line" in m));
+  if (missingMarket && (lookups.marketsChecked !== today || oldFormat)) {
     await refreshMarkets(sportIds);
     lookups.marketsChecked = today;
   }
 
-  // Slim format: markets[name] = [[outcome, player, odds, main?], ...]
+  // Slim format: markets[name] = [[outcome, player, line, odds, main?], ...]
   const games = live.map(f => {
     const markets = {};
     for (const [mid, m] of Object.entries(f.bookmakerOdds[BOOK].markets || {})) {
@@ -116,12 +120,13 @@ try {
       for (const [oid, o] of Object.entries(m.outcomes || {})) {
         for (const p of Object.values(o.players || {})) {
           if (p.active === false || !p.priceAmerican) continue;
-          const row = [info?.outcomes?.[oid] ?? oid, p.playerName || null, p.priceAmerican];
+          const row = [info?.outcomes?.[oid] ?? oid, p.playerName || null, info?.line ?? null, p.priceAmerican];
           if (p.mainLine) row.push(1);
           rows.push(row);
         }
       }
-      if (rows.length) markets[info?.name ?? `market ${mid}`] = rows;
+      const name = info?.name ?? `market ${mid}`;
+      if (rows.length) (markets[name] ||= []).push(...rows);
     }
     return {
       id: f.fixtureId,
