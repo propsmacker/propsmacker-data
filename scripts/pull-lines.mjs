@@ -73,6 +73,7 @@ async function refreshMarkets(sportIds) {
       prop: !!m.playerProp,
       period: m.period,
       line: m.handicap ?? null,
+      type: m.marketType ?? null,
       outcomes: Object.fromEntries((m.outcomes || []).map(o => [o.outcomeId, o.outcomeName])),
     };
   }
@@ -103,26 +104,41 @@ try {
     lookups.teamsChecked = today;
   }
   const missingMarket = live.some(f => Object.keys(f.bookmakerOdds[BOOK].markets || {})
-    .some(id => !lookups.markets[id] || !("line" in lookups.markets[id])));
-  const oldFormat = Object.values(lookups.markets).some(m => !("line" in m));
+    .some(id => !lookups.markets[id] || !("type" in lookups.markets[id])));
+  const oldFormat = Object.values(lookups.markets).some(m => !("type" in m));
   if (missingMarket && (lookups.marketsChecked !== today || oldFormat)) {
     await refreshMarkets(sportIds);
     lookups.marketsChecked = today;
   }
 
-  // Slim format: markets[name] = [[outcome, player, line, odds, main?], ...]
+  // Slim format for game lines: markets[name] = [[outcome, player, line, odds], ...]
+  // Player props go in props: [[statType, line, player, overDecimal, underDecimal], ...]
+  // (only lines where Hard Rock offers both Over and Under — what Prop Smacker uses).
   const games = live.map(f => {
-    const markets = {};
+    const markets = {}, props = [];
     for (const [mid, m] of Object.entries(f.bookmakerOdds[BOOK].markets || {})) {
       if (m.marketActive === false) continue;
       const info = lookups.markets[mid];
+      if (info?.prop) {
+        if (info.period !== "result" || !info.type) continue;
+        const byPlayer = {};
+        for (const [oid, o] of Object.entries(m.outcomes || {})) {
+          const side = info.outcomes?.[oid];
+          if (side !== "Over" && side !== "Under") continue;
+          for (const p of Object.values(o.players || {})) {
+            if (p.active === false || !p.playerName || !(p.price > 1)) continue;
+            (byPlayer[p.playerName] ||= {})[side] = p.price;
+          }
+        }
+        for (const [nm, pr] of Object.entries(byPlayer))
+          if (pr.Over && pr.Under) props.push([info.type, info.line, nm, pr.Over, pr.Under]);
+        continue;
+      }
       const rows = [];
       for (const [oid, o] of Object.entries(m.outcomes || {})) {
         for (const p of Object.values(o.players || {})) {
           if (p.active === false || !p.priceAmerican) continue;
-          const row = [info?.outcomes?.[oid] ?? oid, p.playerName || null, info?.line ?? null, p.priceAmerican];
-          if (p.mainLine) row.push(1);
-          rows.push(row);
+          rows.push([info?.outcomes?.[oid] ?? oid, p.playerName || null, info?.line ?? null, p.priceAmerican]);
         }
       }
       const name = info?.name ?? `market ${mid}`;
@@ -131,11 +147,13 @@ try {
     return {
       id: f.fixtureId,
       league: leagueOf[String(f.tournamentId)] || null,
+      sportId: f.sportId,
       start: f.startTime,
       live: f.statusId === 1,
       home: lookups.teams[f.participant1Id] || null,
       away: lookups.teams[f.participant2Id] || null,
       markets,
+      props,
     };
   }).sort((a, b) => a.start.localeCompare(b.start));
 
