@@ -3,7 +3,7 @@
 // Uses ONE OddsPapi request per run (after a one-time league lookup).
 import fs from "node:fs";
 
-const KEY = process.env.ODDSPAPI_KEY;
+const KEY = process.env.ODDSPAPI_KEY?.trim();
 const BOOK = process.env.BOOKMAKER || "hardrockbet";
 const MONTHLY_CAP = Number(process.env.MONTHLY_CAP || 240); // free plan = 250
 const API = "https://api.oddspapi.io/v4";
