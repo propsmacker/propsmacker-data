@@ -1,3 +1,150 @@
+// Pulls Hard Rock lines from OddsPapi and saves a small lines.json
+// that every Prop Smacker device reads (instead of calling OddsPapi itself).
+// Normal runs use ONE OddsPapi request. Team/market name lookups are cached
+// in lookups.json and only refreshed when something new shows up.
+import fs from "node:fs";
+
+const KEY = process.env.ODDSPAPI_KEY?.trim();
+const BOOK = process.env.BOOKMAKER || "hardrockbet";
+const MONTHLY_CAP = Number(process.env.MONTHLY_CAP || 240); // free plan = 250
+const DAYS_AHEAD = Number(process.env.DAYS_AHEAD || 3);
+const API = "https://api.oddspapi.io/v4";
+const LEAGUES = ["NBA", "NFL", "NHL", "MLB"];
+
+if (!KEY) { console.error("Missing ODDSPAPI_KEY secret"); process.exit(1); }
+
+const readJson = (file, fallback) => {
+  try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return fallback; }
+};
+
+// --- request budget (resets each month) ---
+const month = new Date().toISOString().slice(0, 7);
+let usage = readJson("usage.json", { month, calls: 0 });
+if (usage.month !== month) usage = { month, calls: 0 };
+
+async function api(path, params = {}) {
+  if (usage.calls >= MONTHLY_CAP) throw new Error(`Monthly cap of ${MONTHLY_CAP} calls reached`);
+  const qs = new URLSearchParams({ ...params, apiKey: KEY });
+  usage.calls++;
+  const res = await fetch(`${API}/${path}?${qs}`);
+  if (!res.ok) throw new Error(`${path} -> HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  await new Promise(r => setTimeout(r, 1100)); // OddsPapi cooldown
+  return res.json();
+}
+
+// --- one-time: league IDs (cached in tournaments.json) ---
+async function leagueIds() {
+  const cached = readJson("tournaments.json", null);
+  if (cached?.length) return cached;
+  const sports = await api("sports");
+  const wanted = ["basketball", "american football", "ice hockey", "baseball"];
+  const found = [];
+  for (const s of sports.filter(s => wanted.includes(String(s.sportName || s.slug || "").toLowerCase()))) {
+    const ts = await api("tournaments", { sportId: s.sportId });
+    for (const t of ts) {
+      const name = String(t.tournamentName || "").toUpperCase();
+      const usa = /usa|united states/i.test(`${t.categoryName} ${t.categorySlug}`);
+      if (usa && LEAGUES.includes(name)) found.push({ id: t.tournamentId, league: name });
+    }
+  }
+  if (!found.length) throw new Error("Could not find NBA/NFL/NHL/MLB league IDs");
+  fs.writeFileSync("tournaments.json", JSON.stringify(found, null, 2));
+  return found;
+}
+
+// --- team + market names (cached in lookups.json) ---
+const lookups = readJson("lookups.json", { teams: {}, markets: {}, teamSports: [] });
+
+async function refreshTeams(sportIds) {
+  for (const id of sportIds) {
+    const teams = await api("participants", { sportId: id });
+    Object.assign(lookups.teams, teams);
+    if (!lookups.teamSports.includes(id)) lookups.teamSports.push(id);
+  }
+}
+
+async function refreshMarkets(sportIds) {
+  const all = await api("markets");
+  for (const m of all) {
+    if (!sportIds.includes(m.sportId)) continue;
+    lookups.markets[m.marketId] = {
+      name: m.marketName,
+      prop: !!m.playerProp,
+      period: m.period,
+      outcomes: Object.fromEntries((m.outcomes || []).map(o => [o.outcomeId, o.outcomeName])),
+    };
+  }
+}
+
+try {
+  const leagues = await leagueIds();
+  const leagueOf = Object.fromEntries(leagues.map(l => [String(l.id), l.league]));
+  const fixtures = await api("odds-by-tournaments", {
+    bookmaker: BOOK,
+    tournamentIds: leagues.map(l => l.id).join(","),
+    oddsFormat: "american",
+  });
+
+  const cutoff = Date.now() + DAYS_AHEAD * 864e5;
+  const live = fixtures.filter(f =>
+    f.bookmakerOdds?.[BOOK] && [0, 1].includes(f.statusId ?? 0) &&
+    new Date(f.startTime).getTime() < cutoff);
+
+  // Look up names only when we see something new (keeps calls low).
+  const sportIds = [...new Set(live.map(f => f.sportId))];
+  const today = new Date().toISOString().slice(0, 10);
+  const teamGaps = [...new Set(live
+    .filter(f => !lookups.teams[f.participant1Id] || !lookups.teams[f.participant2Id])
+    .map(f => f.sportId))];
+  if (teamGaps.length && lookups.teamsChecked !== today) {
+    await refreshTeams(teamGaps);
+    lookups.teamsChecked = today;
+  }
+  const missingMarket = live.some(f => Object.keys(f.bookmakerOdds[BOOK].markets || {}).some(id => !lookups.markets[id]));
+  if (missingMarket && lookups.marketsChecked !== today) {
+    await refreshMarkets(sportIds);
+    lookups.marketsChecked = today;
+  }
+
+  // Slim format: markets[name] = [[outcome, player, odds, main?], ...]
+  const games = live.map(f => {
+    const markets = {};
+    for (const [mid, m] of Object.entries(f.bookmakerOdds[BOOK].markets || {})) {
+      if (m.marketActive === false) continue;
+      const info = lookups.markets[mid];
+      const rows = [];
+      for (const [oid, o] of Object.entries(m.outcomes || {})) {
+        for (const p of Object.values(o.players || {})) {
+          if (p.active === false || !p.priceAmerican) continue;
+          const row = [info?.outcomes?.[oid] ?? oid, p.playerName || null, p.priceAmerican];
+          if (p.mainLine) row.push(1);
+          rows.push(row);
+        }
+      }
+      if (rows.length) markets[info?.name ?? `market ${mid}`] = rows;
+    }
+    return {
+      id: f.fixtureId,
+      league: leagueOf[String(f.tournamentId)] || null,
+      start: f.startTime,
+      live: f.statusId === 1,
+      home: lookups.teams[f.participant1Id] || null,
+      away: lookups.teams[f.participant2Id] || null,
+      markets,
+    };
+  }).sort((a, b) => a.start.localeCompare(b.start));
+
+  const out = { updated: new Date().toISOString(), bookmaker: BOOK, games };
+  fs.writeFileSync("lines.json", JSON.stringify(out));
+  const mb = (fs.statSync("lines.json").size / 1e6).toFixed(2);
+  console.log(`Saved ${games.length} games (${mb} MB). Calls this month: ${usage.calls}/${MONTHLY_CAP}`);
+} catch (err) {
+  console.error(err.message);
+  process.exitCode = 1; // keep the last good lines.json
+} finally {
+  fs.writeFileSync("usage.json", JSON.stringify(usage, null, 2));
+  fs.writeFileSync("lookups.json", JSON.stringify(lookups));
+}
 // Pulls Hard Rock lines from OddsPapi once and saves them to lines.json.
 // Every Prop Smacker device reads lines.json instead of calling OddsPapi itself.
 // Uses ONE OddsPapi request per run (after a one-time league lookup).
