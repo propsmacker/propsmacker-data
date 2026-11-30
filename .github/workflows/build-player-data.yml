@@ -1,0 +1,34 @@
+name: Build ESPN player data
+
+on:
+  schedule:
+    # Every four hours. Times are UTC; data is grouped by America/New_York game dates.
+    - cron: "0 0,4,8,12,16,20 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: propsmacker-data-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build player datasets from ESPN
+        env:
+          TZ: America/New_York
+        run: node scripts/build-player-data.mjs
+      - name: Publish prepared data
+        run: |
+          git config user.name "propsmacker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add player-data/*.json player-cache.json
+          git diff --cached --quiet || (git commit -m "Refresh prepared ESPN player data" && git push)
