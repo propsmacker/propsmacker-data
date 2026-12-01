@@ -76,7 +76,6 @@ jobs:
           else
             echo "Recovery refresh requested. Check the Pull Hard Rock lines workflow for its result."
           fi
-          fi
 
       - name: Create a GitHub alert if the watchdog fails
         if: failure()
