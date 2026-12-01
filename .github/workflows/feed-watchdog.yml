@@ -2,13 +2,12 @@ name: Hard Rock feed watchdog
 
 on:
   schedule:
-    # Check the public feed every two hours. This uses GitHub Actions only,
-    # not OddsPapi or OpenAI credits.
+    # Check every two hours. This uses GitHub Actions only, not OddsPapi or OpenAI credits.
     - cron: "15 */2 * * *"
   workflow_dispatch:
     inputs:
       safe_test:
-        description: "Simulate a stale feed without requesting a paid refresh"
+        description: "Simulate stale feeds without requesting a paid refresh"
         required: false
         type: boolean
         default: false
@@ -25,72 +24,86 @@ concurrency:
 jobs:
   check-feed:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Check feed health and recover if needed
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check feeds and recover if needed
         env:
           GH_TOKEN: ${{ github.token }}
           SAFE_TEST: ${{ inputs.safe_test }}
         run: |
           set -euo pipefail
+          REPO="$GITHUB_REPOSITORY"
+          PROBLEMS=""
 
-          if [ "${SAFE_TEST}" = "true" ]; then
-            echo "SAFE TEST: simulating an unhealthy/stale feed."
-            echo "unhealthy" > /tmp/feed-health
-            # Mock the GitHub CLI so the test verifies the recovery command
-            # without dispatching the paid OddsPapi refresh workflow.
-            gh() {
-              echo "SAFE TEST PASS: recovery would run: gh $*"
-            }
+          if [ "${SAFE_TEST:-}" = "true" ]; then
+            echo "SAFE TEST: simulating stale lines and stale player data."
+            printf 'LINES_STALE=1\nPLAYERS_STALE=nba\n' > /tmp/health.env
+            # Mock the GitHub CLI so nothing real (and nothing paid) is started.
+            gh() { echo "SAFE TEST PASS: would run: gh $*"; [ "$1" = "run" ] && echo "success,success" || true; }
           else
-            FEED_URL="https://raw.githubusercontent.com/propsmacker/propsmacker-data/main/lines.json"
-            curl --fail --silent --show-error "$FEED_URL" -o /tmp/lines.json
+            node scripts/check-feeds.mjs /tmp/health.env
+          fi
+          has() { grep -q "^$1=" /tmp/health.env; }
 
-            node <<'NODE'
-            const fs = require('fs');
-            const feed = JSON.parse(fs.readFileSync('/tmp/lines.json', 'utf8'));
-            const updated = Date.parse(feed.updated || '');
-            const ageHours = (Date.now() - updated) / 36e5;
-            const games = Array.isArray(feed.games) ? feed.games : [];
-            const props = games.reduce((sum, game) =>
-              sum + (Array.isArray(game.props) ? game.props.length : 0), 0);
-
-            console.log(`Feed timestamp: ${feed.updated || 'missing'}`);
-            console.log(`Feed age: ${Number.isFinite(ageHours) ? ageHours.toFixed(2) : 'unknown'} hours`);
-            console.log(`Games: ${games.length}; props: ${props}`);
-
-            const stale = !Number.isFinite(updated) || ageHours > 6 || ageHours < -1;
-            const malformed = !Array.isArray(feed.games) || (games.length > 0 && props === 0);
-            fs.writeFileSync('/tmp/feed-health', stale || malformed ? 'unhealthy' : 'healthy');
-          NODE
+          # 1) Hard Rock lines
+          if has CAP_REACHED; then
+            PROBLEMS="$PROBLEMS\n- OddsPapi monthly budget is used up, so lines can't refresh until next month (or a bigger plan)."
+          elif has LINES_STALE; then
+            echo "::warning::Hard Rock lines are stale or missing props. Requesting a refresh."
+            gh workflow run pull-lines.yml --repo "$REPO" --ref main
+          fi
+          if has LINES_DEAD && ! has CAP_REACHED; then
+            PROBLEMS="$PROBLEMS\n- Hard Rock lines are over 13 hours old even after refresh requests."
           fi
 
-          if [ "$(cat /tmp/feed-health)" = "healthy" ]; then
-            echo "Hard Rock feed is healthy. No recovery needed."
-            exit 0
+          # 2) ESPN player data
+          if has PLAYERS_STALE; then
+            echo "::warning::Player data is stale ($(grep '^PLAYERS_STALE=' /tmp/health.env | cut -d= -f2)). Requesting a rebuild."
+            gh workflow run build-player-data.yml --repo "$REPO" --ref main
+          fi
+          if has PLAYERS_DEAD; then
+            PROBLEMS="$PROBLEMS\n- ESPN player data is over 13 hours old even after rebuild requests."
           fi
 
-          echo "::warning::Hard Rock feed is stale or missing prop data. Entering recovery path."
-          gh workflow run pull-lines.yml --repo "$GITHUB_REPOSITORY" --ref main
-          if [ "${SAFE_TEST}" = "true" ]; then
-            echo "SAFE TEST COMPLETE: unhealthy detection and recovery path passed; no paid refresh was dispatched."
-          else
-            echo "Recovery refresh requested. Check the Pull Hard Rock lines workflow for its result."
-          fi
+          # 3) Jobs that keep failing
+          for wf in pull-lines.yml build-player-data.yml; do
+            LAST=$(gh run list --repo "$REPO" --workflow "$wf" --status completed --limit 2 --json conclusion --jq '[.[].conclusion] | join(",")' || echo "")
+            if [ "$LAST" = "failure,failure" ]; then
+              PROBLEMS="$PROBLEMS\n- The $wf job failed its last 2 runs."
+            fi
+          done
 
-      - name: Create a GitHub alert if the watchdog fails
+          if [ -n "$PROBLEMS" ]; then
+            printf "Problems found:$PROBLEMS\n" | tee /tmp/problems.txt
+            if [ "${SAFE_TEST:-}" = "true" ]; then echo "SAFE TEST: would raise an alert."; exit 0; fi
+            exit 1
+          fi
+          echo "All feeds healthy (or recovery requested)."
+
+      - name: Create a GitHub alert if something needs attention
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TITLE="Alert: Hard Rock feed watchdog failed"
-          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          TITLE="Alert: Prop Smacker data feed needs attention"
           RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          DETAILS=$(cat /tmp/problems.txt 2>/dev/null || echo "The watchdog itself failed.")
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "The watchdog failed again. Run: $RUN_URL"
-            echo "Updated existing open watchdog alert issue #$EXISTING."
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "The Hard Rock feed watchdog failed. Please inspect this run: $RUN_URL
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "Still a problem. Run: $RUN_URL
 
-          This alert is created automatically. Close this issue after the watchdog is repaired."
+          $DETAILS"
+            echo "Updated existing open alert issue #$EXISTING."
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "Run: $RUN_URL
+
+          $DETAILS
+
+          This alert is created automatically. Close this issue once it's fixed."
           fi

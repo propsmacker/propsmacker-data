@@ -4,6 +4,8 @@ on:
   schedule:
     # Every four hours. Times are UTC; data is grouped by America/New_York game dates.
     - cron: "0 0,4,8,12,16,20 * * *"
+  # Also started by "Pull Hard Rock lines" after each lines update, so players
+  # with newly posted Hard Rock props get their data within minutes.
   workflow_dispatch: {}
 
 permissions:
@@ -19,9 +21,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Build player datasets from ESPN
         env:
           TZ: America/New_York
@@ -31,4 +35,14 @@ jobs:
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
           git add player-data/*.json player-cache.json
-          git diff --cached --quiet || (git commit -m "Refresh prepared ESPN player data" && git push)
+          if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
+          git commit -m "Refresh prepared ESPN player data"
+          # The lines job saves to the same repo; if it saved first, catch up and retry.
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            echo "Push was rejected (another job saved first). Catching up and retrying..."
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          echo "::error::Could not save player data after 4 tries."
+          exit 1

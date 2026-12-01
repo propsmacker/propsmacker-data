@@ -1,26 +1,28 @@
 name: Pull Hard Rock lines
 
 # Times are UTC. In Eastern time (EST) these run at about:
-# 11:00a, 3:00p, 5:00p, 6:30p, 7:00p, 7:45p, 9:30p  (7 runs/day ~ 215/month)
-# More checks near tip-off, fewer in the morning, to stay under the 250/month free plan.
+# 5:00a, 11:00a, 3:00p, 5:00p, 6:30p, 7:45p, 9:30p  (7 runs/day ≈ 217 in a 31-day month)
+# That leaves ~23 calls under the 240 safety cap (free plan = 250) for watchdog
+# recoveries and manual runs. Adding an 8th daily run would hit the cap before month end.
+# GitHub can start scheduled runs 10–60+ minutes late, so near-tip-off runs are spaced out.
 on:
   # Run once when this workflow is deliberately updated, so a schedule fix can take effect immediately.
   push:
     branches: [main]
     paths: [".github/workflows/pull-lines.yml"]
   schedule:
-    - cron: "0 10 * * *" # 5:00 a.m. EST: refresh before the morning picks window
-    - cron: "0 16 * * *"
-    - cron: "0 20 * * *"
-    - cron: "0 22 * * *"
-    - cron: "30 23 * * *"
-    - cron: "0 0 * * *"
-    - cron: "45 0 * * *"
-    - cron: "30 2 * * *"
+    - cron: "0 10 * * *"  # 5:00 a.m. EST: refresh before the morning picks window
+    - cron: "0 16 * * *"  # 11:00 a.m.
+    - cron: "0 20 * * *"  # 3:00 p.m.
+    - cron: "0 22 * * *"  # 5:00 p.m.
+    - cron: "30 23 * * *" # 6:30 p.m.
+    - cron: "45 0 * * *"  # 7:45 p.m.
+    - cron: "30 2 * * *"  # 9:30 p.m.
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  actions: write   # lets this job ask the player-data job to rebuild right after new lines land
 
 concurrency:
   group: pull-lines
@@ -29,11 +31,14 @@ concurrency:
 jobs:
   pull:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Pull lines
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
@@ -44,4 +49,19 @@ jobs:
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
           for f in lines.json usage.json tournaments.json lookups.json; do [ ! -f "$f" ] || git add "$f"; done
-          git diff --cached --quiet || (git commit -m "Update Hard Rock lines" && git push)
+          if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
+          git commit -m "Update Hard Rock lines"
+          # The player-data job saves to the same repo; if it saved first, catch up and retry.
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            echo "Push was rejected (another job saved first). Catching up and retrying..."
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          echo "::error::Could not save lines.json after 4 tries."
+          exit 1
+      - name: Rebuild player data for the new props
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build-player-data.yml --repo "$GITHUB_REPOSITORY" --ref main
