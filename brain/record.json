@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-01T22:06:25.980Z",
+ "note": "hitRate = actual W/(W+L); expected = P$'s average predicted chance; beatClose = share of picks where Hard Rock's closing line moved P$'s way",
+ "all": {
+  "W": 0,
+  "L": 0,
+  "P": 0,
+  "V": 0,
+  "hitRate": null,
+  "expected": null,
+  "beatClose": null,
+  "n": 0
+ },
+ "topPicks": {
+  "W": 0,
+  "L": 0,
+  "P": 0,
+  "V": 0,
+  "hitRate": null,
+  "expected": null,
+  "beatClose": null,
+  "n": 0
+ },
+ "league": {},
+ "tier": {},
+ "stat": {},
+ "confidence": {}
+}
