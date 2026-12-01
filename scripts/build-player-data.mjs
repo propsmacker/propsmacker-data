@@ -1,20 +1,33 @@
 // Builds static, precomputed ESPN player data for the Prop Smacker website.
 // No ESPN key is required. Hard Rock odds are published separately by pull-lines.mjs.
+//
+// Who gets player data (so props actually show up on the site):
+//   1. Each team's regular rotation from its last few games (not just the last game,
+//      so a star who rested or sat out one game is still included).
+//   2. Every player Hard Rock has posted a prop for in tonight's games (read from
+//      lines.json and matched to the ESPN roster by name, nicknames included).
 import fs from "node:fs";
 import path from "node:path";
 
 const ROOT=process.cwd();
 const OUT=path.join(ROOT,"player-data");
 const CACHE_FILE=path.join(ROOT,"player-cache.json");
+const LINES_FILE=path.join(ROOT,"lines.json");
 const LEAGUES={
-  nba:{path:"basketball/nba",sk:"basketball_nba",minG:8,days:1},
-  nfl:{path:"football/nfl",sk:"americanfootball_nfl",minG:5,days:7},
-  nhl:{path:"hockey/nhl",sk:"icehockey_nhl",minG:6,days:1},
-  mlb:{path:"baseball/mlb",sk:"baseball_mlb",minG:5,days:1},
+  nba:{path:"basketball/nba",sk:"basketball_nba",days:1,poolGames:5},
+  nfl:{path:"football/nfl",sk:"americanfootball_nfl",days:7,poolGames:3},
+  nhl:{path:"hockey/nhl",sk:"icehockey_nhl",days:1,poolGames:5},
+  mlb:{path:"baseball/mlb",sk:"baseball_mlb",days:1,poolGames:5},
 };
-const cache=readJson(CACHE_FILE,{rosters:{},teamPools:{},playerLogs:{}});
+const MIN_GAMES=3;        // fewer than this = not enough history to show a player
+const SMALL_SAMPLE=5;     // 3–4 games are shown but flagged ss:1 (small-sample warning)
+const DAY=864e5;
+
+const cache=readJson(CACHE_FILE,{});
+cache.rosters||={};cache.teamPools||={};cache.playerLogs||={};cache.boxes||={};
 const now=Date.now();
 const generatedAt=new Date(now).toISOString();
+const hardRock=readJson(LINES_FILE,{games:[]});
 
 function readJson(file,fallback){
   try{return JSON.parse(fs.readFileSync(file,"utf8"))}catch{return fallback}
@@ -37,11 +50,54 @@ function num(name,value){
   const s=String(value);
   return parseFloat(name.includes("-")?s.split("-")[0]:s);
 }
-function restDays(last,date){
-  if(!last||!date)return null;
-  const day=s=>Math.floor((new Date(s).getTime()+new Date(s).getTimezoneOffset()*60000)/864e5);
-  return day(date)-day(last)-1;
+// Whole calendar days off between two games, counted on Eastern-time dates
+// (0 = back-to-back). Works for afternoon and night games alike.
+function etDayNumber(s){
+  const d=ymd(new Date(s));
+  return Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))/DAY;
 }
+export function restDays(last,date){
+  if(!last||!date)return null;
+  if(!Number.isFinite(Date.parse(last))||!Number.isFinite(Date.parse(date)))return null;
+  return etDayNumber(date)-etDayNumber(last)-1;
+}
+
+// ---- name matching (Hard Rock "Last, First" vs ESPN "First Last", nicknames) ----
+const SUFFIX=/\b(jr|sr|ii|iii|iv|v)\b/g;
+function clean(s){
+  return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
+    .replace(/[.'’]/g,"").replace(SUFFIX," ").replace(/[^a-z\s-]/g," ").replace(/\s+/g," ").trim();
+}
+export function splitName(name){
+  let s=String(name||"");
+  if(s.includes(",")){const [last,...rest]=s.split(",");s=rest.join(" ").trim()+" "+last.trim()}
+  const parts=clean(s).split(" ").filter(Boolean);
+  return {first:parts[0]||"",last:parts.slice(1).join(" "),full:parts.join("")};
+}
+// Returns the one person in people ([{n,...}]) who is this name, or null if unsure.
+export function matchName(name,people){
+  const want=splitName(name);if(!want.full)return null;
+  const keyed=people.map(p=>({p,s:splitName(p.n)}));
+  const exact=keyed.filter(x=>x.s.full===want.full);
+  if(exact.length===1)return exact[0].p;
+  const sameLast=keyed.filter(x=>x.s.last&&x.s.last===want.last);
+  const nick=sameLast.filter(x=>sameFirstName(x.s.first,want.first)); // Mitch/Mitchell, Alex/Alexander, Max/Maxim
+  if(nick.length===1)return nick[0].p;
+  return null;
+}
+const NICKNAMES=[["nick","nicholas","nicolas"],["mike","michael"],["will","william","bill","billy"],["bob","robert","rob","bobby","robbie"],
+  ["jim","james","jimmy"],["joe","joseph","joey"],["tony","anthony"],["chris","christopher"],["kenny","kenneth","ken"],
+  ["dan","daniel","danny"],["sam","samuel"],["ben","benjamin"],["jake","jacob"],["josh","joshua"],["zach","zachary","zack"],
+  ["matt","matthew","mat"],["tom","thomas","tommy"],["dave","david"],["steve","steven","stephen"],["jon","jonathan","john","johnny"],
+  ["andy","andrew","drew"],["greg","gregory"],["jeff","jeffrey"],["ed","edward","eddie"],["pat","patrick"],["rick","richard","rich","ricky"]];
+function sameFirstName(a,b){
+  if(!a||!b)return false;
+  if(a===b)return true;
+  const [s,l]=a.length<b.length?[a,b]:[b,a];
+  if(s.length>=3&&l.startsWith(s))return true;           // Max/Maxim, Alex/Alexander, Mitch/Mitchell
+  return NICKNAMES.some(g=>g.includes(a)&&g.includes(b));
+}
+
 async function getJSON(url){
   let last;
   for(let attempt=0;attempt<3;attempt++){
@@ -72,70 +128,119 @@ function teamIdOf(team){return String(team?.id||"")}
 function flattenRoster(groups){
   return (groups||[]).flatMap(group=>group?.items||[group]).filter(Boolean);
 }
+
+// Roster: who is on the team now (ids) plus names, so Hard Rock props can be matched.
 async function fetchRoster(lg,teamId){
   const key=lg+teamId,old=cache.rosters[key];
-  if(old&&now-old.t<24*60*60e3&&Array.isArray(old.ids))return new Set(old.ids);
+  if(old&&now-old.t<DAY&&Array.isArray(old.ids)&&Array.isArray(old.ppl))return {ids:new Set(old.ids),ppl:old.ppl};
   try{
     const data=await getJSON("https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[lg].path+"/teams/"+teamId+"/roster");
-    const ids=flattenRoster(data.athletes)
-      .filter(a=>a?.id&&!/free agent|released|waived|retired|suspended/i.test(a.status?.name||""))
-      .map(a=>String(a.id));
-    if(ids.length<10)return null;
-    cache.rosters[key]={t:now,ids};
-    return new Set(ids);
-  }catch(error){console.warn("Roster lookup failed",lg,teamId,error.message);return null}
+    const athletes=flattenRoster(data.athletes)
+      .filter(a=>a?.id&&!/free agent|released|waived|retired|suspended/i.test(a.status?.name||""));
+    const ppl=athletes.map(a=>({id:String(a.id),n:a.displayName||a.fullName||"",j:a.jersey||"",pos:a.position?.abbreviation||""})).filter(p=>p.n);
+    if(ppl.length<10)throw new Error("roster too small ("+ppl.length+")");
+    cache.rosters[key]={t:now,ids:ppl.map(p=>p.id),ppl};
+    return {ids:new Set(ppl.map(p=>p.id)),ppl};
+  }catch(error){
+    console.warn("Roster lookup failed",lg,teamId,error.message);
+    return old&&Array.isArray(old.ids)?{ids:new Set(old.ids),ppl:old.ppl||[]}:null;
+  }
+}
+
+// Every player who played in one team's box score, with how much they played.
+function boxPlayers(lg,box){
+  const out=[];
+  const stat=name=>(box.statistics||[]).find(x=>x.name===name||x.type===name);
+  if(lg==="nfl"){
+    for(const [category,role] of [["passing","qb"],["rushing","rb"],["receiving","wr"]]){
+      const s=stat(category);if(!s)continue;
+      const yards=(s.labels||[]).indexOf("YDS");
+      for(const a of s.athletes||[])if(a.athlete?.id)
+        out.push({id:String(a.athlete.id),n:a.athlete.displayName,j:a.athlete.jersey||"",r:role,m:parseFloat(a.stats?.[yards])||0});
+    }
+  }else if(lg==="nhl"){
+    for(const [group,role] of [["forwards","f"],["defenses","d"],["goalies","g"]]){
+      const s=stat(group);if(!s)continue;
+      const ti=(s.keys||[]).indexOf("timeOnIce");
+      for(const a of s.athletes||[]){
+        const toi=parseFloat(a.stats?.[ti])||0;
+        if(a.athlete?.id&&toi>0)out.push({id:String(a.athlete.id),n:a.athlete.displayName,j:a.athlete.jersey||"",r:role,m:toi});
+      }
+    }
+  }else if(lg==="mlb"){
+    const s=stat("batting")||box.statistics?.[0]||{};
+    for(const a of s.athletes||[])if(a.athlete?.id&&a.starter&&a.batOrder>0)
+      out.push({id:String(a.athlete.id),n:a.athlete.displayName,j:a.athlete.jersey||"",r:"b",m:1,o:a.batOrder});
+  }else{
+    const s=box.statistics?.[0]||{},minutes=(s.labels||[]).indexOf("MIN");
+    for(const a of s.athletes||[]){
+      const min=parseFloat(a.stats?.[minutes])||0;
+      if(a.athlete?.id&&min>0)out.push({id:String(a.athlete.id),n:a.athlete.displayName,j:a.athlete.jersey||"",r:"p",m:min});
+    }
+  }
+  return out;
+}
+async function fetchBox(lg,teamId,gameId){
+  const key=lg+teamId+"|"+gameId;
+  if(cache.boxes[key])return cache.boxes[key].p;
+  const summary=await getJSON("https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[lg].path+"/summary?event="+gameId);
+  const box=(summary.boxscore?.players||[]).find(x=>teamIdOf(x.team)===String(teamId));
+  if(!box)return null; // box score not posted yet; try again next run
+  const p=boxPlayers(lg,box);
+  cache.boxes[key]={t:now,p};
+  return p;
+}
+// Pick each team's regulars from its last few games.
+export function selectPool(lg,games){
+  const agg=new Map();
+  games.forEach((players,gi)=>{
+    for(const p of players||[]){
+      const a=agg.get(p.id)||{id:p.id,n:p.n,j:p.j,r:p.r,gp:0,tot:0,latest:Infinity};
+      a.gp++;a.tot+=p.m;a.latest=Math.min(a.latest,gi);
+      if(gi<=a.latest){a.n=p.n;a.j=p.j;a.r=p.r}
+      agg.set(p.id,a);
+    }
+  });
+  const all=[...agg.values()].sort((a,b)=>b.tot-a.tot);
+  const pick=(role,take)=>all.filter(a=>a.r===role).slice(0,take);
+  const strip=({id,n,j})=>({id,n,j});
+  if(lg==="nba")return all.filter(a=>a.tot/a.gp>=8).slice(0,13).map(strip);
+  if(lg==="nhl"){
+    const players=[...pick("f",12),...pick("d",6)].map(strip);
+    const goalie=all.filter(a=>a.r==="g").sort((a,b)=>a.latest-b.latest)[0];
+    if(goalie)players.push({...strip(goalie),gk:1});
+    return players;
+  }
+  if(lg==="nfl")return [...pick("qb",1),...pick("rb",3),...pick("wr",7)].map(strip);
+  if(lg==="mlb")return all.filter(a=>a.gp>=2||a.latest===0).sort((a,b)=>b.gp-a.gp).slice(0,12).map(strip);
+  return [];
 }
 async function fetchTeamPool(lg,teamId){
   const key=lg+teamId,old=cache.teamPools[key];
+  const fallback=()=>old?{players:old.players||[],lastDate:old.lastDate||"",lastGameId:old.lastGameId||""}:{players:[],lastDate:"",lastGameId:""};
   try{
     const schedule=await getJSON("https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[lg].path+"/teams/"+teamId+"/schedule");
     const completed=(schedule.events||[])
       .filter(ev=>ev.competitions?.[0]?.status?.type?.completed)
       .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
     if(!completed.length)return {players:[],lastDate:"",lastGameId:""};
-    const latest=completed[0],lastDate=String(latest.date||"");
-    if(old&&old.lastGameId===String(latest.id)&&Array.isArray(old.players))
-      return {players:old.players,lastDate,lastGameId:String(latest.id)};
-    const summary=await getJSON("https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[lg].path+"/summary?event="+latest.id);
-    const box=(summary.boxscore?.players||[]).find(x=>teamIdOf(x.team)===String(teamId));
-    if(!box)return {players:[],lastDate,lastGameId:String(latest.id)};
-    let players=[];
-    if(lg==="nfl"){
-      const seen=new Set();
-      for(const [category,take] of [["passing",1],["rushing",3],["receiving",5]]){
-        const stat=(box.statistics||[]).find(x=>x.name===category);if(!stat)continue;
-        const yards=(stat.labels||[]).indexOf("YDS");
-        (stat.athletes||[]).filter(a=>a.athlete?.id)
-          .map(a=>({id:String(a.athlete.id),n:a.athlete.displayName,j:a.athlete.jersey||"",y:parseFloat(a.stats?.[yards])||0}))
-          .sort((a,b)=>b.y-a.y).slice(0,take)
-          .forEach(p=>{if(!seen.has(p.id)){seen.add(p.id);players.push(p)}});
-      }
-    }else if(lg==="nhl"){
-      const group=name=>{
-        const stat=(box.statistics||[]).find(x=>x.name===name);if(!stat)return[];
-        const ti=(stat.keys||[]).indexOf("timeOnIce");
-        return (stat.athletes||[]).filter(a=>a.athlete?.id)
-          .map(a=>({id:String(a.athlete.id),n:a.athlete.displayName,j:a.athlete.jersey||"",toi:parseFloat(a.stats?.[ti])||0}))
-          .sort((a,b)=>b.toi-a.toi);
-      };
-      players=[...group("forwards").slice(0,8),...group("defenses").slice(0,3)];
-      const goalie=group("goalies")[0];if(goalie)players.push({...goalie,gk:1});
-    }else if(lg==="mlb"){
-      const stat=(box.statistics||[]).find(x=>x.type==="batting")||box.statistics?.[0]||{};
-      players=(stat.athletes||[]).filter(a=>a.athlete?.id&&a.starter&&a.batOrder>0)
-        .sort((a,b)=>a.batOrder-b.batOrder).slice(0,9)
-        .map(a=>({id:String(a.athlete.id),n:a.athlete.displayName,j:a.athlete.jersey||""}));
-    }else{
-      const stat=box.statistics?.[0]||{},minutes=(stat.labels||[]).indexOf("MIN");
-      players=(stat.athletes||[]).filter(a=>a.athlete?.id)
-        .map(a=>({id:String(a.athlete.id),n:a.athlete.displayName,j:a.athlete.jersey||"",min:+(a.stats?.[minutes])||0}))
-        .sort((a,b)=>b.min-a.min).slice(0,10);
+    const recent=completed.slice(0,LEAGUES[lg].poolGames);
+    const latest=recent[0],lastDate=String(latest.date||""),lastGameId=String(latest.id);
+    const boxes=[];
+    for(const ev of recent){
+      try{boxes.push(await fetchBox(lg,teamId,String(ev.id)))}
+      catch(error){console.warn("Box score failed",lg,teamId,ev.id,error.message);boxes.push(null)}
     }
-    cache.teamPools[key]={lastGameId:String(latest.id),lastDate,players};
-    return {players,lastDate,lastGameId:String(latest.id)};
+    // forget box scores this team no longer needs
+    const keep=new Set(recent.map(ev=>lg+teamId+"|"+ev.id));
+    for(const k of Object.keys(cache.boxes))if(k.startsWith(lg+teamId+"|")&&!keep.has(k))delete cache.boxes[k];
+    if(boxes.every(b=>b==null))return old?.lastGameId?fallback():{players:[],lastDate,lastGameId};
+    const players=selectPool(lg,boxes);
+    cache.teamPools[key]={lastGameId,lastDate,players};
+    return {players,lastDate,lastGameId};
   }catch(error){
     console.warn("Team pool lookup failed",lg,teamId,error.message);
-    return old?{players:old.players||[],lastDate:old.lastDate||"",lastGameId:old.lastGameId||""}:{players:[],lastDate:"",lastGameId:""};
+    return fallback();
   }
 }
 async function fetchPlayerLog(lg,player,teamGameId){
@@ -197,10 +302,12 @@ async function fetchDefense(lg){
   }catch(error){console.warn("Defense stats failed",lg,error.message);return null}
 }
 async function scoreboard(lg){
-  const league=LEAGUES[lg],dates=Array.from({length:league.days},(_,i)=>ymd(new Date(now+i*864e5)));
-  const dayResults=await mapLimit(dates,4,date=>getJSON("https://site.api.espn.com/apis/site/v2/sports/"+league.path+"/scoreboard?dates="+date).catch(()=>({events:[]})));
+  const league=LEAGUES[lg],dates=Array.from({length:league.days},(_,i)=>ymd(new Date(now+i*DAY)));
+  const dayResults=await mapLimit(dates,4,date=>getJSON("https://site.api.espn.com/apis/site/v2/sports/"+league.path+"/scoreboard?dates="+date).catch(()=>null));
+  // If ESPN could not be reached at all, stop: keeping yesterday's file beats publishing an empty one.
+  if(dayResults.every(day=>day==null))throw new Error("ESPN scoreboard unreachable");
   const unique=new Map();
-  for(const day of dayResults)for(const event of day.events||[])unique.set(String(event.id),event);
+  for(const day of dayResults)for(const event of day?.events||[])unique.set(String(event.id),event);
   return [...unique.values()].filter(event=>event.status?.type?.state!=="post");
 }
 function lineContext(event,teamAb){
@@ -215,6 +322,13 @@ function lineContext(event,teamAb){
   if(total!=null&&spread!=null)implied=(total-spread)/2;
   return {ou:total,sp:spread,tt:implied};
 }
+// Hard Rock game for an ESPN event (same league, same two teams, start within 3 hours).
+export function hardRockGame(lg,homeName,awayName,time,games=hardRock.games||[]){
+  const t=Date.parse(time);
+  return games.find(g=>g.league===lg.toUpperCase()&&
+    new Set([g.home,g.away]).has(homeName)&&new Set([g.home,g.away]).has(awayName)&&
+    Math.abs(Date.parse(g.start)-t)<3*36e5)||null;
+}
 async function buildLeague(lg){
   const league=LEAGUES[lg];
   const [events,injuryData,defenseData]=await Promise.all([scoreboard(lg),fetchInjuries(lg),fetchDefense(lg)]);
@@ -223,15 +337,8 @@ async function buildLeague(lg){
     const competition=event.competitions?.[0]||{},competitors=competition.competitors||[];
     const venue=competition.venue||{};
     const tv=[...new Set((competition.broadcasts||[]).flatMap(b=>b.names||[]).concat((competition.geoBroadcasts||[]).map(b=>b.media?.shortName||"")).filter(Boolean))];
-    const glines=competition.odds?.[0];
     for(const team of competitors){
       const opponent=competitors.find(other=>other!==team);if(!team.team?.id||!opponent?.team?.id)continue;
-      if(glines&&(glines.details||glines.overUnder)){
-        const home=competitors.find(x=>x.homeAway==="home");
-        const context=lineContext(event,team.team.abbreviation);
-        if(home){} // Both team rows get the same raw event line, converted below per team.
-        // Keep raw event details; the browser's lineFor() handles team-specific spreads.
-      }
       teams.push({
         prob:team.probables?.[0]?.athlete?.id?{id:String(team.probables[0].athlete.id),n:team.probables[0].athlete.displayName||team.probables[0].athlete.fullName||"",j:team.probables[0].athlete.jersey||""}:null,
         id:String(team.team.id),oid:String(opponent.team.id),name:team.team.displayName||"",ab:team.team.abbreviation||"",
@@ -245,17 +352,36 @@ async function buildLeague(lg){
   const pools=await mapLimit(uniqueTeams,6,async team=>{
     const [pool,roster]=await Promise.all([fetchTeamPool(lg,team.id),fetchRoster(lg,team.id)]);
     let players=pool.players||[];
-    if(roster)players=players.filter(player=>roster.has(String(player.id)));
+    if(roster)players=players.filter(player=>roster.ids.has(String(player.id)));
     if(team.prob&&(lg==="mlb"||lg==="nhl")){
       if(lg==="nhl")players=players.filter(player=>!player.gk);
       if(!players.some(player=>String(player.id)===team.prob.id))players.push({...team.prob,gk:1});
     }
-    return {team,pool,players};
+    return {team,pool,roster,players:[...players]};
   });
-  const rest={};
-  for(const row of pools){
-    rest[lg+row.team.id]=row.pool.lastDate||"";
+  const poolByTeam=new Map(pools.map(row=>[row.team.id,row]));
+
+  // Make sure every Hard Rock prop player tonight is included (matched to the team roster).
+  let added=0,unmatched=[];
+  const hrNameById={};
+  for(const event of events){
+    const rows=teams.filter(t=>t.eid===String(event.id));
+    const home=rows.find(t=>t.ha==="home"),away=rows.find(t=>t.ha==="away");if(!home||!away)continue;
+    const game=hardRockGame(lg,home.name,away.name,event.date);if(!game)continue;
+    const sides=[poolByTeam.get(home.id),poolByTeam.get(away.id)].filter(Boolean);
+    for(const hrName of new Set((game.props||[]).map(p=>p[2]))){
+      let found=null,side=null;
+      for(const s of sides){const m=matchName(hrName,s.players);if(m){found=m;side=s;break}}
+      if(!found)for(const s of sides){const m=matchName(hrName,s.roster?.ppl||[]);if(m){found=m;side=s;break}}
+      if(!found){unmatched.push(hrName);continue}
+      hrNameById[found.id]=hrName;
+      if(!side.players.some(p=>p.id===found.id)){side.players.push({id:found.id,n:found.n,j:found.j||""});added++}
+    }
   }
+  if(added||unmatched.length)console.log(lg+": added "+added+" Hard Rock prop players; unmatched: "+(unmatched.join(", ")||"none"));
+
+  const rest={};
+  for(const row of pools)rest[lg+row.team.id]=row.pool.lastDate||"";
   for(const team of teams){
     team.rest=restDays(rest[lg+team.id],team.time);
     team.oRest=restDays(rest[lg+team.oid],team.time);
@@ -273,13 +399,16 @@ async function buildLeague(lg){
   });
   const TP=[];
   roster.forEach((player,i)=>{
-    const log=logs[i];if(log?.ok&&log.g.length>=5){
+    const log=logs[i];if(log?.ok&&log.g.length>=MIN_GAMES){
       const item={id:String(player.id),n:player.n,j:player.j||"",g:log.g,t:player.t};
       if(player.pos)item.pos=player.pos;
       if(player.gk)item.gk=player.gk;
+      if(log.g.length<SMALL_SAMPLE)item.ss=1;
+      if(hrNameById[item.id])item.hr=hrNameById[item.id];
       TP.push(item);
     }
   });
+  if(events.length&&!TP.length)throw new Error("no player game logs came back from ESPN");
   // Add meaningful injured teammates from logs already present in the persistent cache.
   if(injuryData&&lg!=="mlb"){
     for(const team of teams){
@@ -303,12 +432,29 @@ async function buildLeague(lg){
     }).filter(entry=>entry[1]))
   };
 }
-for(const lg of Object.keys(LEAGUES)){
-  console.log("Building",lg);
-  const output=await buildLeague(lg);
-  const file=path.join(OUT,lg+".json");
-  writeJson(file,output);
-  console.log(lg+": "+output.TP.length+" players / "+output.teams.length+" team rows");
+function pruneCache(){
+  const drop=(obj,maxAge)=>{for(const [k,v] of Object.entries(obj))if(!v?.t||now-v.t>maxAge)delete obj[k]};
+  drop(cache.playerLogs,60*DAY);
+  drop(cache.rosters,14*DAY);
+  drop(cache.boxes,60*DAY);
 }
-writeJson(CACHE_FILE,cache);
-console.log("Saved player datasets. ESPN cache entries:",Object.keys(cache.playerLogs).length);
+
+async function main(){
+  let failed=0;
+  for(const lg of Object.keys(LEAGUES)){
+    console.log("Building",lg);
+    try{
+      const output=await buildLeague(lg);
+      writeJson(path.join(OUT,lg+".json"),output);
+      console.log(lg+": "+output.TP.length+" players / "+output.teams.length+" team rows");
+    }catch(error){
+      failed++;
+      console.error("::warning::"+lg+" not updated, keeping the last good file: "+error.message);
+    }
+  }
+  pruneCache();
+  writeJson(CACHE_FILE,cache);
+  console.log("Saved player datasets. ESPN cache entries:",Object.keys(cache.playerLogs).length);
+  if(failed===Object.keys(LEAGUES).length)process.exitCode=1;
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===path.resolve(new URL(import.meta.url).pathname))await main();
