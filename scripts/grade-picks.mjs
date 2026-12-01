@@ -1,0 +1,161 @@
+// Brain part 2: the grader.
+// Reads picks-log/DAY.json, looks up each player's real result in ESPN's game log
+// (the same source and stat math the P$ site uses), and saves:
+//   picks-results/DAY.json  -> per pick: value, W/L/P/V, and whether P$ beat the closing line
+//   brain/record.json       -> the running scorecard (by league, score tier, stat, confidence)
+// Free: ESPN only, no OddsPapi calls.
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const LOG = path.join(ROOT, "picks-log");
+const OUT = path.join(ROOT, "picks-results");
+const BRAIN = path.join(ROOT, "brain");
+const DAYS_BACK = Number(process.env.DAYS_BACK || 5);
+const PATHS = { nba: "basketball/nba", nfl: "football/nfl", nhl: "hockey/nhl", mlb: "baseball/mlb" };
+const GRADE_AFTER_H = 3.5;   // wait this long after start before grading
+const VOID_AFTER_H = 40;     // no stat line by then = player didn't play -> void
+
+// ---- stat math copied from the P$ site (index.html) so grades match what users see ----
+const COMBO = { pra: ["points", "totalRebounds", "assists"], pr: ["points", "totalRebounds"], pa: ["points", "assists"], ra: ["totalRebounds", "assists"], stocks: ["steals", "blocks"] };
+const isP = g => g.n.innings != null;
+const outs = ip => { const w = Math.floor(ip); return w * 3 + Math.round((ip - w) * 10); };
+export const tval = (g, k) => k === "pK" ? (isP(g) ? g.n.strikeouts : NaN) : k === "pOuts" ? (isP(g) ? outs(g.n.innings) : NaN)
+  : (isP(g) && ["hits", "runs", "RBIs", "tb", "hrr"].includes(k)) ? NaN
+  : k === "tb" ? (g.n.atBats != null ? (g.n.hits || 0) + (g.n.doubles || 0) + 2 * (g.n.triples || 0) + 3 * (g.n.homeRuns || 0) : NaN)
+  : k === "hrr" ? (g.n.atBats != null ? (g.n.hits || 0) + (g.n.runs || 0) + (g.n.RBIs || 0) : NaN)
+  : k === "rry" ? (isFinite(g.n.rushingYards) || isFinite(g.n.receivingYards) ? (g.n.rushingYards || 0) + (g.n.receivingYards || 0) : NaN) : COMBO[k] ? COMBO[k].reduce((a, x) => a + (g.n[x] ?? NaN), 0)
+  : k === "dd" ? (["points", "totalRebounds", "assists", "steals", "blocks"].filter(x => (g.n[x] ?? 0) >= 10).length >= 2 ? 1 : 0)
+  : k === "threes" ? g.n["threePointFieldGoalsMade-threePointFieldGoalsAttempted"] : g.n[k];
+const num = (name, v) => { if (v == null || v === "") return NaN; const s = String(v); return parseFloat(name.includes("-") ? s.split("-")[0] : s); };
+
+export function gradeValue(v, line, dir) {
+  if (!Number.isFinite(v)) return null;
+  if (dir === "dd") return v === 1 ? "W" : "L";
+  if (v === line) return "P";
+  return (dir === "under" ? v < line : v > line) ? "W" : "L";
+}
+export const implied = a => { const n = Number(a); if (!Number.isFinite(n) || n === 0) return null; return n < 0 ? -n / (-n + 100) : 100 / (n + 100); };
+
+// Did P$'s first price beat where Hard Rock closed? (the sharpest sign of a good pick)
+export function closingLineValue(p) {
+  const f = p.first, l = p.last;
+  if (!f || !l || f.line == null || l.line == null || p.dir === "dd") return null;
+  const sign = p.dir === "under" ? -1 : 1;
+  const lineMove = Math.round((l.line - f.line) * sign * 100) / 100; // + = market moved our way after we picked
+  const fp = implied(f.price), lp = implied(l.price);
+  const probMove = fp != null && lp != null ? Math.round((lp - fp) * 1000) / 1000 : null; // + = our side got pricier
+  let beat = null;
+  if (lineMove > 0) beat = true;
+  else if (lineMove < 0) beat = false;
+  else if (probMove != null && Math.abs(probMove) >= 0.005) beat = probMove > 0;
+  return { lineMove, probMove, beat };
+}
+
+// One ESPN game log -> { eventId: statsObject }
+export function parseGameLog(j) {
+  const names = j.names || [], out = {};
+  for (const st of j.seasonTypes || []) for (const cat of st.categories || []) for (const ev of cat.events || []) {
+    if (!ev.stats?.length) continue;
+    const n = {};
+    names.forEach((nm, i) => { const v = num(nm, ev.stats[i]); if (isFinite(v)) n[nm] = v; });
+    out[String(ev.eventId)] = n;
+  }
+  return out;
+}
+
+async function getJSON(url) {
+  let last;
+  for (let a = 0; a < 3; a++) {
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": "PropSmacker-Data/1.0" }, signal: AbortSignal.timeout(25000) });
+      if (!r.ok) throw new Error("ESPN HTTP " + r.status);
+      return await r.json();
+    } catch (e) { last = e; await new Promise(r => setTimeout(r, 800 * (a + 1))); }
+  }
+  throw last;
+}
+
+// Grade every due pick in one day's log. fetchLog(lg, pid) -> { eventId: stats } (injectable for tests)
+export async function gradeDay(log, results, fetchLog, nowMs = Date.now()) {
+  let graded = 0, pending = 0;
+  for (const [key, p] of Object.entries(log.picks || {})) {
+    if (results.results[key]) continue;
+    const age = (nowMs - Date.parse(p.time)) / 36e5;
+    if (!(age >= GRADE_AFTER_H)) { pending++; continue; }
+    let games;
+    try { games = await fetchLog(p.lg, p.pid); } catch (e) { pending++; continue; }
+    const n = games[String(p.eid)];
+    let r, v = null;
+    if (!n) { if (age < VOID_AFTER_H) { pending++; continue; } r = "V"; }
+    else if (n.minutes === 0) r = "V";
+    else { v = tval({ n }, p.k); r = gradeValue(v, p.line, p.dir) || "V"; if (r === "V") v = null; }
+    results.results[key] = { v, r, at: new Date(nowMs).toISOString(), clv: closingLineValue(p) };
+    graded++;
+  }
+  return { graded, pending };
+}
+
+// ---- scorecard ----
+const tier = ai => ai >= 70 ? "70+" : ai >= 65 ? "65-69" : ai >= 60 ? "60-64" : ai >= 55 ? "55-59" : "<55";
+const probBucket = p => { const b = Math.min(0.9, Math.floor(p * 20) / 20); return b.toFixed(2) + "-" + (b + 0.05).toFixed(2); };
+function blank() { return { W: 0, L: 0, P: 0, V: 0, probSum: 0, decided: 0, clvBeat: 0, clvLost: 0 }; }
+function add(b, p, res) {
+  b[res.r]++;
+  if (res.r === "W" || res.r === "L") { b.decided++; b.probSum += Number(p.last?.prob ?? p.prob) || 0; }
+  if (res.clv?.beat === true) b.clvBeat++;
+  if (res.clv?.beat === false) b.clvLost++;
+}
+function finish(b) {
+  return { W: b.W, L: b.L, P: b.P, V: b.V, hitRate: b.decided ? Math.round(1000 * b.W / b.decided) / 1000 : null,
+    expected: b.decided ? Math.round(1000 * b.probSum / b.decided) / 1000 : null,
+    beatClose: b.clvBeat + b.clvLost ? Math.round(1000 * b.clvBeat / (b.clvBeat + b.clvLost)) / 1000 : null, n: b.decided };
+}
+export function buildRecord(pairs) {
+  const groups = { all: blank(), topPicks: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {} };
+  for (const [p, res] of pairs) {
+    add(groups.all, p, res);
+    if (p.everTop) add(groups.topPicks, p, res);
+    for (const [g, k] of [["league", p.lg], ["tier", tier(p.ai)], ["stat", p.lg + ":" + p.k], ["confidence", probBucket(Number(p.last?.prob ?? p.prob) || 0)]])
+      add(by[g][k] ||= blank(), p, res);
+  }
+  const out = { updated: new Date().toISOString(), note: "hitRate = actual W/(W+L); expected = P$'s average predicted chance; beatClose = share of picks where Hard Rock's closing line moved P$'s way", all: finish(groups.all), topPicks: finish(groups.topPicks) };
+  for (const g of Object.keys(by)) out[g] = Object.fromEntries(Object.entries(by[g]).sort().map(([k, b]) => [k, finish(b)]));
+  return out;
+}
+
+async function main() {
+  if (!fs.existsSync(LOG)) { console.log("No pick log yet."); return; }
+  fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(BRAIN, { recursive: true });
+  const cache = new Map();
+  const fetchLog = (lg, pid) => {
+    const k = lg + "|" + pid;
+    if (!cache.has(k)) cache.set(k, getJSON("https://site.web.api.espn.com/apis/common/v3/sports/" + PATHS[lg] + "/athletes/" + pid + "/gamelog").then(parseGameLog));
+    return cache.get(k);
+  };
+  const cutoff = Date.now() - DAYS_BACK * 864e5;
+  const files = fs.readdirSync(LOG).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+  for (const f of files) {
+    if (Date.parse(f.slice(0, 10) + "T23:59:59Z") < cutoff) continue;
+    const log = JSON.parse(fs.readFileSync(path.join(LOG, f), "utf8"));
+    const rf = path.join(OUT, f);
+    const results = fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, "utf8")) : { version: 1, date: f.slice(0, 10), results: {} };
+    const { graded, pending } = await gradeDay(log, results, fetchLog);
+    if (graded) { results.updated = new Date().toISOString(); fs.writeFileSync(rf, JSON.stringify(results)); }
+    const rs = Object.values(results.results);
+    console.log(f.slice(0, 10) + ": graded " + graded + " now, " + pending + " still pending | W " + rs.filter(r => r.r === "W").length + " L " + rs.filter(r => r.r === "L").length + " P " + rs.filter(r => r.r === "P").length + " V " + rs.filter(r => r.r === "V").length);
+  }
+  // Rebuild the scorecard from every graded day.
+  const pairs = [];
+  for (const f of fs.readdirSync(OUT).filter(f => f.endsWith(".json"))) {
+    const lf = path.join(LOG, f); if (!fs.existsSync(lf)) continue;
+    const log = JSON.parse(fs.readFileSync(lf, "utf8")).picks || {};
+    for (const [k, res] of Object.entries(JSON.parse(fs.readFileSync(path.join(OUT, f), "utf8")).results || {})) if (log[k]) pairs.push([log[k], res]);
+  }
+  const record = buildRecord(pairs);
+  fs.writeFileSync(path.join(BRAIN, "record.json"), JSON.stringify(record, null, 1));
+  const a = record.all, t = record.topPicks;
+  console.log("Scorecard: all picks " + a.W + "-" + a.L + " (hit " + a.hitRate + " vs expected " + a.expected + ", beat close " + a.beatClose + ") | top picks " + t.W + "-" + t.L);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) await main();
