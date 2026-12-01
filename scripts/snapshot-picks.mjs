@@ -61,16 +61,24 @@ async function main() {
   await page.goto(SITE, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.waitForFunction(() => !!window.PropSmackerBrain, null, { timeout: 60_000 });
 
+  // P$ jumps to whichever sport has games when it first loads; let that finish first
+  // so it can't switch away from the league we pick below.
+  await page.waitForFunction(() => window.PropSmackerBrain.ready(window.PropSmackerBrain.league()), null, { timeout: READY_TIMEOUT, polling: 1000 })
+    .catch(() => console.log("Start-up league never finished loading; continuing anyway."));
+  await page.waitForTimeout(2000);
+
   const at = new Date().toISOString();
   const all = [];
   for (const lg of LEAGUES) {
-    await page.evaluate(l => document.querySelector('#tLeague .chip[data-l="' + l + '"]')?.click(), lg);
     let ok = false;
-    try {
-      await page.waitForFunction(l => window.PropSmackerBrain.ready(l), lg, { timeout: READY_TIMEOUT, polling: 1000 });
-      ok = true;
-    } catch { console.log(lg + ": not ready (no games or no Hard Rock lines right now) - skipped"); }
-    if (!ok) continue;
+    for (let attempt = 1; attempt <= 2 && !ok; attempt++) {
+      await page.evaluate(l => document.querySelector('#tLeague .chip[data-l="' + l + '"]')?.click(), lg);
+      try {
+        await page.waitForFunction(l => window.PropSmackerBrain.ready(l), lg, { timeout: READY_TIMEOUT / 2, polling: 1000 });
+        ok = true;
+      } catch {}
+    }
+    if (!ok) { console.log(lg + ": not ready (no games or no Hard Rock lines right now) - skipped"); continue; }
     await page.waitForTimeout(1500); // let any last line updates settle
     const snap = await page.evaluate(() => window.PropSmackerBrain.snapshot());
     console.log(lg + ": " + snap.length + " candidates (" + snap.filter(x => x.top).length + " top picks)");
