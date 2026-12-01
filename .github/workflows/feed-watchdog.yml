@@ -16,6 +16,7 @@ on:
 permissions:
   contents: read
   actions: write
+  issues: write
 
 concurrency:
   group: hard-rock-feed-watchdog
@@ -74,4 +75,23 @@ jobs:
             echo "SAFE TEST COMPLETE: unhealthy detection and recovery path passed; no paid refresh was dispatched."
           else
             echo "Recovery refresh requested. Check the Pull Hard Rock lines workflow for its result."
+          fi
+          fi
+
+      - name: Create a GitHub alert if the watchdog fails
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TITLE="Alert: Hard Rock feed watchdog failed"
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "The watchdog failed again. Run: $RUN_URL"
+            echo "Updated existing open watchdog alert issue #$EXISTING."
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "The Hard Rock feed watchdog failed. Please inspect this run: $RUN_URL
+
+          This alert is created automatically. Close this issue after the watchdog is repaired."
           fi
