@@ -1,0 +1,48 @@
+name: Grade picks (brain)
+
+# Marks every logged pick hit/miss from ESPN box scores, records whether P$ beat
+# Hard Rock's closing line, and rebuilds the scorecard in brain/record.json.
+# Free: ESPN only, no OddsPapi calls.
+on:
+  schedule:
+    - cron: "30 9 * * *"   # 4:30 a.m. EST, after late West Coast games
+    - cron: "30 15 * * *"  # 10:30 a.m. EST, catches anything ESPN posted late
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grade-picks
+  cancel-in-progress: false
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Grade finished picks
+        env:
+          TZ: America/New_York
+        run: node scripts/grade-picks.mjs
+      - name: Save results
+        run: |
+          git config user.name "propsmacker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for d in picks-results brain; do [ ! -d "$d" ] || git add "$d"; done
+          if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
+          git commit -m "Grade picks for the brain"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            echo "Push was rejected (another job saved first). Catching up and retrying..."
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          echo "::error::Could not save graded results after 4 tries."
+          exit 1
