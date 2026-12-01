@@ -17,6 +17,20 @@ const readJson = (file, fallback) => {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return fallback; }
 };
 
+// opens["fixtureId|statType|player"] = [line, overDecimal, underDecimal, firstSeenISO]
+export function buildOpens(games, prevOpens, nowIso) {
+  const opens = {};
+  for (const g of games) {
+    const best = {};
+    for (const [type, line, name, over, under] of g.props || []) {
+      const key = g.id + "|" + type + "|" + name, gap = Math.abs(over - under);
+      if (!best[key] || gap < best[key].gap) best[key] = { line, over, under, gap };
+    }
+    for (const [key, b] of Object.entries(best)) opens[key] = prevOpens[key] || [b.line, b.over, b.under, nowIso];
+  }
+  return opens;
+}
+
 // --- request budget (resets each month) ---
 const month = new Date().toISOString().slice(0, 7);
 let usage = readJson("usage.json", { month, calls: 0 });
@@ -157,7 +171,12 @@ try {
     };
   }).sort((a, b) => a.start.localeCompare(b.start));
 
-  const out = { updated: new Date().toISOString(), bookmaker: BOOK, games };
+  // Opening lines: the first main line (closest Over/Under prices) we saw for each
+  // player prop, kept until the game drops off. Lets P$ show "line moving against".
+  const updatedAt = new Date().toISOString();
+  const prevOpens = readJson("lines.json", {}).opens || {};
+  const opens = buildOpens(games, prevOpens, updatedAt);
+  const out = { updated: updatedAt, bookmaker: BOOK, games, opens };
   fs.writeFileSync("lines.json", JSON.stringify(out));
   const mb = (fs.statSync("lines.json").size / 1e6).toFixed(2);
   console.log(`Saved ${games.length} games (${mb} MB). Calls this month: ${usage.calls}/${MONTHLY_CAP}`);
