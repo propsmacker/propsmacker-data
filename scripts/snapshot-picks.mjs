@@ -1,0 +1,97 @@
+// Brain part 1: the shared pick log.
+// Opens the live Prop Smacker site in a headless browser, lets it score tonight's
+// props exactly the way users see them, and saves EVERY scored candidate (not just
+// the top picks) with all of its factors to picks-log/YYYY-MM-DD.json.
+//
+// Each candidate keeps:
+//   first: the snapshot from the first time P$ saw it (line, odds, score, factors)
+//   last:  the latest snapshot before the game starts (closing line + odds)
+//   result: filled in later by the grader (Brain part 2)
+//
+// Usage: node scripts/snapshot-picks.mjs   (needs: npm i playwright && npx playwright install chromium)
+import fs from "node:fs";
+import path from "node:path";
+
+const SITE = process.env.SITE_URL || "https://propsmacker.netlify.app/";
+const LEAGUES = (process.env.LEAGUES || "nba,nhl,nfl,mlb").split(",");
+const OUT = path.join(process.cwd(), "picks-log");
+const READY_TIMEOUT = 90_000;
+
+export function etDate(iso) {
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" })
+    .formatToParts(new Date(iso));
+  const g = k => p.find(x => x.type === k).value;
+  return g("year") + "-" + g("month") + "-" + g("day");
+}
+export const keyOf = c => [c.lg, c.eid, c.pid, c.k, c.dir].join("|");
+
+// Merge one snapshot into the day files (pure function, easy to test).
+export function mergeSnapshot(days, candidates, at) {
+  let added = 0, updated = 0;
+  for (const c of candidates) {
+    if (!c || !c.eid || !c.pid || !c.k || !c.time) continue;
+    if (Date.parse(c.time) <= Date.parse(at)) continue; // never touch a game that has started
+    const day = etDate(c.time);
+    const file = (days[day] ||= { version: 1, date: day, picks: {} });
+    const key = keyOf(c);
+    const now = { at, line: c.line, price: c.price, overOdds: c.features?.overOdds ?? null, underOdds: c.features?.underOdds ?? null,
+      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top };
+    const rec = file.picks[key];
+    if (!rec) {
+      const { features, ...rest } = c;
+      file.picks[key] = { ...rest, features, first: now, last: now, seen: 1, result: null };
+      added++;
+    } else {
+      rec.last = now; rec.seen = (rec.seen || 1) + 1; rec.time = c.time;
+      if (c.top) rec.everTop = true;
+      updated++;
+    }
+    if (c.top) file.picks[key].everTop = true;
+  }
+  return { added, updated };
+}
+
+async function main() {
+  const { chromium } = await import("playwright");
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  // Don't count the robot as a visitor in analytics.
+  await page.route(/goatcounter|gc\.zgo\.at/, route => route.abort());
+  page.on("pageerror", e => console.warn("page error:", e.message));
+  await page.goto(SITE, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.waitForFunction(() => !!window.PropSmackerBrain, null, { timeout: 60_000 });
+
+  const at = new Date().toISOString();
+  const all = [];
+  for (const lg of LEAGUES) {
+    await page.evaluate(l => document.querySelector('#tLeague .chip[data-l="' + l + '"]')?.click(), lg);
+    let ok = false;
+    try {
+      await page.waitForFunction(l => window.PropSmackerBrain.ready(l), lg, { timeout: READY_TIMEOUT, polling: 1000 });
+      ok = true;
+    } catch { console.log(lg + ": not ready (no games or no Hard Rock lines right now) - skipped"); }
+    if (!ok) continue;
+    await page.waitForTimeout(1500); // let any last line updates settle
+    const snap = await page.evaluate(() => window.PropSmackerBrain.snapshot());
+    console.log(lg + ": " + snap.length + " candidates (" + snap.filter(x => x.top).length + " top picks)");
+    all.push(...snap);
+  }
+  await browser.close();
+
+  const days = {};
+  for (const day of new Set(all.map(c => etDate(c.time)))) {
+    const f = path.join(OUT, day + ".json");
+    days[day] = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : undefined;
+    if (!days[day]) delete days[day];
+  }
+  const { added, updated } = mergeSnapshot(days, all, at);
+  fs.mkdirSync(OUT, { recursive: true });
+  for (const [day, data] of Object.entries(days)) {
+    data.updated = at;
+    fs.writeFileSync(path.join(OUT, day + ".json"), JSON.stringify(data));
+  }
+  console.log("Pick log: " + added + " new candidates, " + updated + " updated (latest line kept as closing line).");
+  if (!all.length) console.log("No candidates captured this run.");
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) await main();
