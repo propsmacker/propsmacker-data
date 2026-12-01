@@ -1,0 +1,50 @@
+name: Snapshot picks (brain log)
+
+# Saves every pick P$ scores, with all its factors, to picks-log/ so the brain can learn.
+# Started automatically by "Build ESPN player data" after each data refresh,
+# so each new Hard Rock line version gets captured. Free: no OddsPapi calls.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot-picks
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install headless browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Snapshot every scored candidate from the live site
+        env:
+          TZ: America/New_York
+        run: node scripts/snapshot-picks.mjs
+      - name: Save pick log
+        run: |
+          git config user.name "propsmacker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          [ -d picks-log ] || { echo "Nothing captured."; exit 0; }
+          git add picks-log
+          if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
+          git commit -m "Snapshot picks for the brain log"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            echo "Push was rejected (another job saved first). Catching up and retrying..."
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          echo "::error::Could not save the pick log after 4 tries."
+          exit 1
