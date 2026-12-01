@@ -1,0 +1,55 @@
+name: Hard Rock feed watchdog
+
+on:
+  schedule:
+    # Check the public feed every two hours. This uses GitHub Actions only,
+    # not OddsPapi or OpenAI credits.
+    - cron: "15 */2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: hard-rock-feed-watchdog
+  cancel-in-progress: true
+
+jobs:
+  check-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check feed health and recover if needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          FEED_URL="https://raw.githubusercontent.com/propsmacker/propsmacker-data/main/lines.json"
+          curl --fail --silent --show-error "$FEED_URL" -o /tmp/lines.json
+
+          node <<'NODE'
+          const fs = require('fs');
+          const feed = JSON.parse(fs.readFileSync('/tmp/lines.json', 'utf8'));
+          const updated = Date.parse(feed.updated || '');
+          const ageHours = (Date.now() - updated) / 36e5;
+          const games = Array.isArray(feed.games) ? feed.games : [];
+          const props = games.reduce((sum, game) =>
+            sum + (Array.isArray(game.props) ? game.props.length : 0), 0);
+
+          console.log(`Feed timestamp: ${feed.updated || 'missing'}`);
+          console.log(`Feed age: ${Number.isFinite(ageHours) ? ageHours.toFixed(2) : 'unknown'} hours`);
+          console.log(`Games: ${games.length}; props: ${props}`);
+
+          const stale = !Number.isFinite(updated) || ageHours > 6 || ageHours < -1;
+          const malformed = !Array.isArray(feed.games) || (games.length > 0 && props === 0);
+          fs.writeFileSync('/tmp/feed-health', stale || malformed ? 'unhealthy' : 'healthy');
+          NODE
+
+          if [ "$(cat /tmp/feed-health)" = "healthy" ]; then
+            echo "Hard Rock feed is healthy. No recovery needed."
+            exit 0
+          fi
+
+          echo "::warning::Hard Rock feed is stale or missing prop data. Requesting an automatic refresh."
+          gh workflow run pull-lines.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "Recovery refresh requested. Check the Pull Hard Rock lines workflow for its result."
