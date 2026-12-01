@@ -60,7 +60,7 @@ jobs:
             const stale = !Number.isFinite(updated) || ageHours > 6 || ageHours < -1;
             const malformed = !Array.isArray(feed.games) || (games.length > 0 && props === 0);
             fs.writeFileSync('/tmp/feed-health', stale || malformed ? 'unhealthy' : 'healthy');
-            NODE
+          NODE
           fi
 
           if [ "$(cat /tmp/feed-health)" = "healthy" ]; then
