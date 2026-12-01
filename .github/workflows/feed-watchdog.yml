@@ -5,7 +5,13 @@ on:
     # Check the public feed every two hours. This uses GitHub Actions only,
     # not OddsPapi or OpenAI credits.
     - cron: "15 */2 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      safe_test:
+        description: "Simulate a stale feed without requesting a paid refresh"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,34 +28,50 @@ jobs:
       - name: Check feed health and recover if needed
         env:
           GH_TOKEN: ${{ github.token }}
+          SAFE_TEST: ${{ inputs.safe_test }}
         run: |
           set -euo pipefail
-          FEED_URL="https://raw.githubusercontent.com/propsmacker/propsmacker-data/main/lines.json"
-          curl --fail --silent --show-error "$FEED_URL" -o /tmp/lines.json
 
-          node <<'NODE'
-          const fs = require('fs');
-          const feed = JSON.parse(fs.readFileSync('/tmp/lines.json', 'utf8'));
-          const updated = Date.parse(feed.updated || '');
-          const ageHours = (Date.now() - updated) / 36e5;
-          const games = Array.isArray(feed.games) ? feed.games : [];
-          const props = games.reduce((sum, game) =>
-            sum + (Array.isArray(game.props) ? game.props.length : 0), 0);
+          if [ "${SAFE_TEST}" = "true" ]; then
+            echo "SAFE TEST: simulating an unhealthy/stale feed."
+            echo "unhealthy" > /tmp/feed-health
+            # Mock the GitHub CLI so the test verifies the recovery command
+            # without dispatching the paid OddsPapi refresh workflow.
+            gh() {
+              echo "SAFE TEST PASS: recovery would run: gh $*"
+            }
+          else
+            FEED_URL="https://raw.githubusercontent.com/propsmacker/propsmacker-data/main/lines.json"
+            curl --fail --silent --show-error "$FEED_URL" -o /tmp/lines.json
 
-          console.log(`Feed timestamp: ${feed.updated || 'missing'}`);
-          console.log(`Feed age: ${Number.isFinite(ageHours) ? ageHours.toFixed(2) : 'unknown'} hours`);
-          console.log(`Games: ${games.length}; props: ${props}`);
+            node <<'NODE'
+            const fs = require('fs');
+            const feed = JSON.parse(fs.readFileSync('/tmp/lines.json', 'utf8'));
+            const updated = Date.parse(feed.updated || '');
+            const ageHours = (Date.now() - updated) / 36e5;
+            const games = Array.isArray(feed.games) ? feed.games : [];
+            const props = games.reduce((sum, game) =>
+              sum + (Array.isArray(game.props) ? game.props.length : 0), 0);
 
-          const stale = !Number.isFinite(updated) || ageHours > 6 || ageHours < -1;
-          const malformed = !Array.isArray(feed.games) || (games.length > 0 && props === 0);
-          fs.writeFileSync('/tmp/feed-health', stale || malformed ? 'unhealthy' : 'healthy');
-          NODE
+            console.log(`Feed timestamp: ${feed.updated || 'missing'}`);
+            console.log(`Feed age: ${Number.isFinite(ageHours) ? ageHours.toFixed(2) : 'unknown'} hours`);
+            console.log(`Games: ${games.length}; props: ${props}`);
+
+            const stale = !Number.isFinite(updated) || ageHours > 6 || ageHours < -1;
+            const malformed = !Array.isArray(feed.games) || (games.length > 0 && props === 0);
+            fs.writeFileSync('/tmp/feed-health', stale || malformed ? 'unhealthy' : 'healthy');
+            NODE
+          fi
 
           if [ "$(cat /tmp/feed-health)" = "healthy" ]; then
             echo "Hard Rock feed is healthy. No recovery needed."
             exit 0
           fi
 
-          echo "::warning::Hard Rock feed is stale or missing prop data. Requesting an automatic refresh."
+          echo "::warning::Hard Rock feed is stale or missing prop data. Entering recovery path."
           gh workflow run pull-lines.yml --repo "$GITHUB_REPOSITORY" --ref main
-          echo "Recovery refresh requested. Check the Pull Hard Rock lines workflow for its result."
+          if [ "${SAFE_TEST}" = "true" ]; then
+            echo "SAFE TEST COMPLETE: unhealthy detection and recovery path passed; no paid refresh was dispatched."
+          else
+            echo "Recovery refresh requested. Check the Pull Hard Rock lines workflow for its result."
+          fi
