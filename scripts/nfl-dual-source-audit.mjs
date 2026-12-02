@@ -3,6 +3,7 @@ import fs from "node:fs";
 import {pathToFileURL} from "node:url";
 import path from "node:path";
 import {roleAudit} from "./nfl-role-audit.mjs";
+import {researchContext} from "./nfl-research-context.mjs";
 import {selectPairedGames} from "./nfl-paired-games.mjs";
 import {runComparison} from "./nfl-context-shadow.mjs";
 function core(){
@@ -103,7 +104,9 @@ async function main(){
  const contexts=[];
  const roleIntelligence=roleAudit(data,games,stats,snaps,injuries,now,x=>contexts.push(x));
  const contextShadow=process.env.NFL_SHADOW_KEY?.trim()&&result.compared?runComparison(data,contexts,new Date().toISOString()):{status:"disabled_or_insufficient_overlap"};
- const output={roleIntelligence,contextShadow,updated:new Date(now).toISOString(),espnGeneratedAt:data.generatedAt,requests,finalGames:games.length,availableFinalGames:available.length,sampling:"up to four games covering latest two completed games for two rotating teams; fallback up to three games",pairedTeams:selection.pairedTeams,eligibleTeams:selection.eligibleTeams,rotationDay:selection.rotationDay,...result,status:result.compared?"comparison_complete":"insufficient_overlap",notes:["Matched exact normalized name, team, opponent, home/away and kickoff within three hours; ambiguous matches skipped.","Current ESPN team used; historical games before trades may be excluded.","Null is missing, never zero; snap coverage is not an accuracy test.","Unmatched history includes games outside this limited sample.","No raw provider records persisted; no live scoring change."]};
+ const research=researchContext(contexts,data,new Date().toISOString());
+ if(result.compared){fs.mkdirSync("brain",{recursive:true});fs.writeFileSync("brain/nfl-player-context.json",JSON.stringify(research)+"\n");}
+ const output={roleIntelligence,contextShadow,researchContextCount:Object.keys(research.players).length,updated:new Date(now).toISOString(),espnGeneratedAt:data.generatedAt,requests,finalGames:games.length,availableFinalGames:available.length,sampling:"up to four games covering latest two completed games for two rotating teams; fallback up to three games",pairedTeams:selection.pairedTeams,eligibleTeams:selection.eligibleTeams,rotationDay:selection.rotationDay,...result,status:result.compared?"comparison_complete":"insufficient_overlap",notes:["Matched exact normalized name, team, opponent, home/away and kickoff within three hours; ambiguous matches skipped.","Current ESPN team used; historical games before trades may be excluded.","Null is missing, never zero; snap coverage is not an accuracy test.","Unmatched history includes games outside this limited sample.","No raw provider records persisted; no live scoring change."]};
  console.log(JSON.stringify(output,null,2));
  if(!result.compared)throw Error("No comparable NFL statistics");
 }
