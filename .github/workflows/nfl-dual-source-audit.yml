@@ -6,12 +6,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: nfl-dual-source-audit
+  group: nfl-bdl-connection
   cancel-in-progress: false
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
