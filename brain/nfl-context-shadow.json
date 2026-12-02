@@ -1,0 +1,24 @@
+{
+  "updated": "2026-12-02T03:43:12.559Z",
+  "newCaptures": 0,
+  "version": 1,
+  "mode": "shadow_only",
+  "captured": 0,
+  "all": {
+    "n": 0,
+    "events": 0,
+    "weeks": 0,
+    "baseBrier": null,
+    "workBrier": null,
+    "snapBrier": null,
+    "combinedBrier": null
+  },
+  "byStat": {},
+  "status": "collecting_data",
+  "notes": [
+    "Matched cohorts, fixed experimental weights, lower Brier is better.",
+    "No provider raw records retained; no live scoring changes.",
+    "Grades use existing ESPN grader; correlated picks and limited rotating coverage constrain inference.",
+    "No retroactive features; no automatic promotion."
+  ]
+}
