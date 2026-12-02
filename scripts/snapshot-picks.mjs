@@ -11,6 +11,7 @@
 // Usage: node scripts/snapshot-picks.mjs   (needs: npm i playwright && npx playwright install chromium)
 import fs from "node:fs";
 import path from "node:path";
+import {feature as workloadFeature} from "./nfl-workload-shadow.mjs";
 
 const SITE = process.env.SITE_URL || "https://propsmacker.netlify.app/";
 const LEAGUES = (process.env.LEAGUES || "nba,nhl,nfl,mlb").split(",");
@@ -92,6 +93,10 @@ async function main() {
     days[day] = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : undefined;
     if (!days[day]) delete days[day];
   }
+  // Only attach prospective features to newly created first snapshots.
+  let nflData=null;
+  try{nflData=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data","nfl.json"),"utf8"))}catch{}
+  if(nflData)for(const c of all){if(c.lg!=="nfl")continue;const w=workloadFeature(c,nflData,at);if(w)c.workloadShadow=w;}
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
   for (const [day, data] of Object.entries(days)) {
