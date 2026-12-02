@@ -35,6 +35,8 @@ jobs:
         run: node scripts/grade-picks.mjs
       - name: Build read-only intelligence report
         run: node scripts/intelligence-audit.mjs
+      - name: Build NFL workload shadow report
+        run: node scripts/nfl-workload-shadow.mjs
       - name: Save results
         run: |
           git config user.name "propsmacker-bot"
