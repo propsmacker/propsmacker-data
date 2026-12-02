@@ -27,10 +27,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test intelligence audit
+        run: node --test tests/intelligence-audit.test.mjs
       - name: Grade finished picks
         env:
           TZ: America/New_York
         run: node scripts/grade-picks.mjs
+      - name: Build read-only intelligence report
+        run: node scripts/intelligence-audit.mjs
       - name: Save results
         run: |
           git config user.name "propsmacker-bot"
