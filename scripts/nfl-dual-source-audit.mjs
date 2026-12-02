@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import {pathToFileURL} from "node:url";
 import path from "node:path";
+import {roleAudit} from "./nfl-role-audit.mjs";
 function core(){
  const fields={passingYards:"passing_yards",passingAttempts:"passing_attempts",completions:"passing_completions",passingTouchdowns:"passing_touchdowns",interceptions:"passing_interceptions",rushingYards:"rushing_yards",rushingAttempts:"rushing_attempts",rushingTouchdowns:"rushing_touchdowns",receivingYards:"receiving_yards",receptions:"receptions",receivingTargets:"receiving_targets",receivingTouchdowns:"receiving_touchdowns",longReception:"long_reception",longRushing:"long_rushing",totalTackles:"total_tackles"};
  const num=v=>typeof v==="number"&&Number.isFinite(v);
@@ -98,7 +99,8 @@ async function main(){
  }
  const injuries=await pages("player_injuries");
  const result=audit(data,games,stats,snaps,injuries,now);
- const output={updated:new Date(now).toISOString(),espnGeneratedAt:data.generatedAt,requests,finalGames:games.length,availableFinalGames:available.length,sampling:"up to three recent completed games, at least 12 hours after kickoff",...result,status:result.compared?"comparison_complete":"insufficient_overlap",notes:["Matched exact normalized name, team, opponent, home/away and kickoff within three hours; ambiguous matches skipped.","Current ESPN team used; historical games before trades may be excluded.","Null is missing, never zero; snap coverage is not an accuracy test.","Unmatched history includes games outside this limited sample.","No raw provider records persisted; no live scoring change."]};
+ const roleIntelligence=roleAudit(data,games,stats,snaps,injuries,now);
+ const output={roleIntelligence,updated:new Date(now).toISOString(),espnGeneratedAt:data.generatedAt,requests,finalGames:games.length,availableFinalGames:available.length,sampling:"up to three recent completed games, at least 12 hours after kickoff",...result,status:result.compared?"comparison_complete":"insufficient_overlap",notes:["Matched exact normalized name, team, opponent, home/away and kickoff within three hours; ambiguous matches skipped.","Current ESPN team used; historical games before trades may be excluded.","Null is missing, never zero; snap coverage is not an accuracy test.","Unmatched history includes games outside this limited sample.","No raw provider records persisted; no live scoring change."]};
  console.log(JSON.stringify(output,null,2));
  if(!result.compared)throw Error("No comparable NFL statistics");
 }
