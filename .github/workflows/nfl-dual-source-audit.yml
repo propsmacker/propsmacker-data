@@ -1,0 +1,32 @@
+name: NFL dual-source audit
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "15 16 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: nfl-dual-source-audit
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare BALLDONTLIE with existing ESPN dataset
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: |
+          set -o pipefail
+          node scripts/nfl-dual-source-audit.mjs | tee nfl-audit.json
+      - name: Save aggregate diagnostics for internal review
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfl-dual-source-audit
+          path: nfl-audit.json
+          retention-days: 14
