@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "updated": "2026-12-02T01:22:42.718Z",
+  "logged": 277,
+  "excluded": {
+    "pending": 277
+  },
+  "all": {
+    "n": 0,
+    "days": 0,
+    "events": 0,
+    "wins": 0,
+    "actual": null,
+    "predicted": null,
+    "brier": null,
+    "trendComparison": {
+      "n": 0,
+      "modelBrier": null,
+      "trendOnlyBrier": null
+    }
+  },
+  "firstSnapshotTop": {
+    "n": 0,
+    "days": 0,
+    "events": 0,
+    "wins": 0,
+    "actual": null,
+    "predicted": null,
+    "brier": null,
+    "trendComparison": {
+      "n": 0,
+      "modelBrier": null,
+      "trendOnlyBrier": null
+    }
+  },
+  "byLeague": {},
+  "byStat": {},
+  "byConfidence": {},
+  "shadowByLeague": {},
+  "status": "awaiting_graded_results",
+  "limitations": [
+    "Grades inherited from existing ESPN grader; final event status is not independently verified.",
+    "Candidates can be correlated within games and players; counts are not independent evidence.",
+    "First recorded snapshot only; trend comparison is a smoothed historical hit rate, not a guaranteed probability.",
+    "Shadow results are exploratory. No scoring weights are changed."
+  ]
+}
