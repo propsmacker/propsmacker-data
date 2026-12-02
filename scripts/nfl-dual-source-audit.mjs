@@ -53,11 +53,25 @@ async function main(){
  async function pages(endpoint,params=[]){
   const out=[],seen=new Set();let cursor=null;
   do {
-   if(++requests>150)throw Error("Request budget reached; no partial report published");
-   if(requests>1)await new Promise(r=>setTimeout(r,1200));
    const q=new URLSearchParams([...params,["per_page","100"]]);
    if(cursor!=null)q.set("cursor",String(cursor));
-   const res=await fetch("https://api.balldontlie.io/nfl/v1/"+endpoint+"?"+q,{headers:{Authorization:key,Accept:"application/json"},signal:AbortSignal.timeout(20000),redirect:"error"});
+   let res;
+   for(let attempt=0;attempt<4;attempt++){
+    // Conservative pacing for trial keys (5 requests/minute); count retries too.
+    if(++requests>40)throw Error("Request budget reached; no partial report published");
+    if(requests>1)await new Promise(r=>setTimeout(r,13500));
+    res=await fetch("https://api.balldontlie.io/nfl/v1/"+endpoint+"?"+q,{headers:{Authorization:key,Accept:"application/json"},signal:AbortSignal.timeout(20000),redirect:"error"});
+    if(res.status!==429)break;
+    if(attempt===3)throw Error(endpoint+" HTTP 429 after bounded retries; check account quota");
+    const header=res.headers.get("retry-after");
+    const seconds=header!=null&&/^\d+(\.\d+)?$/.test(header)?Number(header):null;
+    const dateDelay=header&&seconds===null?Date.parse(header)-Date.now():0;
+    const delay=Math.max(65000*(attempt+1),seconds===null?(Number.isFinite(dateDelay)?dateDelay:0):seconds*1000);
+    if(delay>240000)throw Error(endpoint+" rate limit cooldown exceeds workflow budget; retry later");
+    console.error(endpoint+" rate limited; cooling down for "+Math.ceil(delay/1000)+"s");
+    await res.body?.cancel();
+    await new Promise(r=>setTimeout(r,delay));
+   }
    if(!res.ok)throw Error(endpoint+" HTTP "+res.status);
    const j=await res.json();if(!Array.isArray(j.data))throw Error(endpoint+" invalid response");
    out.push(...j.data);cursor=j.meta?.next_cursor??null;
@@ -69,7 +83,10 @@ async function main(){
  const age=now-Date.parse(data.generatedAt);
  if(!Array.isArray(data.TP)||!Number.isFinite(age)||age<0||age>24*36e5)throw Error("NFL ESPN dataset missing or stale");
  const dates=Array.from({length:12},(_,i)=>["dates[]",new Date(now-i*864e5).toISOString().slice(0,10)]);
- const games=(await pages("games",dates)).filter(g=>g.status_state==="final");
+ const available=(await pages("games",dates)).filter(g=>g.status_state==="final");
+ const games=available.filter(g=>now-Date.parse(g.date)>=12*36e5&&now-Date.parse(g.date)<=10*864e5)
+  .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
+ console.error("Trial-safe sample: "+games.length+" completed games of "+available.length+" returned");
  const stats=[],snaps=[];
  for(let i=0;i<games.length;i+=5){
   const group=games.slice(i,i+5),ids=group.map(g=>["game_ids[]",String(g.id)]);
@@ -81,7 +98,7 @@ async function main(){
  }
  const injuries=await pages("player_injuries");
  const result=audit(data,games,stats,snaps,injuries,now);
- const output={updated:new Date(now).toISOString(),espnGeneratedAt:data.generatedAt,requests,finalGames:games.length,...result,status:result.compared?"comparison_complete":"insufficient_overlap",notes:["Matched exact normalized name, team, opponent, home/away and kickoff within three hours; ambiguous matches skipped.","Current ESPN team used; historical games before trades may be excluded.","Null is missing, never zero; snap coverage is not an accuracy test.","No raw provider records persisted; no live scoring change."]};
+ const output={updated:new Date(now).toISOString(),espnGeneratedAt:data.generatedAt,requests,finalGames:games.length,availableFinalGames:available.length,sampling:"up to three recent completed games, at least 12 hours after kickoff",...result,status:result.compared?"comparison_complete":"insufficient_overlap",notes:["Matched exact normalized name, team, opponent, home/away and kickoff within three hours; ambiguous matches skipped.","Current ESPN team used; historical games before trades may be excluded.","Null is missing, never zero; snap coverage is not an accuracy test.","Unmatched history includes games outside this limited sample.","No raw provider records persisted; no live scoring change."]};
  console.log(JSON.stringify(output,null,2));
  if(!result.compared)throw Error("No comparable NFL statistics");
 }
