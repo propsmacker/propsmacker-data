@@ -1,0 +1,35 @@
+{
+  "updated": "2026-12-02T02:16:42.158Z",
+  "version": 1,
+  "mode": "shadow_only",
+  "rule": "Fixed +/- 3 percentage point adjustment when workload changes at least 20%; direction-aware.",
+  "all": {
+    "n": 0,
+    "events": 0,
+    "weeks": 0,
+    "baselineBrier": null,
+    "challengerBrier": null,
+    "improvement": null
+  },
+  "active": {
+    "n": 0,
+    "events": 0,
+    "weeks": 0,
+    "baselineBrier": null,
+    "challengerBrier": null,
+    "improvement": null
+  },
+  "byStat": {},
+  "excluded": {
+    "missingSnapshot": 18,
+    "ungraded": 0,
+    "invalid": 0
+  },
+  "status": "collecting_data",
+  "limitations": [
+    "Prospective ESPN workload only; BALLDONTLIE snap counts not yet integrated.",
+    "No historical backfill; no post-kickoff features.",
+    "Candidate outcomes within games and players are correlated.",
+    "Existing ESPN grader may misclassify outcomes; no automatic promotion."
+  ]
+}
