@@ -17,7 +17,7 @@ export function roleAudit(dataset,games,stats,snaps,injuries,now=Date.now()){
   const ab=team(p.t?.ab),history=[];
   if(!ab||!p.n)continue;
   for(const row of p.g||[]){
-   const dt=Date.parse(row.d),opp=team(row.o);if(!Number.isFinite(dt)||dt>now-12*36e5||dt<now-10*864e5||!opp||!["h","a"].includes(row.h))continue;
+   const dt=Date.parse(row.d),opp=team(row.o);if(!Number.isFinite(dt)||dt>now-12*36e5||dt<now-24*864e5||!opp||!["h","a"].includes(row.h))continue;
    const g=single(games.filter(g=>g.status_state==="final"&&Math.abs(Date.parse(g.date)-dt)<=3*36e5&&team(g.home_team?.abbreviation)===(row.h==="h"?ab:opp)&&team(g.visitor_team?.abbreviation)===(row.h==="h"?opp:ab)));
    if(!g)continue;
    const s=single(st.get(g.id+"|"+name(p.n)+"|"+ab));if(!s)continue;

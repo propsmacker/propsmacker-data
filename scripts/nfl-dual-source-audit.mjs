@@ -3,6 +3,7 @@ import fs from "node:fs";
 import {pathToFileURL} from "node:url";
 import path from "node:path";
 import {roleAudit} from "./nfl-role-audit.mjs";
+import {selectPairedGames} from "./nfl-paired-games.mjs";
 function core(){
  const fields={passingYards:"passing_yards",passingAttempts:"passing_attempts",completions:"passing_completions",passingTouchdowns:"passing_touchdowns",interceptions:"passing_interceptions",rushingYards:"rushing_yards",rushingAttempts:"rushing_attempts",rushingTouchdowns:"rushing_touchdowns",receivingYards:"receiving_yards",receptions:"receptions",receivingTargets:"receiving_targets",receivingTouchdowns:"receiving_touchdowns",longReception:"long_reception",longRushing:"long_rushing",totalTackles:"total_tackles"};
  const num=v=>typeof v==="number"&&Number.isFinite(v);
@@ -24,7 +25,7 @@ function core(){
    const id=String(p.id||"");if(!id||players.has(id))continue;players.add(id);report.players++;
    if((injBy.get(name(p.n)+"|"+team(p.t?.ab))||[]).length===1)report.injuryMatches++;
    for(const row of p.g||[]){
-    const dt=Date.parse(row.d);if(!Number.isFinite(dt)||dt>=now||dt<now-10*864e5)continue;
+    const dt=Date.parse(row.d);if(!Number.isFinite(dt)||dt>=now||dt<now-24*864e5)continue;
     const key=id+"|"+dt;if(seen.has(key))continue;seen.add(key);report.eligibleHistory++;
     const currentTeam=team(p.t?.ab),opp=team(row.o);if(!currentTeam||!opp||!["h","a"].includes(row.h)){report.unmatchedGames++;continue}
     const g=unique(games.filter(g=>final(g)&&Math.abs(Date.parse(g.date)-dt)<=3*36e5&&team(g.home_team?.abbreviation)===(row.h==="h"?currentTeam:opp)&&team(g.visitor_team?.abbreviation)===(row.h==="h"?opp:currentTeam)));
@@ -83,11 +84,10 @@ async function main(){
  const data=JSON.parse(fs.readFileSync("player-data/nfl.json","utf8")),now=Date.now();
  const age=now-Date.parse(data.generatedAt);
  if(!Array.isArray(data.TP)||!Number.isFinite(age)||age<0||age>24*36e5)throw Error("NFL ESPN dataset missing or stale");
- const dates=Array.from({length:12},(_,i)=>["dates[]",new Date(now-i*864e5).toISOString().slice(0,10)]);
+ const dates=Array.from({length:26},(_,i)=>["dates[]",new Date(now-i*864e5).toISOString().slice(0,10)]);
  const available=(await pages("games",dates)).filter(g=>g.status_state==="final");
- const games=available.filter(g=>now-Date.parse(g.date)>=12*36e5&&now-Date.parse(g.date)<=10*864e5)
-  .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
- console.error("Trial-safe sample: "+games.length+" completed games of "+available.length+" returned");
+ const selection=selectPairedGames(available,data,now),games=selection.games;
+ console.error("Rotating sample: "+games.length+" games; "+selection.pairedTeams.length+" paired teams");
  const stats=[],snaps=[];
  for(let i=0;i<games.length;i+=5){
   const group=games.slice(i,i+5),ids=group.map(g=>["game_ids[]",String(g.id)]);
@@ -100,7 +100,7 @@ async function main(){
  const injuries=await pages("player_injuries");
  const result=audit(data,games,stats,snaps,injuries,now);
  const roleIntelligence=roleAudit(data,games,stats,snaps,injuries,now);
- const output={roleIntelligence,updated:new Date(now).toISOString(),espnGeneratedAt:data.generatedAt,requests,finalGames:games.length,availableFinalGames:available.length,sampling:"up to three recent completed games, at least 12 hours after kickoff",...result,status:result.compared?"comparison_complete":"insufficient_overlap",notes:["Matched exact normalized name, team, opponent, home/away and kickoff within three hours; ambiguous matches skipped.","Current ESPN team used; historical games before trades may be excluded.","Null is missing, never zero; snap coverage is not an accuracy test.","Unmatched history includes games outside this limited sample.","No raw provider records persisted; no live scoring change."]};
+ const output={roleIntelligence,updated:new Date(now).toISOString(),espnGeneratedAt:data.generatedAt,requests,finalGames:games.length,availableFinalGames:available.length,sampling:"up to four games covering latest two completed games for two rotating teams; fallback up to three games",pairedTeams:selection.pairedTeams,eligibleTeams:selection.eligibleTeams,rotationDay:selection.rotationDay,...result,status:result.compared?"comparison_complete":"insufficient_overlap",notes:["Matched exact normalized name, team, opponent, home/away and kickoff within three hours; ambiguous matches skipped.","Current ESPN team used; historical games before trades may be excluded.","Null is missing, never zero; snap coverage is not an accuracy test.","Unmatched history includes games outside this limited sample.","No raw provider records persisted; no live scoring change."]};
  console.log(JSON.stringify(output,null,2));
  if(!result.compared)throw Error("No comparable NFL statistics");
 }
