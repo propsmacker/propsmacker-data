@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: 22
       - name: Test NFL shadow comparison
-        run: node --test tests/nfl-context-shadow.test.mjs
+        run: node --test tests/nfl-context-shadow.test.mjs tests/nfl-research-context.test.mjs
       - name: Compare BALLDONTLIE with existing ESPN dataset
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
@@ -36,10 +36,10 @@ jobs:
       - name: Persist encrypted ledger and aggregate comparison
         if: success() && github.ref == 'refs/heads/main'
         run: |
-          if [ ! -f brain/nfl-context-ledger.enc.json ] || [ ! -f brain/nfl-context-shadow.json ]; then exit 0; fi
+          if [ ! -f brain/nfl-player-context.json ]; then exit 0; fi
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add brain/nfl-context-ledger.enc.json brain/nfl-context-shadow.json
+          for f in brain/nfl-player-context.json brain/nfl-context-ledger.enc.json brain/nfl-context-shadow.json; do [ ! -f "$f" ] || git add "$f"; done
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update encrypted NFL shadow comparison"
           for attempt in 1 2 3 4; do
