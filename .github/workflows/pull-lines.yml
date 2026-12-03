@@ -6,10 +6,6 @@ name: Pull Hard Rock lines
 # recoveries and manual runs. Adding an 8th daily run would hit the cap before month end.
 # GitHub can start scheduled runs 10–60+ minutes late, so near-tip-off runs are spaced out.
 on:
-  # Run once when this workflow is deliberately updated, so a schedule fix can take effect immediately.
-  push:
-    branches: [main]
-    paths: [".github/workflows/pull-lines.yml"]
   schedule:
     - cron: "0 10 * * *"  # 5:00 a.m. EST: refresh before the morning picks window
     - cron: "0 16 * * *"  # 11:00 a.m.
@@ -40,6 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 20
       - uses: actions/setup-node@v4
         with:
