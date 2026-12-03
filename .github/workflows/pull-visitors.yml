@@ -1,0 +1,55 @@
+name: Pull site visitors
+
+# Saves GoatCounter visitor totals to visitors.json for the JARVIS command center.
+# Times are UTC. In Eastern time (EST) these run at about 5:35a, 11:35a, 3:35p, 5:35p,
+# 7:35p, 8:35p and 10:35p, shortly before each JARVIS refresh (:50 past those hours).
+on:
+  schedule:
+    - cron: "35 10 * * *"
+    - cron: "35 16 * * *"
+    - cron: "35 20 * * *"
+    - cron: "35 22 * * *"
+    - cron: "35 0 * * *"
+    - cron: "35 1 * * *"
+    - cron: "35 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pull-visitors
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test visitor helpers
+        run: node --test tests/pull-visitors.test.mjs
+      - name: Pull visitors from GoatCounter
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: node scripts/pull-visitors.mjs
+      - name: Save visitors.json
+        run: |
+          git config user.name "propsmacker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add visitors.json
+          if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
+          git commit -m "Update site visitors"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            echo "Push was rejected (another job saved first). Catching up and retrying..."
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          echo "::error::Could not save visitors.json after 4 tries."
+          exit 1
