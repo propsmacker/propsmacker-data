@@ -3,6 +3,7 @@
 // Normal runs use ONE OddsPapi request. Team/market name lookups are cached
 // in lookups.json and only refreshed when something new shows up.
 import fs from "node:fs";
+import { benchmarkBudget, compareBooks } from "./pinnacle-benchmark.mjs";
 
 const KEY = process.env.ODDSPAPI_KEY?.trim();
 const BOOK = process.env.BOOKMAKER || "hardrockbet";
@@ -180,6 +181,23 @@ try {
   fs.writeFileSync("lines.json", JSON.stringify(out));
   const mb = (fs.statSync("lines.json").size / 1e6).toFixed(2);
   console.log(`Saved ${games.length} games (${mb} MB). Calls this month: ${usage.calls}/${MONTHLY_CAP}`);
+  // Opt-in only. Hard Rock always publishes first, and its future schedule keeps priority.
+  if (process.env.PINNACLE_CHECK === "true") {
+    if (BOOK !== "hardrockbet" || !benchmarkBudget(usage.calls, MONTHLY_CAP)) {
+      console.log("Pinnacle benchmark skipped: reserved Hard Rock budget or unsupported primary book.");
+    } else {
+      const now = Date.now();
+      const ids = [...new Set(live.filter(f => f.statusId === 0 && Date.parse(f.startTime)>now).map(f => f.tournamentId))].slice(0,3);
+      if (!ids.length) console.log("Pinnacle benchmark skipped: no upcoming Hard Rock fixtures.");
+      else try {
+        const reference = await api("odds-by-tournaments", {bookmaker:"pinnacle",tournamentIds:ids.join(","),oddsFormat:"american"});
+        const report = compareBooks(live, reference, lookups.markets, BOOK, now);
+        console.log("Pinnacle benchmark (aggregate, research only):", JSON.stringify(report));
+      } catch {
+        console.log("Pinnacle benchmark unavailable; Hard Rock data remains intact. Check provider entitlement or response format.");
+      }
+    }
+  }
 } catch (err) {
   console.error(err.message);
   process.exitCode = 1; // keep the last good lines.json
