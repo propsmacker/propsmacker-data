@@ -1,200 +1,210 @@
 {
- "updated": "2026-12-02T17:28:43.992Z",
+ "updated": "2026-12-03T11:51:18.720Z",
  "note": "hitRate = actual W/(W+L); expected = P$'s average predicted chance; beatClose = share of picks where Hard Rock's closing line moved P$'s way",
  "all": {
-  "W": 144,
-  "L": 117,
+  "W": 345,
+  "L": 280,
   "P": 0,
   "V": 0,
   "hitRate": 0.552,
   "expected": 0.558,
-  "beatClose": 0.354,
-  "n": 261
+  "beatClose": 0.439,
+  "n": 625
  },
  "topPicks": {
-  "W": 14,
-  "L": 7,
+  "W": 22,
+  "L": 13,
   "P": 0,
   "V": 0,
-  "hitRate": 0.667,
-  "expected": 0.624,
-  "beatClose": 0.583,
-  "n": 21
+  "hitRate": 0.629,
+  "expected": 0.627,
+  "beatClose": 0.55,
+  "n": 35
  },
  "league": {
   "nba": {
-   "W": 136,
-   "L": 111,
+   "W": 336,
+   "L": 273,
    "P": 0,
    "V": 0,
-   "hitRate": 0.551,
-   "expected": 0.554,
-   "beatClose": 0.358,
-   "n": 247
+   "hitRate": 0.552,
+   "expected": 0.556,
+   "beatClose": 0.444,
+   "n": 609
   },
   "nhl": {
-   "W": 8,
-   "L": 6,
+   "W": 9,
+   "L": 7,
    "P": 0,
    "V": 0,
-   "hitRate": 0.571,
-   "expected": 0.623,
-   "beatClose": 0.286,
-   "n": 14
+   "hitRate": 0.563,
+   "expected": 0.632,
+   "beatClose": 0.25,
+   "n": 16
   }
  },
  "tier": {
   "55-59": {
-   "W": 41,
-   "L": 43,
+   "W": 97,
+   "L": 89,
    "P": 0,
    "V": 0,
-   "hitRate": 0.488,
-   "expected": 0.567,
-   "beatClose": 0.462,
-   "n": 84
+   "hitRate": 0.522,
+   "expected": 0.565,
+   "beatClose": 0.445,
+   "n": 186
   },
   "60-64": {
-   "W": 25,
-   "L": 10,
+   "W": 51,
+   "L": 21,
    "P": 0,
    "V": 0,
-   "hitRate": 0.714,
-   "expected": 0.597,
-   "beatClose": 0.722,
-   "n": 35
+   "hitRate": 0.708,
+   "expected": 0.595,
+   "beatClose": 0.723,
+   "n": 72
   },
   "65-69": {
-   "W": 6,
-   "L": 3,
+   "W": 11,
+   "L": 7,
    "P": 0,
    "V": 0,
-   "hitRate": 0.667,
-   "expected": 0.64,
-   "beatClose": 0.6,
-   "n": 9
+   "hitRate": 0.611,
+   "expected": 0.622,
+   "beatClose": 0.8,
+   "n": 18
   },
-  "<55": {
-   "W": 72,
-   "L": 61,
-   "P": 0,
-   "V": 0,
-   "hitRate": 0.541,
-   "expected": 0.536,
-   "beatClose": 0.169,
-   "n": 133
-  }
- },
- "stat": {
-  "nba:assists": {
-   "W": 13,
-   "L": 10,
-   "P": 0,
-   "V": 0,
-   "hitRate": 0.565,
-   "expected": 0.548,
-   "beatClose": 0.214,
-   "n": 23
-  },
-  "nba:blocks": {
+  "70+": {
    "W": 1,
    "L": 2,
    "P": 0,
    "V": 0,
    "hitRate": 0.333,
-   "expected": 0.635,
-   "beatClose": 1,
+   "expected": 0.653,
+   "beatClose": 0.333,
    "n": 3
   },
-  "nba:pa": {
-   "W": 20,
-   "L": 11,
+  "<55": {
+   "W": 185,
+   "L": 161,
    "P": 0,
    "V": 0,
-   "hitRate": 0.645,
-   "expected": 0.546,
-   "beatClose": 0.467,
-   "n": 31
-  },
-  "nba:points": {
-   "W": 22,
-   "L": 13,
+   "hitRate": 0.535,
+   "expected": 0.542,
+   "beatClose": 0.353,
+   "n": 346
+  }
+ },
+ "stat": {
+  "nba:assists": {
+   "W": 32,
+   "L": 22,
    "P": 0,
    "V": 0,
-   "hitRate": 0.629,
-   "expected": 0.549,
-   "beatClose": 0.313,
-   "n": 35
-  },
-  "nba:pr": {
-   "W": 21,
-   "L": 16,
-   "P": 0,
-   "V": 0,
-   "hitRate": 0.568,
-   "expected": 0.546,
-   "beatClose": 0.235,
-   "n": 37
-  },
-  "nba:pra": {
-   "W": 14,
-   "L": 15,
-   "P": 0,
-   "V": 0,
-   "hitRate": 0.483,
+   "hitRate": 0.593,
    "expected": 0.551,
-   "beatClose": 0.235,
-   "n": 29
-  },
-  "nba:ra": {
-   "W": 13,
-   "L": 13,
-   "P": 0,
-   "V": 0,
-   "hitRate": 0.5,
-   "expected": 0.552,
    "beatClose": 0.333,
-   "n": 26
+   "n": 54
   },
-  "nba:steals": {
-   "W": 5,
-   "L": 5,
-   "P": 0,
-   "V": 0,
-   "hitRate": 0.5,
-   "expected": 0.609,
-   "beatClose": 0.5,
-   "n": 10
-  },
-  "nba:stocks": {
-   "W": 4,
+  "nba:blocks": {
+   "W": 1,
    "L": 3,
    "P": 0,
    "V": 0,
-   "hitRate": 0.571,
-   "expected": 0.539,
-   "beatClose": 0,
-   "n": 7
+   "hitRate": 0.25,
+   "expected": 0.642,
+   "beatClose": 1,
+   "n": 4
   },
-  "nba:threes": {
-   "W": 13,
-   "L": 12,
+  "nba:pa": {
+   "W": 44,
+   "L": 30,
    "P": 0,
    "V": 0,
-   "hitRate": 0.52,
-   "expected": 0.561,
-   "beatClose": 0.571,
-   "n": 25
+   "hitRate": 0.595,
+   "expected": 0.551,
+   "beatClose": 0.429,
+   "n": 74
   },
-  "nba:totalRebounds": {
-   "W": 10,
+  "nba:points": {
+   "W": 50,
+   "L": 44,
+   "P": 0,
+   "V": 0,
+   "hitRate": 0.532,
+   "expected": 0.552,
+   "beatClose": 0.426,
+   "n": 94
+  },
+  "nba:pr": {
+   "W": 51,
+   "L": 34,
+   "P": 0,
+   "V": 0,
+   "hitRate": 0.6,
+   "expected": 0.548,
+   "beatClose": 0.389,
+   "n": 85
+  },
+  "nba:pra": {
+   "W": 39,
+   "L": 34,
+   "P": 0,
+   "V": 0,
+   "hitRate": 0.534,
+   "expected": 0.548,
+   "beatClose": 0.378,
+   "n": 73
+  },
+  "nba:ra": {
+   "W": 35,
+   "L": 29,
+   "P": 0,
+   "V": 0,
+   "hitRate": 0.547,
+   "expected": 0.551,
+   "beatClose": 0.457,
+   "n": 64
+  },
+  "nba:steals": {
+   "W": 12,
    "L": 11,
    "P": 0,
    "V": 0,
-   "hitRate": 0.476,
-   "expected": 0.559,
-   "beatClose": 0.545,
-   "n": 21
+   "hitRate": 0.522,
+   "expected": 0.628,
+   "beatClose": 0.667,
+   "n": 23
+  },
+  "nba:stocks": {
+   "W": 10,
+   "L": 5,
+   "P": 0,
+   "V": 0,
+   "hitRate": 0.667,
+   "expected": 0.563,
+   "beatClose": 0.333,
+   "n": 15
+  },
+  "nba:threes": {
+   "W": 33,
+   "L": 28,
+   "P": 0,
+   "V": 0,
+   "hitRate": 0.541,
+   "expected": 0.562,
+   "beatClose": 0.658,
+   "n": 61
+  },
+  "nba:totalRebounds": {
+   "W": 29,
+   "L": 33,
+   "P": 0,
+   "V": 0,
+   "hitRate": 0.468,
+   "expected": 0.557,
+   "beatClose": 0.441,
+   "n": 62
   },
   "nhl:assists": {
    "W": 1,
@@ -207,14 +217,14 @@
    "n": 3
   },
   "nhl:points": {
-   "W": 7,
-   "L": 4,
+   "W": 8,
+   "L": 5,
    "P": 0,
    "V": 0,
-   "hitRate": 0.636,
-   "expected": 0.64,
-   "beatClose": 0.4,
-   "n": 11
+   "hitRate": 0.615,
+   "expected": 0.648,
+   "beatClose": 0.333,
+   "n": 13
   }
  },
  "confidence": {
@@ -229,64 +239,64 @@
    "n": 1
   },
   "0.45-0.50": {
-   "W": 5,
-   "L": 8,
+   "W": 11,
+   "L": 19,
    "P": 0,
    "V": 0,
-   "hitRate": 0.385,
-   "expected": 0.484,
-   "beatClose": 0.444,
-   "n": 13
+   "hitRate": 0.367,
+   "expected": 0.485,
+   "beatClose": 0.5,
+   "n": 30
   },
   "0.50-0.55": {
-   "W": 68,
-   "L": 52,
+   "W": 166,
+   "L": 126,
    "P": 0,
    "V": 0,
-   "hitRate": 0.567,
+   "hitRate": 0.568,
    "expected": 0.529,
-   "beatClose": 0.192,
-   "n": 120
+   "beatClose": 0.373,
+   "n": 292
   },
   "0.55-0.60": {
-   "W": 46,
-   "L": 38,
+   "W": 102,
+   "L": 90,
    "P": 0,
    "V": 0,
-   "hitRate": 0.548,
-   "expected": 0.57,
-   "beatClose": 0.432,
-   "n": 84
+   "hitRate": 0.531,
+   "expected": 0.569,
+   "beatClose": 0.462,
+   "n": 192
   },
   "0.60-0.65": {
-   "W": 19,
-   "L": 9,
+   "W": 55,
+   "L": 26,
    "P": 0,
    "V": 0,
    "hitRate": 0.679,
-   "expected": 0.619,
-   "beatClose": 0.643,
-   "n": 28
+   "expected": 0.617,
+   "beatClose": 0.569,
+   "n": 81
   },
   "0.65-0.70": {
-   "W": 5,
-   "L": 8,
+   "W": 9,
+   "L": 14,
    "P": 0,
    "V": 0,
-   "hitRate": 0.385,
-   "expected": 0.67,
-   "beatClose": 0.429,
-   "n": 13
+   "hitRate": 0.391,
+   "expected": 0.671,
+   "beatClose": 0.462,
+   "n": 23
   },
   "0.70-0.75": {
-   "W": 1,
-   "L": 1,
+   "W": 2,
+   "L": 4,
    "P": 0,
    "V": 0,
-   "hitRate": 0.5,
-   "expected": 0.709,
-   "beatClose": null,
-   "n": 2
+   "hitRate": 0.333,
+   "expected": 0.716,
+   "beatClose": 0.667,
+   "n": 6
   }
  }
 }
