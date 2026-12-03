@@ -99,27 +99,44 @@ export async function gradeDay(log, results, fetchLog, nowMs = Date.now()) {
 // ---- scorecard ----
 const tier = ai => ai >= 70 ? "70+" : ai >= 65 ? "65-69" : ai >= 60 ? "60-64" : ai >= 55 ? "55-59" : "<55";
 const probBucket = p => { const b = Math.min(0.9, Math.floor(p * 20) / 20); return b.toFixed(2) + "-" + (b + 0.05).toFixed(2); };
-function blank() { return { W: 0, L: 0, P: 0, V: 0, probSum: 0, decided: 0, clvBeat: 0, clvLost: 0 }; }
+// The new 10,000-sim model went live on this day; its record starts fresh. Older days are kept in an archive file.
+export const MODEL_START = process.env.MODEL_START || "2026-12-03";
+const STRONG = 80; // same cut as the site's "Strong" rating
+// Profit for a 1-unit bet at the Hard Rock price P$ saw when it made the pick.
+export function unitResult(price, r) {
+  const a = Number(price);
+  if (!Number.isFinite(a) || a === 0 || (a > -100 && a < 100)) return null;
+  if (r === "W") return a > 0 ? a / 100 : 100 / -a;
+  if (r === "L") return -1;
+  return 0;
+}
+function blank() { return { W: 0, L: 0, P: 0, V: 0, probSum: 0, decided: 0, clvBeat: 0, clvLost: 0, units: 0, staked: 0 }; }
 function add(b, p, res) {
   b[res.r]++;
   if (res.r === "W" || res.r === "L") { b.decided++; b.probSum += Number(p.last?.prob ?? p.prob) || 0; }
   if (res.clv?.beat === true) b.clvBeat++;
   if (res.clv?.beat === false) b.clvLost++;
+  if (res.r === "W" || res.r === "L" || res.r === "P") {
+    const u = unitResult(p.last?.price ?? p.price, res.r);
+    if (u !== null) { b.units += u; b.staked++; }
+  }
 }
 function finish(b) {
   return { W: b.W, L: b.L, P: b.P, V: b.V, hitRate: b.decided ? Math.round(1000 * b.W / b.decided) / 1000 : null,
     expected: b.decided ? Math.round(1000 * b.probSum / b.decided) / 1000 : null,
-    beatClose: b.clvBeat + b.clvLost ? Math.round(1000 * b.clvBeat / (b.clvBeat + b.clvLost)) / 1000 : null, n: b.decided };
+    beatClose: b.clvBeat + b.clvLost ? Math.round(1000 * b.clvBeat / (b.clvBeat + b.clvLost)) / 1000 : null, n: b.decided,
+    units: Math.round(100 * b.units) / 100, roi: b.staked ? Math.round(1000 * b.units / b.staked) / 1000 : null, priced: b.staked };
 }
 export function buildRecord(pairs) {
-  const groups = { all: blank(), topPicks: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {} };
+  const groups = { all: blank(), topPicks: blank(), strong: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {} };
   for (const [p, res] of pairs) {
     add(groups.all, p, res);
     if (p.everTop) add(groups.topPicks, p, res);
+    if ((Number(p.last?.ai ?? p.ai) || 0) >= STRONG) add(groups.strong, p, res);
     for (const [g, k] of [["league", p.lg], ["tier", tier(p.ai)], ["stat", p.lg + ":" + p.k], ["confidence", probBucket(Number(p.last?.prob ?? p.prob) || 0)]])
       add(by[g][k] ||= blank(), p, res);
   }
-  const out = { updated: new Date().toISOString(), note: "hitRate = actual W/(W+L); expected = P$'s average predicted chance; beatClose = share of picks where Hard Rock's closing line moved P$'s way", all: finish(groups.all), topPicks: finish(groups.topPicks) };
+  const out = { updated: new Date().toISOString(), note: "hitRate = actual W/(W+L); expected = P$'s average predicted chance (calibration: compare the two, also per confidence bucket); beatClose = share of picks where Hard Rock's closing line moved P$'s way; units/roi = profit betting 1 unit at the Hard Rock price P$ saw when it made the pick; strong = picks rated Strong (A.I. score 80+)", all: finish(groups.all), topPicks: finish(groups.topPicks), strong: finish(groups.strong) };
   for (const g of Object.keys(by)) out[g] = Object.fromEntries(Object.entries(by[g]).sort().map(([k, b]) => [k, finish(b)]));
   return out;
 }
@@ -145,17 +162,20 @@ async function main() {
     const rs = Object.values(results.results);
     console.log(f.slice(0, 10) + ": graded " + graded + " now, " + pending + " still pending | W " + rs.filter(r => r.r === "W").length + " L " + rs.filter(r => r.r === "L").length + " P " + rs.filter(r => r.r === "P").length + " V " + rs.filter(r => r.r === "V").length);
   }
-  // Rebuild the scorecard from every graded day.
-  const pairs = [];
+  // Rebuild the scorecard from every graded day: the current model's days go in record.json,
+  // anything before MODEL_START is kept (not deleted) in an archive scorecard.
+  const pairs = [], old = [];
   for (const f of fs.readdirSync(OUT).filter(f => f.endsWith(".json"))) {
     const lf = path.join(LOG, f); if (!fs.existsSync(lf)) continue;
     const log = JSON.parse(fs.readFileSync(lf, "utf8")).picks || {};
-    for (const [k, res] of Object.entries(JSON.parse(fs.readFileSync(path.join(OUT, f), "utf8")).results || {})) if (log[k]) pairs.push([log[k], res]);
+    const into = f.slice(0, 10) >= MODEL_START ? pairs : old;
+    for (const [k, res] of Object.entries(JSON.parse(fs.readFileSync(path.join(OUT, f), "utf8")).results || {})) if (log[k]) into.push([log[k], res]);
   }
-  const record = buildRecord(pairs);
+  const record = { modelStart: MODEL_START, ...buildRecord(pairs) };
   fs.writeFileSync(path.join(BRAIN, "record.json"), JSON.stringify(record, null, 1));
+  if (old.length) fs.writeFileSync(path.join(BRAIN, "record-archive-before-" + MODEL_START + ".json"), JSON.stringify({ modelEnd: MODEL_START, ...buildRecord(old) }, null, 1));
   const a = record.all, t = record.topPicks;
-  console.log("Scorecard: all picks " + a.W + "-" + a.L + " (hit " + a.hitRate + " vs expected " + a.expected + ", beat close " + a.beatClose + ") | top picks " + t.W + "-" + t.L);
+  console.log("Scorecard since " + MODEL_START + ": all picks " + a.W + "-" + a.L + " (hit " + a.hitRate + " vs expected " + a.expected + ", beat close " + a.beatClose + ", " + a.units + "u, ROI " + a.roi + ") | top picks " + t.W + "-" + t.L + " | Strong " + record.strong.W + "-" + record.strong.L + " (" + record.strong.units + "u)");
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) await main();
