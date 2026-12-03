@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 22
       - name: Test intelligence audit
-        run: node --test tests/intelligence-audit.test.mjs
+        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs
       - name: Grade finished picks
         env:
           TZ: America/New_York
