@@ -48,12 +48,15 @@ async function main() {
   if (!token) throw new Error("GOATCOUNTER_TOKEN secret is missing");
   const now = new Date();
   const end = nextHour(now);
+  const notFound = [];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const get = async (path, params) => {
     const url = new URL(SITE + "/api/v0/" + path);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
     const res = await fetch(url, { headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" } });
     await sleep(300); // GoatCounter allows 4 requests a second
+    // GoatCounter answers 404 when a time window has no visits yet; that means zero, not a failure.
+    if (res.status === 404) { notFound.push(path); return {}; }
     if (!res.ok) throw new Error(`GoatCounter ${path} answered ${res.status}: ${(await res.text()).slice(0, 200)}`);
     return res.json();
   };
@@ -91,6 +94,8 @@ async function main() {
     browsers: topList(browsers.stats, 4),
     countries: topList(places.stats),
   };
+  if (notFound.length === 9) throw new Error("GoatCounter found no stats at all; check the site name and that the key has Read statistics");
+  if (notFound.length) console.log("No visits yet for: " + notFound.join(", "));
   writeFileSync("visitors.json", JSON.stringify(out, null, 1) + "\n");
   console.log(`Visitors today ${out.visitors.today}, last 7 days ${out.visitors.last7}, last 30 days ${out.visitors.last30}`);
 }
