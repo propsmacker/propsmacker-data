@@ -13,6 +13,9 @@ test("end time rounds up to the next hour", () => {
 
 test("lists keep totals only and devices group into plain words", () => {
   assert.deepEqual(topList([{ id: "x", name: "Google", count: 4 }, { name: "Dead", count: 0 }]), [{ name: "Google", count: 4 }]);
+  assert.deepEqual(topList([{ name: "(unknown)", count: 3 }]), [{ name: "Direct / unknown", count: 3 }]);
+  assert.deepEqual(deviceSplit([{ id: "phone", name: "", count: 7 }, { id: "desktophd", count: 2 }, { id: "desktop", count: 1 }, { id: "unknown", count: 1 }]),
+    { phone: 7, tablet: 0, computer: 3, unknown: 1 });
   assert.deepEqual(deviceSplit([
     { name: "Phones", count: 5 }, { name: "Large phones, small tablets", count: 1 },
     { name: "Tablets and small laptops", count: 2 }, { name: "Computer monitors", count: 3 }, { name: "(unknown)", count: 1 },

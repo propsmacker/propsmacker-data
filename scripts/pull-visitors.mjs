@@ -29,15 +29,16 @@ export function nextHour(now) {
 // Keeps only display-safe totals from a GoatCounter stats list.
 export function topList(stats, n = 5) {
   return (stats || []).filter((s) => s && s.count > 0).slice(0, n)
-    .map((s) => ({ name: String(s.name || "(unknown)").slice(0, 80), count: s.count }));
+    .map((s) => ({ name: (!s.name || s.name === "(unknown)" ? "Direct / unknown" : String(s.name)).slice(0, 80), count: s.count }));
 }
 
 // Plain-English device groups from GoatCounter's screen-size buckets.
 export function deviceSplit(sizes) {
   const out = { phone: 0, tablet: 0, computer: 0, unknown: 0 };
   for (const s of sizes || []) {
-    const n = String(s.name || "").toLowerCase();
-    const k = n.includes("phone") ? "phone" : n.includes("tablet") ? "tablet" : n.includes("monitor") || n.includes("computer") ? "computer" : "unknown";
+    // The API gives size groups as ids (phone, tablet, desktop, desktophd, unknown); older answers used names.
+    const n = String(s.id || s.name || "").toLowerCase();
+    const k = n.includes("phone") ? "phone" : n.includes("tablet") ? "tablet" : /desktop|monitor|computer/.test(n) ? "computer" : "unknown";
     out[k] += s.count || 0;
   }
   return out;
