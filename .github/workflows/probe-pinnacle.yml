@@ -1,0 +1,19 @@
+name: Probe Pinnacle (one-off)
+# Runs once when this branch is pushed. Uses 1 OddsPapi call. Delete after the check.
+on:
+  push:
+    branches: [probe-pinnacle]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/probe-pinnacle.mjs
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
