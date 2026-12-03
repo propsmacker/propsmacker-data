@@ -18,7 +18,12 @@ on:
     - cron: "30 23 * * *" # 6:30 p.m.
     - cron: "45 0 * * *"  # 7:45 p.m.
     - cron: "30 2 * * *"  # 9:30 p.m.
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      pinnacle_check:
+        description: 'Optional Pinnacle coverage check (one extra request if budget permits)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,9 +44,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test Pinnacle benchmark logic
+        run: node --test tests/pinnacle-benchmark.test.mjs
       - name: Pull lines
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          PINNACLE_CHECK: ${{ inputs.pinnacle_check == true }}
         run: node scripts/pull-lines.mjs
       - name: Save lines.json
         if: always()
