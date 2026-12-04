@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {opportunity,audit} from "../scripts/evolution-shadow.mjs";
+const at="2026-12-04T12:00:00Z";
+const c={lg:"nba",k:"points",dir:"over",pid:"1",eid:"2",team:"X",time:"2026-12-05T01:00:00Z",model:"sim10k-v2",line:10.5};
+const dataset={league:"nba",generatedAt:"2026-12-04T11:00:00Z",TP:[{id:"1",t:{eid:"2",ab:"X"},g:Array.from({length:10},(_,i)=>({d:new Date(Date.UTC(2026,11,3-i)).toISOString(),n:{minutes:i<3?36:25}}))}]};
+const result={r:"W",v:12,at:"2026-12-05T04:00:00Z"};
+const entry=(overrides={})=>({pick:{...c,first:{at,prob:.6,line:10.5,overOdds:-110,underOdds:-110,top:true},features:{hasBook:true,bookLineMatches:true,sampleSize:10},evolutionOpportunity:opportunity(c,dataset,at),...overrides},result,day:"2026-12-04"});
+test("prospective workload and NHL support",()=>{assert.equal(opportunity(c,dataset,at).signal,1);assert.equal(opportunity({...c,lg:"nhl",k:"shotsTotal"},{...dataset,league:"nhl"},at).metric,"time_on_ice")});
+test("reject future, stale, ambiguous, and insufficient data",()=>{assert.equal(opportunity(c,{...dataset,generatedAt:"2026-12-04T13:00:00Z"},at),null);assert.equal(opportunity(c,{...dataset,generatedAt:"2026-12-02T12:00:00Z"},at),null);assert.equal(opportunity(c,{...dataset,TP:[...dataset.TP,...dataset.TP]},at),null);assert.equal(opportunity(c,{...dataset,TP:[{...dataset.TP[0],g:dataset.TP[0].g.slice(0,3)}]},at),null)});
+test("paired Brier scores on identical outcomes",()=>{const a=audit([entry()]);assert.equal(a.all.opportunity.n,1);assert.equal(a.all.opportunity.comparisonBrier,.1369);assert.equal(a.all.market.comparisonBrier,.25);assert.equal(a.all.market.baselineBrier,.16)});
+test("no retrospective or unmatched comparisons",()=>{const e=entry();e.pick.evolutionOpportunity.capturedAt="2026-12-04T13:00:00Z";e.pick.features.bookLineMatches=false;const a=audit([e]);assert.equal(a.all.opportunity.n,0);assert.equal(a.all.market.n,0);assert.equal(a.all.settled,1)});
+test("exclude pregame or inconsistent grades and old model",()=>{const e=entry();e.result={...result,r:"L"};assert.equal(audit([e]).all.settled,0);assert.equal(audit([entry({model:"legacy"})]).quality.logged,0);assert.equal(audit([entry({time:"2026-12-04T11:00:00Z"})]).excluded.invalidPregame,1)});
