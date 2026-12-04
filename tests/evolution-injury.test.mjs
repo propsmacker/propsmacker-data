@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {capture,evaluate} from "../scripts/evolution-injury.mjs";
+import {mergeSnapshot} from "../scripts/snapshot-picks.mjs";
+const at="2026-12-04T12:00:00Z",time="2026-12-05T00:00:00Z";
+const c={lg:"nba",model:"sim10k-v2",pid:"1",eid:"2",team:"X",k:"points",time,dir:"over",line:10.5,prob:.6,features:{hasBook:true,bookLineMatches:true,overOdds:-110,underOdds:-110}};
+const d={league:"nba",generatedAt:"2026-12-04T11:00:00Z",INJ:{t:Date.parse("2026-12-04T11:00:00Z"),byTeam:{Team:[{id:"1",n:"A",s:"Questionable"},{id:"3",n:"B",s:"Out"}]}},TP:[{id:"1",n:"A",t:{eid:"2",ab:"X",name:"Team",time,outs:[{n:"B",mins:30}]},g:[]}]};
+const w=capture(c,d,at);
+const entry=()=>({pick:{...c,first:{at,line:c.line,prob:c.prob,injuryContext:w}},result:{r:"W",v:12,at:"2026-12-05T04:00:00Z"},day:"2026-12-04"});
+test("capture named and ID-matched injury risks, not confirmed lineup",()=>{assert.equal(w.ownStatus,"uncertain");assert.equal(w.rotationMinutes,30);assert.equal(w.probability,.55);assert.equal(capture(c,{...d,INJ:{...d.INJ,byTeam:{}}},at),null);const noOwn={...d,INJ:{...d.INJ,byTeam:{Team:[]}}};assert.equal(capture(c,noOwn,at).ownStatus,"not_listed")});
+test("reject stale, future and wrong-event data",()=>{assert.equal(capture(c,{...d,generatedAt:"2026-12-04T13:00:00Z"},at),null);assert.equal(capture(c,{...d,INJ:{...d.INJ,t:Date.parse("2026-12-03T12:00:00Z")}},at),null);assert.equal(capture({...c,eid:"3"},d,at),null)});
+test("paired uncertainty test and no promotion on small sample",()=>{const e=entry();const a=evaluate([e]);assert.equal(a.all.n,1);assert.equal(a.all.challengerBrier,.2025);assert.equal(a.all.status,"collecting_data");e.result.r="L";assert.equal(evaluate([e]).all.n,0)});
+test("preserve first context and track subsequent pregame change",()=>{const days={};mergeSnapshot(days,[{...c,injuryContext:w}],at);const later="2026-12-04T18:00:00Z";const updated={...d,INJ:{...d.INJ,t:Date.parse(later),byTeam:{Team:[{id:"1",n:"A",s:"Available"}]}}};const w2=capture(c,updated,later);mergeSnapshot(days,[{...c,injuryContext:w2}],later);const p=Object.values(Object.values(days)[0].picks)[0];assert.equal(p.first.injuryContext.ownStatus,"uncertain");assert.equal(p.last.injuryContext.ownStatus,"available");assert.equal(evaluate([{pick:p,day:"2026-12-04"}]).coverage.lateStatusChanges,1)});
+test("never retrofit older first snapshot",()=>{const days={};mergeSnapshot(days,[c],at);const later="2026-12-04T18:00:00Z";mergeSnapshot(days,[{...c,injuryContext:capture(c,d,later)}],later);const p=Object.values(Object.values(days)[0].picks)[0];assert.equal(p.first.injuryContext,undefined);assert.equal(p.last.injuryContext.ownStatus,"uncertain");assert.equal(evaluate([{pick:p,day:"2026-12-04"}]).coverage.missingFirst,1)});
