@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {row,evaluate,walkForward} from "../scripts/evolution-market.mjs";
+const p={model:"sim10k-v2",lg:"nba",k:"points",dir:"over",eid:"1",pid:"2",line:10.5,prob:.6,fair:.5,time:"2026-12-05T00:00:00Z",features:{hasBook:true,bookLineMatches:true},first:{at:"2026-12-04T18:00:00Z",line:10.5,prob:.6,price:-110,overOdds:-110,underOdds:-110,top:true},last:{at:"2026-12-04T23:45:00Z",line:10.5,overOdds:-120,underOdds:100}};
+const r={r:"W",v:13,at:"2026-12-05T04:00:00Z"},day="2026-12-04";
+const report=(pick=p,result=r)=>evaluate([{pick,result,day}]).all;
+test("reconstruct 50/50 model and compare paired weights",()=>{assert.equal(row(p,r,day).raw,.7);const a=report();assert.equal(a.weights["0"].brier,.25);assert.equal(a.weights["0.5"].brier,.16);assert.equal(a.weights["1"].brier,.09);assert.equal(a.walkForward.status,"collecting_data")});
+test("reject mismatched odds, models, grades and postgame first quotes",()=>{assert.equal(row({...p,fair:.6},r,day),null);assert.equal(row({...p,model:"other"},r,day),null);assert.equal(row({...p,first:{...p.first,price:-125}},r,day),null);assert.equal(row(p,{...r,r:"L"},day),null);assert.equal(row({...p,first:{...p.first,at:r.at}},r,day),null)});
+test("movement only from valid later pregame observation",()=>{assert.ok(report().lastObservedPregame.meanNoVigProbabilityChange>0);assert.equal(report({...p,last:{...p.last,at:r.at}}).lastObservedPregame.n,0);const a=report({...p,last:{...p.last,line:11.5}});assert.equal(a.lastObservedPregame.lineMovedInFavor,1);assert.equal(a.lastObservedPregame.sameLinePriceComparisons,0)});
+test("push excluded from Brier and included as zero return",()=>{const a=report(p,{...r,r:"P",v:10.5});assert.equal(a.firstSnapshot.pushes,1);assert.equal(a.firstSnapshot.historicalUnitReturn,0);assert.equal(a.weights["0.5"].n,0)});
+test("chronological walk-forward excludes outcomes unavailable before decision",()=>{const rows=[];for(let d=0;d<15;d++)for(let i=0;i<20;i++){const t=Date.UTC(2026,0,d+1);rows.push({day:new Date(t).toISOString().slice(0,10),decisionAt:t,gradedAt:Date.UTC(2026,1,1),league:"nba",event:d+":"+i,y:1,raw:.7,marketProb:.5,baseline:.6})}assert.equal(walkForward(rows).n,0);for(const x of rows)x.gradedAt=x.decisionAt+3600000;assert.equal(walkForward(rows).n,20)});
