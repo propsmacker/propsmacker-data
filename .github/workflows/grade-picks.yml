@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 22
       - name: Test intelligence audit
-        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs tests/evolution-shadow.test.mjs tests/evolution-role.test.mjs
+        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs tests/evolution-shadow.test.mjs tests/evolution-role.test.mjs tests/evolution-market.test.mjs
       - name: Grade finished picks
         env:
           TZ: America/New_York
@@ -44,6 +44,9 @@ jobs:
       - name: Build P$ Evolution role report
         continue-on-error: true
         run: node scripts/evolution-role.mjs
+      - name: Build P$ Evolution market report
+        continue-on-error: true
+        run: node scripts/evolution-market.mjs
       - name: Save results
         run: |
           git config user.name "propsmacker-bot"
