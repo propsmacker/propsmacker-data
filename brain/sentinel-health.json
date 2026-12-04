@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04T14:06:38.082Z",
+  "updated": "2026-12-04T16:31:01.552Z",
   "status": "warning",
   "checks": [
     {
@@ -64,11 +64,6 @@
       "detail": "No settled paired role forecasts yet"
     },
     {
-      "name": "game_capture_nhl",
-      "status": "warning",
-      "detail": "4 records failed strict capture checks"
-    },
-    {
       "name": "environment_validation",
       "status": "collecting",
       "detail": "No settled game-environment forecasts yet"
@@ -85,23 +80,23 @@
     },
     {
       "name": "hard_rock_freshness",
-      "status": "ok",
-      "detail": "Last successful published pull 3.3h ago; threshold 9h; not a live bookmaker timestamp"
+      "status": "warning",
+      "detail": "Last successful published pull 5.7h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "0.2h since player dataset build"
+      "detail": "2.6h since player dataset build"
     },
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "0.2h since player dataset build"
+      "detail": "2.6h since player dataset build"
     },
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "0.2h since player dataset build"
+      "detail": "2.6h since player dataset build"
     },
     {
       "name": "odds_budget",
