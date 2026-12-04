@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-04T13:58:32.588Z",
+  "updated": "2026-12-04T14:00:48.454Z",
   "leagues": {
     "nba": {
       "status": "ok",
-      "added": 4,
-      "updated": 0,
+      "added": 0,
+      "updated": 4,
       "rejected": 0,
       "returned": 4,
       "diagnostics": {
@@ -19,8 +19,8 @@
     },
     "nhl": {
       "status": "ok",
-      "added": 4,
-      "updated": 0,
+      "added": 0,
+      "updated": 4,
       "rejected": 4,
       "returned": 8,
       "diagnostics": {
@@ -34,18 +34,18 @@
       }
     },
     "nfl": {
-      "status": "empty_capture",
-      "added": 0,
+      "status": "ok",
+      "added": 24,
       "updated": 0,
       "rejected": 0,
-      "returned": 0,
+      "returned": 24,
       "diagnostics": {
         "fixtures": 12,
         "unmatchedTeams": 0,
         "missingMarkets": 0,
-        "insufficientHistory": 12,
-        "simulated": 0,
-        "generated": 0,
+        "insufficientHistory": 0,
+        "simulated": 12,
+        "generated": 24,
         "filtered": 0
       }
     },
