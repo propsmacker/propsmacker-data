@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {feature as workloadFeature} from "./nfl-workload-shadow.mjs";
+import {opportunity as evolutionOpportunity} from "./evolution-shadow.mjs";
 
 const SITE = process.env.SITE_URL || "https://propsmacker.netlify.app/";
 const LEAGUES = (process.env.LEAGUES || "nba,nhl,nfl,mlb").split(",");
@@ -97,6 +98,12 @@ async function main() {
   let nflData=null;
   try{nflData=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data","nfl.json"),"utf8"))}catch{}
   if(nflData)for(const c of all){if(c.lg!=="nfl")continue;const w=workloadFeature(c,nflData,at);if(w)c.workloadShadow=w;}
+  // Prospective only: use a timestamped dataset and save features on new records.
+  for(const lg of ["nba","nhl"]){
+    let dataset;
+    try{dataset=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data",lg+".json"),"utf8"))}catch{continue}
+    for(const c of all){if(c.lg!==lg||c.model!=="sim10k-v2")continue;const w=evolutionOpportunity(c,dataset,at);if(w)c.evolutionOpportunity=w;}
+  }
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
   for (const [day, data] of Object.entries(days)) {
