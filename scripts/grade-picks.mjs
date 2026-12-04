@@ -6,6 +6,7 @@
 // Free: ESPN only, no OddsPapi calls.
 import fs from "node:fs";
 import path from "node:path";
+import {runGameIntelligence} from "./evolution-games.mjs";
 
 const ROOT = process.cwd();
 const LOG = path.join(ROOT, "picks-log");
@@ -191,12 +192,13 @@ async function main() {
     return cache.get(k);
   };
   const events=new Map();
-  const fetchEvent=(lg,eid)=>{
+  const fetchRawEvent=(lg,eid)=>{
    const key=lg+"|"+eid;
    if(!PATHS[lg]||!/^\d+$/.test(String(eid)))return Promise.resolve(null);
-   if(!events.has(key))events.set(key,getJSON("https://site.api.espn.com/apis/site/v2/sports/"+PATHS[lg]+"/summary?event="+encodeURIComponent(eid)).then(j=>parseEventEvidence(j,eid)));
+   if(!events.has(key))events.set(key,getJSON("https://site.api.espn.com/apis/site/v2/sports/"+PATHS[lg]+"/summary?event="+encodeURIComponent(eid)).then(j=>j));
    return events.get(key);
   };
+  const fetchEvent=(lg,eid)=>fetchRawEvent(lg,eid).then(j=>parseEventEvidence(j,eid));
   const health={updated:new Date().toISOString(),version:1,daysBack:DAYS_BACK,eventsQueried:0,counts:{}};
   const cutoff = Date.now() - DAYS_BACK * 864e5;
   const files = fs.readdirSync(LOG).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
@@ -225,6 +227,8 @@ async function main() {
     const into = f.slice(0, 10) >= MODEL_START ? pairs : old;
     for (const [k, res] of Object.entries(JSON.parse(fs.readFileSync(path.join(OUT, f), "utf8")).results || {})) if (log[k]) into.push([log[k], res]);
   }
+  // Reuse the exact ESPN event-summary cache across player and game grading.
+  await runGameIntelligence(ROOT,fetchRawEvent);
   health.eventsQueried=events.size;health.updated=new Date().toISOString();fs.writeFileSync(path.join(BRAIN,"sentinel-grading.json"),JSON.stringify(health,null,2)+"\n");
   const record = { modelStart: MODEL_START, ...buildRecord(pairs.filter(([,res])=>verifiedResult(res))) };
   fs.writeFileSync(path.join(BRAIN, "record.json"), JSON.stringify(record, null, 1));

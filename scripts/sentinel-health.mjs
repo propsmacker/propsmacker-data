@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
-const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment"];
+const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games"];
 export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const checks=[],add=(name,status,detail)=>checks.push({name,status,detail});
  for(const name of reports){
@@ -17,6 +17,11 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const injury=inputs["evolution-injury"]?.coverage,role=inputs["evolution-role"];
  if(injury?.logged>0&&!injury.firstCaptured)add("injury_first_capture","collecting","No prospective first observations yet");
  if(role?.all?.n===0)add("role_validation","collecting","No settled paired role forecasts yet");
+ const games=inputs["evolution-games"];
+ if(games?.coverage?.logged===0)add("game_snapshot_coverage","collecting","No centrally captured game forecasts yet");
+ if(games?.coverage?.invalid>0)add("game_integrity","warning",games.coverage.invalid+" invalid game records");
+ if(games?.snapshotHealth){for(const [lg,h] of Object.entries(games.snapshotHealth.leagues||{})){if(["hook_missing","error","timeout","unavailable"].includes(h.status))add("game_capture_"+lg,"warning",h.status);else if(h.rejected>0)add("game_capture_"+lg,"warning",h.rejected+" records failed strict capture checks");}}
+ else add("game_capture","collecting","Awaiting first game snapshot after frontend deployment");
  const env=inputs["evolution-environment"];
  if(env?.all?.n===0)add("environment_validation","collecting","No settled game-environment forecasts yet");
  if(env?.sharedScenarioPairs?.n===0)add("environment_pair_validation","collecting","No settled same-game shared-scenario comparisons yet");
