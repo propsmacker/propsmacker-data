@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
-const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution"];
+const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment"];
 export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const checks=[],add=(name,status,detail)=>checks.push({name,status,detail});
  for(const name of reports){
@@ -17,6 +17,9 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const injury=inputs["evolution-injury"]?.coverage,role=inputs["evolution-role"];
  if(injury?.logged>0&&!injury.firstCaptured)add("injury_first_capture","collecting","No prospective first observations yet");
  if(role?.all?.n===0)add("role_validation","collecting","No settled paired role forecasts yet");
+ const env=inputs["evolution-environment"];
+ if(env?.all?.n===0)add("environment_validation","collecting","No settled game-environment forecasts yet");
+ if(env?.sharedScenarioPairs?.n===0)add("environment_pair_validation","collecting","No settled same-game shared-scenario comparisons yet");
  const red=inputs["evolution-redistribution"];
  if(red?.all?.n===0)add("redistribution_validation","collecting","No settled teammate-context forecasts yet");
  if(feeds){
