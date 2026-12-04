@@ -1,6 +1,6 @@
 {
  "modelStart": "2026-12-03",
- "updated": "2026-12-04T12:13:16.765Z",
+ "updated": "2026-12-04T12:19:53.458Z",
  "note": "hitRate = actual W/(W+L); expected = P$'s average predicted chance (calibration: compare the two, also per confidence bucket); beatClose = share of picks where Hard Rock's closing line moved P$'s way; units/roi = profit betting 1 unit at the Hard Rock price P$ saw when it made the pick; strong = picks rated Strong (A.I. score 80+)",
  "all": {
   "W": 135,

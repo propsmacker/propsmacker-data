@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-04T12:19:53.780Z",
+  "version": 1,
+  "mode": "shadow_only",
+  "coverage": {
+    "logged": 499,
+    "firstCaptured": 0,
+    "lastCaptured": 0,
+    "missingFirst": 499,
+    "lateStatusChanges": 0,
+    "lateTeammateCountChanges": 0,
+    "rotationAbsenceFlags": 0,
+    "longGapFlags": 0,
+    "ownRiskFlags": 0
+  },
+  "ownStatusCounts": {},
+  "all": {
+    "n": 0,
+    "days": 0,
+    "events": 0,
+    "baselineBrier": null,
+    "challengerBrier": null,
+    "improvement": null,
+    "status": "collecting_data"
+  },
+  "byLeague": {},
+  "excluded": {
+    "pending": 0,
+    "invalid": 0,
+    "notRiskOrUnpriced": 0
+  },
+  "limitations": [
+    "ESPN team injury listings are not confirmed starting lineups or official minutes restrictions.",
+    "A missing team listing is unknown; not-listed is not confirmed healthy.",
+    "Injury feed timestamp is collection-run time, not original injury announcement time.",
+    "Long layoff is a screening proxy; schedule gaps can be unrelated to injury.",
+    "Rotation absence minutes are historical, not transferable minutes or causal teammate impact.",
+    "Only risk-flagged matched candidates are compared; late updates observed at existing refresh cadence; correlated outcomes and existing grading limit inference.",
+    "No automatic promotion or new paid API requests."
+  ]
+}
