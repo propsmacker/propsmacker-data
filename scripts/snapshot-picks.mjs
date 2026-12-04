@@ -14,6 +14,7 @@ import path from "node:path";
 import {feature as workloadFeature} from "./nfl-workload-shadow.mjs";
 import {opportunity as evolutionOpportunity} from "./evolution-shadow.mjs";
 import {capture as captureRole} from "./evolution-role.mjs";
+import {capture as captureInjury} from "./evolution-injury.mjs";
 
 const SITE = process.env.SITE_URL || "https://propsmacker.netlify.app/";
 const LEAGUES = (process.env.LEAGUES || "nba,nhl,nfl,mlb").split(",");
@@ -38,10 +39,10 @@ export function mergeSnapshot(days, candidates, at) {
     const file = (days[day] ||= { version: 1, date: day, picks: {} });
     const key = keyOf(c);
     const now = { at, line: c.line, price: c.price, overOdds: c.features?.overOdds ?? null, underOdds: c.features?.underOdds ?? null,
-      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top };
+      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, ...(c.injuryContext?{injuryContext:c.injuryContext}:{}) };
     const rec = file.picks[key];
     if (!rec) {
-      const { features, ...rest } = c;
+      const { features, injuryContext, ...rest } = c;
       file.picks[key] = { ...rest, features, first: now, last: now, seen: 1, result: null };
       added++;
     } else {
@@ -111,6 +112,12 @@ async function main() {
     let dataset;
     try{dataset=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data",lg+".json"),"utf8"))}catch{continue}
     for(const c of all){if(c.lg!==lg)continue;const w=captureRole(c,dataset,at);if(w)c.evolutionRole=w;}
+  }
+  // Capture injury context for first and latest observations; never amend old first snapshots.
+  for(const lg of ["nba","nfl","nhl","mlb"]){
+    let dataset;
+    try{dataset=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data",lg+".json"),"utf8"))}catch{continue}
+    for(const c of all){if(c.lg!==lg)continue;const w=captureInjury(c,dataset,at);if(w)c.injuryContext=w;}
   }
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
