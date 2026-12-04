@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 22
       - name: Test intelligence audit
-        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs tests/evolution-shadow.test.mjs tests/evolution-role.test.mjs tests/evolution-market.test.mjs tests/evolution-injury.test.mjs tests/evolution-learning.test.mjs tests/sentinel-grading.test.mjs tests/sentinel-health.test.mjs tests/evolution-redistribution.test.mjs tests/evolution-environment.test.mjs
+        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs tests/evolution-shadow.test.mjs tests/evolution-role.test.mjs tests/evolution-market.test.mjs tests/evolution-injury.test.mjs tests/evolution-learning.test.mjs tests/sentinel-grading.test.mjs tests/sentinel-health.test.mjs tests/evolution-redistribution.test.mjs tests/evolution-environment.test.mjs tests/evolution-games.test.mjs
       - name: Grade finished picks
         id: sentinel_grading
         env:
@@ -71,6 +71,7 @@ jobs:
       - name: Build P$ Sentinel health report
         if: always()
         env:
+          SENTINEL_EVOLUTION_GAMES: ${{ steps.sentinel_grading.outcome }}
           SENTINEL_SENTINEL_GRADING: ${{ steps.sentinel_grading.outcome }}
           SENTINEL_INTELLIGENCE: ${{ steps.intelligence.outcome }}
           SENTINEL_EVOLUTION: ${{ steps.evolution.outcome }}
@@ -89,7 +90,7 @@ jobs:
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
           if [ "$GRADE_OUTCOME" = success ]; then
-            for d in picks-results brain; do [ ! -d "$d" ] || git add "$d"; done
+            for d in picks-results game-picks-results brain; do [ ! -d "$d" ] || git add "$d"; done
           elif [ -f brain/sentinel-health.json ]; then
             git add brain/sentinel-health.json
           fi
