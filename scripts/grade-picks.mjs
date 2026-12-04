@@ -104,11 +104,11 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
  const at=new Date(nowMs).toISOString();
  for(const [key,p] of Object.entries(log.picks||{})){
   const age=(nowMs-Date.parse(p.time))/36e5;
-  if(!(age>=GRADE_AFTER_H)){if(!results.results[key])pending++;continue}
   let prior=results.results[key];
   if(prior&&!verifiedResult(prior)){
    quarantine(results,key,prior,"legacy_unverified",at);prior=null;changed++;health.unverifiedRemoved++;
   }
+  if(!(age>=GRADE_AFTER_H)){if(!prior)pending++;continue}
   let event;try{event=await fetchEvent(p.lg,p.eid)}catch{}
   if(!event){health.unavailableEvent++;if(!prior)pending++;continue}
   if(!event.final){health.nonFinal++;if(prior){quarantine(results,key,prior,"event_not_final",at);changed++;}pending++;continue}
@@ -121,7 +121,7 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
     health.missingStats++;if(!prior)pending++;continue;
    }
    v=tval({n},p.k);r=gradeValue(v,p.line,p.dir);
-   if(!r||(p.dir==="dd"&&!["points","totalRebounds","assists","steals","blocks"].every(k=>Number.isFinite(n[k])))||(p.k==="rry"&&!["rushingYards","receivingYards"].every(k=>Number.isFinite(n[k])))){
+   if(!r||(p.dir==="dd"&&!["points","totalRebounds","assists","steals","blocks"].every(k=>Number.isFinite(n[k])))||(p.k==="rry"&&!["rushingYards","receivingYards"].every(k=>Number.isFinite(n[k])))||(p.k==="tb"&&!["hits","doubles","triples","homeRuns"].every(k=>Number.isFinite(n[k])))||(p.k==="hrr"&&!["hits","runs","RBIs"].every(k=>Number.isFinite(n[k])))){
     health.missingStats++;if(!prior)pending++;continue;
    }
   }
@@ -199,7 +199,11 @@ async function main() {
   const cutoff = Date.now() - DAYS_BACK * 864e5;
   const files = fs.readdirSync(LOG).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
   for (const f of files) {
-    if (Date.parse(f.slice(0, 10) + "T23:59:59Z") < cutoff) continue;
+    if (Date.parse(f.slice(0, 10) + "T23:59:59Z") < cutoff) {
+      // Quarantine unverified current-model history even outside the correction window.
+      if(f.slice(0,10)>=MODEL_START){const rf=path.join(OUT,f);if(fs.existsSync(rf)){const data=JSON.parse(fs.readFileSync(rf,"utf8"));let changed=false;for(const [k,res] of Object.entries(data.results||{}))if(!verifiedResult(res)){quarantine(data,k,res,"legacy_unverified_outside_recheck_window",new Date().toISOString());health.counts.unverifiedRemoved=(health.counts.unverifiedRemoved||0)+1;changed=true;}if(changed)fs.writeFileSync(rf,JSON.stringify(data));}}
+      continue;
+    }
     const log = JSON.parse(fs.readFileSync(path.join(LOG, f), "utf8"));
     const rf = path.join(OUT, f);
     const results = fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, "utf8")) : { version: 1, date: f.slice(0, 10), results: {} };
