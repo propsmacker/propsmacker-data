@@ -19,3 +19,7 @@ No automatic weight changes. Keep versioned first-snapshot evidence; evaluate ac
 - Extend the existing aggregate Pinnacle experiment only when coverage and API budget permit; no per-prop Pinnacle market inputs are integrated here.
 - Establish closing-line and price/ROI evaluation beyond existing tracking; validate results separately.
 - Validate fitted probability calibration and model retraining before production promotion.
+
+
+## Phase 2 — sport-specific role challenger
+The role challenger makes independent prospective forecasts from historical opportunity and production pairs. It estimates future exposure using recent and prior averages; count-conversion markets (NFL completions/receptions, NHL goals, NBA threes) use a smoothed binomial mixture, while other supported markets use empirical residual distributions. A fixed 50/50 blend with matched two-sided Hard Rock probabilities is an experimental baseline, not a fitted weight. NBA attempts are now preserved separately from made shots; older cached NBA logs refresh once to obtain the new fields. Missing fields fail closed. Teammate absence counts are captured as context, not treated as confirmed lineups or used to modify predictions. MLB is intentionally disabled pending real-season data validation. The role report is saved to brain/evolution-role.json after grading. Minimum evidence gates for manual review: 200 paired settled candidates, 30 distinct events and 14 days; these are screening thresholds, not proof of improvement. No automatic promotion, no public UI changes, and no new paid API calls.
