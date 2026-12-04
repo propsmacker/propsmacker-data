@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-04T13:49:53.880Z",
+  "updated": "2026-12-04T14:06:37.339Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
-    "logged": 0,
-    "pending": 0,
+    "logged": 32,
+    "pending": 32,
     "invalid": 0,
     "verified": 0
   },
@@ -43,8 +43,68 @@
   ],
   "grading": {
     "changed": 0,
-    "pending": 0,
+    "pending": 32,
     "corrections": 0
   },
-  "snapshotHealth": null
+  "snapshotHealth": {
+    "updated": "2026-12-04T14:00:48.454Z",
+    "leagues": {
+      "nba": {
+        "status": "ok",
+        "added": 0,
+        "updated": 4,
+        "rejected": 0,
+        "returned": 4,
+        "diagnostics": {
+          "fixtures": 4,
+          "unmatchedTeams": 2,
+          "missingMarkets": 0,
+          "insufficientHistory": 0,
+          "simulated": 2,
+          "generated": 4,
+          "filtered": 0
+        }
+      },
+      "nhl": {
+        "status": "ok",
+        "added": 0,
+        "updated": 4,
+        "rejected": 4,
+        "returned": 8,
+        "diagnostics": {
+          "fixtures": 4,
+          "unmatchedTeams": 0,
+          "missingMarkets": 0,
+          "insufficientHistory": 0,
+          "simulated": 4,
+          "generated": 8,
+          "filtered": 0
+        }
+      },
+      "nfl": {
+        "status": "ok",
+        "added": 24,
+        "updated": 0,
+        "rejected": 0,
+        "returned": 24,
+        "diagnostics": {
+          "fixtures": 12,
+          "unmatchedTeams": 0,
+          "missingMarkets": 0,
+          "insufficientHistory": 0,
+          "simulated": 12,
+          "generated": 24,
+          "filtered": 0
+        }
+      },
+      "mlb": {
+        "status": "not_ready",
+        "added": 0,
+        "updated": 0,
+        "rejected": 0,
+        "returned": 0,
+        "diagnostics": {}
+      }
+    }
+  }
 }
