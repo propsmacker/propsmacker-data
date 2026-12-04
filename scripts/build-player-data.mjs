@@ -245,7 +245,7 @@ async function fetchTeamPool(lg,teamId){
 }
 async function fetchPlayerLog(lg,player,teamGameId){
   const key=LEAGUES[lg].sk+"|"+player.id,old=cache.playerLogs[key];
-  if(old?.ok&&old.teamGameId===teamGameId&&Array.isArray(old.g))return old;
+  if(old?.ok&&old.teamGameId===teamGameId&&Array.isArray(old.g)&&(lg!=="nba"||old.attemptSchema===1))return old;
   try{
     const data=await getJSON("https://site.web.api.espn.com/apis/common/v3/sports/"+LEAGUES[lg].path+"/athletes/"+player.id+"/gamelog");
     const names=data.names||[],events=data.events||[],rows=[];
@@ -254,7 +254,13 @@ async function fetchPlayerLog(lg,player,teamGameId){
       for(const category of season.categories||[])for(const event of category.events||[]){
         if(!event.stats?.length)continue;
         const stats={};
-        names.forEach((name,i)=>{const value=num(name,event.stats[i]);if(Number.isFinite(value))stats[name]=value});
+        names.forEach((name,i)=>{const value=num(name,event.stats[i]);if(Number.isFinite(value))stats[name]=value;
+          // Preserve the existing made-shot field; capture its separate attempt count for shadow research.
+          if(lg==="nba"&&["fieldGoalsMade-fieldGoalsAttempted","threePointFieldGoalsMade-threePointFieldGoalsAttempted","freeThrowsMade-freeThrowsAttempted"].includes(name)){
+            const match=String(event.stats[i]??"").trim().match(/^(\d+)\s*-\s*(\d+)$/);
+            if(match&&+match[1]<=+match[2])stats[name.split("-")[1]]=+match[2];
+          }
+        });
         if(stats.minutes==null&&Number.isFinite(stats.timeOnIcePerGame))stats.minutes=stats.timeOnIcePerGame;
         if(stats.minutes===0)continue;
         const meta=events[event.eventId]||{};
@@ -262,7 +268,7 @@ async function fetchPlayerLog(lg,player,teamGameId){
       }
     }
     rows.sort((a,b)=>b.d.localeCompare(a.d));
-    const record={t:now,ok:true,teamGameId,g:rows.slice(0,20)};
+    const record={t:now,ok:true,teamGameId,g:rows.slice(0,20),...(lg==="nba"?{attemptSchema:1}:{})};
     cache.playerLogs[key]=record;return record;
   }catch(error){
     console.warn("Game log lookup failed",player.n,error.message);
