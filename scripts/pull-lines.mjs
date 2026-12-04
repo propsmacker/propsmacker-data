@@ -130,7 +130,7 @@ try {
   // Player props go in props: [[statType, line, player, overDecimal, underDecimal], ...]
   // (only lines where Hard Rock offers both Over and Under — what Prop Smacker uses).
   const games = live.map(f => {
-    const markets = {}, props = [];
+    const markets = {}, marketPeriods = {}, props = [];
     for (const [mid, m] of Object.entries(f.bookmakerOdds[BOOK].markets || {})) {
       if (m.marketActive === false) continue;
       const info = lookups.markets[mid];
@@ -157,7 +157,12 @@ try {
         }
       }
       const name = info?.name ?? `market ${mid}`;
-      if (rows.length) (markets[name] ||= []).push(...rows);
+      if (rows.length) {
+        (markets[name] ||= []).push(...rows);
+        const period=info?.period||"unknown";
+        const values=marketPeriods[name]||=[];
+        if(!values.includes(period))values.push(period);
+      }
     }
     return {
       id: f.fixtureId,
@@ -168,6 +173,7 @@ try {
       home: lookups.teams[f.participant1Id] || null,
       away: lookups.teams[f.participant2Id] || null,
       markets,
+      marketPeriods,
       props,
     };
   }).sort((a, b) => a.start.localeCompare(b.start));
