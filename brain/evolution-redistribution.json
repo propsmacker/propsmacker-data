@@ -1,0 +1,25 @@
+{
+  "updated": "2026-12-04T13:22:49.474Z",
+  "version": 1,
+  "mode": "shadow_only",
+  "coverage": {
+    "not_captured": 100
+  },
+  "all": {
+    "n": 0,
+    "events": 0,
+    "days": 0,
+    "baselineBrier": null,
+    "neutralBrier": null,
+    "challengerBrier": null,
+    "marketBrier": null,
+    "status": "collecting_data"
+  },
+  "byMarket": {},
+  "limitations": [
+    "NBA only; no historical absence inferred from missing player logs alone.",
+    "Complete final team box minutes establish historical participation, not cause of absence.",
+    "Within-player conditional differences are observational and can be confounded by schedule, lineup and other injuries.",
+    "No causal usage, exact possession redistribution or confirmed starting lineups; no new provider requests or automatic promotion."
+  ]
+}

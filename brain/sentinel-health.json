@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04T13:02:34.252Z",
+  "updated": "2026-12-04T13:22:49.578Z",
   "status": "ok",
   "checks": [
     {
@@ -39,6 +39,11 @@
       "detail": "Report current"
     },
     {
+      "name": "evolution-redistribution",
+      "status": "ok",
+      "detail": "Report current"
+    },
+    {
       "name": "injury_first_capture",
       "status": "collecting",
       "detail": "No prospective first observations yet"
@@ -47,6 +52,36 @@
       "name": "role_validation",
       "status": "collecting",
       "detail": "No settled paired role forecasts yet"
+    },
+    {
+      "name": "redistribution_validation",
+      "status": "collecting",
+      "detail": "No settled teammate-context forecasts yet"
+    },
+    {
+      "name": "hard_rock_freshness",
+      "status": "ok",
+      "detail": "Last successful published pull 2.5h ago; threshold 9h; not a live bookmaker timestamp"
+    },
+    {
+      "name": "player_freshness_nba",
+      "status": "ok",
+      "detail": "0.0h since player dataset build"
+    },
+    {
+      "name": "player_freshness_nhl",
+      "status": "ok",
+      "detail": "0.0h since player dataset build"
+    },
+    {
+      "name": "player_freshness_nfl",
+      "status": "ok",
+      "detail": "0.0h since player dataset build"
+    },
+    {
+      "name": "odds_budget",
+      "status": "ok",
+      "detail": "31/240 internal monthly cap"
     },
     {
       "name": "learning_nba",
