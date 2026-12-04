@@ -17,6 +17,7 @@ import {capture as captureRole} from "./evolution-role.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
 import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
 import {capture as captureEnvironment} from "./evolution-environment.mjs";
+import {saveGamePicks} from "./evolution-games.mjs";
 
 const SITE = process.env.SITE_URL || "https://propsmacker.netlify.app/";
 const LEAGUES = (process.env.LEAGUES || "nba,nhl,nfl,mlb").split(",");
@@ -89,9 +90,24 @@ async function main() {
     console.log(lg + ": " + snap.length + " candidates (" + snap.filter(x => x.top).length + " top picks)");
     all.push(...snap);
   }
+  // Keep game capture independent from prop timing and preserve first observations.
+  const propAt=new Date().toISOString(),gameHealth={updated:propAt,leagues:{}};
+  for(const lg of LEAGUES){
+    try{
+      const snap=await page.evaluate(async l=>{
+        if(typeof window.PropSmackerBrain?.gameSnapshot!=="function")return {status:"hook_missing",picks:[]};
+        return await Promise.race([window.PropSmackerBrain.gameSnapshot(l),new Promise(resolve=>setTimeout(()=>resolve({status:"timeout",picks:[]}),45000))]);
+      },lg);
+      const at=new Date().toISOString(),counts=saveGamePicks(process.cwd(),snap.picks||[],at);
+      gameHealth.leagues[lg]={status:snap.status,...counts,returned:snap.picks?.length||0};
+    }catch(e){gameHealth.leagues[lg]={status:"error",message:String(e.message).slice(0,150)}}
+  }
+  const gameDir=path.join(process.cwd(),"game-picks-log");
+  fs.mkdirSync(gameDir,{recursive:true});gameHealth.updated=new Date().toISOString();
+  fs.writeFileSync(path.join(gameDir,"health.json"),JSON.stringify(gameHealth,null,2)+"\n");
   await browser.close();
   // Conservative capture timestamp: after all league snapshots have been obtained.
-  const at = new Date().toISOString();
+  const at = propAt;
 
   const days = {};
   for (const day of new Set(all.map(c => etDate(c.time)))) {
