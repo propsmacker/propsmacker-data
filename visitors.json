@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-03T21:41:59Z",
+ "updated": "2026-12-04T00:16:29Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 18,
+  "today": 27,
   "yesterday": 32,
-  "last7": 95,
-  "last30": 95,
-  "allTime": 108
+  "last7": 104,
+  "last30": 104,
+  "allTime": 111
  },
  "daily": [
   {
@@ -132,14 +132,14 @@
   },
   {
    "day": "2026-12-03",
-   "visitors": 11
+   "visitors": 20
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 80
+   "count": 89
   },
   {
    "path": "/?v=live58",
@@ -164,8 +164,8 @@
  ],
  "referrers": [
   {
-   "name": "(unknown)",
-   "count": 64
+   "name": "Direct / unknown",
+   "count": 73
   },
   {
    "name": "instagram.com",
@@ -185,10 +185,10 @@
   }
  ],
  "devices": {
-  "phone": 0,
+  "phone": 80,
   "tablet": 0,
-  "computer": 0,
-  "unknown": 108
+  "computer": 31,
+  "unknown": 0
  },
  "browsers": [
   {
@@ -197,13 +197,13 @@
   },
   {
    "name": "Chrome",
-   "count": 27
+   "count": 30
   }
  ],
  "countries": [
   {
    "name": "United States",
-   "count": 105
+   "count": 107
   },
   {
    "name": "Brazil",
@@ -215,6 +215,10 @@
   },
   {
    "name": "Republic of Lithuania",
+   "count": 1
+  },
+  {
+   "name": "Netherlands",
    "count": 1
   }
  ]
