@@ -1,0 +1,33 @@
+{
+  "updated": "2026-12-04T13:51:53.658Z",
+  "leagues": {
+    "nba": {
+      "status": "ok",
+      "added": 0,
+      "updated": 0,
+      "rejected": 0,
+      "returned": 0
+    },
+    "nhl": {
+      "status": "ok",
+      "added": 0,
+      "updated": 0,
+      "rejected": 0,
+      "returned": 0
+    },
+    "nfl": {
+      "status": "ok",
+      "added": 0,
+      "updated": 0,
+      "rejected": 0,
+      "returned": 0
+    },
+    "mlb": {
+      "status": "not_ready",
+      "added": 0,
+      "updated": 0,
+      "rejected": 0,
+      "returned": 0
+    }
+  }
+}
