@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {validPick,mergeGamePicks,finalScore,settle,gradeGames,evaluate} from "../scripts/evolution-games.mjs";
 const at="2026-12-04T18:00:00Z",time="2026-12-05T00:00:00Z",now=Date.parse("2026-12-05T05:00:00Z");
-const games=Array.from({length:5},(_,i)=>({eid:String(100+i),d:new Date(Date.parse("2026-12-02T00:00:00Z")-i*864e5).toISOString(),for:110,against:105}));
+const games=Array.from({length:5},(_,i)=>({eid:String(100+i),d:new Date(Date.parse("2026-12-02T00:00:00Z")-i*864e5).toISOString(),for:110,against:105,verifiedFinal:true}));
 const p={version:1,lg:"nba",eid:"99",fixtureId:"abc",homeId:"1",awayId:"2",home:"ATL",away:"PHI",homeName:"Atlanta Hawks",awayName:"Philadelphia 76ers",time,bookStart:time,feedAt:"2026-12-04T17:00:00Z",bookmaker:"hardrockbet",market:"Handicap (incl. overtime)",kind:"spread",side:"home",line:-3.5,marketLine:-3.5,price:-110,otherOdds:-110,model:"games-sim10k-v1",runs:10000,prob:.55,simProb:.6,fair:.5,margin:4,total:220,homeGames:games,awayGames:games};
 const payload=(home=115,away=110,status={completed:true,state:"post",name:"STATUS_FINAL"})=>({header:{id:"99",competitions:[{id:"99",status:{type:status},competitors:[{homeAway:"home",team:{id:"1"},score:String(home)},{homeAway:"away",team:{id:"2"},score:{value:away}}]}]}});
 test("accept only exact two-sided full-game pregame forecasts",()=>{assert.equal(validPick(p,at),true);for(const bad of [{bookmaker:"other"},{market:"Handicap First Half"},{side:"away"},{runs:999},{feedAt:"2026-12-04T01:00:00Z"},{homeGames:games.map(g=>({...g,d:time}))},{prob:.9}])assert.equal(validPick({...p,...bad},at),false)});
