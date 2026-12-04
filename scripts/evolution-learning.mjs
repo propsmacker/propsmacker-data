@@ -57,7 +57,7 @@ function learningCore(){
  }
  function evaluate(rows){
   const byLeague={};for(const [lg,a] of group(rows,r=>r.league))byLeague[lg]={eligible:a.length,observedDays:group(a,r=>r.day).size,holdout:measure(walk(a))};
-  return{version:1,mode:"shadow_only",eligible:rows.length,byLeague,diagnostics:diagnostics(rows),promotion:"manual_review_only",limitations:["Fixed calibration family and screening thresholds are research decisions, not proven optimal.","Only validated first-snapshot sim10k-v2 records with matched Hard Rock market odds and settled non-push outcomes.","Training uses only earlier event days and grades recorded before holdout decisions.","Day-block bootstrap is approximate; serial dependence, correlated candidates and grader quality limit inference.","No automatic production promotion or extra paid API requests."]};
+  return{version:1,mode:"shadow_only",eligible:rows.length,byLeague,diagnostics:diagnostics(rows),confidenceDiagnostics:Object.fromEntries([...group(rows,r=>r.league+":"+Math.min(9,Math.floor(r.baseline*10))*10+"-"+(Math.min(9,Math.floor(r.baseline*10))+1)*10+"%")].map(([k,a])=>[k,{n:a.length,events:group(a,eventKey).size,meanProbability:round(avg(a.map(r=>r.baseline))),actual:round(avg(a.map(r=>r.y))),brier:round(avg(a.map(r=>brier(r.baseline,r.y))))}])),flagDiagnostics:Object.fromEntries(["injured","trap","smallSample","longGap"].map(flag=>{const a=rows.filter(r=>r.flags?.[flag]===true);return [flag,{n:a.length,events:group(a,eventKey).size,bias:round(avg(a.map(r=>r.baseline-r.y))),brier:round(avg(a.map(r=>brier(r.baseline,r.y))))}]})),promotion:"manual_review_only",limitations:["Fixed calibration family and screening thresholds are research decisions, not proven optimal.","Only validated first-snapshot sim10k-v2 records with matched Hard Rock market odds and settled non-push outcomes.","Training uses only earlier event days and grades recorded before holdout decisions.","Day-block bootstrap is approximate; serial dependence, correlated candidates and grader quality limit inference.","No automatic production promotion or extra paid API requests."]};
  }
  return{calibration,fit,walk,measure,evaluate};
 }
@@ -69,7 +69,7 @@ export function main(root=process.cwd()){
   for(const [key,pick] of Object.entries(picks)){
    if(pick?.model!=="sim10k-v2")continue;
    if(!graded[key]){excluded.pending++;continue}
-   const r=marketRow(pick,graded[key],file.slice(0,10));if(!r){excluded.invalidOrUnsupported++;continue}if(r.y===null){excluded.push++;continue}rows.push(r);
+   const r=marketRow(pick,graded[key],file.slice(0,10));if(!r){excluded.invalidOrUnsupported++;continue}if(r.y===null){excluded.push++;continue}rows.push({...r,flags:{injured:pick.features?.injured===true,trap:Array.isArray(pick.features?.trap)&&pick.features.trap.length>0,smallSample:Number.isInteger(pick.features?.sampleSize)&&pick.features.sampleSize<8,longGap:pick.first?.injuryContext?.longGap===true}});
   }
  }
  const report={updated:new Date().toISOString(),...evaluate(rows),excluded};
