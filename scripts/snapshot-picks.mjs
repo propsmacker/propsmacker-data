@@ -16,6 +16,7 @@ import {opportunity as evolutionOpportunity} from "./evolution-shadow.mjs";
 import {capture as captureRole} from "./evolution-role.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
 import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
+import {capture as captureEnvironment} from "./evolution-environment.mjs";
 
 const SITE = process.env.SITE_URL || "https://propsmacker.netlify.app/";
 const LEAGUES = (process.env.LEAGUES || "nba,nhl,nfl,mlb").split(",");
@@ -126,6 +127,11 @@ async function main() {
     const h=JSON.parse(fs.readFileSync(path.join(process.cwd(),"brain","redistribution-history.json"),"utf8"));
     for(const c of all){if(c.lg!=="nba")continue;const w=captureRedistribution(c,d,h,at);if(w)c.evolutionRedistribution=w;}
   }catch(e){console.warn("Redistribution context unavailable:",e.message);}
+  // Shared game context is frozen at the first observation; no historical backfill.
+  try{
+    const d=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data","nba.json"),"utf8"));
+    for(const c of all){if(c.lg!=="nba")continue;const w=captureEnvironment(c,d,at);if(w)c.evolutionEnvironment=w;}
+  }catch(e){console.warn("Game environment context unavailable:",e.message);}
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
   for (const [day, data] of Object.entries(days)) {
