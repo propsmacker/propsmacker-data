@@ -64,6 +64,18 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   // Don't count the robot as a visitor in analytics.
   await page.route(/goatcounter|gc\.zgo\.at/, route => route.abort());
+  // Pin the research browser to the exact checked-out published data revision.
+  // Raw CDN caching can otherwise serve different revisions per sport.
+  const sourceReads={};
+  await page.route(/^https:\/\/raw\.githubusercontent\.com\/propsmacker\/propsmacker-data\/main\/(?:player-data\/(?:nba|nfl|nhl|mlb)\.json|lines\.json)(?:\?.*)?$/,async route=>{
+    const u=new URL(route.request().url()),name=u.pathname.split("/main/")[1],file=path.join(process.cwd(),name);
+    try{
+      const body=fs.readFileSync(file,"utf8"),d=JSON.parse(body),stamp=d.generatedAt||d.updated,age=Date.now()-Date.parse(stamp);
+      if(!Number.isFinite(age)||age<0||age>(name==="lines.json"?9:12)*36e5)return route.continue();
+      sourceReads[name]={at:stamp,teamHistories:Object.keys(d.gameHistory||{}).length};
+      await route.fulfill({status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*","cache-control":"no-store"},body});
+    }catch(e){console.warn("Pinned snapshot input unavailable:",name,e.message);await route.continue();}
+  });
   page.on("pageerror", e => console.warn("page error:", e.message));
   await page.goto(SITE, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.waitForFunction(() => !!window.PropSmackerBrain, null, { timeout: 60_000 });
@@ -104,7 +116,7 @@ async function main() {
     }catch(e){gameHealth.leagues[lg]={status:"error",message:String(e.message).slice(0,150)}}
   }
   const gameDir=path.join(process.cwd(),"game-picks-log");
-  fs.mkdirSync(gameDir,{recursive:true});gameHealth.updated=new Date().toISOString();
+  fs.mkdirSync(gameDir,{recursive:true});gameHealth.updated=new Date().toISOString();gameHealth.sourceReads=sourceReads;
   fs.writeFileSync(path.join(gameDir,"health.json"),JSON.stringify(gameHealth,null,2)+"\n");
   await browser.close();
   // Conservative capture timestamp: after all league snapshots have been obtained.
