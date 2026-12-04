@@ -24,7 +24,7 @@ function marketCore(){
    lastAgeMinutes=(t-Date.parse(l.at))/60000;
    if(l.line===f.line){const m=fair(l,p.dir);if(m!==null)priceMove=m-market;}
   }
-  return {day,league:p.lg,market:p.k,event:String(p.eid),y,marketProb:market,raw:Math.max(0,Math.min(1,raw)),baseline:f.prob,price,top:f.top===true,movement,priceMove,lastAgeMinutes};
+  return {day,decisionAt:Date.parse(f.at),gradedAt:Date.parse(r.at),league:p.lg,market:p.k,event:String(p.eid),y,marketProb:market,raw:Math.max(0,Math.min(1,raw)),baseline:f.prob,price,top:f.top===true,movement,priceMove,lastAgeMinutes};
  }
  const forecast=(r,w)=>r.marketProb*(1-w)+r.raw*w;
  function metrics(rs,w){
@@ -37,7 +37,8 @@ function marketCore(){
  function walkForward(rs){
   const days=[...new Set(rs.map(r=>r.day))].sort(),preds=[];
   for(let i=14;i<days.length;i++){
-   const train=rs.filter(r=>r.day<days[i]&&r.y!==null),test=rs.filter(r=>r.day===days[i]&&r.y!==null);
+   const test=rs.filter(r=>r.day===days[i]&&r.y!==null),cutoff=Math.min(...test.map(r=>r.decisionAt));
+   const train=rs.filter(r=>r.day<days[i]&&r.y!==null&&r.gradedAt<cutoff);
    if(train.length<200||new Set(train.map(r=>r.league+":"+r.event)).size<30||!test.length)continue;
    const best=[...weights].sort((a,b)=>metrics(train,a).eventWeightedBrier-metrics(train,b).eventWeightedBrier||Math.abs(a-.5)-Math.abs(b-.5))[0];
    for(const r of test)preds.push({...r,loss:(forecast(r,best)-r.y)**2,base:(r.baseline-r.y)**2,chosen:best});
