@@ -1,0 +1,122 @@
+{
+  "updated": "2026-12-04T11:59:40.083Z",
+  "version": 1,
+  "mode": "shadow_only",
+  "model": "sim10k-v2",
+  "quality": {
+    "logged": 499,
+    "missingTwoSidedOdds": 0,
+    "missingBookMatch": 0,
+    "smallSample": 28,
+    "injuryFlag": 53,
+    "trapFlag": 52,
+    "invalidPregame": 0
+  },
+  "excluded": {
+    "pending": 359
+  },
+  "all": {
+    "settled": 140,
+    "market": {
+      "n": 140,
+      "days": 1,
+      "events": 5,
+      "baselineBrier": 0.247683,
+      "comparisonBrier": 0.243556,
+      "improvement": 0.004126
+    },
+    "opportunity": {
+      "n": 0,
+      "days": 0,
+      "events": 0,
+      "baselineBrier": null,
+      "comparisonBrier": null,
+      "improvement": null
+    }
+  },
+  "top": {
+    "settled": 6,
+    "market": {
+      "n": 6,
+      "days": 1,
+      "events": 3,
+      "baselineBrier": 0.232981,
+      "comparisonBrier": 0.248462,
+      "improvement": -0.015481
+    },
+    "opportunity": {
+      "n": 0,
+      "days": 0,
+      "events": 0,
+      "baselineBrier": null,
+      "comparisonBrier": null,
+      "improvement": null
+    }
+  },
+  "byLeague": {
+    "nba": {
+      "settled": 123,
+      "market": {
+        "n": 123,
+        "days": 1,
+        "events": 3,
+        "baselineBrier": 0.248918,
+        "comparisonBrier": 0.246466,
+        "improvement": 0.002453
+      },
+      "opportunity": {
+        "n": 0,
+        "days": 0,
+        "events": 0,
+        "baselineBrier": null,
+        "comparisonBrier": null,
+        "improvement": null
+      }
+    },
+    "nfl": {
+      "settled": 15,
+      "market": {
+        "n": 15,
+        "days": 1,
+        "events": 1,
+        "baselineBrier": 0.249829,
+        "comparisonBrier": 0.231817,
+        "improvement": 0.018012
+      },
+      "opportunity": {
+        "n": 0,
+        "days": 0,
+        "events": 0,
+        "baselineBrier": null,
+        "comparisonBrier": null,
+        "improvement": null
+      }
+    },
+    "nhl": {
+      "settled": 2,
+      "market": {
+        "n": 2,
+        "days": 1,
+        "events": 1,
+        "baselineBrier": 0.155621,
+        "comparisonBrier": 0.152692,
+        "improvement": 0.002929
+      },
+      "opportunity": {
+        "n": 0,
+        "days": 0,
+        "events": 0,
+        "baselineBrier": null,
+        "comparisonBrier": null,
+        "improvement": null
+      }
+    }
+  },
+  "promotion": "manual_review_required",
+  "limitations": [
+    "Market benchmark uses matched two-sided Hard Rock odds, not Pinnacle.",
+    "Opportunity experiment covers verified NBA and NHL time-on-field proxies; NFL has its separate workload experiment; MLB not yet validated.",
+    "Fixed experimental adjustment, not a fitted model. No production changes.",
+    "Correlated candidates and existing ESPN grades; no automatic promotion."
+  ]
+}
