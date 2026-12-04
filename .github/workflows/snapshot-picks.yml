@@ -37,8 +37,9 @@ jobs:
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
-          [ -d picks-log ] || { echo "Nothing captured."; exit 0; }
-          git add picks-log
+          [ -d picks-log ] || [ -d game-picks-log ] || { echo "Nothing captured."; exit 0; }
+          if [ -d picks-log ]; then git add picks-log; fi
+          if [ -d game-picks-log ]; then git add game-picks-log; fi
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
           git commit -m "Snapshot picks for the brain log"
           for attempt in 1 2 3 4; do
