@@ -1,0 +1,50 @@
+{
+  "updated": "2026-12-04T13:49:53.880Z",
+  "version": 1,
+  "mode": "shadow_only",
+  "coverage": {
+    "logged": 0,
+    "pending": 0,
+    "invalid": 0,
+    "verified": 0
+  },
+  "all": {
+    "n": 0,
+    "wins": 0,
+    "losses": 0,
+    "pushes": 0,
+    "events": 0,
+    "days": 0,
+    "meanProbability": null,
+    "actual": null,
+    "eventWeightedBrier": null,
+    "marketBrier": null,
+    "weights": {
+      "0": null,
+      "1": null,
+      "0.25": null,
+      "0.5": null,
+      "0.75": null
+    },
+    "holdout": {
+      "n": 0,
+      "days": 0,
+      "events": 0,
+      "eventWeightedImprovement": null,
+      "status": "collecting_data"
+    }
+  },
+  "byMarket": {},
+  "limitations": [
+    "First forecast per game and market, kept separate from player props; later observations never change the first line or side.",
+    "Only explicit supported full-game settlement labels, matched teams and verified final scores. Ambiguous labels, moneyline, regulation-only markets and cancellations are excluded or pending. Score-based research is not official sportsbook settlement; shortened games, special rules and later corrections need review.",
+    "Game simulator weights are not changed. Walk-forward market blend research uses only grades available before the test decision. All-sport metrics are descriptive; review per league and market.",
+    "No automatic promotion or additional paid provider requests."
+  ],
+  "grading": {
+    "changed": 0,
+    "pending": 0,
+    "corrections": 0
+  },
+  "snapshotHealth": null
+}
