@@ -8,4 +8,4 @@ if (!r.ok) { console.error("app_stats failed: " + r.status + " " + (await r.text
 const s = await r.json();
 const out = { updated: new Date().toISOString(), users: s.users, confirmed: s.confirmed, new24h: s.new24h, new7d: s.new7d };
 fs.writeFileSync("app-stats.json", JSON.stringify(out, null, 1) + "\n");
-console.log("Accounts: " + out.users + " (" + out.new24h + " new today) · feedback waiting: " + out.feedbackNew);
+console.log("Accounts: " + out.users + " (" + out.new24h + " new today)");
