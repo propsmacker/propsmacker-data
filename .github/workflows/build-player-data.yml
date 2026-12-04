@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test verified team scoring history
+        run: node --test tests/team-score-history.test.mjs
       - name: Build player datasets from ESPN
         env:
           TZ: America/New_York

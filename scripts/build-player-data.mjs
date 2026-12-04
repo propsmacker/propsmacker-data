@@ -217,11 +217,26 @@ export function selectPool(lg,games){
   if(lg==="mlb")return all.filter(a=>a.gp>=2||a.latest===0).sort((a,b)=>b.gp-a.gp).slice(0,12).map(strip);
   return [];
 }
+// Reuse the existing team schedule request; no new provider traffic.
+export function teamScoreHistory(schedule,teamId,at=Date.now()){
+ const out=[],seen=new Set();
+ const score=x=>{const v=x&&typeof x==="object"?(x.value??x.displayValue):x;return (typeof v==="number"||typeof v==="string"&&/^\d+$/.test(v.trim()))&&Number.isInteger(Number(v))&&Number(v)>=0?Number(v):null;};
+ for(const ev of schedule.events||[]){
+  const c=ev.competitions?.[0],st=c?.status?.type,eid=String(ev.id||""),d=String(ev.date||c?.date||"");
+  if(!eid||seen.has(eid)||!(Date.parse(d)<=at-3*36e5)||st?.completed!==true||st.state!=="post"||!/^STATUS_FINAL(?:_|$)/.test(st.name||"")||c.competitors?.length!==2)continue;
+  const me=c.competitors.find(x=>String(x.team?.id)===String(teamId)),op=c.competitors.find(x=>x!==me);
+  if(!me||!op||!["home","away"].includes(me.homeAway))continue;
+  const f=score(me.score),a=score(op.score);if(f===null||a===null)continue;
+  seen.add(eid);out.push({eid,d,ha:me.homeAway,o:op.team?.abbreviation||"",for:f,against:a,verifiedFinal:true});
+ }
+ return out.sort((a,b)=>Date.parse(b.d)-Date.parse(a.d)).slice(0,25);
+}
 async function fetchTeamPool(lg,teamId){
   const key=lg+teamId,old=cache.teamPools[key];
-  const fallback=()=>old?{players:old.players||[],lastDate:old.lastDate||"",lastGameId:old.lastGameId||""}:{players:[],lastDate:"",lastGameId:""};
+  const fallback=()=>old?{players:old.players||[],lastDate:old.lastDate||"",lastGameId:old.lastGameId||"",scoreHistory:old.scoreHistory||[],scoreHistoryAt:old.scoreHistoryAt||null}:{players:[],lastDate:"",lastGameId:""};
   try{
     const schedule=await getJSON("https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[lg].path+"/teams/"+teamId+"/schedule");
+    const scoreHistory=teamScoreHistory(schedule,teamId,now),scoreHistoryAt=generatedAt;
     const completed=(schedule.events||[])
       .filter(ev=>ev.competitions?.[0]?.status?.type?.completed)
       .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
@@ -238,8 +253,8 @@ async function fetchTeamPool(lg,teamId){
     for(const k of Object.keys(cache.boxes))if(k.startsWith(lg+teamId+"|")&&!keep.has(k))delete cache.boxes[k];
     if(boxes.every(b=>b==null))return old?.lastGameId?fallback():{players:[],lastDate,lastGameId};
     const players=selectPool(lg,boxes);
-    cache.teamPools[key]={lastGameId,lastDate,players};
-    return {players,lastDate,lastGameId};
+    cache.teamPools[key]={lastGameId,lastDate,players,scoreHistory,scoreHistoryAt};
+    return {players,lastDate,lastGameId,scoreHistory,scoreHistoryAt};
   }catch(error){
     console.warn("Team pool lookup failed",lg,teamId,error.message);
     return fallback();
@@ -433,7 +448,7 @@ async function buildLeague(lg){
   }
   const list=roster.map(({teamGameId,...player})=>{const copy={...player};delete copy.t;return copy});
   return {
-    version:1,league:lg,generatedAt,status:TP.length+" players in "+events.length+" games · precomputed on the data server",
+    version:1,league:lg,generatedAt,gameHistory:Object.fromEntries(pools.map(row=>[String(row.team.id),{generatedAt:row.pool.scoreHistoryAt||null,games:row.pool.scoreHistory||[]} ])),status:TP.length+" players in "+events.length+" games · precomputed on the data server",
     t:now,TP,teams,list,INJ:injuryData,DEF:defenseData,REST:rest,GLINES:Object.fromEntries(events.map(event=>{
       const odds=event.competitions?.[0]?.odds?.[0];
       return [String(event.id),odds?{d:odds.details||"",ou:+odds.overUnder||null,t:now}:null];
