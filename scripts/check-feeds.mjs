@@ -29,6 +29,12 @@ const month = new Date().toISOString().slice(0, 7);
 const calls = usage?.month === month ? usage.calls : 0;
 console.log("OddsPapi calls this month: " + calls + "/" + CAP);
 if (calls >= CAP) out.push("CAP_REACHED=1");
+// Recovery is discretionary: keep the remaining normal schedule and a five-call buffer.
+// Conservative full-day estimate includes today's remaining slots as a whole day.
+const today=new Date(),remainingDays=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth()+1,0)).getUTCDate()-today.getUTCDate()+1;
+const reserve=remainingDays*7+5;
+if(calls<CAP&&calls+reserve+1>CAP)out.push("RECOVERY_RESERVED=1");
+console.log("Reserved normal schedule and buffer: "+reserve+" calls");
 
 const staleLeagues = [];
 let worst = 0;
