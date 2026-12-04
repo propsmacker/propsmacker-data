@@ -6,6 +6,6 @@ const KEY = "sb_publishable_2QbgAGBrrJflREYkf2SOVA_awD6mnFs";
 const r = await fetch(URL, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" , signal: AbortSignal.timeout(15000) });
 if (!r.ok) { console.error("app_stats failed: " + r.status + " " + (await r.text()).slice(0, 200)); process.exit(1); }
 const s = await r.json();
-const out = { updated: new Date().toISOString(), users: s.users, confirmed: s.confirmed, new24h: s.new24h, new7d: s.new7d, feedbackNew: s.feedbackNew, feedbackTotal: s.feedbackTotal };
+const out = { updated: new Date().toISOString(), users: s.users, confirmed: s.confirmed, new24h: s.new24h, new7d: s.new7d };
 fs.writeFileSync("app-stats.json", JSON.stringify(out, null, 1) + "\n");
 console.log("Accounts: " + out.users + " (" + out.new24h + " new today) · feedback waiting: " + out.feedbackNew);
