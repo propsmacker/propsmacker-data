@@ -99,7 +99,8 @@ async function main() {
         return await Promise.race([window.PropSmackerBrain.gameSnapshot(l),new Promise(resolve=>setTimeout(()=>resolve({status:"timeout",picks:[]}),45000))]);
       },lg);
       const at=new Date().toISOString(),counts=saveGamePicks(process.cwd(),snap.picks||[],at);
-      gameHealth.leagues[lg]={status:snap.status,...counts,returned:snap.picks?.length||0};
+      gameHealth.leagues[lg]={status:snap.status,...counts,returned:snap.picks?.length||0,diagnostics:snap.diagnostics||{}};
+      console.log("Game capture "+lg+": "+JSON.stringify(gameHealth.leagues[lg]));
     }catch(e){gameHealth.leagues[lg]={status:"error",message:String(e.message).slice(0,150)}}
   }
   const gameDir=path.join(process.cwd(),"game-picks-log");
