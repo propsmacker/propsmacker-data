@@ -1,0 +1,35 @@
+{
+  "updated": "2026-12-04T13:40:49.741Z",
+  "version": 1,
+  "mode": "shadow_only",
+  "coverage": {
+    "not_captured": 243
+  },
+  "all": {
+    "n": 0,
+    "events": 0,
+    "days": 0,
+    "baselineBrier": null,
+    "neutralBrier": null,
+    "challengerBrier": null,
+    "marketBrier": null,
+    "status": "collecting_data"
+  },
+  "byMarket": {},
+  "sharedScenarioPairs": {
+    "n": 0,
+    "events": 0,
+    "days": 0,
+    "independentBrier": null,
+    "sharedScenarioBrier": null,
+    "status": "collecting_data"
+  },
+  "limitations": [
+    "NBA only; approximate possessions per game include overtime and are not official regulation pace.",
+    "ESPN displayed game total/spread are context, not necessarily Hard Rock quotes; individual prices must match Hard Rock.",
+    "Scenario weights and multipliers are fixed research assumptions, not calibrated blowout or overtime probabilities.",
+    "Conditional independence within scenarios omits direct player, team and stat dependencies; not a full possession simulator or a joint price engine.",
+    "Neutral comparison uses the same historical samples and market blend; existing production already uses context, so no automatic additive adjustment.",
+    "First-snapshot, verified outcomes only; event weighting does not remove all dependence. No automatic promotion or paid requests."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04T13:22:49.578Z",
+  "updated": "2026-12-04T13:40:49.832Z",
   "status": "ok",
   "checks": [
     {
@@ -44,6 +44,11 @@
       "detail": "Report current"
     },
     {
+      "name": "evolution-environment",
+      "status": "ok",
+      "detail": "Report current"
+    },
+    {
       "name": "injury_first_capture",
       "status": "collecting",
       "detail": "No prospective first observations yet"
@@ -54,6 +59,16 @@
       "detail": "No settled paired role forecasts yet"
     },
     {
+      "name": "environment_validation",
+      "status": "collecting",
+      "detail": "No settled game-environment forecasts yet"
+    },
+    {
+      "name": "environment_pair_validation",
+      "status": "collecting",
+      "detail": "No settled same-game shared-scenario comparisons yet"
+    },
+    {
       "name": "redistribution_validation",
       "status": "collecting",
       "detail": "No settled teammate-context forecasts yet"
@@ -61,22 +76,22 @@
     {
       "name": "hard_rock_freshness",
       "status": "ok",
-      "detail": "Last successful published pull 2.5h ago; threshold 9h; not a live bookmaker timestamp"
+      "detail": "Last successful published pull 2.8h ago; threshold 9h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "0.0h since player dataset build"
+      "detail": "0.3h since player dataset build"
     },
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "0.0h since player dataset build"
+      "detail": "0.3h since player dataset build"
     },
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "0.0h since player dataset build"
+      "detail": "0.3h since player dataset build"
     },
     {
       "name": "odds_budget",
