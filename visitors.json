@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-04T11:27:25Z",
+ "updated": "2026-12-04T17:32:21Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 15,
+  "today": 20,
   "yesterday": 37,
-  "last7": 126,
-  "last30": 126,
-  "allTime": 129
+  "last7": 131,
+  "last30": 131,
+  "allTime": 143
  },
  "daily": [
   {
@@ -132,14 +132,14 @@
   },
   {
    "day": "2026-12-04",
-   "visitors": 5
+   "visitors": 10
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 111
+   "count": 116
   },
   {
    "path": "/?v=live58",
@@ -165,15 +165,15 @@
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 88
+   "count": 90
   },
   {
    "name": "instagram.com",
-   "count": 16
+   "count": 17
   },
   {
    "name": "l.instagram.com",
-   "count": 7
+   "count": 8
   },
   {
    "name": "deploy-preview-58--propsmacker.netlify.app",
@@ -185,29 +185,29 @@
   }
  ],
  "devices": {
-  "phone": 93,
+  "phone": 104,
   "tablet": 1,
-  "computer": 35,
+  "computer": 38,
   "unknown": 0
  },
  "browsers": [
   {
    "name": "Safari",
-   "count": 93
+   "count": 103
   },
   {
    "name": "Chrome",
-   "count": 35
+   "count": 38
   },
   {
    "name": "Firefox",
-   "count": 1
+   "count": 2
   }
  ],
  "countries": [
   {
    "name": "United States",
-   "count": 124
+   "count": 137
   },
   {
    "name": "Republic of Lithuania",
@@ -222,7 +222,7 @@
    "count": 1
   },
   {
-   "name": "Netherlands",
+   "name": "United Kingdom",
    "count": 1
   }
  ]
