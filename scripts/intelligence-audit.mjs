@@ -53,6 +53,7 @@ function makeAudit() {
   return {auditRow,summarize,shadow,buildAudit};
 }
 export const {auditRow,summarize,shadow,buildAudit}=makeAudit();
+const MODEL_START=process.env.MODEL_START||"2026-12-03";
 export function main(root=process.cwd()) {
  const log=path.join(root,"picks-log"), results=path.join(root,"picks-results"), out=path.join(root,"brain");
  const entries=[];
@@ -60,10 +61,14 @@ export function main(root=process.cwd()) {
    const picks=JSON.parse(fs.readFileSync(path.join(log,file),"utf8")).picks||{};
    const rp=path.join(results,file);
    const graded=fs.existsSync(rp)?JSON.parse(fs.readFileSync(rp,"utf8")).results||{}:{};
+   // Shared report covers the new model only (fresh start MODEL_START); older picks stay in picks-log untouched.
+   if(file.slice(0,10)<MODEL_START) continue;
    for(const [key,pick] of Object.entries(picks)) entries.push({pick,result:graded[key],day:file.slice(0,10)});
  }
  const report=buildAudit(entries);
  fs.mkdirSync(out,{recursive:true});
+ const arch=path.join(out,"intelligence-archive-before-"+MODEL_START+".json"),cur=path.join(out,"intelligence.json");
+ if(!fs.existsSync(arch)&&fs.existsSync(cur)) fs.copyFileSync(cur,arch); // keep the old report once
  fs.writeFileSync(path.join(out,"intelligence.json"),JSON.stringify(report,null,2)+"\n");
  console.log("Intelligence audit: "+report.logged+" logged, "+report.all.n+" eligible settled candidates; "+report.status);
 }
