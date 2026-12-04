@@ -38,13 +38,16 @@ jobs:
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: node scripts/pull-visitors.mjs
+      - name: Pull account counts from Supabase (counts only)
+        continue-on-error: true
+        run: node scripts/pull-app-stats.mjs
       - name: Save visitors.json
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add visitors.json
+          git add visitors.json app-stats.json 2>/dev/null || git add visitors.json
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
-          git commit -m "Update site visitors"
+          git commit -m "Update site visitors and account counts"
           for attempt in 1 2 3 4; do
             if git push; then exit 0; fi
             echo "Push was rejected (another job saved first). Catching up and retrying..."
