@@ -14,7 +14,7 @@ export function validPick(p,at){
  if(p.kind==="total"&&(p.market.startsWith("Handicap")||!["over","under"].includes(p.side)||p.line!==p.marketLine||p.line<=0))return false;
  const a=imp(p.price),b=imp(p.otherOdds);if(a===null||b===null||Math.abs(p.fair-a/(a+b))>1e-6||Math.abs(p.prob-(p.fair+p.simProb)/2)>1e-6)return false;
  for(const games of [p.homeGames,p.awayGames]){
-  if(!Array.isArray(games)||games.length<3||games.length>20||new Set(games.map(g=>id(g.eid))).size!==games.length||games.some(g=>!id(g.eid)||id(g.eid)===id(p.eid)||!(Date.parse(g.d)<=t-3*36e5)||!Number.isInteger(g.for)||g.for<0||!Number.isInteger(g.against)||g.against<0))return false;
+  if(!Array.isArray(games)||games.length<3||games.length>20||new Set(games.map(g=>id(g.eid))).size!==games.length||games.some(g=>g.verifiedFinal!==true||!id(g.eid)||id(g.eid)===id(p.eid)||!(Date.parse(g.d)<=t-3*36e5)||!Number.isInteger(g.for)||g.for<0||!Number.isInteger(g.against)||g.against<0))return false;
  }
  return true;
 }
@@ -90,13 +90,13 @@ function summarize(rows){
   for(const r of test)holdout.push({...r,w});
  }
  const hd=new Set(holdout.map(r=>r.day)).size,he=new Set(holdout.map(r=>r.p.lg+":"+r.p.eid)).size;
- return{n:decided.length,pushes:rows.length-decided.length,events:events.size,days:days.length,meanProbability:round(avg(decided.map(r=>r.p.prob))),actual:round(avg(decided.map(r=>r.y))),eventWeightedBrier:round(eventMean(decided,r=>loss(r,.5))),marketBrier:round(eventMean(decided,r=>loss(r,0))),weights:Object.fromEntries(weights.map(w=>[w,round(eventMean(decided,r=>loss(r,w)))])),holdout:{n:holdout.length,days:hd,events:he,eventWeightedImprovement:round(eventMean(holdout,r=>loss(r,.5)-loss(r,r.w))),status:holdout.length>=100&&he>=50&&hd>=14?"manual_review_required":"collecting_data"}};
+ return{n:decided.length,wins:decided.filter(r=>r.y===1).length,losses:decided.filter(r=>r.y===0).length,pushes:rows.length-decided.length,events:events.size,days:days.length,meanProbability:round(avg(decided.map(r=>r.p.prob))),actual:round(avg(decided.map(r=>r.y))),eventWeightedBrier:round(eventMean(decided,r=>loss(r,.5))),marketBrier:round(eventMean(decided,r=>loss(r,0))),weights:Object.fromEntries(weights.map(w=>[w,round(eventMean(decided,r=>loss(r,w)))])),holdout:{n:holdout.length,days:hd,events:he,eventWeightedImprovement:round(eventMean(holdout,r=>loss(r,.5)-loss(r,r.w))),status:holdout.length>=100&&he>=50&&hd>=14?"manual_review_required":"collecting_data"}};
 }
 export function evaluate(entries){
  const rows=[],coverage={logged:entries.length,pending:0,invalid:0,verified:0};
  for(const {pick,result,day} of entries){const p=pick.first;if(!validPick(p,p?.at)){coverage.invalid++;continue}if(!result){coverage.pending++;continue}if(!verified(p,result)){coverage.invalid++;continue}coverage.verified++;rows.push({p,result,day,y:result.r==="P"?null:Number(result.r==="W")});}
  const byMarket=Object.fromEntries([...new Set(rows.map(r=>r.p.lg+":"+r.p.kind))].sort().map(k=>[k,summarize(rows.filter(r=>r.p.lg+":"+r.p.kind===k))]));
- return{version:1,mode:"shadow_only",coverage,all:summarize(rows),byMarket,limitations:["First forecast per game and market, kept separate from player props; later observations never change the first line or side.","Only explicit supported full-game settlement labels, matched teams and verified final scores. Ambiguous labels, moneyline, regulation-only markets and cancellations are excluded or pending.","Game simulator weights are not changed. Walk-forward market blend research uses only grades available before the test decision. All-sport metrics are descriptive; review per league and market.","No automatic promotion or additional paid provider requests."]}
+ return{version:1,mode:"shadow_only",coverage,all:summarize(rows),byMarket,limitations:["First forecast per game and market, kept separate from player props; later observations never change the first line or side.","Only explicit supported full-game settlement labels, matched teams and verified final scores. Ambiguous labels, moneyline, regulation-only markets and cancellations are excluded or pending. Score-based research is not official sportsbook settlement; shortened games, special rules and later corrections need review.","Game simulator weights are not changed. Walk-forward market blend research uses only grades available before the test decision. All-sport metrics are descriptive; review per league and market.","No automatic promotion or additional paid provider requests."]}
 }
 export async function runGameIntelligence(root,fetchEvent,now=Date.now()){
  const log=path.join(root,"game-picks-log"),out=path.join(root,"game-picks-results"),entries=[],health={changed:0,pending:0,corrections:0};
