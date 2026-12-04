@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-04T17:32:21Z",
+ "updated": "2026-12-04T21:21:12Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 20,
+  "today": 33,
   "yesterday": 37,
-  "last7": 131,
-  "last30": 131,
-  "allTime": 143
+  "last7": 144,
+  "last30": 144,
+  "allTime": 144
  },
  "daily": [
   {
@@ -132,14 +132,14 @@
   },
   {
    "day": "2026-12-04",
-   "visitors": 10
+   "visitors": 23
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 116
+   "count": 129
   },
   {
    "path": "/?v=live58",
@@ -165,15 +165,15 @@
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 90
+   "count": 101
   },
   {
    "name": "instagram.com",
-   "count": 17
+   "count": 18
   },
   {
    "name": "l.instagram.com",
-   "count": 8
+   "count": 9
   },
   {
    "name": "deploy-preview-58--propsmacker.netlify.app",
@@ -185,7 +185,7 @@
   }
  ],
  "devices": {
-  "phone": 104,
+  "phone": 105,
   "tablet": 1,
   "computer": 38,
   "unknown": 0
@@ -193,7 +193,7 @@
  "browsers": [
   {
    "name": "Safari",
-   "count": 103
+   "count": 104
   },
   {
    "name": "Chrome",
@@ -207,7 +207,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 137
+   "count": 138
   },
   {
    "name": "Republic of Lithuania",
