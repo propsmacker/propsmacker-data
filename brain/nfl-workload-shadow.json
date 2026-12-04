@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T11:59:40.031Z",
+  "updated": "2026-12-04T12:06:11.141Z",
   "version": 1,
   "mode": "shadow_only",
   "rule": "Fixed +/- 3 percentage point adjustment when workload changes at least 20%; direction-aware.",

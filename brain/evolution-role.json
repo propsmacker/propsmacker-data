@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-04T12:06:11.264Z",
+  "version": 1,
+  "mode": "shadow_only",
+  "all": {
+    "n": 0,
+    "events": 0,
+    "days": 0,
+    "baselineBrier": null,
+    "challengerBrier": null,
+    "improvement": null,
+    "status": "collecting_data"
+  },
+  "byLeague": {},
+  "byMarket": {},
+  "excluded": {
+    "missing": 289,
+    "pending": 0,
+    "invalid": 0
+  },
+  "limitations": [
+    "Prospective fixed challenger; no fitted calibration or automatic promotion.",
+    "Historical opportunities are proxies, not confirmed lineups or usage rates.",
+    "Existing grade quality and correlated outcomes limit inference.",
+    "MLB not enabled pending real data validation."
+  ]
+}
