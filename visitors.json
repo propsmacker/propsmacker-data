@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-04T21:21:12Z",
+ "updated": "2026-12-04T23:26:10Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 33,
+  "today": 0,
   "yesterday": 37,
   "last7": 144,
   "last30": 144,
-  "allTime": 144
+  "allTime": 149
  },
  "daily": [
   {
@@ -185,7 +185,7 @@
   }
  ],
  "devices": {
-  "phone": 105,
+  "phone": 110,
   "tablet": 1,
   "computer": 38,
   "unknown": 0
@@ -193,11 +193,11 @@
  "browsers": [
   {
    "name": "Safari",
-   "count": 104
+   "count": 107
   },
   {
    "name": "Chrome",
-   "count": 38
+   "count": 40
   },
   {
    "name": "Firefox",
@@ -207,7 +207,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 138
+   "count": 143
   },
   {
    "name": "Republic of Lithuania",
