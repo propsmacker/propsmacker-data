@@ -53,6 +53,8 @@ jobs:
           # 1) Hard Rock lines
           if has CAP_REACHED; then
             PROBLEMS="$PROBLEMS\n- OddsPapi monthly budget is used up, so lines can't refresh until next month (or a bigger plan)."
+          elif has LINES_STALE && has RECOVERY_RESERVED; then
+            echo "::warning::Lines stale; discretionary recovery skipped to preserve remaining free monthly budget."
           elif has LINES_STALE; then
             echo "::warning::Hard Rock lines are stale or missing props. Requesting a refresh."
             gh workflow run pull-lines.yml --repo "$REPO" --ref main

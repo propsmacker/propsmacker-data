@@ -8,6 +8,7 @@
 //      lines.json and matched to the ESPN roster by name, nicknames included).
 import fs from "node:fs";
 import path from "node:path";
+import {recordBox} from "./evolution-redistribution.mjs";
 
 const ROOT=process.cwd();
 const OUT=path.join(ROOT,"player-data");
@@ -24,7 +25,7 @@ const SMALL_SAMPLE=5;     // 3–4 games are shown but flagged ss:1 (small-sampl
 const DAY=864e5;
 
 const cache=readJson(CACHE_FILE,{});
-cache.rosters||={};cache.teamPools||={};cache.playerLogs||={};cache.boxes||={};
+cache.rosters||={};cache.teamPools||={};cache.playerLogs||={};cache.boxes||={};cache.redistributionBoxes||={};
 const now=Date.now();
 const generatedAt=new Date(now).toISOString();
 const hardRock=readJson(LINES_FILE,{games:[]});
@@ -180,7 +181,7 @@ function boxPlayers(lg,box){
   }
   return out;
 }
-async function fetchBox(lg,teamId,gameId){
+async function fetchBox(lg,teamId,gameId,gameTime){
   const key=lg+teamId+"|"+gameId;
   if(cache.boxes[key])return cache.boxes[key].p;
   const summary=await getJSON("https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[lg].path+"/summary?event="+gameId);
@@ -188,6 +189,7 @@ async function fetchBox(lg,teamId,gameId){
   if(!box)return null; // box score not posted yet; try again next run
   const p=boxPlayers(lg,box);
   cache.boxes[key]={t:now,p};
+  if(lg==="nba"){const evidence=recordBox(summary,teamId,gameId,gameTime,Date.now());if(evidence)cache.redistributionBoxes[key]=evidence;}
   return p;
 }
 // Pick each team's regulars from its last few games.
@@ -228,7 +230,7 @@ async function fetchTeamPool(lg,teamId){
     const latest=recent[0],lastDate=String(latest.date||""),lastGameId=String(latest.id);
     const boxes=[];
     for(const ev of recent){
-      try{boxes.push(await fetchBox(lg,teamId,String(ev.id)))}
+      try{boxes.push(await fetchBox(lg,teamId,String(ev.id),ev.date))}
       catch(error){console.warn("Box score failed",lg,teamId,ev.id,error.message);boxes.push(null)}
     }
     // forget box scores this team no longer needs
@@ -264,7 +266,7 @@ async function fetchPlayerLog(lg,player,teamGameId){
         if(stats.minutes==null&&Number.isFinite(stats.timeOnIcePerGame))stats.minutes=stats.timeOnIcePerGame;
         if(stats.minutes===0)continue;
         const meta=events[event.eventId]||{};
-        rows.push({d:meta.gameDate||"",h:meta.atVs==="@"?"a":"h",o:meta.opponent?.abbreviation||"",n:stats});
+        rows.push({eid:String(event.eventId||""),d:meta.gameDate||"",h:meta.atVs==="@"?"a":"h",o:meta.opponent?.abbreviation||"",n:stats});
       }
     }
     rows.sort((a,b)=>b.d.localeCompare(a.d));
@@ -443,6 +445,7 @@ function pruneCache(){
   drop(cache.playerLogs,60*DAY);
   drop(cache.rosters,14*DAY);
   drop(cache.boxes,60*DAY);
+  drop(cache.redistributionBoxes,60*DAY);
 }
 
 async function main(){
@@ -452,6 +455,7 @@ async function main(){
     try{
       const output=await buildLeague(lg);
       writeJson(path.join(OUT,lg+".json"),output);
+      if(lg==="nba")writeJson(path.join(ROOT,"brain","redistribution-history.json"),{version:1,generatedAt:output.generatedAt,boxes:Object.values(cache.redistributionBoxes).filter(b=>Date.parse(b.gameTime)>=now-60*DAY)});
       console.log(lg+": "+output.TP.length+" players / "+output.teams.length+" team rows");
     }catch(error){
       failed++;

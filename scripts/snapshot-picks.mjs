@@ -15,6 +15,7 @@ import {feature as workloadFeature} from "./nfl-workload-shadow.mjs";
 import {opportunity as evolutionOpportunity} from "./evolution-shadow.mjs";
 import {capture as captureRole} from "./evolution-role.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
+import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
 
 const SITE = process.env.SITE_URL || "https://propsmacker.netlify.app/";
 const LEAGUES = (process.env.LEAGUES || "nba,nhl,nfl,mlb").split(",");
@@ -119,6 +120,12 @@ async function main() {
     try{dataset=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data",lg+".json"),"utf8"))}catch{continue}
     for(const c of all){if(c.lg!==lg)continue;const w=captureInjury(c,dataset,at);if(w)c.injuryContext=w;}
   }
+  // Capture only prospectively; mergeSnapshot preserves the original first forecast.
+  try{
+    const d=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data","nba.json"),"utf8"));
+    const h=JSON.parse(fs.readFileSync(path.join(process.cwd(),"brain","redistribution-history.json"),"utf8"));
+    for(const c of all){if(c.lg!=="nba")continue;const w=captureRedistribution(c,d,h,at);if(w)c.evolutionRedistribution=w;}
+  }catch(e){console.warn("Redistribution context unavailable:",e.message);}
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
   for (const [day, data] of Object.entries(days)) {

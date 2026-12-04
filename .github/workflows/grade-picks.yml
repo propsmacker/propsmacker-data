@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 22
       - name: Test intelligence audit
-        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs tests/evolution-shadow.test.mjs tests/evolution-role.test.mjs tests/evolution-market.test.mjs tests/evolution-injury.test.mjs tests/evolution-learning.test.mjs tests/sentinel-grading.test.mjs tests/sentinel-health.test.mjs
+        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs tests/evolution-shadow.test.mjs tests/evolution-role.test.mjs tests/evolution-market.test.mjs tests/evolution-injury.test.mjs tests/evolution-learning.test.mjs tests/sentinel-grading.test.mjs tests/sentinel-health.test.mjs tests/evolution-redistribution.test.mjs
       - name: Grade finished picks
         id: sentinel_grading
         env:
@@ -60,6 +60,10 @@ jobs:
         id: evolution_learning
         continue-on-error: true
         run: node scripts/evolution-learning.mjs
+      - name: Build P$ Evolution redistribution report
+        id: evolution_redistribution
+        continue-on-error: true
+        run: node scripts/evolution-redistribution.mjs
       - name: Build P$ Sentinel health report
         if: always()
         env:
@@ -69,6 +73,7 @@ jobs:
           SENTINEL_EVOLUTION_ROLE: ${{ steps.evolution_role.outcome }}
           SENTINEL_EVOLUTION_MARKET: ${{ steps.evolution_market.outcome }}
           SENTINEL_EVOLUTION_INJURY: ${{ steps.evolution_injury.outcome }}
+          SENTINEL_EVOLUTION_REDISTRIBUTION: ${{ steps.evolution_redistribution.outcome }}
           SENTINEL_EVOLUTION_LEARNING: ${{ steps.evolution_learning.outcome }}
         run: node scripts/sentinel-health.mjs
       - name: Save results
