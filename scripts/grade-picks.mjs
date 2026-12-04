@@ -14,7 +14,6 @@ const BRAIN = path.join(ROOT, "brain");
 const DAYS_BACK = Number(process.env.DAYS_BACK || 5);
 const PATHS = { nba: "basketball/nba", nfl: "football/nfl", nhl: "hockey/nhl", mlb: "baseball/mlb" };
 const GRADE_AFTER_H = 3.5;   // wait this long after start before grading
-const VOID_AFTER_H = 40;     // no stat line by then = player didn't play -> void
 
 // ---- stat math copied from the P$ site (index.html) so grades match what users see ----
 const COMBO = { pra: ["points", "totalRebounds", "assists"], pr: ["points", "totalRebounds"], pa: ["points", "assists"], ra: ["totalRebounds", "assists"], stocks: ["steals", "blocks"] };
@@ -76,24 +75,65 @@ async function getJSON(url) {
   throw last;
 }
 
-// Grade every due pick in one day's log. fetchLog(lg, pid) -> { eventId: stats } (injectable for tests)
-export async function gradeDay(log, results, fetchLog, nowMs = Date.now()) {
-  let graded = 0, pending = 0;
-  for (const [key, p] of Object.entries(log.picks || {})) {
-    if (results.results[key]) continue;
-    const age = (nowMs - Date.parse(p.time)) / 36e5;
-    if (!(age >= GRADE_AFTER_H)) { pending++; continue; }
-    let games;
-    try { games = await fetchLog(p.lg, p.pid); } catch (e) { pending++; continue; }
-    const n = games[String(p.eid)];
-    let r, v = null;
-    if (!n) { if (age < VOID_AFTER_H) { pending++; continue; } r = "V"; }
-    else if (n.minutes === 0) r = "V";
-    else { v = tval({ n }, p.k); r = gradeValue(v, p.line, p.dir) || "V"; if (r === "V") v = null; }
-    results.results[key] = { v, r, at: new Date(nowMs).toISOString(), clv: closingLineValue(p) };
-    graded++;
+// Separate ESPN event summary provides final status and participation evidence.
+export function parseEventEvidence(j,eid){
+ const header=j?.header, comps=header?.competitions;
+ if(String(header?.id||"")!==String(eid)||!Array.isArray(comps)||comps.length!==1||String(comps[0]?.id||"")!==String(eid))return null;
+ const t=comps[0].status?.type;if(!t)return null;
+ const name=String(t.name||"");
+ const final=t.completed===true&&t.state==="post"&&/^STATUS_FINAL(?:_|$)/.test(name);
+ const dnp=new Set(),active=new Set();
+ for(const team of j.boxscore?.players||[])for(const category of team.statistics||[])for(const row of category.athletes||[]){
+  const id=String(row.athlete?.id||"");if(!id)continue;
+  if(row.didNotPlay===true||row.inactive===true)dnp.add(id);
+  else if(row.didNotPlay===false||Array.isArray(row.stats)&&row.stats.some(x=>x!==""&&x!=null&&x!=="--"))active.add(id);
+ }
+ return{final,status:name,dnp:[...dnp].filter(id=>!active.has(id)),active:[...active]};
+}
+export function verifiedResult(r){return r?.verification?.version===1&&r.verification.source==="ESPN event summary + player gamelog"&&r.verification.final===true;}
+function quarantine(results,key,prior,reason,at){
+ if(!prior)return;
+ const history=(results.quarantined||={})[key]||=[];
+ history.push({at,reason,prior});
+ delete results.results[key];
+}
+// Verify final status before grading. Missing or ambiguous data remain pending.
+// Recent grades are rechecked; unchanged verified grades retain their initial timestamp.
+export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=async()=>null){
+ let graded=0,pending=0,changed=0;const health={unverifiedRemoved:0,nonFinal:0,unavailableEvent:0,missingStats:0,corrections:0,verified:0,explicitDnp:0};
+ const at=new Date(nowMs).toISOString();
+ for(const [key,p] of Object.entries(log.picks||{})){
+  const age=(nowMs-Date.parse(p.time))/36e5;
+  let prior=results.results[key];
+  if(prior&&!verifiedResult(prior)){
+   quarantine(results,key,prior,"legacy_unverified",at);prior=null;changed++;health.unverifiedRemoved++;
   }
-  return { graded, pending };
+  if(!(age>=GRADE_AFTER_H)){if(!prior)pending++;continue}
+  // Bound routine correction requests; initial verification still uses the full grading window.
+  if(prior&&age>48)continue;
+  let event;try{event=await fetchEvent(p.lg,p.eid)}catch{}
+  if(!event){health.unavailableEvent++;if(!prior)pending++;continue}
+  if(!event.final){health.nonFinal++;if(prior){quarantine(results,key,prior,"event_not_final",at);changed++;}pending++;continue}
+  let r,v=null;
+  if(event.dnp.includes(String(p.pid))){r="V";health.explicitDnp++;}
+  else{
+   let games;try{games=await fetchLog(p.lg,p.pid)}catch{}
+   const n=games?.[String(p.eid)];
+   if(!n||!event.active.includes(String(p.pid))||!["over","under","dd"].includes(p.dir)||!Number.isFinite(p.line)){
+    health.missingStats++;if(!prior)pending++;continue;
+   }
+   v=tval({n},p.k);r=gradeValue(v,p.line,p.dir);
+   if(!r||(p.dir==="dd"&&!["points","totalRebounds","assists","steals","blocks"].every(k=>Number.isFinite(n[k])))||(p.k==="rry"&&!["rushingYards","receivingYards"].every(k=>Number.isFinite(n[k])))||(p.k==="tb"&&!["hits","doubles","triples","homeRuns"].every(k=>Number.isFinite(n[k])))||(p.k==="hrr"&&!["hits","runs","RBIs"].every(k=>Number.isFinite(n[k])))){
+    health.missingStats++;if(!prior)pending++;continue;
+   }
+  }
+  health.verified++;
+  if(prior&&prior.r===r&&prior.v===v)continue;
+  if(prior){quarantine(results,key,prior,"stat_correction",at);health.corrections++;}
+  results.results[key]={v,r,at,clv:closingLineValue(p),verification:{version:1,source:"ESPN event summary + player gamelog",final:true,status:event.status,participation:r==="V"?"explicit_dnp":"boxscore_active",verifiedAt:at}};
+  graded++;changed++;
+ }
+ return{graded,pending,changed,health};
 }
 
 // ---- scorecard ----
@@ -150,15 +190,29 @@ async function main() {
     if (!cache.has(k)) cache.set(k, getJSON("https://site.web.api.espn.com/apis/common/v3/sports/" + PATHS[lg] + "/athletes/" + pid + "/gamelog").then(parseGameLog));
     return cache.get(k);
   };
+  const events=new Map();
+  const fetchEvent=(lg,eid)=>{
+   const key=lg+"|"+eid;
+   if(!PATHS[lg]||!/^\d+$/.test(String(eid)))return Promise.resolve(null);
+   if(!events.has(key))events.set(key,getJSON("https://site.api.espn.com/apis/site/v2/sports/"+PATHS[lg]+"/summary?event="+encodeURIComponent(eid)).then(j=>parseEventEvidence(j,eid)));
+   return events.get(key);
+  };
+  const health={updated:new Date().toISOString(),version:1,daysBack:DAYS_BACK,eventsQueried:0,counts:{}};
   const cutoff = Date.now() - DAYS_BACK * 864e5;
   const files = fs.readdirSync(LOG).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
   for (const f of files) {
-    if (Date.parse(f.slice(0, 10) + "T23:59:59Z") < cutoff) continue;
+    if(f.slice(0,10)<MODEL_START)continue; // preserve the older model archive
+    if (Date.parse(f.slice(0, 10) + "T23:59:59Z") < cutoff) {
+      // Quarantine unverified current-model history even outside the correction window.
+      if(f.slice(0,10)>=MODEL_START){const rf=path.join(OUT,f);if(fs.existsSync(rf)){const data=JSON.parse(fs.readFileSync(rf,"utf8"));let changed=false;for(const [k,res] of Object.entries(data.results||{}))if(!verifiedResult(res)){quarantine(data,k,res,"legacy_unverified_outside_recheck_window",new Date().toISOString());health.counts.unverifiedRemoved=(health.counts.unverifiedRemoved||0)+1;changed=true;}if(changed)fs.writeFileSync(rf,JSON.stringify(data));}}
+      continue;
+    }
     const log = JSON.parse(fs.readFileSync(path.join(LOG, f), "utf8"));
     const rf = path.join(OUT, f);
     const results = fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, "utf8")) : { version: 1, date: f.slice(0, 10), results: {} };
-    const { graded, pending } = await gradeDay(log, results, fetchLog);
-    if (graded) { results.updated = new Date().toISOString(); fs.writeFileSync(rf, JSON.stringify(results)); }
+    const { graded, pending, changed, health:counts } = await gradeDay(log, results, fetchLog, Date.now(),fetchEvent);
+    for(const [k,v] of Object.entries(counts))health.counts[k]=(health.counts[k]||0)+v;
+    if (changed) { results.updated = new Date().toISOString(); fs.writeFileSync(rf, JSON.stringify(results)); }
     const rs = Object.values(results.results);
     console.log(f.slice(0, 10) + ": graded " + graded + " now, " + pending + " still pending | W " + rs.filter(r => r.r === "W").length + " L " + rs.filter(r => r.r === "L").length + " P " + rs.filter(r => r.r === "P").length + " V " + rs.filter(r => r.r === "V").length);
   }
@@ -171,7 +225,8 @@ async function main() {
     const into = f.slice(0, 10) >= MODEL_START ? pairs : old;
     for (const [k, res] of Object.entries(JSON.parse(fs.readFileSync(path.join(OUT, f), "utf8")).results || {})) if (log[k]) into.push([log[k], res]);
   }
-  const record = { modelStart: MODEL_START, ...buildRecord(pairs) };
+  health.eventsQueried=events.size;health.updated=new Date().toISOString();fs.writeFileSync(path.join(BRAIN,"sentinel-grading.json"),JSON.stringify(health,null,2)+"\n");
+  const record = { modelStart: MODEL_START, ...buildRecord(pairs.filter(([,res])=>verifiedResult(res))) };
   fs.writeFileSync(path.join(BRAIN, "record.json"), JSON.stringify(record, null, 1));
   if (old.length) fs.writeFileSync(path.join(BRAIN, "record-archive-before-" + MODEL_START + ".json"), JSON.stringify({ modelEnd: MODEL_START, ...buildRecord(old) }, null, 1));
   const a = record.all, t = record.topPicks;
