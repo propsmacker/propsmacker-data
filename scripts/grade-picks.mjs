@@ -109,6 +109,8 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
    quarantine(results,key,prior,"legacy_unverified",at);prior=null;changed++;health.unverifiedRemoved++;
   }
   if(!(age>=GRADE_AFTER_H)){if(!prior)pending++;continue}
+  // Bound routine correction requests; initial verification still uses the full grading window.
+  if(prior&&age>48)continue;
   let event;try{event=await fetchEvent(p.lg,p.eid)}catch{}
   if(!event){health.unavailableEvent++;if(!prior)pending++;continue}
   if(!event.final){health.nonFinal++;if(prior){quarantine(results,key,prior,"event_not_final",at);changed++;}pending++;continue}
@@ -199,6 +201,7 @@ async function main() {
   const cutoff = Date.now() - DAYS_BACK * 864e5;
   const files = fs.readdirSync(LOG).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
   for (const f of files) {
+    if(f.slice(0,10)<MODEL_START)continue; // preserve the older model archive
     if (Date.parse(f.slice(0, 10) + "T23:59:59Z") < cutoff) {
       // Quarantine unverified current-model history even outside the correction window.
       if(f.slice(0,10)>=MODEL_START){const rf=path.join(OUT,f);if(fs.existsSync(rf)){const data=JSON.parse(fs.readFileSync(rf,"utf8"));let changed=false;for(const [k,res] of Object.entries(data.results||{}))if(!verifiedResult(res)){quarantine(data,k,res,"legacy_unverified_outside_recheck_window",new Date().toISOString());health.counts.unverifiedRemoved=(health.counts.unverifiedRemoved||0)+1;changed=true;}if(changed)fs.writeFileSync(rf,JSON.stringify(data));}}
