@@ -61,6 +61,7 @@ jobs:
         continue-on-error: true
         run: node scripts/evolution-learning.mjs
       - name: Build P$ Sentinel health report
+        if: always()
         env:
           SENTINEL_SENTINEL_GRADING: ${{ steps.sentinel_grading.outcome }}
           SENTINEL_INTELLIGENCE: ${{ steps.intelligence.outcome }}
@@ -71,10 +72,17 @@ jobs:
           SENTINEL_EVOLUTION_LEARNING: ${{ steps.evolution_learning.outcome }}
         run: node scripts/sentinel-health.mjs
       - name: Save results
+        if: always()
+        env:
+          GRADE_OUTCOME: ${{ steps.sentinel_grading.outcome }}
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
-          for d in picks-results brain; do [ ! -d "$d" ] || git add "$d"; done
+          if [ "$GRADE_OUTCOME" = success ]; then
+            for d in picks-results brain; do [ ! -d "$d" ] || git add "$d"; done
+          elif [ -f brain/sentinel-health.json ]; then
+            git add brain/sentinel-health.json
+          fi
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
           git commit -m "Grade picks for the brain"
           for attempt in 1 2 3 4; do
@@ -85,3 +93,6 @@ jobs:
           done
           echo "::error::Could not save graded results after 4 tries."
           exit 1
+      - name: Verify Sentinel health
+        if: always()
+        run: node -e 'const h=require("./brain/sentinel-health.json");if(h.status==="error")process.exit(1)'
