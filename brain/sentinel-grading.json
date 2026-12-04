@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-04T13:02:33.649Z",
+  "version": 1,
+  "daysBack": 5,
+  "eventsQueried": 13,
+  "counts": {
+    "unverifiedRemoved": 266,
+    "nonFinal": 0,
+    "unavailableEvent": 0,
+    "missingStats": 0,
+    "corrections": 0,
+    "verified": 266,
+    "explicitDnp": 0
+  }
+}

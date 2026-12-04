@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "updated": "2026-12-04T13:02:34.252Z",
+  "status": "ok",
+  "checks": [
+    {
+      "name": "sentinel-grading",
+      "status": "ok",
+      "detail": "Report current"
+    },
+    {
+      "name": "intelligence",
+      "status": "ok",
+      "detail": "Report current"
+    },
+    {
+      "name": "evolution",
+      "status": "ok",
+      "detail": "Report current"
+    },
+    {
+      "name": "evolution-role",
+      "status": "ok",
+      "detail": "Report current"
+    },
+    {
+      "name": "evolution-market",
+      "status": "ok",
+      "detail": "Report current"
+    },
+    {
+      "name": "evolution-injury",
+      "status": "ok",
+      "detail": "Report current"
+    },
+    {
+      "name": "evolution-learning",
+      "status": "ok",
+      "detail": "Report current"
+    },
+    {
+      "name": "injury_first_capture",
+      "status": "collecting",
+      "detail": "No prospective first observations yet"
+    },
+    {
+      "name": "role_validation",
+      "status": "collecting",
+      "detail": "No settled paired role forecasts yet"
+    },
+    {
+      "name": "learning_nba",
+      "status": "collecting",
+      "detail": "collecting_data"
+    },
+    {
+      "name": "learning_nhl",
+      "status": "collecting",
+      "detail": "collecting_data"
+    },
+    {
+      "name": "learning_nfl",
+      "status": "collecting",
+      "detail": "collecting_data"
+    }
+  ],
+  "limitations": [
+    "Freshness checks run at existing grading cadence, not continuously.",
+    "Coverage and accuracy warnings are diagnostic only, not proof of drift.",
+    "No new paid calls or model changes."
+  ]
+}
