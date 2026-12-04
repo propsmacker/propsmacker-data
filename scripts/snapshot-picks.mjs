@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {feature as workloadFeature} from "./nfl-workload-shadow.mjs";
 import {opportunity as evolutionOpportunity} from "./evolution-shadow.mjs";
+import {capture as captureRole} from "./evolution-role.mjs";
 
 const SITE = process.env.SITE_URL || "https://propsmacker.netlify.app/";
 const LEAGUES = (process.env.LEAGUES || "nba,nhl,nfl,mlb").split(",");
@@ -69,7 +70,6 @@ async function main() {
     .catch(() => console.log("Start-up league never finished loading; continuing anyway."));
   await page.waitForTimeout(2000);
 
-  const at = new Date().toISOString();
   const all = [];
   for (const lg of LEAGUES) {
     let ok = false;
@@ -87,6 +87,8 @@ async function main() {
     all.push(...snap);
   }
   await browser.close();
+  // Conservative capture timestamp: after all league snapshots have been obtained.
+  const at = new Date().toISOString();
 
   const days = {};
   for (const day of new Set(all.map(c => etDate(c.time)))) {
@@ -103,6 +105,12 @@ async function main() {
     let dataset;
     try{dataset=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data",lg+".json"),"utf8"))}catch{continue}
     for(const c of all){if(c.lg!==lg||c.model!=="sim10k-v2")continue;const w=evolutionOpportunity(c,dataset,at);if(w)c.evolutionOpportunity=w;}
+  }
+  // Never backfill a first snapshot. Missing or incompatible data yields no challenger prediction.
+  for(const lg of ["nba","nfl","nhl"]){
+    let dataset;
+    try{dataset=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data",lg+".json"),"utf8"))}catch{continue}
+    for(const c of all){if(c.lg!==lg)continue;const w=captureRole(c,dataset,at);if(w)c.evolutionRole=w;}
   }
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
