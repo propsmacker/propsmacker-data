@@ -60,8 +60,14 @@ export async function gradeGames(log,results,fetchEvent,now=Date.now()){
   const age=(now-Date.parse(p.time))/36e5;
   if(age<3.5){if(!prior)pending++;continue}
   if(prior&&age>48)continue;
+  if(!prior&&age>7*24){pending++;continue;}
   let raw;try{raw=await fetchEvent(p.lg,p.eid)}catch{}
-  const s=finalScore(raw,p);if(!s){if(!prior)pending++;continue}
+  const s=finalScore(raw,p);if(!s){
+   const h=raw?.header,c=h?.competitions;
+   const st=id(h?.id)===id(p.eid)&&Array.isArray(c)&&c.length===1&&id(c[0].id)===id(p.eid)?c[0].status?.type:null;
+   if(prior&&st&&(st.completed!==true||st.state!=="post"||!/^STATUS_FINAL(?:_|$)/.test(st.name||""))){((results.corrections||={})[key]||=[]).push({at,prior,reason:"final_status_retracted"});delete results.results[key];changed++;corrections++;pending++;}
+   else if(!prior)pending++;continue;
+  }
   const r=settle(p,s);
   if(prior?.home===s.home&&prior?.away===s.away&&prior.r===r)continue;
   if(prior){((results.corrections||={})[key]||=[]).push({at,prior});corrections++;}
@@ -101,7 +107,8 @@ export async function runGameIntelligence(root,fetchEvent,now=Date.now()){
   if(g.changed){results.updated=new Date(now).toISOString();fs.writeFileSync(rf,JSON.stringify(results));}
   for(const [key,pick] of Object.entries(picks.picks||{}))entries.push({pick,result:results.results[key],day:file.slice(0,10)});
  }
- const report={updated:new Date().toISOString(),...evaluate(entries),grading:health};
+ let snapshotHealth=null;try{snapshotHealth=JSON.parse(fs.readFileSync(path.join(log,"health.json"),"utf8"))}catch{}
+ const report={updated:new Date().toISOString(),...evaluate(entries),grading:health,snapshotHealth};
  fs.mkdirSync(path.join(root,"brain"),{recursive:true});fs.writeFileSync(path.join(root,"brain","evolution-games.json"),JSON.stringify(report,null,2)+"\n");
  console.log("Game intelligence: "+report.coverage.logged+" logged, "+report.coverage.verified+" verified; "+report.coverage.pending+" pending");return report;
 }
