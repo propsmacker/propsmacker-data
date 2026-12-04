@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-04T12:19:53.780Z",
+  "updated": "2026-12-04T12:28:24.139Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
     "logged": 499,
     "firstCaptured": 0,
-    "lastCaptured": 0,
+    "lastCaptured": 326,
     "missingFirst": 499,
     "lateStatusChanges": 0,
     "lateTeammateCountChanges": 0,
