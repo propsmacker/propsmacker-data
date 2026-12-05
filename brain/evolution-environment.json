@@ -1,21 +1,93 @@
 {
-  "updated": "2026-12-04T16:31:01.453Z",
+  "updated": "2026-12-05T10:26:37.106Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
-    "not_captured": 243
+    "not_captured": 243,
+    "eligible": 97
   },
   "all": {
-    "n": 0,
-    "events": 0,
-    "days": 0,
-    "baselineBrier": null,
-    "neutralBrier": null,
-    "challengerBrier": null,
-    "marketBrier": null,
+    "n": 13,
+    "events": 2,
+    "days": 1,
+    "baselineBrier": 0.282659,
+    "neutralBrier": 0.284686,
+    "challengerBrier": 0.285406,
+    "marketBrier": 0.267509,
     "status": "collecting_data"
   },
-  "byMarket": {},
+  "byMarket": {
+    "assists": {
+      "n": 2,
+      "events": 2,
+      "days": 1,
+      "baselineBrier": 0.334015,
+      "neutralBrier": 0.338988,
+      "challengerBrier": 0.346278,
+      "marketBrier": 0.310223,
+      "status": "collecting_data"
+    },
+    "pa": {
+      "n": 3,
+      "events": 2,
+      "days": 1,
+      "baselineBrier": 0.25581,
+      "neutralBrier": 0.293322,
+      "challengerBrier": 0.285396,
+      "marketBrier": 0.240105,
+      "status": "collecting_data"
+    },
+    "points": {
+      "n": 2,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.240887,
+      "neutralBrier": 0.227926,
+      "challengerBrier": 0.249043,
+      "marketBrier": 0.239981,
+      "status": "collecting_data"
+    },
+    "pr": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.293983,
+      "neutralBrier": 0.260255,
+      "challengerBrier": 0.278511,
+      "marketBrier": 0.270717,
+      "status": "collecting_data"
+    },
+    "pra": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.281536,
+      "neutralBrier": 0.28699,
+      "challengerBrier": 0.275438,
+      "marketBrier": 0.25,
+      "status": "collecting_data"
+    },
+    "ra": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.269661,
+      "neutralBrier": 0.281593,
+      "challengerBrier": 0.273503,
+      "marketBrier": 0.239981,
+      "status": "collecting_data"
+    },
+    "totalRebounds": {
+      "n": 3,
+      "events": 2,
+      "days": 1,
+      "baselineBrier": 0.294087,
+      "neutralBrier": 0.276499,
+      "challengerBrier": 0.276686,
+      "marketBrier": 0.292273,
+      "status": "collecting_data"
+    }
+  },
   "sharedScenarioPairs": {
     "n": 0,
     "events": 0,

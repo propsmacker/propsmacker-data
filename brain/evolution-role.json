@@ -1,21 +1,77 @@
 {
-  "updated": "2026-12-04T16:31:01.084Z",
+  "updated": "2026-12-05T10:26:36.714Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
-    "n": 0,
-    "events": 0,
-    "days": 0,
-    "baselineBrier": null,
-    "challengerBrier": null,
-    "improvement": null,
+    "n": 8,
+    "events": 3,
+    "days": 1,
+    "baselineBrier": 0.273869,
+    "challengerBrier": 0.286128,
+    "improvement": -0.012259,
     "status": "collecting_data"
   },
-  "byLeague": {},
-  "byMarket": {},
+  "byLeague": {
+    "nba": {
+      "n": 7,
+      "events": 2,
+      "days": 1,
+      "baselineBrier": 0.295193,
+      "challengerBrier": 0.295783,
+      "improvement": -0.00059,
+      "status": "collecting_data"
+    },
+    "nhl": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.124602,
+      "challengerBrier": 0.218544,
+      "improvement": -0.093942,
+      "status": "collecting_data"
+    }
+  },
+  "byMarket": {
+    "nba:assists": {
+      "n": 2,
+      "events": 2,
+      "days": 1,
+      "baselineBrier": 0.334015,
+      "challengerBrier": 0.360479,
+      "improvement": -0.026464,
+      "status": "collecting_data"
+    },
+    "nba:points": {
+      "n": 2,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.240887,
+      "challengerBrier": 0.20317,
+      "improvement": 0.037717,
+      "status": "collecting_data"
+    },
+    "nba:totalRebounds": {
+      "n": 3,
+      "events": 2,
+      "days": 1,
+      "baselineBrier": 0.305516,
+      "challengerBrier": 0.314394,
+      "improvement": -0.008879,
+      "status": "collecting_data"
+    },
+    "nhl:points": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.124602,
+      "challengerBrier": 0.218544,
+      "improvement": -0.093942,
+      "status": "collecting_data"
+    }
+  },
   "excluded": {
-    "missing": 289,
-    "pending": 0,
+    "missing": 292,
+    "pending": 68,
     "invalid": 0
   },
   "limitations": [

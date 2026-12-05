@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-04T16:31:01.009Z",
+  "updated": "2026-12-05T10:26:36.637Z",
   "version": 1,
   "mode": "shadow_only",
   "model": "sim10k-v2",
   "quality": {
-    "logged": 499,
+    "logged": 642,
     "missingTwoSidedOdds": 0,
     "missingBookMatch": 0,
-    "smallSample": 28,
-    "injuryFlag": 53,
-    "trapFlag": 52,
+    "smallSample": 32,
+    "injuryFlag": 65,
+    "trapFlag": 80,
     "invalidPregame": 0
   },
   "excluded": {
-    "pending": 359
+    "pending": 351
   },
   "all": {
-    "settled": 140,
+    "settled": 291,
     "market": {
-      "n": 140,
-      "days": 1,
-      "events": 5,
-      "baselineBrier": 0.247683,
-      "comparisonBrier": 0.243556,
-      "improvement": 0.004126
+      "n": 291,
+      "days": 2,
+      "events": 10,
+      "baselineBrier": 0.245803,
+      "comparisonBrier": 0.245788,
+      "improvement": 0.000015
     },
     "opportunity": {
       "n": 0,
@@ -35,14 +35,14 @@
     }
   },
   "top": {
-    "settled": 6,
+    "settled": 16,
     "market": {
-      "n": 6,
-      "days": 1,
-      "events": 3,
-      "baselineBrier": 0.232981,
-      "comparisonBrier": 0.248462,
-      "improvement": -0.015481
+      "n": 16,
+      "days": 2,
+      "events": 8,
+      "baselineBrier": 0.212472,
+      "comparisonBrier": 0.226504,
+      "improvement": -0.014032
     },
     "opportunity": {
       "n": 0,
@@ -55,14 +55,14 @@
   },
   "byLeague": {
     "nba": {
-      "settled": 123,
+      "settled": 270,
       "market": {
-        "n": 123,
-        "days": 1,
-        "events": 3,
-        "baselineBrier": 0.248918,
-        "comparisonBrier": 0.246466,
-        "improvement": 0.002453
+        "n": 270,
+        "days": 2,
+        "events": 5,
+        "baselineBrier": 0.248099,
+        "comparisonBrier": 0.248964,
+        "improvement": -0.000865
       },
       "opportunity": {
         "n": 0,
@@ -93,14 +93,14 @@
       }
     },
     "nhl": {
-      "settled": 2,
+      "settled": 6,
       "market": {
-        "n": 2,
-        "days": 1,
-        "events": 1,
-        "baselineBrier": 0.155621,
-        "comparisonBrier": 0.152692,
-        "improvement": 0.002929
+        "n": 6,
+        "days": 2,
+        "events": 4,
+        "baselineBrier": 0.132445,
+        "comparisonBrier": 0.137825,
+        "improvement": -0.005379
       },
       "opportunity": {
         "n": 0,
