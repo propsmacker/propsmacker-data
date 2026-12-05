@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-04T23:26:10Z",
+ "updated": "2026-12-05T01:59:42Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 0,
+  "today": 35,
   "yesterday": 37,
-  "last7": 144,
-  "last30": 144,
-  "allTime": 149
+  "last7": 146,
+  "last30": 146,
+  "allTime": 152
  },
  "daily": [
   {
@@ -132,14 +132,14 @@
   },
   {
    "day": "2026-12-04",
-   "visitors": 23
+   "visitors": 25
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 129
+   "count": 131
   },
   {
    "path": "/?v=live58",
@@ -165,7 +165,7 @@
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 101
+   "count": 102
   },
   {
    "name": "instagram.com",
@@ -181,11 +181,11 @@
   },
   {
    "name": "snapchat",
-   "count": 4
+   "count": 5
   }
  ],
  "devices": {
-  "phone": 110,
+  "phone": 111,
   "tablet": 1,
   "computer": 38,
   "unknown": 0
@@ -193,7 +193,7 @@
  "browsers": [
   {
    "name": "Safari",
-   "count": 107
+   "count": 108
   },
   {
    "name": "Chrome",
@@ -207,7 +207,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 143
+   "count": 144
   },
   {
    "name": "Republic of Lithuania",
