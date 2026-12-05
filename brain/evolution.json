@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-05T10:26:36.637Z",
+  "updated": "2026-12-05T16:18:53.554Z",
   "version": 1,
   "mode": "shadow_only",
   "model": "sim10k-v2",
   "quality": {
-    "logged": 642,
+    "logged": 668,
     "missingTwoSidedOdds": 0,
     "missingBookMatch": 0,
     "smallSample": 32,
     "injuryFlag": 65,
-    "trapFlag": 80,
+    "trapFlag": 87,
     "invalidPregame": 0
   },
   "excluded": {
-    "pending": 351
+    "pending": 377
   },
   "all": {
     "settled": 291,

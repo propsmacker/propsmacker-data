@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T10:26:36.949Z",
+  "updated": "2026-12-05T16:18:53.878Z",
   "version": 1,
   "mode": "shadow_only",
   "eligible": 291,
@@ -347,7 +347,7 @@
     "No automatic production promotion or extra paid API requests."
   ],
   "excluded": {
-    "pending": 351,
+    "pending": 377,
     "invalidOrUnsupported": 0,
     "push": 0
   }

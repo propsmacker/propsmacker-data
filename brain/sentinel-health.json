@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05T10:26:37.217Z",
+  "updated": "2026-12-05T16:18:54.202Z",
   "status": "warning",
   "checks": [
     {
@@ -66,27 +66,27 @@
     {
       "name": "hard_rock_freshness",
       "status": "warning",
-      "detail": "Last successful published pull 6.9h ago; threshold 4h; not a live bookmaker timestamp"
+      "detail": "Last successful published pull 5.5h ago; threshold 1.5h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "1.7h since player dataset build"
+      "detail": "3.5h since player dataset build"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "1.7h since player dataset build"
+      "detail": "3.5h since player dataset build"
     },
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "1.7h since player dataset build"
+      "detail": "3.5h since player dataset build"
     },
     {
       "name": "odds_budget",
       "status": "ok",
-      "detail": "37/240 internal monthly cap"
+      "detail": "38/240 internal monthly cap"
     },
     {
       "name": "learning_nba",
