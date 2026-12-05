@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T03:32:44.701Z",
+  "updated": "2026-12-05T04:54:14.507Z",
   "leagues": {
     "nba": {
       "status": "empty_capture",
@@ -175,19 +175,19 @@
       "teamHistories": 0
     },
     "player-data/nfl.json": {
-      "at": "2026-12-05T03:30:34.028Z",
+      "at": "2026-12-05T04:51:45.410Z",
       "teamHistories": 26
     },
     "player-data/nba.json": {
-      "at": "2026-12-05T03:30:34.028Z",
+      "at": "2026-12-05T04:51:45.410Z",
       "teamHistories": 2
     },
     "player-data/nhl.json": {
-      "at": "2026-12-05T03:30:34.028Z",
-      "teamHistories": 6
+      "at": "2026-12-05T04:51:45.410Z",
+      "teamHistories": 2
     },
     "player-data/mlb.json": {
-      "at": "2026-12-05T03:30:34.028Z",
+      "at": "2026-12-05T04:51:45.410Z",
       "teamHistories": 0
     }
   }
