@@ -75,6 +75,14 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const red=inputs["evolution-redistribution"];
  if(red?.all?.n===0)add("redistribution_validation","collecting","No settled teammate-context forecasts yet");
  if(feeds){
+  const u=feeds.unifyContext,ua=(now-Date.parse(u?.updated))/36e5;
+  if(!u||!Number.isFinite(ua)||ua<0||ua>6)add("unify_context","warning","Missing or stale context integration report");
+  else {
+   for(const [lg,h] of Object.entries(u.leagues||{}))if(h.candidates>0)add("unify_availability_"+lg,h.injuryCaptured<h.candidates?"warning":"ok",h.injuryCaptured+"/"+h.candidates+" injury contexts captured; not confirmed lineups");
+   if(u.availability?.nfl_context_missing>0)add("unify_nfl_context","warning",u.availability.nfl_context_missing+" candidates without matched fresh NFL context");
+   if(u.leagues?.nba?.candidates>0)add("unify_environment",u.leagues.nba.environmentEligible<u.leagues.nba.candidates?"warning":"ok",u.leagues.nba.environmentEligible+"/"+u.leagues.nba.candidates+" eligible NBA context captures");
+   add("unify_correlation","collecting",(u.correlation?.sharedScenarioPairs||0)+" shared scenario pairs; not validated joint prices");
+  }
   const trace=feeds.integration,traceAge=(now-Date.parse(trace?.updated))/36e5;
   if(!trace||!Number.isFinite(traceAge)||traceAge<0||traceAge>6)add("unify_capture_freshness","warning","Missing or stale end-to-end capture trace");
   else for(const [lg,h] of Object.entries(trace.leagues||{})){
@@ -119,7 +127,7 @@ export function main(root=process.cwd()){
  const inputs={};for(const name of reports){try{inputs[name]=JSON.parse(fs.readFileSync(path.join(root,"brain",name+".json"),"utf8"))}catch{}}
  const outcomes=Object.fromEntries(reports.map(n=>[n,process.env["SENTINEL_"+n.toUpperCase().replaceAll("-","_")]]));
  const read=f=>{try{return JSON.parse(fs.readFileSync(path.join(root,f),"utf8"))}catch{return null}};
- const feeds={integration:read("picks-log/integration-health.json"),lines:read("lines.json"),usage:read("usage.json"),players:Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")]))};
+ const feeds={unifyContext:read("picks-log/unify-context-health.json"),integration:read("picks-log/integration-health.json"),lines:read("lines.json"),usage:read("usage.json"),players:Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")]))};
  const result=assess(inputs,Date.now(),outcomes,feeds);
  fs.mkdirSync(path.join(root,"brain"),{recursive:true});fs.writeFileSync(path.join(root,"brain","sentinel-health.json"),JSON.stringify(result,null,2)+"\n");
  for(const c of result.checks)if(c.status==="error"||c.status==="warning")console.log("::warning::"+c.name+": "+c.detail);
