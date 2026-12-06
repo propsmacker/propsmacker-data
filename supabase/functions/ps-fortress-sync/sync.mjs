@@ -39,7 +39,7 @@ export function validateBundle(input,claims,now){
   if(!j||typeof j!=='object'||Array.isArray(j))return null;
   const stamp=Date.parse(j.generatedAt??j.updated);
   if(!Number.isFinite(stamp)||stamp>now+60000)return null;
-  if(path==='lines.json'&&(!Array.isArray(j.games)||String(j.bookmaker).toLowerCase().replace(/[^a-z]/g,'')!=='hardrock'))return null;
+  if(path==='lines.json'&&(!Array.isArray(j.games)||!['hardrock','hardrockbet'].includes(String(j.bookmaker).toLowerCase().replace(/[^a-z]/g,''))))return null;
   if(path.startsWith('player-data/')&&(j.league!==path.split('/')[1].split('.')[0]||!Array.isArray(j.TP)||!Array.isArray(j.teams)))return null;
   if(path==='brain/nfl-player-context.json'&&(!j.players||typeof j.players!=='object'))return null;
   if(path==='brain/intelligence.json'&&(!j.all||typeof j.all!=='object'))return null;
