@@ -8,6 +8,9 @@ on:
       - 'tests/project-65.test.mjs'
       - 'scripts/evolution-market.mjs'
       - 'PROJECT-65.md'
+      - 'scripts/slate-rollover.mjs'
+      - 'tests/slate-rollover.test.mjs'
+      - '.github/workflows/build-player-data.yml'
       - '.github/workflows/sentinel-pr-tests.yml'
 permissions:
   contents: read
@@ -22,5 +25,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs
+      - run: node --test tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs
       - run: node scripts/project-65.mjs
