@@ -1,19 +1,15 @@
 {
- "updated": "2026-12-06T04:36:30Z",
+ "updated": "2026-12-06T11:20:28Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 15,
-  "yesterday": 32,
-  "last7": 154,
-  "last30": 165,
-  "allTime": 166
+  "today": 7,
+  "yesterday": 13,
+  "last7": 151,
+  "last30": 168,
+  "allTime": 170
  },
  "daily": [
-  {
-   "day": "2026-11-05",
-   "visitors": 0
-  },
   {
    "day": "2026-11-06",
    "visitors": 0
@@ -132,14 +128,18 @@
   },
   {
    "day": "2026-12-05",
-   "visitors": 12
+   "visitors": 13
+  },
+  {
+   "day": "2026-12-06",
+   "visitors": 2
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 150
+   "count": 153
   },
   {
    "path": "/?v=live58",
@@ -165,11 +165,11 @@
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 119
+   "count": 121
   },
   {
    "name": "instagram.com",
-   "count": 20
+   "count": 21
   },
   {
    "name": "l.instagram.com",
@@ -186,8 +186,8 @@
  ],
  "devices": {
   "phone": 122,
-  "tablet": 4,
-  "computer": 40,
+  "tablet": 6,
+  "computer": 42,
   "unknown": 0
  },
  "browsers": [
@@ -197,7 +197,7 @@
   },
   {
    "name": "Chrome",
-   "count": 45
+   "count": 49
   },
   {
    "name": "Firefox",
@@ -207,7 +207,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 158
+   "count": 160
   },
   {
    "name": "Germany",
