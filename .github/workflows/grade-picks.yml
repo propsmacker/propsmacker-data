@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 22
       - name: Test intelligence audit
-        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs tests/evolution-shadow.test.mjs tests/evolution-role.test.mjs tests/evolution-market.test.mjs tests/evolution-injury.test.mjs tests/evolution-learning.test.mjs tests/sentinel-grading.test.mjs tests/sentinel-health.test.mjs tests/evolution-redistribution.test.mjs tests/evolution-environment.test.mjs tests/evolution-games.test.mjs
+        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs tests/evolution-shadow.test.mjs tests/evolution-role.test.mjs tests/evolution-market.test.mjs tests/evolution-injury.test.mjs tests/evolution-learning.test.mjs tests/sentinel-grading.test.mjs tests/sentinel-health.test.mjs tests/evolution-redistribution.test.mjs tests/evolution-environment.test.mjs tests/evolution-games.test.mjs tests/workload-validation.test.mjs
       - name: Grade finished picks
         id: sentinel_grading
         env:

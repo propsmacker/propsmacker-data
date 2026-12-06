@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {runGameIntelligence} from "./evolution-games.mjs";
+import {actualExposure} from "./workload-validation.mjs";
 
 const ROOT = process.cwd();
 const LOG = path.join(ROOT, "picks-log");
@@ -59,6 +60,13 @@ export function parseGameLog(j) {
     if (!ev.stats?.length) continue;
     const n = {};
     names.forEach((nm, i) => { const v = num(nm, ev.stats[i]); if (isFinite(v)) n[nm] = v; });
+    // Add attempt counts for workload research without changing existing grade values.
+    names.forEach((nm,i)=>{
+      const pair={"fieldGoalsMade-fieldGoalsAttempted":"fieldGoalsAttempted","threePointFieldGoalsMade-threePointFieldGoalsAttempted":"threePointFieldGoalsAttempted","freeThrowsMade-freeThrowsAttempted":"freeThrowsAttempted"}[nm];
+      const m=pair&&String(ev.stats[i]??"").match(/^(\d+)-(\d+)$/);
+      if(m&&Number(m[1])<=Number(m[2]))n[pair]=Number(m[2]);
+      if(["minutes","timeOnIcePerGame"].includes(nm)&&String(ev.stats[i]??"").includes(":"))n.workloadClockAmbiguous=true;
+    });
     out[String(ev.eventId)] = n;
   }
   return out;
@@ -115,7 +123,7 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
   let event;try{event=await fetchEvent(p.lg,p.eid)}catch{}
   if(!event){health.unavailableEvent++;if(!prior)pending++;continue}
   if(!event.final){health.nonFinal++;if(prior){quarantine(results,key,prior,"event_not_final",at);changed++;}pending++;continue}
-  let r,v=null;
+  let r,v=null,workloadActual=null;
   if(event.dnp.includes(String(p.pid))){r="V";health.explicitDnp++;}
   else{
    let games;try{games=await fetchLog(p.lg,p.pid)}catch{}
@@ -127,11 +135,17 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
    if(!r||(p.dir==="dd"&&!["points","totalRebounds","assists","steals","blocks"].every(k=>Number.isFinite(n[k])))||(p.k==="rry"&&!["rushingYards","receivingYards"].every(k=>Number.isFinite(n[k])))||(p.k==="tb"&&!["hits","doubles","triples","homeRuns"].every(k=>Number.isFinite(n[k])))||(p.k==="hrr"&&!["hits","runs","RBIs"].every(k=>Number.isFinite(n[k])))){
     health.missingStats++;if(!prior)pending++;continue;
    }
+   workloadActual=actualExposure(p,n,at);
   }
   health.verified++;
-  if(prior&&prior.r===r&&prior.v===v)continue;
+  if(prior&&prior.r===r&&prior.v===v){
+   // Preserve the original grading timestamp. Capture evidence only on existing rechecks.
+   if(workloadActual&&(!prior.workloadActual||prior.workloadActual.metric!==workloadActual.metric||prior.workloadActual.value!==workloadActual.value)){prior.workloadActual=workloadActual;changed++;}
+   else if(!workloadActual&&prior.workloadActual){delete prior.workloadActual;changed++;}
+   continue;
+  }
   if(prior){quarantine(results,key,prior,"stat_correction",at);health.corrections++;}
-  results.results[key]={v,r,at,clv:closingLineValue(p),verification:{version:1,source:"ESPN event summary + player gamelog",final:true,status:event.status,participation:r==="V"?"explicit_dnp":"boxscore_active",verifiedAt:at}};
+  results.results[key]={v,r,at,clv:closingLineValue(p),...(workloadActual?{workloadActual}:{}),verification:{version:1,source:"ESPN event summary + player gamelog",final:true,status:event.status,participation:r==="V"?"explicit_dnp":"boxscore_active",verifiedAt:at}};
   graded++;changed++;
  }
  return{graded,pending,changed,health};
