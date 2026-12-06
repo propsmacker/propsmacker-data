@@ -69,8 +69,25 @@ export function makeHandler({service,fetchImpl=globalThis.fetch,clock=()=>Date.n
   try{
    const input=JSON.parse(dec.decode(await bounded(request.body,TOTAL*2))),files=validateBundle(input,claims,clock());if(!files)return reply(400,{error:'Invalid snapshot'});
    const run=Number(claims.run_number),old=await read('current.json');
-   let current=null;if(old.ok)current=JSON.parse(dec.decode(await bounded(old.body,32768)));else if(![400,404].includes(old.status))throw Error('Pointer lookup failed');
-   if(current?.run===run&&current.revision===input.revision)return reply(200,{verified:true,unchanged:true,revision:input.revision,files:PATHS.length});
+   let current=null,pointer=null;if(old.ok){pointer=await bounded(old.body,32768);current=JSON.parse(dec.decode(pointer));}else if(![400,404].includes(old.status))throw Error('Pointer lookup failed');
+   if(current?.run===run&&current.revision===input.revision){
+    // A repeated run must prove the same complete bundle still exists.
+    if(current.version!==1||!['a','b'].includes(current.slot)||!Array.isArray(current.files)||current.files.length!==PATHS.length)throw Error('Invalid retry manifest');
+    const check=async(path,size,expected)=>{
+     const response=await read(path);if(!response.ok)throw Error('Retry read failed');
+     const raw=await bounded(response.body,size);
+     if(raw.length!==size||await digest(raw)!==expected)throw Error('Retry integrity failed');
+    };
+    const pointerHash=await digest(pointer);
+    await check(current.slot+'/manifest.json',pointer.length,pointerHash);
+    for(const f of files){
+     const rows=current.files.filter(x=>x?.path===f.path),hash=await digest(f.data);
+     if(rows.length!==1||rows[0].bytes!==f.data.length||rows[0].sha256!==hash||rows[0].sourceAt!==f.sourceAt)throw Error('Retry bundle mismatch');
+     await check(current.slot+'/'+f.path,f.data.length,hash);
+    }
+    await check('current.json',pointer.length,pointerHash);
+    return reply(200,{verified:true,unchanged:true,revision:input.revision,files:PATHS.length,bytes:files.reduce((sum,f)=>sum+f.data.length,0)});
+   }
    const slot=nextSlot(current,run),manifest={version:1,slot,run,revision:input.revision,verifiedAt:new Date(clock()).toISOString(),files:[]};
    for(const f of files){
     // No regressions in source timestamps relative to prior complete snapshot.
