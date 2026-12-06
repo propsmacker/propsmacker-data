@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {assess,slateAlignment} from "../scripts/sentinel-health.mjs";
 const now=Date.parse("2026-12-04T12:00:00Z"),updated=new Date(now).toISOString();
-const fixture=()=>Object.fromEntries(["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games"].map(n=>[n,{updated}]));
+const fixture=()=>Object.fromEntries(["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games","evolution-weather"].map(n=>[n,n==="evolution-weather"?{updated,latestSnapshot:{updated,events:0,classes:{}},all:{n:0}}:{updated}]));
 test("missing, stale and failed modules produce errors",()=>{const a=fixture();delete a.evolution;assert.equal(assess(a,now).status,"error");assert.equal(assess(fixture(),now+3*36e5).status,"error");assert.equal(assess(fixture(),now,{"evolution-learning":"failure"}).status,"error")});
 test("healthy reports and learning warmup are not outages",()=>{const a=fixture();a["evolution-role"].all={n:0};a["evolution-injury"].coverage={logged:12,firstCaptured:0};assert.equal(assess(a,now).status,"ok");assert.equal(assess(a,now).checks.find(c=>c.name==="role_validation").status,"collecting")});
 test("missing stats warnings surfaced",()=>{const a=fixture();a["sentinel-grading"].counts={missingStats:2};assert.equal(assess(a,now).status,"warning")});
@@ -51,3 +51,5 @@ test("fresh data with missing same-day fixture raises warning",()=>{
  const feeds={lines:{bookmaker:"hardrockbet",updated,games:[{league:"NBA",home:"A",away:"B",start:new Date(now+36e5).toISOString()}]},players:{nba:{generatedAt:updated,teams:[]}}};
  const h=assess(fixture(),now,{},feeds);assert.equal(h.checks.find(c=>c.name==="slate_alignment_nba").status,"warning");
 });
+
+test("weather gaps and stale captures are visible",()=>{const a=fixture();a["evolution-weather"].latestSnapshot={updated,events:3,classes:{rain_forecast:1,unknown:2}};assert.equal(assess(a,now).checks.find(c=>c.name==="weather_capture_coverage").status,"warning");a["evolution-weather"].latestSnapshot.updated=new Date(now-7*36e5).toISOString();assert.equal(assess(a,now).checks.find(c=>c.name==="weather_capture_freshness").status,"warning")});
