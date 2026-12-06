@@ -20,7 +20,20 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const games=inputs["evolution-games"];
  if(games?.coverage?.logged===0)add("game_snapshot_coverage","collecting","No centrally captured game forecasts yet");
  if(games?.coverage?.invalid>0)add("game_integrity","warning",games.coverage.invalid+" invalid game records");
- if(games?.snapshotHealth){for(const [lg,h] of Object.entries(games.snapshotHealth.leagues||{})){if(["hook_missing","error","timeout","unavailable","empty_capture"].includes(h.status))add("game_capture_"+lg,"warning",h.status+ (h.diagnostics?" "+JSON.stringify(h.diagnostics):""));else if(h.rejected>0)add("game_capture_"+lg,"warning",h.rejected+" records failed strict capture checks");}}
+ if(games?.snapshotHealth){
+  const snapshot=games.snapshotHealth;
+  const age=(now-Date.parse(snapshot.updated))/36e5;
+  if(!Number.isFinite(age)||age<-.1||age>6)add("game_snapshot_freshness","warning","Game capture health missing, invalid, future or more than 6h old");
+  for(const [lg,h] of Object.entries(snapshot.leagues||{})){
+   if(["hook_missing","error","timeout","unavailable","empty_capture"].includes(h.status))add("game_capture_"+lg,"warning",h.status);
+   else if(h.rejected>0)add("game_capture_"+lg,"warning",h.rejected+" records failed strict capture checks");
+   const d=h.diagnostics;
+   if(!d||!Number.isSafeInteger(d.fixtures)||d.fixtures<0)continue;
+   const misses=["unmatchedTeams","missingMarkets","insufficientHistory"].filter(k=>Number.isSafeInteger(d[k])&&d[k]>0);
+   if(misses.length)add("game_coverage_"+lg,"warning",misses.map(k=>k+"="+d[k]).join(", ")+"; fixtures="+d.fixtures+"; partial coverage must not be treated as healthy");
+   if(d.fixtures>0&&d.simulated===0)add("game_simulation_"+lg,"warning","No fixture simulated despite "+d.fixtures+" reported fixtures");
+  }
+ }
  else add("game_capture","collecting","Awaiting first game snapshot after frontend deployment");
  const env=inputs["evolution-environment"];
  if(env?.all?.n===0)add("environment_validation","collecting","No settled game-environment forecasts yet");
