@@ -8,6 +8,9 @@ export function audit(candidates,context,at){
   if(!c||!(Date.parse(c.time)>t))continue;
   const l=report.leagues[c.lg]??={candidates:0,injuryCaptured:0,environmentEligible:0};l.candidates++;
   const i=c.injuryContext;count(report.availability,i?.ownStatus||"not_captured");if(i)l.injuryCaptured++;
+  // Injury status is not a confirmed starting lineup or a minutes limit.
+  c.unifyAvailability={capturedAt:at,injuryStatus:i?.ownStatus||"unknown",lineupStatus:"unverified",minutesRestriction:"unverified"};
+  count(report.availability,"lineup_unverified");count(report.availability,"minutes_restriction_unverified");
   if(c.lg==="nfl"){
    const n=fresh?context.players?.[c.eid+"|"+c.pid]:null;
    const matched=n&&n.team===c.team&&Date.parse(n.kickoff)===Date.parse(c.time);
