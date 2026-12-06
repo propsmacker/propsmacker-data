@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {recordBox} from "./evolution-redistribution.mjs";
+import {selectEvidenceJobs,LIMITS as EVIDENCE_LIMITS} from "./redistribution-coverage.mjs";
 import {parseInjuryFeed} from "./injury-feed.mjs";
 
 const ROOT=process.cwd();
@@ -27,6 +28,8 @@ const DAY=864e5;
 
 const cache=readJson(CACHE_FILE,{});
 cache.rosters||={};cache.teamPools||={};cache.playerLogs||={};cache.boxes||={};cache.redistributionBoxes||={};
+cache.redistributionAttempts||={};
+let redistributionRemaining=EVIDENCE_LIMITS.perBuild;
 const now=Date.now();
 const generatedAt=new Date(now).toISOString();
 const hardRock=readJson(LINES_FILE,{games:[]});
@@ -232,6 +235,19 @@ export function teamScoreHistory(schedule,teamId,at=Date.now()){
  }
  return out.sort((a,b)=>Date.parse(b.d)-Date.parse(a.d)).slice(0,25);
 }
+async function recoverRedistributionEvidence(teamId,scoreHistory){
+ // Reserve slots synchronously before network awaits, including failed attempts.
+ const jobs=selectEvidenceJobs(teamId,scoreHistory,cache.redistributionBoxes,cache.redistributionAttempts,now,redistributionRemaining);
+ redistributionRemaining-=jobs.length;
+ for(const job of jobs){
+  cache.redistributionAttempts[job.key]=now;
+  try{
+   const summary=await getJSON("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event="+job.eventId);
+   const evidence=recordBox(summary,job.teamId,job.eventId,job.gameTime,Date.now());
+   if(evidence)cache.redistributionBoxes[job.key]=evidence;
+  }catch(error){console.warn("Redistribution evidence recovery failed",job.eventId,error.message);}
+ }
+}
 async function fetchTeamPool(lg,teamId){
   const key=lg+teamId,old=cache.teamPools[key];
   const fallback=()=>old?{players:old.players||[],lastDate:old.lastDate||"",lastGameId:old.lastGameId||"",scoreHistory:old.scoreHistory||[],scoreHistoryAt:old.scoreHistoryAt||null}:{players:[],lastDate:"",lastGameId:""};
@@ -249,6 +265,9 @@ async function fetchTeamPool(lg,teamId){
       try{boxes.push(await fetchBox(lg,teamId,String(ev.id),ev.date))}
       catch(error){console.warn("Box score failed",lg,teamId,ev.id,error.message);boxes.push(null)}
     }
+    // Existing cached rotation boxes may predate evidence capture. Recover separately
+    // without changing the selected rotation games or historical eligibility gates.
+    if(lg==="nba")await recoverRedistributionEvidence(teamId,scoreHistory);
     // forget box scores this team no longer needs
     const keep=new Set(recent.map(ev=>lg+teamId+"|"+ev.id));
     for(const k of Object.keys(cache.boxes))if(k.startsWith(lg+teamId+"|")&&!keep.has(k))delete cache.boxes[k];
@@ -455,6 +474,7 @@ function pruneCache(){
   drop(cache.rosters,14*DAY);
   drop(cache.boxes,60*DAY);
   drop(cache.redistributionBoxes,60*DAY);
+  for(const [k,t] of Object.entries(cache.redistributionAttempts))if(!Number.isFinite(t)||now-t>60*DAY)delete cache.redistributionAttempts[k];
 }
 
 async function main(){

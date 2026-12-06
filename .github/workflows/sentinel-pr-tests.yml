@@ -23,6 +23,10 @@ on:
       - 'scripts/grade-picks.mjs'
       - 'tests/sentinel-grading.test.mjs'
       - '.github/workflows/grade-picks.yml'
+      - 'scripts/redistribution-coverage.mjs'
+      - 'tests/redistribution-coverage.test.mjs'
+      - 'scripts/evolution-redistribution.mjs'
+      - 'tests/evolution-redistribution.test.mjs'
       - '.github/workflows/sentinel-pr-tests.yml'
 permissions:
   contents: read
@@ -37,5 +41,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs tests/injury-feed.test.mjs tests/evolution-injury.test.mjs tests/evolution-role.test.mjs tests/team-score-history.test.mjs tests/workload-validation.test.mjs tests/sentinel-grading.test.mjs tests/grade-picks.test.mjs
+      - run: node --test tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs tests/injury-feed.test.mjs tests/evolution-injury.test.mjs tests/evolution-role.test.mjs tests/team-score-history.test.mjs tests/workload-validation.test.mjs tests/sentinel-grading.test.mjs tests/grade-picks.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs
       - run: node scripts/project-65.mjs
