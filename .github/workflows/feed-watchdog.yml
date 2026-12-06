@@ -56,8 +56,18 @@ jobs:
           elif has LINES_STALE && has RECOVERY_RESERVED; then
             echo "::warning::Lines stale; discretionary recovery skipped to preserve remaining free monthly budget."
           elif has LINES_STALE; then
-            echo "::warning::Hard Rock lines are stale or missing props. Requesting a refresh."
-            gh workflow run pull-lines.yml --repo "$REPO" --ref main
+            echo "::warning::Hard Rock lines are stale or missing props. Checking recovery eligibility."
+            if [ "${SAFE_TEST:-}" = "true" ]; then
+              gh workflow run pull-lines.yml --repo "$REPO" --ref main
+            else
+              # Do not queue a redundant paid pull while a scheduled pull is active.
+              ACTIVE=$(gh run list --repo "$REPO" --workflow pull-lines.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
+              if [ "$ACTIVE" = "0" ]; then
+                gh workflow run pull-lines.yml --repo "$REPO" --ref main
+              else
+                echo "::notice::Existing lines pull active or queued; no duplicate requested."
+              fi
+            fi
           fi
           if has LINES_DEAD && ! has CAP_REACHED; then
             PROBLEMS="$PROBLEMS\n- Hard Rock lines are over 13 hours old even after refresh requests."
