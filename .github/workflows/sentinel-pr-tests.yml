@@ -4,6 +4,10 @@ on:
     paths:
       - 'scripts/sentinel-health.mjs'
       - 'tests/sentinel-health.test.mjs'
+      - 'scripts/project-65.mjs'
+      - 'tests/project-65.test.mjs'
+      - 'scripts/evolution-market.mjs'
+      - 'PROJECT-65.md'
       - '.github/workflows/sentinel-pr-tests.yml'
 permissions:
   contents: read
@@ -18,4 +22,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/sentinel-health.test.mjs
+      - run: node --test tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs
+      - run: node scripts/project-65.mjs
