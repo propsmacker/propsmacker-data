@@ -1,22 +1,22 @@
 {
-  "updated": "2026-12-05T16:18:53.796Z",
+  "updated": "2026-12-06T10:22:17.617Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
-    "logged": 668,
-    "firstCaptured": 143,
-    "lastCaptured": 474,
-    "missingFirst": 525,
-    "lateStatusChanges": 3,
-    "lateTeammateCountChanges": 14,
-    "rotationAbsenceFlags": 2,
-    "longGapFlags": 1,
-    "ownRiskFlags": 12
+    "logged": 977,
+    "firstCaptured": 429,
+    "lastCaptured": 760,
+    "missingFirst": 548,
+    "lateStatusChanges": 5,
+    "lateTeammateCountChanges": 84,
+    "rotationAbsenceFlags": 17,
+    "longGapFlags": 2,
+    "ownRiskFlags": 27
   },
   "ownStatusCounts": {
-    "not_listed": 104,
-    "uncertain": 12,
-    "available": 27
+    "not_listed": 369,
+    "uncertain": 26,
+    "available": 34
   },
   "all": {
     "n": 0,
@@ -29,9 +29,9 @@
   },
   "byLeague": {},
   "excluded": {
-    "pending": 128,
+    "pending": 295,
     "invalid": 0,
-    "notRiskOrUnpriced": 15
+    "notRiskOrUnpriced": 134
   },
   "limitations": [
     "ESPN team injury listings are not confirmed starting lineups or official minutes restrictions.",

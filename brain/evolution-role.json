@@ -1,77 +1,95 @@
 {
-  "updated": "2026-12-05T16:18:53.634Z",
+  "updated": "2026-12-06T10:22:17.447Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
-    "n": 8,
-    "events": 3,
-    "days": 1,
-    "baselineBrier": 0.273869,
-    "challengerBrier": 0.286128,
-    "improvement": -0.012259,
+    "n": 84,
+    "events": 16,
+    "days": 2,
+    "baselineBrier": 0.245323,
+    "challengerBrier": 0.252145,
+    "improvement": -0.006822,
     "status": "collecting_data"
   },
   "byLeague": {
     "nba": {
-      "n": 7,
-      "events": 2,
-      "days": 1,
-      "baselineBrier": 0.295193,
-      "challengerBrier": 0.295783,
-      "improvement": -0.00059,
+      "n": 55,
+      "events": 4,
+      "days": 2,
+      "baselineBrier": 0.252616,
+      "challengerBrier": 0.258268,
+      "improvement": -0.005651,
       "status": "collecting_data"
     },
     "nhl": {
-      "n": 1,
-      "events": 1,
-      "days": 1,
-      "baselineBrier": 0.124602,
-      "challengerBrier": 0.218544,
-      "improvement": -0.093942,
+      "n": 29,
+      "events": 12,
+      "days": 2,
+      "baselineBrier": 0.231492,
+      "challengerBrier": 0.240534,
+      "improvement": -0.009041,
       "status": "collecting_data"
     }
   },
   "byMarket": {
     "nba:assists": {
-      "n": 2,
-      "events": 2,
-      "days": 1,
-      "baselineBrier": 0.334015,
-      "challengerBrier": 0.360479,
-      "improvement": -0.026464,
+      "n": 11,
+      "events": 4,
+      "days": 2,
+      "baselineBrier": 0.257497,
+      "challengerBrier": 0.254019,
+      "improvement": 0.003477,
       "status": "collecting_data"
     },
     "nba:points": {
-      "n": 2,
-      "events": 1,
+      "n": 23,
+      "events": 3,
+      "days": 2,
+      "baselineBrier": 0.244754,
+      "challengerBrier": 0.250278,
+      "improvement": -0.005524,
+      "status": "collecting_data"
+    },
+    "nba:threes": {
+      "n": 4,
+      "events": 2,
       "days": 1,
-      "baselineBrier": 0.240887,
-      "challengerBrier": 0.20317,
-      "improvement": 0.037717,
+      "baselineBrier": 0.266758,
+      "challengerBrier": 0.270593,
+      "improvement": -0.003835,
       "status": "collecting_data"
     },
     "nba:totalRebounds": {
+      "n": 17,
+      "events": 4,
+      "days": 2,
+      "baselineBrier": 0.256769,
+      "challengerBrier": 0.268926,
+      "improvement": -0.012158,
+      "status": "collecting_data"
+    },
+    "nhl:assists": {
       "n": 3,
-      "events": 2,
+      "events": 3,
       "days": 1,
-      "baselineBrier": 0.305516,
-      "challengerBrier": 0.314394,
-      "improvement": -0.008879,
+      "baselineBrier": 0.187799,
+      "challengerBrier": 0.237321,
+      "improvement": -0.049522,
       "status": "collecting_data"
     },
     "nhl:points": {
-      "n": 1,
-      "events": 1,
-      "days": 1,
-      "baselineBrier": 0.124602,
-      "challengerBrier": 0.218544,
-      "improvement": -0.093942,
+      "n": 26,
+      "events": 12,
+      "days": 2,
+      "baselineBrier": 0.236534,
+      "challengerBrier": 0.240904,
+      "improvement": -0.00437,
       "status": "collecting_data"
     }
   },
   "excluded": {
-    "missing": 292,
-    "pending": 87,
+    "missing": 296,
+    "pending": 152,
     "invalid": 0
   },
   "limitations": [
@@ -79,5 +97,52 @@
     "Historical opportunities are proxies, not confirmed lineups or usage rates.",
     "Existing grade quality and correlated outcomes limit inference.",
     "MLB not enabled pending real data validation."
-  ]
+  ],
+  "workloadValidation": {
+    "version": 1,
+    "mode": "shadow_only",
+    "n": 50,
+    "byMetric": {
+      "nba:minutes": {
+        "n": 24,
+        "events": 4,
+        "days": 2,
+        "baselineMAE": 4.190972,
+        "projectedMAE": 4.582407,
+        "bias": -1.09537,
+        "status": "collecting_data"
+      },
+      "nba:shot_opportunities": {
+        "n": 22,
+        "events": 3,
+        "days": 2,
+        "baselineMAE": 3.217273,
+        "projectedMAE": 3.236606,
+        "bias": -0.370747,
+        "status": "collecting_data"
+      },
+      "nba:three_point_attempts": {
+        "n": 4,
+        "events": 2,
+        "days": 1,
+        "baselineMAE": 3.229167,
+        "projectedMAE": 2.5,
+        "bias": 2.5,
+        "status": "collecting_data"
+      }
+    },
+    "excluded": {
+      "missing": 181,
+      "unverified": 0,
+      "invalid": 0,
+      "duplicates": 5,
+      "conflicts": 0
+    },
+    "limitations": [
+      "One earliest forecast per player-event-metric; conflicting actuals or earliest forecasts excluded.",
+      "MAE compared with historical mean of the same captured window, not another fitted model.",
+      "Units differ across metrics; no pooled MAE or automatic promotion.",
+      "Verified participation is required; missing fields and ambiguous clock formats are excluded."
+    ]
+  }
 }

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-05T16:18:53.314Z",
+  "updated": "2026-12-06T10:22:17.112Z",
   "version": 1,
   "daysBack": 5,
-  "eventsQueried": 19,
+  "eventsQueried": 20,
   "counts": {
     "unverifiedRemoved": 0,
     "nonFinal": 0,
     "unavailableEvent": 0,
-    "missingStats": 0,
+    "missingStats": 7,
     "corrections": 0,
-    "verified": 417,
+    "verified": 300,
     "explicitDnp": 0
   }
 }

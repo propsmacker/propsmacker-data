@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05T16:18:54.202Z",
+  "updated": "2026-12-06T10:22:17.986Z",
   "status": "warning",
   "checks": [
     {
@@ -54,9 +54,14 @@
       "detail": "Report current"
     },
     {
-      "name": "environment_pair_validation",
-      "status": "collecting",
-      "detail": "No settled same-game shared-scenario comparisons yet"
+      "name": "stat_coverage",
+      "status": "warning",
+      "detail": "7 candidate checks lacked participation or complete stats"
+    },
+    {
+      "name": "game_coverage_nfl",
+      "status": "warning",
+      "detail": "missingMarkets=4; fixtures=13; partial coverage must not be treated as healthy"
     },
     {
       "name": "redistribution_validation",
@@ -66,27 +71,42 @@
     {
       "name": "hard_rock_freshness",
       "status": "warning",
-      "detail": "Last successful published pull 5.5h ago; threshold 1.5h; not a live bookmaker timestamp"
-    },
-    {
-      "name": "player_freshness_nhl",
-      "status": "ok",
-      "detail": "3.5h since player dataset build"
-    },
-    {
-      "name": "player_freshness_nba",
-      "status": "ok",
-      "detail": "3.5h since player dataset build"
+      "detail": "Last successful published pull 7.1h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "3.5h since player dataset build"
+      "detail": "1.6h since player dataset build"
+    },
+    {
+      "name": "slate_alignment_nfl",
+      "status": "ok",
+      "detail": "Matched=13; future outside build window=0; missing in active window=0; invalid=0; exact event pair and start required"
+    },
+    {
+      "name": "player_freshness_nhl",
+      "status": "ok",
+      "detail": "1.6h since player dataset build"
+    },
+    {
+      "name": "slate_alignment_nhl",
+      "status": "ok",
+      "detail": "Matched=6; future outside build window=0; missing in active window=0; invalid=0; exact event pair and start required"
+    },
+    {
+      "name": "player_freshness_nba",
+      "status": "ok",
+      "detail": "1.6h since player dataset build"
+    },
+    {
+      "name": "slate_alignment_nba",
+      "status": "ok",
+      "detail": "Matched=7; future outside build window=0; missing in active window=0; invalid=0; exact event pair and start required"
     },
     {
       "name": "odds_budget",
       "status": "ok",
-      "detail": "38/240 internal monthly cap"
+      "detail": "44/240 internal monthly cap"
     },
     {
       "name": "learning_nba",
