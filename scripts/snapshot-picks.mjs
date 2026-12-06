@@ -17,6 +17,7 @@ import {capture as captureRole} from "./evolution-role.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
 import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
 import {capture as captureEnvironment} from "./evolution-environment.mjs";
+import {integrationCoverage} from "./unify-coverage.mjs";
 import {coverage as weatherCoverage} from "./evolution-weather.mjs";
 import {saveGamePicks} from "./evolution-games.mjs";
 
@@ -87,7 +88,7 @@ async function main() {
     .catch(() => console.log("Start-up league never finished loading; continuing anyway."));
   await page.waitForTimeout(2000);
 
-  const all = [];
+  const all = [],attempts={};
   for (const lg of LEAGUES) {
     let ok = false;
     for (let attempt = 1; attempt <= 2 && !ok; attempt++) {
@@ -97,11 +98,11 @@ async function main() {
         ok = true;
       } catch {}
     }
-    if (!ok) { console.log(lg + ": not ready (no games or no Hard Rock lines right now) - skipped"); continue; }
+    if (!ok) { attempts[lg]="not_ready"; console.log(lg + ": not ready (no games or no Hard Rock lines right now) - skipped"); continue; }
     await page.waitForTimeout(1500); // let any last line updates settle
     const snap = await page.evaluate(() => window.PropSmackerBrain.snapshot());
     console.log(lg + ": " + snap.length + " candidates (" + snap.filter(x => x.top).length + " top picks)");
-    all.push(...snap);
+    attempts[lg]="captured";all.push(...snap);
   }
   // Keep game capture independent from prop timing and preserve first observations.
   const propAt=new Date().toISOString(),gameHealth={updated:propAt,leagues:{}};
@@ -123,6 +124,9 @@ async function main() {
   // Conservative capture timestamp: after all league snapshots have been obtained.
   const at = propAt;
   fs.mkdirSync(OUT,{recursive:true});
+  const read=f=>{try{return JSON.parse(fs.readFileSync(f,"utf8"))}catch{return null}};
+  const trace=integrationCoverage({candidates:all,lines:read("lines.json"),players:Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")])),sourceReads,attempts,at});
+  fs.writeFileSync(path.join(OUT,"integration-health.json"),JSON.stringify(trace,null,2)+"\n");
   fs.writeFileSync(path.join(OUT,"weather-health.json"),JSON.stringify(weatherCoverage(all,at),null,2)+"\n");
 
   const days = {};
