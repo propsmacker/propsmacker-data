@@ -3,6 +3,27 @@ import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
 const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games"];
+// Compare actual prepared event pairs, not just a fresh dataset timestamp.
+const slateDay=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));
+const teamName=s=>typeof s==="string"?s.toLowerCase().replace(/[^a-z0-9]/g,""):"";
+export function slateAlignment(fixtures,dataset,lg,now){
+ const stamp=Date.parse(dataset?.generatedAt);
+ if(!Number.isFinite(stamp)||stamp>now||!Array.isArray(dataset?.teams))return null;
+ const counts={matched:0,notYetInWindow:0,missingInWindow:0,invalidFixture:0};
+ const buildDay=slateDay(stamp),currentDay=slateDay(now);
+ for(const g of fixtures){
+  const start=Date.parse(g.start),home=teamName(g.home),away=teamName(g.away);
+  if(!Number.isFinite(start)||!home||!away||home===away){counts.invalidFixture++;continue}
+  const eligible=dataset.teams.filter(t=>t?.eid&&t.live!==true&&Math.abs(Date.parse(t.time)-start)<=15*6e4);
+  const hs=eligible.filter(t=>t.ha==="home"&&teamName(t.name)===home),as=eligible.filter(t=>t.ha==="away"&&teamName(t.name)===away);
+  if(hs.length===1&&as.length===1&&String(hs[0].eid)===String(as[0].eid)){counts.matched++;continue}
+  // The builder uses one Eastern calendar day outside NFL. An uncovered future
+  // day is expected only until that day arrives; never excuse a current-day gap.
+  if(lg!=="nfl"&&slateDay(start)>buildDay&&slateDay(start)>currentDay)counts.notYetInWindow++;
+  else counts.missingInWindow++;
+ }
+ return counts;
+}
 export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const checks=[],add=(name,status,detail)=>checks.push({name,status,detail});
  for(const name of reports){
@@ -20,7 +41,20 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const games=inputs["evolution-games"];
  if(games?.coverage?.logged===0)add("game_snapshot_coverage","collecting","No centrally captured game forecasts yet");
  if(games?.coverage?.invalid>0)add("game_integrity","warning",games.coverage.invalid+" invalid game records");
- if(games?.snapshotHealth){for(const [lg,h] of Object.entries(games.snapshotHealth.leagues||{})){if(["hook_missing","error","timeout","unavailable","empty_capture"].includes(h.status))add("game_capture_"+lg,"warning",h.status+ (h.diagnostics?" "+JSON.stringify(h.diagnostics):""));else if(h.rejected>0)add("game_capture_"+lg,"warning",h.rejected+" records failed strict capture checks");}}
+ if(games?.snapshotHealth){
+  const snapshot=games.snapshotHealth;
+  const age=(now-Date.parse(snapshot.updated))/36e5;
+  if(!Number.isFinite(age)||age<-.1||age>6)add("game_snapshot_freshness","warning","Game capture health missing, invalid, future or more than 6h old");
+  for(const [lg,h] of Object.entries(snapshot.leagues||{})){
+   if(["hook_missing","error","timeout","unavailable","empty_capture"].includes(h.status))add("game_capture_"+lg,"warning",h.status);
+   else if(h.rejected>0)add("game_capture_"+lg,"warning",h.rejected+" records failed strict capture checks");
+   const d=h.diagnostics;
+   if(!d||!Number.isSafeInteger(d.fixtures)||d.fixtures<0)continue;
+   const misses=["unmatchedTeams","missingMarkets","insufficientHistory"].filter(k=>Number.isSafeInteger(d[k])&&d[k]>0);
+   if(misses.length)add("game_coverage_"+lg,"warning",misses.map(k=>k+"="+d[k]).join(", ")+"; fixtures="+d.fixtures+"; partial coverage must not be treated as healthy");
+   if(d.fixtures>0&&d.simulated===0)add("game_simulation_"+lg,"warning","No fixture simulated despite "+d.fixtures+" reported fixtures");
+  }
+ }
  else add("game_capture","collecting","Awaiting first game snapshot after frontend deployment");
  const env=inputs["evolution-environment"];
  if(env?.all?.n===0)add("environment_validation","collecting","No settled game-environment forecasts yet");
@@ -39,6 +73,14 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
   for(const lg of relevant){
    const a=(now-Date.parse(feeds.players?.[lg]?.generatedAt))/36e5;
    add("player_freshness_"+lg,!Number.isFinite(a)||a>6||a<-.1?"warning":"ok",Number.isFinite(a)?a.toFixed(1)+"h since player dataset build":"Dataset missing");
+   const fixtures=upcoming.filter(g=>String(g.league||"").toLowerCase()===lg);
+   const coverage=slateAlignment(fixtures,feeds.players?.[lg],lg,now);
+   if(!coverage)add("slate_alignment_"+lg,"warning","Prepared teams unavailable for fixture reconciliation");
+   else{
+    const {matched,notYetInWindow,missingInWindow,invalidFixture}=coverage;
+    add("slate_alignment_"+lg,missingInWindow||invalidFixture?"warning":notYetInWindow?"collecting":"ok",
+     "Matched="+matched+"; future outside build window="+notYetInWindow+"; missing in active window="+missingInWindow+"; invalid="+invalidFixture+"; exact event pair and start required");
+   }
   }
   const usage=feeds.usage,month=new Date(now).toISOString().slice(0,7);
   if(usage?.month===month&&Number.isInteger(usage.calls))add("odds_budget",usage.calls>=240?"warning":"ok",usage.calls+"/240 internal monthly cap");
