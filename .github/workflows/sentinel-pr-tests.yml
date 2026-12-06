@@ -11,6 +11,13 @@ on:
       - 'scripts/slate-rollover.mjs'
       - 'tests/slate-rollover.test.mjs'
       - '.github/workflows/build-player-data.yml'
+      - 'scripts/injury-feed.mjs'
+      - 'tests/injury-feed.test.mjs'
+      - 'scripts/build-player-data.mjs'
+      - 'scripts/evolution-injury.mjs'
+      - 'tests/evolution-injury.test.mjs'
+      - 'scripts/evolution-role.mjs'
+      - 'tests/evolution-role.test.mjs'
       - '.github/workflows/sentinel-pr-tests.yml'
 permissions:
   contents: read
@@ -25,5 +32,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs
+      - run: node --test tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs tests/injury-feed.test.mjs tests/evolution-injury.test.mjs tests/evolution-role.test.mjs tests/team-score-history.test.mjs
       - run: node scripts/project-65.mjs
