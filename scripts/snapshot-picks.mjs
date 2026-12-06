@@ -17,6 +17,7 @@ import {capture as captureRole} from "./evolution-role.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
 import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
 import {capture as captureEnvironment} from "./evolution-environment.mjs";
+import {audit as unifyAudit} from "./unify-context.mjs";
 import {integrationCoverage} from "./unify-coverage.mjs";
 import {coverage as weatherCoverage} from "./evolution-weather.mjs";
 import {saveGamePicks} from "./evolution-games.mjs";
@@ -168,6 +169,8 @@ async function main() {
     const d=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data","nba.json"),"utf8"));
     for(const c of all){if(c.lg!=="nba")continue;const w=captureEnvironment(c,d,at);if(w)c.evolutionEnvironment=w;}
   }catch(e){console.warn("Game environment context unavailable:",e.message);}
+  const unified=unifyAudit(all,read("brain/nfl-player-context.json"),at);
+  fs.writeFileSync(path.join(OUT,"unify-context-health.json"),JSON.stringify(unified,null,2)+"\n");
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
   for (const [day, data] of Object.entries(days)) {
