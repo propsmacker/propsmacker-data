@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
+import {assessFreshness} from "./unify-freshness.mjs";
 const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games","evolution-weather"];
 // Compare actual prepared event pairs, not just a fresh dataset timestamp.
 const slateDay=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));
@@ -74,13 +75,13 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const red=inputs["evolution-redistribution"];
  if(red?.all?.n===0)add("redistribution_validation","collecting","No settled teammate-context forecasts yet");
  if(feeds){
-  const age=(now-Date.parse(feeds.lines?.updated))/36e5;
+  const policy=assessFreshness(feeds.lines,feeds.usage,now);
   const games=Array.isArray(feeds.lines?.games)?feeds.lines.games:null;
   const upcoming=(games||[]).filter(g=>Date.parse(g.start)>now&&g.live!==true);
-  const nearest=upcoming.length?Math.min(...upcoming.map(g=>(Date.parse(g.start)-now)/36e5)):Infinity;
-  const limit=nearest<=2?1.5:nearest<=8?4:9;
-  if(!games||feeds.lines?.bookmaker!=="hardrockbet"||!Number.isFinite(age)||age<-.1)add("hard_rock_freshness","error","Missing or invalid Hard Rock feed");
-  else add("hard_rock_freshness",age>limit?"warning":"ok","Last successful published pull "+age.toFixed(1)+"h ago; threshold "+limit+"h; not a live bookmaker timestamp");
+  const {age,limit}=policy;
+  if(!games||feeds.lines?.bookmaker!=="hardrockbet"||!Number.isFinite(age)||age<0)add("hard_rock_freshness","error","Missing or invalid Hard Rock feed");
+  else add("hard_rock_freshness",policy.stale?"warning":"ok","Last successful published pull "+age.toFixed(1)+"h ago; threshold "+limit+"h; not a live bookmaker timestamp");
+  if(policy.reason)add("hard_rock_recovery",policy.budgetSafe?"review":"warning",policy.reason+"; "+(policy.budgetSafe?"eligible for watchdog recovery":"recovery blocked by budget reserve or invalid usage")+"; not proof a refresh occurred");
   const relevant=new Set(upcoming.map(g=>String(g.league||"").toLowerCase()));
   for(const lg of relevant){
    const a=(now-Date.parse(feeds.players?.[lg]?.generatedAt))/36e5;
