@@ -17,6 +17,7 @@ import {capture as captureRole} from "./evolution-role.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
 import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
 import {capture as captureEnvironment} from "./evolution-environment.mjs";
+import {audit as unifyAudit} from "./unify-context.mjs";
 import {integrationCoverage} from "./unify-coverage.mjs";
 import {coverage as weatherCoverage} from "./evolution-weather.mjs";
 import {saveGamePicks} from "./evolution-games.mjs";
@@ -44,7 +45,7 @@ export function mergeSnapshot(days, candidates, at) {
     const file = (days[day] ||= { version: 1, date: day, picks: {} });
     const key = keyOf(c);
     const now = { at, line: c.line, price: c.price, overOdds: c.features?.overOdds ?? null, underOdds: c.features?.underOdds ?? null,
-      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, ...(c.injuryContext?{injuryContext:c.injuryContext}:{}), ...(c.features?.weather?{weather:c.features.weather,weatherRisk:c.features.weatherRisk??null}:{}) };
+      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, ...(c.unifyAvailability?{unifyAvailability:c.unifyAvailability}:{}), ...(c.unifyNFLContext?{unifyNFLContext:c.unifyNFLContext}:{}), ...(c.injuryContext?{injuryContext:c.injuryContext}:{}), ...(c.features?.weather?{weather:c.features.weather,weatherRisk:c.features.weatherRisk??null}:{}) };
     const rec = file.picks[key];
     if (!rec) {
       const { features, injuryContext, ...rest } = c;
@@ -168,6 +169,8 @@ async function main() {
     const d=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data","nba.json"),"utf8"));
     for(const c of all){if(c.lg!=="nba")continue;const w=captureEnvironment(c,d,at);if(w)c.evolutionEnvironment=w;}
   }catch(e){console.warn("Game environment context unavailable:",e.message);}
+  const unified=unifyAudit(all,read("brain/nfl-player-context.json"),at);
+  fs.writeFileSync(path.join(OUT,"unify-context-health.json"),JSON.stringify(unified,null,2)+"\n");
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
   for (const [day, data] of Object.entries(days)) {

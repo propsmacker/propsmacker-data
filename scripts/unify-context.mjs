@@ -1,0 +1,30 @@
+// UNIFY prospective integration diagnostics. No live scoring or provider calls.
+const count=(o,k)=>o[k]=(o[k]||0)+1;
+export function audit(candidates,context,at){
+ const t=Date.parse(at),src=Date.parse(context?.updated),fresh=Number.isFinite(src)&&src<=t&&t-src<=6*3600000;
+ const report={updated:at,mode:"shadow_only",availability:{},environment:{},correlation:{sameGamePairs:0,sharedScenarioPairs:0},leagues:{}};
+ const groups=new Map();
+ for(const c of candidates){
+  if(!c||!(Date.parse(c.time)>t))continue;
+  const l=report.leagues[c.lg]??={candidates:0,injuryCaptured:0,environmentEligible:0};l.candidates++;
+  const i=c.injuryContext;count(report.availability,i?.ownStatus||"not_captured");if(i)l.injuryCaptured++;
+  // Injury status is not a confirmed starting lineup or a minutes limit.
+  c.unifyAvailability={capturedAt:at,injuryStatus:i?.ownStatus||"unknown",lineupStatus:"unverified",minutesRestriction:"unverified"};
+  count(report.availability,"lineup_unverified");count(report.availability,"minutes_restriction_unverified");
+  if(c.lg==="nfl"){
+   const n=fresh?context.players?.[c.eid+"|"+c.pid]:null;
+   const matched=n&&n.team===c.team&&Date.parse(n.kickoff)===Date.parse(c.time);
+   count(report.availability,matched?"nfl_context_matched":"nfl_context_missing");
+   if(matched)c.unifyNFLContext={sourceAt:context.updated,capturedAt:at,role:n.role??null,injury:n.injury??null};
+  }
+  if(c.lg==="nba"){const w=c.evolutionEnvironment;count(report.environment,w?.reason||"not_captured");if(w?.reason==="eligible")l.environmentEligible++;}
+  if(c.top){const key=c.lg+"|"+c.eid;const a=groups.get(key)||[];a.push(c);groups.set(key,a);}
+ }
+ for(const a of groups.values())for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){
+  if(a[i].pid===a[j].pid)continue;
+  report.correlation.sameGamePairs++;
+  const x=a[i].evolutionEnvironment,y=a[j].evolutionEnvironment;
+  if(x?.reason==="eligible"&&y?.reason==="eligible"&&x.sourceAt===y.sourceAt&&x.capturedAt===y.capturedAt)report.correlation.sharedScenarioPairs++;
+ }
+ return report;
+}
