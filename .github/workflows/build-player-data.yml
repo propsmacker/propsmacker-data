@@ -2,8 +2,11 @@ name: Build ESPN player data
 
 on:
   schedule:
-    # Every four hours. Times are UTC; data is grouped by America/New_York game dates.
-    - cron: "0 0,4,8,12,16,20 * * *"
+    # Preserve ordinary refreshes. Run exactly one Eastern midnight rollover
+    # at 00:05 local, using separate UTC slots for daylight/standard time.
+    - cron: "0 0,8,12,16,20 * * *"
+    - cron: "5 4 * * *"
+    - cron: "5 5 * * *"
   # Also started by "Pull Hard Rock lines" after each lines update, so players
   # with newly posted Hard Rock props get their data within minutes.
   workflow_dispatch: {}
@@ -28,13 +31,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Select Eastern rollover slot
+        id: rollover
+        env:
+          BUILD_SCHEDULE: ${{ github.event.schedule }}
+        run: node scripts/slate-rollover.mjs >> "$GITHUB_OUTPUT"
       - name: Test verified team scoring history
-        run: node --test tests/team-score-history.test.mjs
+        if: steps.rollover.outputs.run == 'true'
+        run: node --test tests/team-score-history.test.mjs tests/slate-rollover.test.mjs
       - name: Build player datasets from ESPN
+        if: steps.rollover.outputs.run == 'true'
         env:
           TZ: America/New_York
         run: node scripts/build-player-data.mjs
       - name: Publish prepared data
+        if: steps.rollover.outputs.run == 'true'
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -52,7 +63,7 @@ jobs:
           echo "::error::Could not save player data after 4 tries."
           exit 1
       - name: Snapshot picks for the brain log
-        if: success()
+        if: success() && steps.rollover.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run snapshot-picks.yml --repo "$GITHUB_REPOSITORY" --ref main
