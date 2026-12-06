@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {PATHS,AUD,validateBundle} from '../supabase/functions/ps-fortress-sync/sync.mjs';
+const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+if(revision!==process.env.GITHUB_SHA||process.env.GITHUB_REF!=='refs/heads/main')throw Error('Unexpected checked out revision');
+const files=Object.fromEntries(PATHS.map(p=>[p,fs.readFileSync(p,'utf8')]));
+if(!validateBundle({revision,files},{sha:revision},Date.now()))throw Error('Local snapshot invalid');
+const url=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);url.searchParams.set('audience',AUD);
+const auth=await fetch(url,{headers:{Authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN},redirect:'error',signal:AbortSignal.timeout(10000)});
+if(!auth.ok)throw Error('Workflow identity unavailable');
+const token=(await auth.json()).value;if(typeof token!=='string')throw Error('Workflow identity missing');
+const response=await fetch('https://qjwymlndcxycylsgxxca.supabase.co/functions/v1/ps-fortress-sync',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({revision,files}),redirect:'error',signal:AbortSignal.timeout(125000)});
+const result=await response.json();
+if(!response.ok||result.verified!==true||result.revision!==revision||result.files!==PATHS.length)throw Error('Private synchronization failed, HTTP '+response.status);
+console.log('FORTRESS sync verified',revision,result.files,'files',result.bytes??'already published');
