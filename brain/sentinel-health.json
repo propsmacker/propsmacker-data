@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-06T10:22:17.986Z",
+  "updated": "2026-12-06T16:19:54.504Z",
   "status": "warning",
   "checks": [
     {
@@ -59,11 +59,6 @@
       "detail": "7 candidate checks lacked participation or complete stats"
     },
     {
-      "name": "game_coverage_nfl",
-      "status": "warning",
-      "detail": "missingMarkets=4; fixtures=13; partial coverage must not be treated as healthy"
-    },
-    {
       "name": "redistribution_validation",
       "status": "collecting",
       "detail": "No settled teammate-context forecasts yet"
@@ -71,12 +66,12 @@
     {
       "name": "hard_rock_freshness",
       "status": "warning",
-      "detail": "Last successful published pull 7.1h ago; threshold 4h; not a live bookmaker timestamp"
+      "detail": "Last successful published pull 5.6h ago; threshold 1.5h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "1.6h since player dataset build"
+      "detail": "3.5h since player dataset build"
     },
     {
       "name": "slate_alignment_nfl",
@@ -86,7 +81,7 @@
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "1.6h since player dataset build"
+      "detail": "3.5h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -96,7 +91,7 @@
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "1.6h since player dataset build"
+      "detail": "3.5h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -106,7 +101,7 @@
     {
       "name": "odds_budget",
       "status": "ok",
-      "detail": "44/240 internal monthly cap"
+      "detail": "45/240 internal monthly cap"
     },
     {
       "name": "learning_nba",

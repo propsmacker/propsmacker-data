@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-06T10:22:17.617Z",
+  "updated": "2026-12-06T16:19:54.239Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
-    "logged": 977,
-    "firstCaptured": 429,
-    "lastCaptured": 760,
-    "missingFirst": 548,
+    "logged": 1072,
+    "firstCaptured": 518,
+    "lastCaptured": 849,
+    "missingFirst": 554,
     "lateStatusChanges": 5,
-    "lateTeammateCountChanges": 84,
-    "rotationAbsenceFlags": 17,
-    "longGapFlags": 2,
-    "ownRiskFlags": 27
+    "lateTeammateCountChanges": 88,
+    "rotationAbsenceFlags": 33,
+    "longGapFlags": 6,
+    "ownRiskFlags": 34
   },
   "ownStatusCounts": {
-    "not_listed": 369,
-    "uncertain": 26,
+    "not_listed": 451,
+    "uncertain": 33,
     "available": 34
   },
   "all": {
@@ -29,7 +29,7 @@
   },
   "byLeague": {},
   "excluded": {
-    "pending": 295,
+    "pending": 384,
     "invalid": 0,
     "notRiskOrUnpriced": 134
   },
