@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
-const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games"];
+const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games","evolution-weather"];
 // Compare actual prepared event pairs, not just a fresh dataset timestamp.
 const slateDay=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));
 const teamName=s=>typeof s==="string"?s.toLowerCase().replace(/[^a-z0-9]/g,""):"";
@@ -56,6 +56,18 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
   }
  }
  else add("game_capture","collecting","Awaiting first game snapshot after frontend deployment");
+ const weather=inputs["evolution-weather"];
+ if(weather){
+  const w=weather.latestSnapshot,age=(now-Date.parse(w?.updated))/36e5;
+  if(!w||!Number.isFinite(age)||age<-.1||age>6)add("weather_capture_freshness","warning","Missing or stale NFL weather capture; cannot verify coverage");
+  else if(!Number.isSafeInteger(w.events)||w.events<0||!w.classes||Object.values(w.classes).some(n=>!Number.isSafeInteger(n)||n<0)||Object.values(w.classes).reduce((s,n)=>s+n,0)!==w.events)add("weather_capture_integrity","warning","Invalid weather coverage counters");
+  else if(w.events===0)add("weather_capture_coverage","collecting","No pregame NFL candidates captured; not a full slate or live weather check");
+  else{
+   const missing=["unknown","invalid","not_captured","inconsistent"].reduce((s,k)=>s+(w.classes[k]||0),0);
+   add("weather_capture_coverage",missing?"warning":"ok",missing+" of "+w.events+" captured NFL candidate events lack valid weather context; not full-slate coverage");
+  }
+  if(!weather.all?.n)add("weather_validation","collecting","Awaiting verified settled pregame weather records");
+ }
  const env=inputs["evolution-environment"];
  if(env?.all?.n===0)add("environment_validation","collecting","No settled game-environment forecasts yet");
  if(env?.sharedScenarioPairs?.n===0)add("environment_pair_validation","collecting","No settled same-game shared-scenario comparisons yet");

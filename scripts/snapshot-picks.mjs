@@ -17,6 +17,7 @@ import {capture as captureRole} from "./evolution-role.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
 import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
 import {capture as captureEnvironment} from "./evolution-environment.mjs";
+import {coverage as weatherCoverage} from "./evolution-weather.mjs";
 import {saveGamePicks} from "./evolution-games.mjs";
 
 const SITE = process.env.SITE_URL || "https://propsmacker.netlify.app/";
@@ -42,7 +43,7 @@ export function mergeSnapshot(days, candidates, at) {
     const file = (days[day] ||= { version: 1, date: day, picks: {} });
     const key = keyOf(c);
     const now = { at, line: c.line, price: c.price, overOdds: c.features?.overOdds ?? null, underOdds: c.features?.underOdds ?? null,
-      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, ...(c.injuryContext?{injuryContext:c.injuryContext}:{}) };
+      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, ...(c.injuryContext?{injuryContext:c.injuryContext}:{}), ...(c.features?.weather?{weather:c.features.weather,weatherRisk:c.features.weatherRisk??null}:{}) };
     const rec = file.picks[key];
     if (!rec) {
       const { features, injuryContext, ...rest } = c;
@@ -121,6 +122,8 @@ async function main() {
   await browser.close();
   // Conservative capture timestamp: after all league snapshots have been obtained.
   const at = propAt;
+  fs.mkdirSync(OUT,{recursive:true});
+  fs.writeFileSync(path.join(OUT,"weather-health.json"),JSON.stringify(weatherCoverage(all,at),null,2)+"\n");
 
   const days = {};
   for (const day of new Set(all.map(c => etDate(c.time)))) {
