@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {recordBox} from "./evolution-redistribution.mjs";
+import {parseInjuryFeed} from "./injury-feed.mjs";
 
 const ROOT=process.cwd();
 const OUT=path.join(ROOT,"player-data");
@@ -295,14 +296,7 @@ async function fetchPlayerLog(lg,player,teamGameId){
 async function fetchInjuries(lg){
   try{
     const data=await getJSON("https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[lg].path+"/injuries");
-    const byPlayer={},byTeam={};
-    for(const team of data.injuries||[])for(const item of team.injuries||[]){
-      const name=item.athlete?.displayName;if(!name)continue;
-      const href=item.athlete?.links?.[0]?.href||"",id=(href.match(/id\/(\d+)/)||[])[1]||"";
-      byPlayer[name.toLowerCase()]={s:item.status||"",c:item.shortComment||""};
-      (byTeam[team.displayName]||(byTeam[team.displayName]=[])).push({n:name,s:item.status||"",id});
-    }
-    return {t:now,byPlayer,byTeam};
+    return parseInjuryFeed(data,now);
   }catch(error){console.warn("Injury feed failed",lg,error.message);return null}
 }
 async function fetchDefense(lg){
