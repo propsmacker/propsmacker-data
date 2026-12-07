@@ -22,16 +22,22 @@ export function teamUsageEvidence(summary,box){
   if(Object.hasOwn(rows,p)||a.didNotPlay===true||a.inactive===true)return null;
   const f=attempts(a.stats?.[idx("FG")]),ft=attempts(a.stats?.[idx("FT")]),to=int(a.stats?.[idx("TO")]);
   if([f,ft,to].some(v=>v===null))return null;
-  rows[p]={fga:f,fta:ft,tov:to};
+  const raw=String(a.stats?.[idx("MIN")]??"").trim();
+  // ESPN may display minutes rounded to whole minutes; exact seconds get no rounding allowance.
+  const roundingAllowance=/^\d+$/.test(raw)?.5:0;
+  rows[p]={fga:f,fta:ft,tov:to,roundingAllowance};
  }
  const players=Object.keys(box.players);
  if(players.length!==Object.keys(rows).length||players.some(p=>!Object.hasOwn(rows,p)))return null;
  const total=k=>Object.values(rows).reduce((s,v)=>s+v[k],0);
- if(total("fga")!==fga||total("fta")!==fta||total("tov")>tov)return null;
+ if(total("fga")!==fga||total("fta")!==fta||total("tov")!==tov)return null;
  const observed=Object.values(box.players).reduce((s,m)=>s+m,0),teamMinutes=240+25*Math.max(0,Math.round((observed-240)/25));
- if(teamMinutes>340||Math.abs(observed-teamMinutes)>1.1)return null;
+ const roundingAllowance=total("roundingAllowance");
+ const period=comp[0].status?.period;
+ if(Number.isInteger(period)&&(period<4||teamMinutes!==240+25*(period-4)))return null;
+ if(teamMinutes>340||Math.abs(observed-teamMinutes)>Math.min(8,roundingAllowance)+1e-6)return null;
  const teamOpp=fga+.44*fta+tov;
  const usage={};
- for(const p of players){const m=box.players[p],r=rows[p],v=100*(r.fga+.44*r.fta+r.tov)*(teamMinutes/5)/(m*teamOpp);if(!(m>0&&m<=teamMinutes/5)||!Number.isFinite(v)||v<0||v>100)return null;usage[p]={...r,minutes:m,estimatedUSGPct:round(v)};}
- return {version:1,source:"ESPN final team and player box score",method:"box_score_usg_estimate",teamMinutes,fga,fta,tov,players:usage};
+ for(const p of players){const m=box.players[p],r=rows[p],v=100*(r.fga+.44*r.fta+r.tov)*(teamMinutes/5)/(m*teamOpp);if(!(m>0&&m<=teamMinutes/5)||!Number.isFinite(v)||v<0||v>100)return null;usage[p]={fga:r.fga,fta:r.fta,tov:r.tov,minutes:m,estimatedUSGPct:round(v)};}
+ return {version:1,source:"ESPN final team and player box score",method:"box_score_usg_estimate",teamMinutes,observedPlayerMinutes:round(observed),minuteRoundingAllowance:roundingAllowance,fga,fta,tov,players:usage};
 }
