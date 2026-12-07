@@ -1,11 +1,10 @@
 {
-  "updated": "2026-12-07T00:19:07.657Z",
+  "updated": "2026-12-07T01:01:06.677Z",
   "mode": "shadow_only",
   "availability": {
-    "not_listed": 50,
-    "lineup_unverified": 79,
-    "minutes_restriction_unverified": 79,
-    "not_captured": 1,
+    "not_listed": 49,
+    "lineup_unverified": 77,
+    "minutes_restriction_unverified": 77,
     "nfl_context_missing": 42,
     "available": 28
   },
@@ -22,11 +21,6 @@
       "candidates": 35,
       "injuryCaptured": 35,
       "environmentEligible": 33
-    },
-    "nhl": {
-      "candidates": 2,
-      "injuryCaptured": 1,
-      "environmentEligible": 0
     },
     "nfl": {
       "candidates": 42,
