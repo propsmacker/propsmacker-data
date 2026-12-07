@@ -16,3 +16,6 @@ Goal: evaluate whether the first-snapshot top-pick cohort achieves a sustained 6
 - Manual approval, safe maintenance window, production rollback and monitoring plan.
 
 Run read-only: `node scripts/project-65.mjs`. Optional local report: `node scripts/project-65.mjs --write`. CI uses read-only checkout and no provider calls. No scheduled production report or model update is enabled by this change.
+
+## Paired trend/simulator research
+Run `node scripts/paired-trend-simulator.mjs` (read-only stdout). A fixed smoothed first-snapshot hit-rate proxy, archived simulator and no-vig market are compared on the same verified first-top cohort. Report Brier, event-weighted Brier and fixed 60% threshold accuracy with coverage. Separate exploratory history from observations at/after 2026-12-08 05:00 UTC. This is NOT the original engine; recover and pin the actual legacy scorer and capture the entire preselection candidate universe before claiming a true champion/challenger ranking comparison. No promotion, production changes or API usage. Project 65 review thresholds still apply. Future experiment: paired simulation counts (500/1000/5000/10000) on identical frozen inputs and seeds; compare runtime, probability stability and rank changes before any live change.
