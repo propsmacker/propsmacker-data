@@ -56,6 +56,33 @@ jobs:
                 if(remaining!==null&&remaining<20)process.exit(0);
               }catch(e){console.log(JSON.stringify({sport,endpoint,error:e.name}));process.exitCode=1;}
             }
-            if(Array.isArray(responses.events)&&responses.lineups){const cw=responses['players/ids'];const dataset=JSON.parse(fs.readFileSync('player-data/'+lg+'.json','utf8'));console.log('IDENTITY_AUDIT '+JSON.stringify(matchLineups(dataset,responses.events,responses.lineups,Array.isArray(cw)?cw:cw?.players||[],new Date().toISOString())));}
+            if(Array.isArray(responses.events)&&responses.lineups){
+              const cw=responses['players/ids'],crosswalk=Array.isArray(cw)?cw:cw?.players||[],dataset=JSON.parse(fs.readFileSync('player-data/'+lg+'.json','utf8'));
+              const at=new Date().toISOString(),now=Date.parse(at),base=matchLineups(dataset,responses.events,responses.lineups,crosswalk,at);
+              console.log('IDENTITY_AUDIT '+JSON.stringify(base));
+              // Documented team filter, not an assumed date filter. Limit to one imminent matchup per league.
+              const next=(dataset.teams||[]).filter(t=>t.ha==='home'&&t.live!==true&&Date.parse(t.time)>now&&Date.parse(t.time)<=now+6*36e5).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time))[0];
+              if(!next||lg==='nfl'||remaining===null||remaining<30)continue;
+              const sides=(dataset.teams||[]).filter(t=>String(t.eid)===String(next.eid));
+              const candidates={...dataset,TP:(dataset.TP||[]).filter(p=>String(p.t?.eid)===String(next.eid))};
+              const filtered=[];
+              for(const side of sides.slice(0,2)){
+                if(!/^[A-Z0-9]{2,4}$/.test(side.ab)||remaining===null||remaining<30)break;
+                try{
+                  const url='https://api.prop-line.com/v1/sports/'+sport+'/lineups?team='+encodeURIComponent(side.ab);
+                  const r=await fetch(url,{headers:{'X-API-Key':key},signal:AbortSignal.timeout(15000),redirect:'error'});
+                  const raw=r.headers.get('X-Daily-Remaining');remaining=raw!==null&&/^\d+$/.test(raw)?Number(raw):null;
+                  if(!r.ok){console.log('TEAM_FILTER_HTTP '+JSON.stringify({lg,http:r.status,remaining}));if([401,403,429].includes(r.status))process.exit(1);continue}
+                  const data=await r.json(),games=Array.isArray(data.games)?data.games:[];
+                  filtered.push(...games);
+                  console.log('TEAM_FILTER_RETURN '+JSON.stringify({lg,team:side.ab,gameRows:games.length,dates:[...new Set(games.map(g=>g.game_date))].slice(0,6),remaining}));
+                }catch(e){console.log('TEAM_FILTER_ERROR '+JSON.stringify({lg,error:e.name}));process.exitCode=1;}
+              }
+              // Compare each response on its own; never synthesize a confirmed team from multiple ambiguous records.
+              const byEvent=new Map(),ambiguous=new Set();
+              for(const g of filtered){const id=String(g.event_id);if(byEvent.has(id)&&JSON.stringify(byEvent.get(id))!==JSON.stringify(g))ambiguous.add(id);else byEvent.set(id,g)}
+              for(const id of ambiguous)byEvent.delete(id);
+              console.log('TEAM_FILTER_COMPARISON '+JSON.stringify({lg,event:next.eid,baseline:matchLineups(candidates,responses.events,responses.lineups,crosswalk,new Date().toISOString()),filtered:matchLineups(candidates,responses.events,{games:[...byEvent.values()]},crosswalk,new Date().toISOString()),ambiguous:ambiguous.size}));
+            }
           }
           JS
