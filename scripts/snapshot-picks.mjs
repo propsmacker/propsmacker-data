@@ -62,6 +62,19 @@ export function mergeSnapshot(days, candidates, at) {
   return { added, updated };
 }
 
+export function gridironCaptureHealth(days,all,at){
+  const gridiron={version:1,mode:"shadow_only",updated:at,newCandidates:0,newForecasts:0,newUnavailable:0,existingCandidates:0,existingWithFirstForecast:0,existingNowEligible:0};
+  const seenNFL=new Set();
+  for(const c of all){
+    if(c.lg!=="nfl"||!c.eid||!c.pid||!c.k||!(Date.parse(c.time)>Date.parse(at)))continue;
+    const key=keyOf(c);if(seenNFL.has(key))continue;seenNFL.add(key);
+    const rec=days[etDate(c.time)]?.picks?.[key];
+    if(rec){gridiron.existingCandidates++;if(rec.gridironShadow)gridiron.existingWithFirstForecast++;else if(c.gridironShadow)gridiron.existingNowEligible++;}
+    else{gridiron.newCandidates++;if(c.gridironShadow)gridiron.newForecasts++;else gridiron.newUnavailable++;}
+  }
+  return gridiron;
+}
+
 async function main() {
   const { chromium } = await import("playwright");
   const browser = await chromium.launch();
@@ -151,6 +164,7 @@ async function main() {
     try{dataset=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data",lg+".json"),"utf8"))}catch{continue}
     for(const c of all){if(c.lg!==lg||c.model!=="sim10k-v2")continue;const w=evolutionOpportunity(c,dataset,at);if(w)c.evolutionOpportunity=w;}
   }
+  fs.writeFileSync(path.join(OUT,"gridiron-capture-health.json"),JSON.stringify(gridironCaptureHealth(days,all,at),null,2)+"\n");
   // Never backfill a first snapshot. Missing or incompatible data yields no challenger prediction.
   for(const lg of ["nba","nfl","nhl"]){
     let dataset;

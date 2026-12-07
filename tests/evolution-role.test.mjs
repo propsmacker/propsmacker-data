@@ -35,3 +35,19 @@ test("sport lanes are independent and only accept verified paired observations",
  assert.equal(sportAudit([e,e]).leagues.nfl.decisions,0);
  e.result.verification.final=false;assert.equal(sportAudit([e]).leagues.nfl.excluded.unverified_final,1);
 });
+
+
+import {gridironCaptureHealth,keyOf,etDate} from "../scripts/snapshot-picks.mjs";
+import {selectPairedGames} from "../scripts/nfl-paired-games.mjs";
+test("GRIDIRON capture audit distinguishes new opportunities from old identities without backfill",()=>{
+ const c={...candidate,price:-110,gridironShadow:{version:1}},b={...c,pid:"3"},d={...c,pid:"4",gridironShadow:null};
+ const days={[etDate(c.time)]:{picks:{[keyOf(c)]:{first:{at}}}}};
+ const out=gridironCaptureHealth(days,[c,c,b,d],at);
+ assert.equal(out.existingCandidates,1);assert.equal(out.existingNowEligible,1);assert.equal(out.newCandidates,2);assert.equal(out.newForecasts,1);assert.equal(out.newUnavailable,1);assert.equal(days[etDate(c.time)].picks[keyOf(c)].gridironShadow,undefined);
+});
+test("NFL research prioritizes imminent teams without exceeding two teams or four historical games",()=>{
+ const now=Date.parse("2026-12-07T17:00Z"),teams=["AAA","BBB","CCC","DDD"],available=[];
+ teams.forEach((ab,i)=>{for(let n=1;n<=2;n++)available.push({id:i*2+n,status_state:"final",date:new Date(now-n*7*864e5).toISOString(),home_team:{abbreviation:ab},visitor_team:{abbreviation:"ZZZ"}})});
+ const dataset={TP:teams.map((ab,i)=>({t:{ab,time:new Date(now+(i>=2?3:48)*36e5).toISOString(),live:false}}))};
+ const chosen=selectPairedGames(available,dataset,now);assert.deepEqual([...chosen.pairedTeams].sort(),["CCC","DDD"]);assert.equal(chosen.games.length,4);
+});
