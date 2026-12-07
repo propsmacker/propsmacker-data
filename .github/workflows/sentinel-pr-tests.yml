@@ -81,6 +81,12 @@ jobs:
           const summary = await response.json();
           const teams = (summary.boxscore?.teams || []).map(t => ({id: String(t.team?.id), fields: (t.statistics || []).map(s => ({name: s.name, displayValue: s.displayValue}))}));
           console.log(JSON.stringify({event, headerId: summary.header?.id, competitionDate: summary.header?.competitions?.[0]?.date, teams, playerCategories: (summary.boxscore?.players || []).map(t => ({id: t.team?.id, labels: (t.statistics || []).map(s => s.labels)}))}));
+          for (const team of summary.boxscore?.players || []) {
+            const cat = (team.statistics || []).find(s => s.labels?.includes('MIN'));
+            if (!cat) continue;
+            const keys = ['MIN','FG','FT','TO'];
+            console.log(JSON.stringify({team: team.team?.id, playerInputs: (cat.athletes || []).map(a => ({id:a.athlete?.id, dnp:a.didNotPlay, inactive:a.inactive, stats:Object.fromEntries(keys.map(k=>[k,a.stats?.[cat.labels.indexOf(k)]]))}))}));
+          }
           const results = ['8','29'].map(team => {
             const box = recordBox(summary, team, event, date, Date.now());
             return {team, participation: !!box, usage: !!box?.usage, players: Object.keys(box?.usage?.players || {}).length, teamMinutes: box?.usage?.teamMinutes};
