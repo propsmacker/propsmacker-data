@@ -4,6 +4,7 @@ import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {assessFreshness} from "./unify-freshness.mjs";
 import {marketWatchdog} from "./watchdog-market.mjs";
+import {unifiedWatchdog} from "./watchdog-unified.mjs";
 const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games","evolution-weather"];
 // Compare actual prepared event pairs, not just a fresh dataset timestamp.
 const slateDay=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));
@@ -177,6 +178,14 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
   if(usage?.month===month&&Number.isInteger(usage.calls))add("odds_budget",usage.calls>=240?"warning":"ok",usage.calls+"/240 internal monthly cap");
  }
  if(feeds?.watchdogEnabled)checks.push(...marketWatchdog(feeds.marketReliability,now,feeds.latestCandidates||[]));
+ if(feeds?.watchdogEnabled){
+  const w=unifiedWatchdog(feeds.latestCandidates||[]);
+  const h=feeds.unifiedIntelligence,age=(now-Date.parse(h?.updated))/36e5;
+  if(h&&(!Number.isFinite(age)||age<0||age>6))add("unified_capture_freshness","warning","Unified shadow capture report stale or invalid");
+  const quarantined=Object.entries(h?.coverage||{}).filter(([k])=>k.endsWith(":watchdog_quarantine")).reduce((n,[,v])=>n+(Number.isSafeInteger(v)&&v>0?v:0),0);
+  if(quarantined)add("unified_capture_quarantine","warning",quarantined+" current observations rejected by Watchdog; inspect capture diagnostics");
+  add("unified_forecast_integrity",w.invalid?"warning":w.checked?"ok":"collecting",w.invalid?w.invalid+" invalid unified shadow records: "+JSON.stringify(w.issues):w.checked?w.checked+" first observations inspected; "+w.eligible+" eligible, "+w.excluded+" excluded; not accuracy validation":"Awaiting first prospective unified forecasts");
+ }
  const l=inputs["evolution-learning"];
  if(l?.byLeague)for(const [lg,r] of Object.entries(l.byLeague))add("learning_"+lg,r.holdout?.status==="manual_review_candidate"?"review":r.holdout?.status==="not_qualified"?"warning":"collecting",r.holdout?.status||"No holdout");
  const market=inputs["evolution-market"]?.all;
@@ -196,7 +205,7 @@ export function main(root=process.cwd()){
  for(const f of fs.existsSync(logDir)?fs.readdirSync(logDir).filter(f=>/^\d{4}-\d{2}-\d{2}\.json$/.test(f)&&Date.parse(f.slice(0,10))>=now-2*864e5).sort():[]){
   const data=read("picks-log/"+f);if(data?.picks)latestCandidates.push(...Object.values(data.picks));
  }
- feeds.watchdogEnabled=true;feeds.marketReliability=read("brain/market-reliability.json");feeds.latestCandidates=latestCandidates;
+ feeds.unifiedIntelligence=read("picks-log/unified-intelligence-health.json");feeds.watchdogEnabled=true;feeds.marketReliability=read("brain/market-reliability.json");feeds.latestCandidates=latestCandidates;
  const result=assess(inputs,now,outcomes,feeds);
  fs.mkdirSync(path.join(root,"brain"),{recursive:true});fs.writeFileSync(path.join(root,"brain","sentinel-health.json"),JSON.stringify(result,null,2)+"\n");
  for(const c of result.checks)if(c.status==="error"||c.status==="warning")console.log("::warning::"+c.name+": "+c.detail);
