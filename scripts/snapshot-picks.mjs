@@ -22,6 +22,7 @@ import {audit as unifyAudit} from "./unify-context.mjs";
 import {integrationCoverage} from "./unify-coverage.mjs";
 import {coverage as weatherCoverage} from "./evolution-weather.mjs";
 import {saveGamePicks} from "./evolution-games.mjs";
+import {recordParlays} from "./parlay-shadow.mjs";
 
 const SITE = process.env.SITE_URL || "https://propsmacker.netlify.app/";
 const LEAGUES = (process.env.LEAGUES || "nba,nhl,nfl,mlb").split(",");
@@ -107,7 +108,7 @@ async function main() {
     .catch(() => console.log("Start-up league never finished loading; continuing anyway."));
   await page.waitForTimeout(2000);
 
-  const all = [],attempts={};
+  const all = [],attempts={},parlaySnapshots=[];
   for (const lg of LEAGUES) {
     let ok = false;
     for (let attempt = 1; attempt <= 2 && !ok; attempt++) {
@@ -122,6 +123,7 @@ async function main() {
     const snap = await page.evaluate(() => window.PropSmackerBrain.snapshot());
     console.log(lg + ": " + snap.length + " candidates (" + snap.filter(x => x.top).length + " top picks)");
     attempts[lg]="captured";all.push(...snap);
+    try{const p=await page.evaluate(()=>typeof window.PropSmackerBrain?.parlaySnapshot==="function"?window.PropSmackerBrain.parlaySnapshot():null);if(p)parlaySnapshots.push(p);}catch(e){console.warn("Parlay research hook unavailable:",e.message);}
   }
   // Keep game capture independent from prop timing and preserve first observations.
   const propAt=new Date().toISOString(),gameHealth={updated:propAt,leagues:{}};
@@ -144,6 +146,13 @@ async function main() {
   const at = propAt;
   fs.mkdirSync(OUT,{recursive:true});
   const read=f=>{try{return JSON.parse(fs.readFileSync(f,"utf8"))}catch{return null}};
+  // Save first observations only; use per-hook capture time to avoid later league delays.
+  try{
+    const ledger=read("picks-log/parlay-shadow.json")||{},reliability=read("brain/market-reliability.json");
+    let added=0;for(const p of parlaySnapshots)added+=recordParlays(ledger,[p],reliability,p.at);
+    if(added)fs.writeFileSync(path.join(OUT,"parlay-shadow.json"),JSON.stringify(ledger,null,2)+"\n");
+    console.log("Parlay research snapshots: "+parlaySnapshots.length+"; new sport-days: "+added);
+  }catch(e){console.warn("Parlay research capture unavailable:",e.message);}
   const trace=integrationCoverage({candidates:all,lines:read("lines.json"),players:Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")])),sourceReads,attempts,at});
   fs.writeFileSync(path.join(OUT,"integration-health.json"),JSON.stringify(trace,null,2)+"\n");
   fs.writeFileSync(path.join(OUT,"weather-health.json"),JSON.stringify(weatherCoverage(all,at),null,2)+"\n");
