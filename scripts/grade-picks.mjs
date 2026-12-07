@@ -131,7 +131,9 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
    if(!n||!event.active.includes(String(p.pid))||!["over","under","dd"].includes(p.dir)||!Number.isFinite(p.line)){
     health.missingStats++;if(!prior)pending++;continue;
    }
-   v=tval({n},p.k);r=gradeValue(v,p.line,p.dir);
+   v=tval({n},p.k);
+   if(p.first&&(!Number.isFinite(p.first.line)||p.first.line!==p.line)){health.missingStats++;if(!prior)pending++;continue;}
+   r=gradeValue(v,p.first?.line??p.line,p.dir);
    if(!r||(p.dir==="dd"&&!["points","totalRebounds","assists","steals","blocks"].every(k=>Number.isFinite(n[k])))||(p.k==="rry"&&!["rushingYards","receivingYards"].every(k=>Number.isFinite(n[k])))||(p.k==="tb"&&!["hits","doubles","triples","homeRuns"].every(k=>Number.isFinite(n[k])))||(p.k==="hrr"&&!["hits","runs","RBIs"].every(k=>Number.isFinite(n[k])))){
     health.missingStats++;if(!prior)pending++;continue;
    }
@@ -165,33 +167,68 @@ export function unitResult(price, r) {
   if (r === "L") return -1;
   return 0;
 }
-function blank() { return { W: 0, L: 0, P: 0, V: 0, probSum: 0, decided: 0, clvBeat: 0, clvLost: 0, units: 0, staked: 0 }; }
-function add(b, p, res) {
+// Original observations are immutable. A later quote is not the wager that was graded.
+function blank() { return { W: 0, L: 0, P: 0, V: 0, probSum: 0, probabilityCount: 0, decided: 0, clvBeat: 0, clvLost: 0, changedLine: 0, units: 0, staked: 0 }; }
+const validPrice = a => typeof a === "number" && Number.isFinite(a) && Math.abs(a) >= 100;
+const validProbability = p => typeof p === "number" && Number.isFinite(p) && p >= 0 && p <= 1;
+// Legacy archives lacking a first snapshot may use the original flat fields, explicitly counted.
+function original(p) {
+  if (!p.first) return { line: p.line, price: p.price, prob: p.prob, ai: p.ai, top: p.top === true, rating: p.rating };
+  return { ...p.first, rating: p.first.rating ?? p.rating };
+}
+function add(b, p, res, f) {
   b[res.r]++;
-  if (res.r === "W" || res.r === "L") { b.decided++; b.probSum += Number(p.last?.prob ?? p.prob) || 0; }
-  if (res.clv?.beat === true) b.clvBeat++;
-  if (res.clv?.beat === false) b.clvLost++;
-  if (res.r === "W" || res.r === "L" || res.r === "P") {
-    const u = unitResult(p.last?.price ?? p.price, res.r);
+  if (res.r === "W" || res.r === "L") {
+    b.decided++;
+    if (validProbability(f.prob)) { b.probSum += f.prob; b.probabilityCount++; }
+  }
+  // A different threshold is not a comparable price. Keep the movement count separate.
+  const l=p.last;
+  if (["over","under"].includes(p.dir) && p.first && l && Number.isFinite(f.line) && Number.isFinite(l.line) &&
+      Date.parse(f.at) < Date.parse(l.at) && Date.parse(l.at) < Date.parse(p.time)) {
+    if (l.line !== f.line) b.changedLine++;
+    else if (validPrice(f.price) && validPrice(l.price)) {
+      const move=implied(l.price)-implied(f.price);
+      if (move >= .005) b.clvBeat++;
+      else if (move <= -.005) b.clvLost++;
+    }
+  }
+  if (["W","L","P"].includes(res.r) && validPrice(f.price)) {
+    const u = unitResult(f.price, res.r);
     if (u !== null) { b.units += u; b.staked++; }
   }
 }
 function finish(b) {
   return { W: b.W, L: b.L, P: b.P, V: b.V, hitRate: b.decided ? Math.round(1000 * b.W / b.decided) / 1000 : null,
-    expected: b.decided ? Math.round(1000 * b.probSum / b.decided) / 1000 : null,
-    beatClose: b.clvBeat + b.clvLost ? Math.round(1000 * b.clvBeat / (b.clvBeat + b.clvLost)) / 1000 : null, n: b.decided,
+    expected: b.probabilityCount ? Math.round(1000 * b.probSum / b.probabilityCount) / 1000 : null,
+    probabilityCount:b.probabilityCount,
+    beatClose: b.clvBeat + b.clvLost ? Math.round(1000 * b.clvBeat / (b.clvBeat + b.clvLost)) / 1000 : null,
+    comparablePriceMoves:b.clvBeat+b.clvLost, changedLine:b.changedLine, n: b.decided,
     units: Math.round(100 * b.units) / 100, roi: b.staked ? Math.round(1000 * b.units / b.staked) / 1000 : null, priced: b.staked };
 }
 export function buildRecord(pairs) {
-  const groups = { all: blank(), topPicks: blank(), strong: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {} };
+  const groups = { all: blank(), topPicks: blank(), strong: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {}, rating: {}, model: {} };
+  const integrity={missingFirst:0,invalidGrade:0,lineOrGradeMismatch:0,invalidPregame:0,missingOriginalPrice:0,missingOriginalProbability:0,missingOriginalRating:0};
   for (const [p, res] of pairs) {
-    add(groups.all, p, res);
-    if (p.everTop) add(groups.topPicks, p, res);
-    if ((Number(p.last?.ai ?? p.ai) || 0) >= STRONG) add(groups.strong, p, res);
-    for (const [g, k] of [["league", p.lg], ["tier", tier(p.ai)], ["stat", p.lg + ":" + p.k], ["confidence", probBucket(Number(p.last?.prob ?? p.prob) || 0)]])
-      add(by[g][k] ||= blank(), p, res);
+    if (!["W","L","P","V"].includes(res?.r)) { integrity.invalidGrade++; continue; }
+    const f=original(p);
+    if (!p.first) integrity.missingFirst++;
+    if (p.first) {
+      if (!(Date.parse(f.at)<Date.parse(p.time))) {integrity.invalidPregame++;continue;}
+      if (!Number.isFinite(f.line)||f.line!==p.line|| (res.r!=="V" && (!["over","under","dd"].includes(p.dir)||gradeValue(res.v,f.line,p.dir)!==res.r))) { integrity.lineOrGradeMismatch++;continue; }
+    }
+    if (["W","L","P"].includes(res.r)&&!validPrice(f.price)) integrity.missingOriginalPrice++;
+    if (["W","L"].includes(res.r)&&!validProbability(f.prob)) integrity.missingOriginalProbability++;
+    const score=typeof f.ai==="number"&&Number.isFinite(f.ai)?f.ai:null;
+    const rating=["Strong","Good","Lean"].includes(f.rating)?f.rating:score===null?"unknown":score>=STRONG?"Strong":score>=65?"Good":"Lean";
+    if(rating==="unknown")integrity.missingOriginalRating++;
+    add(groups.all, p, res, f);
+    if (f.top===true) add(groups.topPicks, p, res, f);
+    if (rating==="Strong") add(groups.strong, p, res, f);
+    for (const [g, k] of [["league", p.lg], ["tier", score===null?"unknown":tier(score)], ["stat", p.lg + ":" + p.k], ["confidence", validProbability(f.prob)?probBucket(f.prob):"unknown"],["rating",rating],["model",p.model||"unversioned"]])
+      add(by[g][k] ||= blank(), p, res, f);
   }
-  const out = { updated: new Date().toISOString(), note: "hitRate = actual W/(W+L); expected = P$'s average predicted chance (calibration: compare the two, also per confidence bucket); beatClose = share of picks where Hard Rock's closing line moved P$'s way; units/roi = profit betting 1 unit at the Hard Rock price P$ saw when it made the pick; strong = picks rated Strong (A.I. score 80+)", all: finish(groups.all), topPicks: finish(groups.topPicks), strong: finish(groups.strong) };
+  const out = { version:2, updated: new Date().toISOString(), integrity, note: "First observed line, price, probability, rating and top status; no later-quote substitution. Legacy flat records counted separately in integrity.missingFirst. Expected uses available original probabilities only. beatClose is directional price movement at unchanged threshold between first and last observed pregame quotes, not verified closing odds; changed thresholds excluded. Units/ROI are hypothetical equal-unit results at original prices.", all: finish(groups.all), topPicks: finish(groups.topPicks), strong: finish(groups.strong) };
   for (const g of Object.keys(by)) out[g] = Object.fromEntries(Object.entries(by[g]).sort().map(([k, b]) => [k, finish(b)]));
   return out;
 }
