@@ -11,3 +11,27 @@ test("NBA uses actual attempt fields, not made shots",()=>{const c={...candidate
 test("NHL uses shots for goals and ice time for shot volume",()=>{const d=data("nhl",()=>({shotsTotal:4,goals:1,minutes:20}));assert.equal(capture({...candidate,lg:"nhl",k:"goals",line:.5},d,at).distribution,"binomial");assert.equal(capture({...candidate,lg:"nhl",k:"shotsTotal"},d,at).metric,"time_on_ice")});
 test("skip stale, future, missing price, unverified market and impossible rates",()=>{assert.equal(capture(candidate,{...nfl,generatedAt:"2026-12-04T13:00:00Z"},at),null);assert.equal(capture(candidate,{...nfl,generatedAt:"2026-12-02T12:00:00Z"},at),null);assert.equal(capture({...candidate,features:{...candidate.features,underOdds:null}},nfl,at),null);assert.equal(capture({...candidate,features:{...candidate.features,bookLineMatches:false}},nfl,at),null);assert.equal(capture(candidate,data("nfl",()=>({receivingTargets:1,receptions:3})),at),null);assert.equal(capture({...candidate,lg:"mlb"},nfl,at),null)});
 test("evaluate only paired, prospective forecasts at identical lines",()=>{const e=entry();const a=evaluate([e]);assert.equal(a.all.n,1);assert.equal(a.all.baselineBrier,.2025);assert.equal(a.all.status,"collecting_data");e.pick.evolutionRole.line=4.5;assert.equal(evaluate([e]).all.n,0);const f=entry();f.pick.evolutionRole.capturedAt="2026-12-04T13:00:00Z";assert.equal(evaluate([f]).all.n,0);const g=entry();g.result.r="L";assert.equal(evaluate([g]).all.n,0)});
+
+import {captureNFL,nflDistribution,sportAudit,POLICIES} from "../scripts/sport-engines.mjs";
+test("GRIDIRON volume, signed yards and bounded conversion distributions",()=>{
+ const rows=Array.from({length:10},(_,i)=>({e:5+i%3,y:2+i%3}));
+ assert.ok(nflDistribution(rows,"conversion",3.5,"over").raw>0);
+ const over=nflDistribution(rows,"conversion",3.5,"over"),under=nflDistribution(rows,"conversion",3.5,"under");assert.ok(Math.abs(over.raw+under.raw-1)<.000002);
+ assert.ok(nflDistribution(rows.map(r=>({...r,y:-3})),"yards",-1.5,"under").mean<0);
+ assert.equal(nflDistribution(rows.map(r=>({...r,y:99})),"conversion",3.5,"over"),null);
+ assert.equal(nflDistribution(rows.slice(0,5),"conversion",3.5,"over"),null);
+});
+test("GRIDIRON capture requires matched first price and fresh NFL opportunity data",()=>{
+ const c={...candidate,price:-110},w=captureNFL(c,nfl,at);
+ assert.equal(w.model,POLICIES.nfl.model);assert.equal(w.metric,"receivingTargets");assert.equal(w.distribution,"conversion");
+ assert.equal(captureNFL({...c,price:150},nfl,at),null);
+ assert.equal(captureNFL(c,{...nfl,generatedAt:"2026-12-02T00:00:00Z"},at),null);
+ assert.equal(captureNFL({...c,lg:"nba"},nfl,at),null);
+});
+test("sport lanes are independent and only accept verified paired observations",()=>{
+ const c={...candidate,price:-110},w=captureNFL(c,nfl,at);
+ const e={pick:{...c,fair:.5,gridironShadow:w,first:{at,prob:.55,line:3.5,price:-110,overOdds:-110,underOdds:-110}},day:"2026-12-04",result:{r:"W",v:5,at:"2026-12-05T04:00:00Z",verification:{version:1,source:"ESPN event summary + player gamelog",final:true,participation:"boxscore_active",verifiedAt:"2026-12-05T04:00:00Z"}}};
+ const a=sportAudit([e]);assert.equal(a.leagues.nfl.decisions,1);assert.equal(a.leagues.nba.decisions,0);assert.equal(a.leagues.mlb.status,"data_validation_required");assert.equal(a.leagues.nfl.status,"collecting_data");assert.equal(a.promotion,"manual_only");
+ assert.equal(sportAudit([e,e]).leagues.nfl.decisions,0);
+ e.result.verification.final=false;assert.equal(sportAudit([e]).leagues.nfl.excluded.unverified_final,1);
+});

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {exposureReport} from "./workload-validation.mjs";
+import {sportAudit} from "./sport-engines.mjs";
 function roleCore(){
  const finite=x=>typeof x==="number"&&Number.isFinite(x), nonneg=x=>finite(x)&&x>=0, rate=x=>nonneg(x)&&x<=1;
  const avg=a=>a.reduce((s,x)=>s+x,0)/a.length, round=x=>Math.round(x*1e6)/1e6;
@@ -79,7 +80,7 @@ export function main(root=process.cwd()){
  const picks=JSON.parse(fs.readFileSync(path.join(log,file),"utf8")).picks||{},rp=path.join(results,file),graded=fs.existsSync(rp)?JSON.parse(fs.readFileSync(rp,"utf8")).results||{}:{};
  for(const [key,pick] of Object.entries(picks))entries.push({pick,result:graded[key],day:file.slice(0,10)});
  }
- const report={updated:new Date().toISOString(),...evaluate(entries),workloadValidation:exposureReport(entries)};
+ const report={updated:new Date().toISOString(),...evaluate(entries),workloadValidation:exposureReport(entries),sportEngines:sportAudit(entries)};
  fs.mkdirSync(path.join(root,"brain"),{recursive:true});fs.writeFileSync(path.join(root,"brain","evolution-role.json"),JSON.stringify(report,null,2)+"\n");
  console.log("Evolution role: "+report.all.n+" paired settled results; "+report.all.status);
 }
