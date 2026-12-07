@@ -16,6 +16,9 @@ on:
       - 'scripts/sentinel-health.mjs'
       - 'tests/sentinel-health.test.mjs'
       - 'scripts/project-65.mjs'
+      - 'scripts/unified-intelligence.mjs'
+      - 'scripts/watchdog-unified.mjs'
+      - 'tests/unified-intelligence.test.mjs'
       - 'tests/project-65.test.mjs'
       - 'scripts/evolution-market.mjs'
       - 'PROJECT-65.md'
@@ -58,7 +61,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/unify-context.test.mjs tests/unify-coverage.test.mjs tests/unify-freshness.test.mjs tests/evolution-weather.test.mjs tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs tests/injury-feed.test.mjs tests/evolution-injury.test.mjs tests/evolution-role.test.mjs tests/team-score-history.test.mjs tests/workload-validation.test.mjs tests/sentinel-grading.test.mjs tests/grade-picks.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs tests/fortress-sync.test.mjs tests/nfl-team-share.test.mjs
+      - run: node --test tests/unify-context.test.mjs tests/unify-coverage.test.mjs tests/unify-freshness.test.mjs tests/evolution-weather.test.mjs tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs tests/injury-feed.test.mjs tests/evolution-injury.test.mjs tests/evolution-role.test.mjs tests/team-score-history.test.mjs tests/workload-validation.test.mjs tests/sentinel-grading.test.mjs tests/grade-picks.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs tests/fortress-sync.test.mjs tests/nfl-team-share.test.mjs tests/unified-intelligence.test.mjs
       - run: node scripts/project-65.mjs
 
   nba-usage-provider-check:
@@ -121,4 +124,46 @@ jobs:
           const result=teams.map(t=>{const b=recordNFLShare(s,t.team?.id,event,date);return {team:t.team?.id,carry:b?.metrics?.carry?.denominator??null,target:b?.metrics?.target?.denominator??null};});
           console.log(JSON.stringify({nflProviderValidation:result}));
           if(teams.length!==2||!result.every(t=>t.carry>0&&t.target>0))throw Error('NFL share evidence not verified for both teams');
+          NODE
+
+  unified-archive-validation:
+    if: github.head_ref == 'research/project65-unified-intelligence-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read-only replay of archived candidate and source snapshot
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {captureUnified} from './scripts/unified-intelligence.mjs';
+          import {auditUnified} from './scripts/watchdog-unified.mjs';
+          import {capture as role} from './scripts/evolution-role.mjs';
+          import {capture as environment} from './scripts/evolution-environment.mjs';
+          import {captureNFL} from './scripts/sport-engines.mjs';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const log=read('picks-log/2026-12-07.json'),at=log.updated,coverage={};
+          const datasets={nba:read('player-data/nba.json'),nfl:read('player-data/nfl.json')};
+          for(const p of Object.values(log.picks)){
+            if(!datasets[p.lg]||p.last?.at!==at||Date.parse(p.time)<=Date.parse(at))continue;
+            const d=datasets[p.lg],f=p.last;
+            const c={...p,line:f.line,price:f.price,prob:f.prob,features:{...p.features,overOdds:f.overOdds,underOdds:f.underOdds}};
+            if(c.lg==='nba'){c.evolutionRole=role(c,d,at);c.evolutionEnvironment=environment(c,d,at);}
+            else c.gridironShadow=captureNFL(c,d,at);
+            const before=c.prob,w=captureUnified(c,d,null,at);
+            assert.equal(c.prob,before);
+            const audit=auditUnified(c,w,{at,line:c.line,price:c.price,overOdds:f.overOdds,underOdds:f.underOdds,unifyAvailability:c.unifyAvailability});
+            assert.notEqual(audit.status,'error',JSON.stringify(audit.faults));
+            if(w.reason==='eligible')assert.ok(w.probability>=0&&w.probability<=1);
+            const k=c.lg+':'+w.reason;coverage[k]=(coverage[k]||0)+1;
+          }
+          console.log(JSON.stringify({archiveReplay:{at,coverage,sourceAt:Object.fromEntries(Object.entries(datasets).map(([k,v])=>[k,v.generatedAt])),diagnosticOnly:true}}));
+          assert.ok(coverage['nba:eligible']>0,'No eligible NBA forecasts');
+          assert.ok(coverage['nfl:eligible']>0,'No eligible NFL forecasts');
           NODE

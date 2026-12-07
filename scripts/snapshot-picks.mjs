@@ -16,6 +16,8 @@ import {opportunity as evolutionOpportunity} from "./evolution-shadow.mjs";
 import {capture as captureRole} from "./evolution-role.mjs";
 import {captureNFL} from "./sport-engines.mjs";
 import {captureUsage} from "./usage-intelligence.mjs";
+import {captureUnified} from "./unified-intelligence.mjs";
+import {auditUnified} from "./watchdog-unified.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
 import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
 import {capture as captureEnvironment} from "./evolution-environment.mjs";
@@ -203,6 +205,11 @@ async function main() {
   }catch(e){console.warn("Game environment context unavailable:",e.message);}
   const unified=unifyAudit(all,read("brain/nfl-player-context.json"),at,Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")])),read("config/reviewed-availability.json"));
   fs.writeFileSync(path.join(OUT,"unify-context-health.json"),JSON.stringify(unified,null,2)+"\n");
+  const unifiedDatasets={nba:read("player-data/nba.json"),nfl:read("player-data/nfl.json")};
+  const unifiedHistories={nba:read("brain/redistribution-history.json"),nfl:read("brain/nfl-share-history.json")};
+  const unifiedCoverage={};
+  for(const c of all){if(c.lg!=="nba"&&c.lg!=="nfl")continue;let w=captureUnified(c,unifiedDatasets[c.lg],unifiedHistories[c.lg],at);const audit=auditUnified(c,w,{at,line:c.line,price:c.price,overOdds:c.features?.overOdds,underOdds:c.features?.underOdds,unifyAvailability:c.unifyAvailability});if(audit.status==="error"){const {probability,...evidence}=w;w={...evidence,reason:"watchdog_quarantine",watchdogFaults:audit.faults};}c.unifiedShadow=w;const k=c.lg+":"+w.reason;unifiedCoverage[k]=(unifiedCoverage[k]||0)+1;}
+  fs.writeFileSync(path.join(OUT,"unified-intelligence-health.json"),JSON.stringify({version:1,mode:"shadow_only",updated:at,coverage:unifiedCoverage},null,2)+"\n");
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
   for (const [day, data] of Object.entries(days)) {

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {row as marketRow} from "./evolution-market.mjs";
+import {evaluateUnified} from "./unified-intelligence.mjs";
 export const POLICY=Object.freeze({version:1,target:.65,minDecisions:1000,minDays:30,minEvents:100,minSportDecisions:200,minSportDays:14,minSportEvents:30,minPrice:-130,maxPrice:130});
 const finite=x=>typeof x==="number"&&Number.isFinite(x),round=x=>x===null?null:Math.round(x*1e6)/1e6,avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
 const group=(rows,key)=>{const m=new Map();for(const r of rows){const k=key(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}return m};
@@ -55,7 +56,7 @@ export function main(root=process.cwd(),{write=false}={}){
  const picks=JSON.parse(fs.readFileSync(path.join(log,file),"utf8")).picks||{},rp=path.join(res,file),grades=fs.existsSync(rp)?JSON.parse(fs.readFileSync(rp,"utf8")).results||{}:{};
  for(const [key,pick] of Object.entries(picks))entries.push({pick,result:grades[key],day:file.slice(0,10)});
  }
- const report={updated:new Date().toISOString(),...evaluate(entries)};
+ const report={updated:new Date().toISOString(),...evaluate(entries),unifiedIntelligence:evaluateUnified(entries)};
  if(write){fs.mkdirSync(path.join(root,"brain"),{recursive:true});fs.writeFileSync(path.join(root,"brain","project-65.json"),JSON.stringify(report,null,2)+"\n")}
  console.log(JSON.stringify(report,null,2));return report;
 }
