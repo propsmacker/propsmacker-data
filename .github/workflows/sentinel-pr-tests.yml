@@ -14,6 +14,9 @@ on:
       - 'scripts/check-feeds.mjs'
       - '.github/workflows/feed-watchdog.yml'
       - 'scripts/sentinel-health.mjs'
+      - 'scripts/watchdog-market.mjs'
+      - 'scripts/watchdog-integrity.mjs'
+      - 'scripts/watchdog-challenge.mjs'
       - 'tests/sentinel-health.test.mjs'
       - 'scripts/project-65.mjs'
       - 'tests/project-65.test.mjs'
@@ -58,3 +61,4 @@ jobs:
           node-version: '22'
       - run: node --test tests/unify-context.test.mjs tests/unify-coverage.test.mjs tests/unify-freshness.test.mjs tests/evolution-weather.test.mjs tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs tests/injury-feed.test.mjs tests/evolution-injury.test.mjs tests/evolution-role.test.mjs tests/team-score-history.test.mjs tests/workload-validation.test.mjs tests/sentinel-grading.test.mjs tests/grade-picks.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs tests/fortress-sync.test.mjs
       - run: node scripts/project-65.mjs
+      - run: node scripts/watchdog-challenge.mjs

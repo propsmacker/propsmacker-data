@@ -4,6 +4,7 @@ import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {assessFreshness} from "./unify-freshness.mjs";
 import {marketWatchdog} from "./watchdog-market.mjs";
+import {integrityWatchdog} from "./watchdog-integrity.mjs";
 const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games","evolution-weather"];
 // Compare actual prepared event pairs, not just a fresh dataset timestamp.
 const slateDay=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));
@@ -117,7 +118,7 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
   const usage=feeds.usage,month=new Date(now).toISOString().slice(0,7);
   if(usage?.month===month&&Number.isInteger(usage.calls))add("odds_budget",usage.calls>=240?"warning":"ok",usage.calls+"/240 internal monthly cap");
  }
- if(feeds?.watchdogEnabled)checks.push(...marketWatchdog(feeds.marketReliability,now,feeds.latestCandidates||[]));
+ if(feeds?.watchdogEnabled){checks.push(...marketWatchdog(feeds.marketReliability,now,feeds.latestCandidates||[]));checks.push(...integrityWatchdog({latest:feeds.latestCandidates||[],settled:feeds.settledCandidates||[],scorecard:feeds.scorecard,scorecardExpected:feeds.scorecardExpected===true},now));if(feeds.scorecardArchiveIncomplete)add("watchdog_scorecard_archive","warning","Current-model archive incomplete; scorecard reconciliation not certified");}
  const l=inputs["evolution-learning"];
  if(l?.byLeague)for(const [lg,r] of Object.entries(l.byLeague))add("learning_"+lg,r.holdout?.status==="manual_review_candidate"?"review":r.holdout?.status==="not_qualified"?"warning":"collecting",r.holdout?.status||"No holdout");
  const market=inputs["evolution-market"]?.all;
@@ -138,6 +139,17 @@ export function main(root=process.cwd()){
   const data=read("picks-log/"+f);if(data?.picks)latestCandidates.push(...Object.values(data.picks));
  }
  feeds.watchdogEnabled=true;feeds.marketReliability=read("brain/market-reliability.json");feeds.latestCandidates=latestCandidates;
+ // Reconcile against the exact scorecard's current-model archive; no provider reads.
+ const scorecard=read("brain/record.json"),settledCandidates=[],resultDir=path.join(root,"picks-results");
+ const modelStart=typeof scorecard?.modelStart==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(scorecard.modelStart)?scorecard.modelStart:null;
+ let archiveComplete=!!modelStart&&fs.existsSync(resultDir);
+ if(archiveComplete)for(const f of fs.readdirSync(resultDir).filter(f=>/^\d{4}-\d{2}-\d{2}\.json$/.test(f)&&f.slice(0,10)>=modelStart).sort()){
+  const r=read("picks-results/"+f),p=read("picks-log/"+f);
+  if(!r?.results||!p?.picks){archiveComplete=false;continue;}
+  for(const [k,result] of Object.entries(r.results))if(p.picks[k])settledCandidates.push({pick:p.picks[k],result});
+ }
+ feeds.settledCandidates=settledCandidates;feeds.scorecard=scorecard;feeds.scorecardExpected=archiveComplete;
+ if(!archiveComplete)feeds.scorecardArchiveIncomplete=true;
  const result=assess(inputs,now,outcomes,feeds);
  fs.mkdirSync(path.join(root,"brain"),{recursive:true});fs.writeFileSync(path.join(root,"brain","sentinel-health.json"),JSON.stringify(result,null,2)+"\n");
  for(const c of result.checks)if(c.status==="error"||c.status==="warning")console.log("::warning::"+c.name+": "+c.detail);
