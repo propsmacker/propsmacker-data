@@ -14,6 +14,7 @@ import path from "node:path";
 import {feature as workloadFeature} from "./nfl-workload-shadow.mjs";
 import {opportunity as evolutionOpportunity} from "./evolution-shadow.mjs";
 import {capture as captureRole} from "./evolution-role.mjs";
+import {captureNFL} from "./sport-engines.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
 import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
 import {capture as captureEnvironment} from "./evolution-environment.mjs";
@@ -139,7 +140,7 @@ async function main() {
   // Only attach prospective features to newly created first snapshots.
   let nflData=null;
   try{nflData=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data","nfl.json"),"utf8"))}catch{}
-  if(nflData)for(const c of all){if(c.lg!=="nfl")continue;const w=workloadFeature(c,nflData,at);if(w)c.workloadShadow=w;}
+  if(nflData)for(const c of all){if(c.lg!=="nfl")continue;const w=workloadFeature(c,nflData,at);if(w)c.workloadShadow=w;const g=captureNFL(c,nflData,at);if(g)c.gridironShadow=g;}
   // Prospective only: use a timestamped dataset and save features on new records.
   for(const lg of ["nba","nhl"]){
     let dataset;
