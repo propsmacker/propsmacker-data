@@ -23,3 +23,20 @@ test("future, expected, ambiguous and stale evidence cannot be confirmed",()=>{
  }
  assert.equal(matchLineups({...dataset,league:"nhl"},[e],l,[],at).confirmed,0);
 });
+
+
+test("diagnose timestamp errors and missing rosters without promoting them",()=>{
+ const wrap=(t,p)=>({games:[{event_id:"9",teams:[{...team,...t,players:p}]}]});
+ assert.equal(matchLineups(dataset,[e],wrap({updated_at:"2026-12-07T19:00:00Z"},[row]),cw,at).reversedTimestamp,1);
+ assert.equal(matchLineups(dataset,[e],wrap({updated_at:"2026-12-07T21:00:00Z"},[row]),cw,at).futureTimestamp,1);
+ assert.equal(matchLineups(dataset,[e],wrap({},[{...row,player_id:"nba:999"}]),cw,at).missingRosterId,1);
+ assert.equal(matchLineups(dataset,[e],{games:[]},cw,at).missingGameRow,1);
+ assert.equal(matchLineups(dataset,[e],{games:[{event_id:"9",teams:[]}]},cw,at).missingTeamRow,1);
+ assert.equal(matchLineups(dataset,[e],wrap({},[{...row,role:"unknown"}]),cw,at).confirmed,0);
+});
+test("explicit merged aliases accepted only when the lineup row is unique",()=>{
+ const alias={...e,merged_from_event_ids:["8"]},old={games:[{event_id:"8",teams:[team]}]};
+ assert.equal(matchLineups(dataset,[alias],old,cw,at).confirmed,1);
+ assert.equal(matchLineups(dataset,[alias],old,cw,at).mergedEventId,1);
+ assert.equal(matchLineups(dataset,[alias],{games:[...old.games,...l.games]},cw,at).confirmed,0);
+});
