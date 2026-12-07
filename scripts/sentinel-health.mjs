@@ -99,6 +99,7 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
    for(const [lg,h] of Object.entries(u.leagues||{}))if(h.candidates>0)add("unify_availability_"+lg,h.injuryCaptured<h.candidates?"warning":"ok",h.injuryCaptured+"/"+h.candidates+" injury contexts captured; not confirmed lineups");
    if(u.availability?.lineup_unverified>0)add("unify_lineup_verification","warning",u.availability.lineup_unverified+" candidates lack confirmed lineup evidence");
    if(u.availability?.minutes_restriction_unverified>0)add("unify_minutes_verification","warning",u.availability.minutes_restriction_unverified+" candidates lack verified minutes restriction evidence");
+   if(u.availability?.minutes_restriction_review_lead>0)add("unify_minutes_review_leads","collecting",u.availability.minutes_restriction_review_lead+" candidate-level injury-comment leads require independent verification; not confirmed limits");
    if(u.availability?.nfl_context_missing>0)add("unify_nfl_context","warning",u.availability.nfl_context_missing+" candidates without matched fresh NFL context");
    if(u.leagues?.nba?.candidates>0)add("unify_environment",u.leagues.nba.environmentEligible<u.leagues.nba.candidates?"warning":"ok",u.leagues.nba.environmentEligible+"/"+u.leagues.nba.candidates+" eligible NBA context captures");
    add("unify_correlation","collecting",(u.correlation?.sharedScenarioPairs||0)+" shared scenario pairs; not validated joint prices");
