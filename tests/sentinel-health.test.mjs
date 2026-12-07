@@ -53,3 +53,18 @@ test("fresh data with missing same-day fixture raises warning",()=>{
 });
 
 test("weather gaps and stale captures are visible",()=>{const a=fixture();a["evolution-weather"].latestSnapshot={updated,events:3,classes:{rain_forecast:1,unknown:2}};assert.equal(assess(a,now).checks.find(c=>c.name==="weather_capture_coverage").status,"warning");a["evolution-weather"].latestSnapshot.updated=new Date(now-7*36e5).toISOString();assert.equal(assess(a,now).checks.find(c=>c.name==="weather_capture_freshness").status,"warning")});
+
+import {marketWatchdog} from "../scripts/watchdog-market.mjs";
+const marketCohort=(wins,losses,status)=>({n:wins+losses,wins,losses,hitRate:wins+losses?wins/(wins+losses):null,status});
+test("Watchdog catches flagged market and still-promoted upcoming candidates, not other sports",()=>{
+ const weak=marketCohort(1,8,"restriction_review"),empty=marketCohort(0,0,"collecting_data");
+ const report={version:1,mode:"shadow_only",asOf:updated,byMarket:{"nfl:rushingYards":{strong:weak,good:empty,recommended:weak}}};
+ const candidates=[{lg:"nfl",k:"rushingYards",time:new Date(now+3600000).toISOString(),last:{at:updated,ai:85,top:true}},{lg:"nba",k:"rushingYards",time:new Date(now+3600000).toISOString(),last:{at:updated,ai:85,top:true}}];
+ const c=marketWatchdog(report,now,candidates);assert.match(c.find(x=>x.name==="watchdog_market_nfl:rushingYards_strong").detail,/1–8/);assert.match(c.find(x=>x.name==="watchdog_confidence_conflict_nfl:rushingYards").detail,/^1 recent/);
+ candidates[0].last.ai=60;candidates[0].last.top=false;assert.ok(!marketWatchdog(report,now,candidates).some(x=>x.name.includes("confidence_conflict")));
+});
+test("missing or stale reliability report is not green",()=>{
+ assert.equal(marketWatchdog(null,now)[0].status,"warning");
+ assert.equal(marketWatchdog({version:1,mode:"shadow_only",asOf:new Date(now-19*36e5).toISOString(),byMarket:{}},now)[0].status,"warning");
+ const r=assess(fixture(),now,{}, {watchdogEnabled:true});assert.equal(r.checks.find(c=>c.name==="watchdog_market_feed").status,"warning");
+});

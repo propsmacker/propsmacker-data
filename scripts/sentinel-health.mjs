@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {assessFreshness} from "./unify-freshness.mjs";
+import {marketWatchdog} from "./watchdog-market.mjs";
 const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games","evolution-weather"];
 // Compare actual prepared event pairs, not just a fresh dataset timestamp.
 const slateDay=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));
@@ -116,6 +117,7 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
   const usage=feeds.usage,month=new Date(now).toISOString().slice(0,7);
   if(usage?.month===month&&Number.isInteger(usage.calls))add("odds_budget",usage.calls>=240?"warning":"ok",usage.calls+"/240 internal monthly cap");
  }
+ if(feeds?.watchdogEnabled)checks.push(...marketWatchdog(feeds.marketReliability,now,feeds.latestCandidates||[]));
  const l=inputs["evolution-learning"];
  if(l?.byLeague)for(const [lg,r] of Object.entries(l.byLeague))add("learning_"+lg,r.holdout?.status==="manual_review_candidate"?"review":r.holdout?.status==="not_qualified"?"warning":"collecting",r.holdout?.status||"No holdout");
  const market=inputs["evolution-market"]?.all;
@@ -130,7 +132,13 @@ export function main(root=process.cwd()){
  const outcomes=Object.fromEntries(reports.map(n=>[n,process.env["SENTINEL_"+n.toUpperCase().replaceAll("-","_")]]));
  const read=f=>{try{return JSON.parse(fs.readFileSync(path.join(root,f),"utf8"))}catch{return null}};
  const feeds={unifyContext:read("picks-log/unify-context-health.json"),integration:read("picks-log/integration-health.json"),lines:read("lines.json"),usage:read("usage.json"),players:Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")]))};
- const result=assess(inputs,Date.now(),outcomes,feeds);
+ // Existing snapshots only; no provider requests or changes to live picks.
+ const now=Date.now(),logDir=path.join(root,"picks-log"),latestCandidates=[];
+ for(const f of fs.existsSync(logDir)?fs.readdirSync(logDir).filter(f=>/^\d{4}-\d{2}-\d{2}\.json$/.test(f)&&Date.parse(f.slice(0,10))>=now-2*864e5).sort():[]){
+  const data=read("picks-log/"+f);if(data?.picks)latestCandidates.push(...Object.values(data.picks));
+ }
+ feeds.watchdogEnabled=true;feeds.marketReliability=read("brain/market-reliability.json");feeds.latestCandidates=latestCandidates;
+ const result=assess(inputs,now,outcomes,feeds);
  fs.mkdirSync(path.join(root,"brain"),{recursive:true});fs.writeFileSync(path.join(root,"brain","sentinel-health.json"),JSON.stringify(result,null,2)+"\n");
  for(const c of result.checks)if(c.status==="error"||c.status==="warning")console.log("::warning::"+c.name+": "+c.detail);
  console.log("Sentinel health: "+result.status);
