@@ -52,8 +52,19 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
    else if(h.rejected>0)add("game_capture_"+lg,"warning",h.rejected+" records failed strict capture checks");
    const d=h.diagnostics;
    if(!d||!Number.isSafeInteger(d.fixtures)||d.fixtures<0)continue;
-   const misses=["unmatchedTeams","missingMarkets","insufficientHistory"].filter(k=>Number.isSafeInteger(d[k])&&d[k]>0);
+   // Reconcile the same published source timestamps at capture time. Never
+   // dismiss active-day misses or infer coverage from a different feed revision.
+   const capturedAt=Date.parse(snapshot.updated),player=feeds?.players?.[lg],lines=feeds?.lines;
+   const comparable=Number.isFinite(capturedAt)&&age>=0&&age<=6&&lines?.bookmaker==="hardrockbet"&&Array.isArray(lines.games)&&!!player?.generatedAt&&
+    snapshot.sourceReads?.["lines.json"]?.at===lines.updated&&snapshot.sourceReads?.["player-data/"+lg+".json"]?.at===player.generatedAt;
+   const fixtures=comparable?lines.games.filter(f=>String(f.league||"").toLowerCase()===lg&&f.live!==true&&Date.parse(f.start)>capturedAt):[];
+   const scoped=comparable?slateAlignment(fixtures,player,lg,capturedAt):null;
+   const futureOnly=lg!=="nfl"&&scoped&&scoped.notYetInWindow>0&&scoped.missingInWindow===0&&scoped.invalidFixture===0&&
+    fixtures.length===d.fixtures&&d.unmatchedTeams===scoped.notYetInWindow&&d.simulated===scoped.matched&&d.filtered===0&&h.status==="ok"&&h.rejected===0&&
+    slateDay(capturedAt)===slateDay(now)&&fixtures.every(f=>Date.parse(f.start)>now);
+   const misses=["unmatchedTeams","missingMarkets","insufficientHistory"].filter(k=>Number.isSafeInteger(d[k])&&d[k]>0&&!(k==="unmatchedTeams"&&futureOnly));
    if(misses.length)add("game_coverage_"+lg,"warning",misses.map(k=>k+"="+d[k]).join(", ")+"; fixtures="+d.fixtures+"; partial coverage must not be treated as healthy");
+   else if(futureOnly)add("game_coverage_"+lg,"collecting",scoped.matched+" matched and simulated; "+scoped.notYetInWindow+" future fixtures outside current Eastern build window; not a full future slate check");
    if(d.fixtures>0&&d.simulated===0)add("game_simulation_"+lg,"warning","No fixture simulated despite "+d.fixtures+" reported fixtures");
   }
  }
