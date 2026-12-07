@@ -98,3 +98,9 @@ test("game coverage distinguishes future fixtures only with matching captured so
  d.missingMarkets=1;assert.equal(check().status,"warning");d.missingMarkets=0;
  assert.equal(check(feeds,Date.parse("2026-12-05T06:00:00Z")).status,"warning");
 });
+
+
+test("pending and aged grading records cannot disappear from health reporting",()=>{
+ const a=fixture();a["sentinel-grading"]={updated,unresolved:[{featured:true},{featured:false}],outsideRecheckWindow:[{featured:true}]};
+ const r=assess(a,now);assert.equal(r.status,"warning");assert.match(r.checks.find(c=>c.name==="grading_pending_evidence").detail,/2 unresolved grades; 1 originally featured/);assert.match(r.checks.find(c=>c.name==="grading_older_backlog").detail,/1 unsettled records/);
+});

@@ -37,6 +37,12 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const g=inputs["sentinel-grading"]?.counts||{};
  if(g.unavailableEvent>0)add("event_verification","warning",g.unavailableEvent+" candidate checks lacked event evidence");
  if(g.missingStats>0)add("stat_coverage","warning",g.missingStats+" candidate checks lacked participation or complete stats");
+ const grading=inputs["sentinel-grading"],unresolved=grading?.unresolved,older=grading?.outsideRecheckWindow;
+ if(Array.isArray(unresolved)&&unresolved.length){
+  const featured=unresolved.filter(p=>p.featured===true).length;
+  add("grading_pending_evidence","warning",unresolved.length+" unresolved grades; "+featured+" originally featured; exact reasons in sentinel-grading.json");
+ }
+ if(Array.isArray(older)&&older.length)add("grading_older_backlog","warning",older.length+" unsettled records outside routine retry window; manual evidence review required");
  const injury=inputs["evolution-injury"]?.coverage,role=inputs["evolution-role"];
  if(injury?.logged>0&&!injury.firstCaptured)add("injury_first_capture","collecting","No prospective first observations yet");
  if(role?.all?.n===0)add("role_validation","collecting","No settled paired role forecasts yet");
