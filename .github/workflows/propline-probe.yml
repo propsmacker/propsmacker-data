@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/propline-probe.yml'
+      - 'scripts/propline-identity.mjs'
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -11,22 +12,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@v4
       - name: Check free feed without publishing credentials or player data
         env:
           PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
         run: |
           node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {matchLineups} from './scripts/propline-identity.mjs';
           const key=process.env.PROPLINE_API_KEY;
           if(!key){console.log('Secret not configured yet; no requests made.');process.exit(0)}
           let remaining=null;
           for(const sport of ['basketball_nba','football_nfl','hockey_nhl']){
             if(remaining!==null&&remaining<20)break;
-            for(const endpoint of ['events','lineups']){
+            const lg=({basketball_nba:'nba',football_nfl:'nfl',hockey_nhl:'nhl'})[sport],responses={};
+            for(const endpoint of ['events','lineups',...(lg==='nba'?['players/ids']:[])]){
               try{
                 const r=await fetch('https://api.prop-line.com/v1/sports/'+sport+'/'+endpoint,{headers:{'X-API-Key':key},signal:AbortSignal.timeout(15000),redirect:'error'});
                 const raw=r.headers.get('X-Daily-Remaining');remaining=raw!==null&&/^\d+$/.test(raw)?Number(raw):null;
                 if(!r.ok){console.log(JSON.stringify({sport,endpoint,http:r.status,remaining}));if([401,403,429].includes(r.status))process.exit(1);continue}
-                const body=await r.json();
+                const body=await r.json();responses[endpoint]=body;
+                if(endpoint==='players/ids'){const rows=Array.isArray(body)?body:body.players||[];console.log(JSON.stringify({sport,endpoint,http:r.status,count:rows.length,fields:Object.keys(rows[0]||{}),espnMapped:rows.filter(x=>x.espn_athlete_id).length,remaining}));continue;}
                 if(endpoint==='events'){
                   const rows=Array.isArray(body)?body:[];
                   console.log(JSON.stringify({sport,endpoint,http:r.status,count:rows.length,remaining,fields:Object.keys(rows[0]||{}),espnEventIds:rows.filter(x=>x.espn_event_id).length}));
@@ -44,5 +50,6 @@ jobs:
                 if(remaining!==null&&remaining<20)process.exit(0);
               }catch(e){console.log(JSON.stringify({sport,endpoint,error:e.name}));process.exitCode=1;}
             }
+            if(Array.isArray(responses.events)&&responses.lineups){const cw=responses['players/ids'];const dataset=JSON.parse(fs.readFileSync('player-data/'+lg+'.json','utf8'));console.log('IDENTITY_AUDIT '+JSON.stringify(matchLineups(dataset,responses.events,responses.lineups,Array.isArray(cw)?cw:cw?.players||[],new Date().toISOString())));}
           }
           JS
