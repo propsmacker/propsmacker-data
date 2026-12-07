@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {runGameIntelligence} from "./evolution-games.mjs";
 import {actualExposure} from "./workload-validation.mjs";
+import {marketReliability} from "./market-reliability.mjs";
 
 const ROOT = process.cwd();
 const LOG = path.join(ROOT, "picks-log");
@@ -283,6 +284,7 @@ async function main() {
   health.eventsQueried=events.size;health.updated=new Date().toISOString();fs.writeFileSync(path.join(BRAIN,"sentinel-grading.json"),JSON.stringify(health,null,2)+"\n");
   const record = { modelStart: MODEL_START, ...buildRecord(pairs.filter(([,res])=>verifiedResult(res))) };
   fs.writeFileSync(path.join(BRAIN, "record.json"), JSON.stringify(record, null, 1));
+  fs.writeFileSync(path.join(BRAIN,"market-reliability.json"),JSON.stringify(marketReliability(pairs),null,2)+"\n");
   if (old.length) fs.writeFileSync(path.join(BRAIN, "record-archive-before-" + MODEL_START + ".json"), JSON.stringify({ modelEnd: MODEL_START, ...buildRecord(old) }, null, 1));
   const a = record.all, t = record.topPicks;
   console.log("Scorecard since " + MODEL_START + ": all picks " + a.W + "-" + a.L + " (hit " + a.hitRate + " vs expected " + a.expected + ", beat close " + a.beatClose + ", " + a.units + "u, ROI " + a.roi + ") | top picks " + t.W + "-" + t.L + " | Strong " + record.strong.W + "-" + record.strong.L + " (" + record.strong.units + "u)");
