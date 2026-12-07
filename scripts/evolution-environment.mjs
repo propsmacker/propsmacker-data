@@ -32,7 +32,16 @@ export function environment(d,eid,at){
  return{version:1,sourceAt:d.generatedAt,defenseAt:new Date(defAt).toISOString(),capturedAt:at,event:id(eid),start:a.time,teams:[a.ab,b.ab].sort(),expectedPace:round(expectedPace),leaguePace:round(leaguePace),paceRatio,efficiencyRatio,total:a.ou,spread,scenarios};
 }
 export function capture(c,d,at){
- if(c?.lg!=="nba"||c.model!=="sim10k-v2"||!defs[c.k])return null;
+ if(c?.lg!=="nba"||c.model!=="sim10k-v2")return null;
+ if(!defs[c.k]){
+  const env=environment(d,c.eid,at);
+  if(!env||Date.parse(env.start)!==Date.parse(c.time))return {version:1,capturedAt:at,reason:"unsupported_market_missing_context"};
+  const players=(d.TP||[]).filter(p=>id(p.id)===id(c.pid)&&id(p.t?.eid)===id(c.eid)&&p.t?.ab===c.team&&env.teams.includes(c.team)&&Date.parse(p.t?.time)===Date.parse(c.time)&&p.t?.live!==true);
+  if(players.length!==1)return {version:1,capturedAt:at,reason:"unsupported_market_unmatched_player"};
+  // Preserve factual game context, but do not scale rare defensive events with unvalidated multipliers.
+  const {scenarios,...context}=env;
+  return {...context,reason:"context_only_unsupported_market",market:c.k,line:c.line,side:c.dir};
+ }
  const skip=reason=>({version:1,capturedAt:at,reason});
  const env=environment(d,c.eid,at);
  if(!env||Date.parse(env.start)!==Date.parse(c.time))return skip("missing_or_stale_game_context");
