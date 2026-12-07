@@ -119,3 +119,13 @@ test("WATCHDOG catches Seattle players bound to later fixture even when slate te
  d.TP.shift();assert.equal(nflFixtureIntegrity(d,at).missing.length,1);assert.equal(nflFixtureIntegrity(d,at).misassigned.length,0);
  assert.equal(nflFixtureIntegrity(d,at+7*36e5),null);
 });
+
+test("Project 65 research report failure and underperformance are visible without blocking grading",()=>{
+ const a=fixture(),out={"project-65":"success"};
+ let h=assess(a,now,out);assert.equal(h.status,"warning");assert.equal(h.checks.find(c=>c.name==="project65_report").status,"warning");
+ a["project-65"]={updated,mode:"shadow_only",unifiedIntelligence:{mode:"shadow_only",byLeague:{nba:{n:0},nfl:{n:0}}}};
+ h=assess(a,now,out);assert.equal(h.checks.find(c=>c.name==="project65_report").status,"collecting");
+ a["project-65"].unifiedIntelligence.byLeague.nba={n:220,eventWeightedImprovement:-.01};
+ h=assess(a,now,out);assert.equal(h.checks.find(c=>c.name==="project65_nba").status,"warning");
+ h=assess(a,now,{"project-65":"failure"});assert.equal(h.checks.find(c=>c.name==="project65_report").status,"warning");
+});
