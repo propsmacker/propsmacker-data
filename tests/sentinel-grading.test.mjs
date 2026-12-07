@@ -28,3 +28,17 @@ test("pending audit distinguishes missing evidence without manufacturing a grade
  const data={results:{}},a=await gradeDay(log,data,stats,now,async()=>({...evidence,active:[],dnp:["1"]}));
  assert.equal(data.results.a.r,"V");assert.equal(a.unresolved.length,0);
 });
+
+
+test("reviewed official inactive evidence is exact event/player scoped and never overrides active participation",async()=>{
+ const q={...p,n:"Example Player",team:"POR",opp:"MEM"},entry={league:"nba",event:"2",player:"1",name:q.n,team:q.team,opp:q.opp,time:q.time,status:"inactive",url:"https://www.nba.com/game/example/box-score"},registry={version:1,reviewedDate:"2026-12-04",records:[entry]};
+ const absent=async()=>({...evidence,active:[],dnp:[]}),data={results:{}};
+ await gradeDay({picks:{a:q}},data,stats,now,absent,registry);
+ assert.equal(data.results.a.r,"V");assert.equal(verifiedResult(data.results.a),true);assert.equal(data.results.a.verification.evidence.url,entry.url);
+ for(const bad of [{...entry,event:"3"},{...entry,team:"NY"},{...entry,time:"2026-12-03T00:00:00Z"},{...entry,url:"https://example.com/"},{...entry,status:"questionable"}]){
+  const missing={results:{}};await gradeDay({picks:{a:q}},missing,stats,now,absent,{...registry,records:[bad]});assert.equal(missing.results.a,undefined);
+ }
+ const dup={results:{}};await gradeDay({picks:{a:q}},dup,stats,now,absent,{...registry,records:[entry,entry]});assert.equal(dup.results.a,undefined);
+ const notFinal={results:{}};await gradeDay({picks:{a:q}},notFinal,stats,now,async()=>({...evidence,final:false,active:[],dnp:[]}),registry);assert.equal(notFinal.results.a,undefined);
+ await gradeDay({picks:{a:q}},data,stats,now+3600000,final,registry);assert.equal(data.results.a.r,"W");assert.equal(data.quarantined.a[0].reason,"participation_evidence_conflict");
+});
