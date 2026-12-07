@@ -87,3 +87,32 @@ test("NFL Monday night team cannot be overwritten by next Sunday's game",()=>{
  assert.equal(selectTeamFixtures([tonight,future],"nba",now)[0].eid,future.eid);
  assert.equal(selectTeamFixtures([tonight,future,other],"nfl",now).length,2);
 });
+
+import {captureUsage} from "../scripts/usage-intelligence.mjs";
+import {mergeSnapshot} from "../scripts/snapshot-picks.mjs";
+const usageAt="2026-12-07T20:00:00Z",usageStart="2026-12-08T00:00:00Z";
+const usageCandidate={lg:"nba",k:"points",pid:"1",eid:"2",team:"T",time:usageStart,dir:"over",line:20.5,prob:.55,ai:70};
+const usageData=(lg,stats)=>({league:lg,generatedAt:"2026-12-07T19:00:00Z",TP:[{id:"1",t:{eid:"2",ab:"T",time:usageStart,live:false},g:Array.from({length:10},(_,i)=>({d:new Date(Date.UTC(2026,11,6-i)).toISOString(),n:stats(i)}))}]});
+test("usage proxy uses total opportunities divided by actual minutes, not a team usage percentage",()=>{
+ const d=usageData("nba",i=>({fieldGoalsAttempted:i<5?20:10,freeThrowsAttempted:0,turnovers:0,minutes:i<5?40:20}));
+ const w=captureUsage(usageCandidate,d,usageAt);
+ assert.equal(w.status,"captured");assert.equal(w.last5,.5);assert.equal(w.last10,.5);assert.equal(w.relativeChange,0);assert.equal(w.shareStatus,"not_verified");
+ assert.equal(captureUsage({...usageCandidate,k:"assists"},d,usageAt).status,"unsupported_market");
+ delete d.TP[0].g[0].n.turnovers;assert.equal(captureUsage(usageCandidate,d,usageAt).status,"invalid_or_missing_inputs");
+});
+test("NFL target volume is not target share; reject stale and mismatched fixtures",()=>{
+ const c={...usageCandidate,lg:"nfl",k:"receptions"},d=usageData("nfl",i=>({receivingTargets:i<5?8:4}));
+ const w=captureUsage(c,d,usageAt);assert.equal(w.last5,8);assert.equal(w.prior5,4);assert.equal(w.last10,6);assert.equal(w.relativeChange,1);assert.equal(w.shareStatus,"not_verified");
+ assert.equal(captureUsage(c,{...d,generatedAt:"2026-12-07T10:00:00Z"},usageAt).status,"missing_stale_or_future_source");
+ assert.equal(captureUsage(c,{...d,generatedAt:"2026-12-07T21:00:00Z"},usageAt).status,"missing_stale_or_future_source");
+ d.TP[0].t.live=true;assert.equal(captureUsage(c,d,usageAt).status,"unverified_fixture");
+ d.TP[0].t.live=false;d.TP[0].t.eid="99";assert.equal(captureUsage(c,d,usageAt).status,"unverified_fixture");
+ d.TP[0].t.eid="2";d.TP[0].g[1].d=d.TP[0].g[0].d;assert.equal(captureUsage(c,d,usageAt).status,"insufficient_or_duplicate_history");
+});
+test("usage observation preserves first snapshot and live grading fields",()=>{
+ const days={},c={...usageCandidate,usageIntelligence:{status:"captured",last5:.5}};
+ mergeSnapshot(days,[c],usageAt);
+ const rec=Object.values(Object.values(days)[0].picks)[0];
+ mergeSnapshot(days,[{...c,usageIntelligence:{status:"captured",last5:.8}}],"2026-12-07T21:00:00Z");
+ assert.equal(rec.first.usageIntelligence.last5,.5);assert.equal(rec.last.usageIntelligence.last5,.8);assert.equal(rec.first.prob,.55);assert.equal(rec.last.ai,70);
+});
