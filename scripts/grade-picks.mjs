@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {runGameIntelligence} from "./evolution-games.mjs";
+import {runParlayReport} from "./parlay-shadow.mjs";
 import {actualExposure} from "./workload-validation.mjs";
 import {marketReliability} from "./market-reliability.mjs";
 
@@ -316,6 +317,7 @@ async function main() {
   fs.writeFileSync(path.join(BRAIN, "record.json"), JSON.stringify(record, null, 1));
   fs.writeFileSync(path.join(BRAIN,"market-reliability.json"),JSON.stringify(marketReliability(pairs),null,2)+"\n");
   if (old.length) fs.writeFileSync(path.join(BRAIN, "record-archive-before-" + MODEL_START + ".json"), JSON.stringify({ modelEnd: MODEL_START, ...buildRecord(old) }, null, 1));
+  try{runParlayReport(ROOT,verifiedResult,new Date().toISOString());}catch(e){console.warn("Parlay research report unavailable:",e.message);}
   const a = record.all, t = record.topPicks;
   console.log("Scorecard since " + MODEL_START + ": all picks " + a.W + "-" + a.L + " (hit " + a.hitRate + " vs expected " + a.expected + ", beat close " + a.beatClose + ", " + a.units + "u, ROI " + a.roi + ") | top picks " + t.W + "-" + t.L + " | Strong " + record.strong.W + "-" + record.strong.L + " (" + record.strong.units + "u)");
 }
