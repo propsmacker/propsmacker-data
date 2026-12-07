@@ -32,3 +32,14 @@ test("Unverified grading cannot enter prospective accuracy evaluation",()=>{
  const {c,d}=fixture(),w=captureUnified(c,d,null,at);
  const report=evaluateUnified([{pick:{...c,unifiedShadow:w,first:{at,line:c.line,price:c.price,overOdds:-110,underOdds:-110,prob:c.prob}},result:{r:"W",v:20,at:"2026-12-08T05:00Z"},day:"2026-12-07"}]);assert.equal(report.byLeague.nba.n,0);
 });
+
+test("NFL missing event IDs require exact unique schedule matches including opponent and venue",()=>{
+ const {c,d}=fixture();c.lg="nfl";c.k="rushingYards";c.gridironShadow={...c.evolutionRole,raw:.6};d.league="nfl";
+ d.teams=[{id:"2",eid:"99",ab:"T",opp:"U",time,live:false,sp:-3},{id:"3",eid:"99",ab:"U",opp:"T",time,live:false,sp:3}];
+ d.gameHistory={"2":{generatedAt:src,games:d.TP[0].g.map(g=>({eid:g.eid,d:g.d,o:"U",ha:"home",verifiedFinal:true,for:24,against:21}))}};
+ d.TP[0].g.forEach(g=>{g.n.rushingYards=g.n.points;g.o="U";g.h="h";delete g.eid;});
+ assert.equal(captureUnified(c,d,null,at).reason,"eligible");
+ d.TP[0].g[0].o="WRONG";assert.equal(captureUnified(c,d,null,at).reason,"invalid_history");
+ d.TP[0].g[0].o="U";d.gameHistory["2"].games.push({...d.gameHistory["2"].games[0],eid:"999"});
+ assert.equal(captureUnified(c,d,null,at).reason,"invalid_history");
+});
