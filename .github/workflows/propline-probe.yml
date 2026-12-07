@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/propline-probe.yml'
       - 'scripts/propline-identity.mjs'
+      - 'tests/propline-identity.test.mjs'
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -13,6 +14,11 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test identity and freshness gates
+        run: node --test tests/propline-identity.test.mjs
       - name: Check free feed without publishing credentials or player data
         env:
           PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
@@ -32,7 +38,7 @@ jobs:
                 const raw=r.headers.get('X-Daily-Remaining');remaining=raw!==null&&/^\d+$/.test(raw)?Number(raw):null;
                 if(!r.ok){console.log(JSON.stringify({sport,endpoint,http:r.status,remaining}));if([401,403,429].includes(r.status))process.exit(1);continue}
                 const body=await r.json();responses[endpoint]=body;
-                if(endpoint==='players/ids'){const rows=Array.isArray(body)?body:body.players||[];console.log(JSON.stringify({sport,endpoint,http:r.status,count:rows.length,fields:Object.keys(rows[0]||{}),espnMapped:rows.filter(x=>x.espn_athlete_id).length,remaining}));continue;}
+                if(endpoint==='players/ids'){const rows=Array.isArray(body)?body:body.players||[];console.log(JSON.stringify({sport,endpoint,http:r.status,count:rows.length,fields:Object.keys(rows[0]||{}),espnMapped:rows.filter(x=>x.espn_athlete_id).length,remaining}));if(remaining!==null&&remaining<20)process.exit(0);continue;}
                 if(endpoint==='events'){
                   const rows=Array.isArray(body)?body:[];
                   console.log(JSON.stringify({sport,endpoint,http:r.status,count:rows.length,remaining,fields:Object.keys(rows[0]||{}),espnEventIds:rows.filter(x=>x.espn_event_id).length}));
