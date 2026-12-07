@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "records": [],
+  "instructions": "Only add independently reviewed official event-specific announcements with exact league, event, player, team, kickoff, issuedAt, reviewedAt, type, status, URL and excerpt. For NBA minutes limits require explicit maxMinutes. Never infer from previous starters, injury absence or historical minutes."
+}
