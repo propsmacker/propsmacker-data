@@ -1,95 +1,149 @@
 {
-  "updated": "2026-12-06T16:19:54.119Z",
+  "updated": "2026-12-07T10:45:40.373Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
-    "n": 84,
-    "events": 16,
-    "days": 2,
-    "baselineBrier": 0.245323,
-    "challengerBrier": 0.252145,
-    "improvement": -0.006822,
+    "n": 286,
+    "events": 35,
+    "days": 3,
+    "baselineBrier": 0.242064,
+    "challengerBrier": 0.24681,
+    "improvement": -0.004746,
     "status": "collecting_data"
   },
   "byLeague": {
     "nba": {
-      "n": 55,
-      "events": 4,
-      "days": 2,
-      "baselineBrier": 0.252616,
-      "challengerBrier": 0.258268,
-      "improvement": -0.005651,
+      "n": 218,
+      "events": 11,
+      "days": 3,
+      "baselineBrier": 0.252196,
+      "challengerBrier": 0.257319,
+      "improvement": -0.005123,
+      "status": "collecting_data"
+    },
+    "nfl": {
+      "n": 26,
+      "events": 7,
+      "days": 1,
+      "baselineBrier": 0.183493,
+      "challengerBrier": 0.186011,
+      "improvement": -0.002518,
       "status": "collecting_data"
     },
     "nhl": {
-      "n": 29,
-      "events": 12,
-      "days": 2,
-      "baselineBrier": 0.231492,
-      "challengerBrier": 0.240534,
-      "improvement": -0.009041,
+      "n": 42,
+      "events": 17,
+      "days": 3,
+      "baselineBrier": 0.225732,
+      "challengerBrier": 0.229905,
+      "improvement": -0.004173,
       "status": "collecting_data"
     }
   },
   "byMarket": {
     "nba:assists": {
-      "n": 11,
-      "events": 4,
-      "days": 2,
-      "baselineBrier": 0.257497,
-      "challengerBrier": 0.254019,
-      "improvement": 0.003477,
+      "n": 45,
+      "events": 11,
+      "days": 3,
+      "baselineBrier": 0.257351,
+      "challengerBrier": 0.260954,
+      "improvement": -0.003603,
       "status": "collecting_data"
     },
     "nba:points": {
-      "n": 23,
-      "events": 3,
-      "days": 2,
-      "baselineBrier": 0.244754,
-      "challengerBrier": 0.250278,
-      "improvement": -0.005524,
+      "n": 78,
+      "events": 10,
+      "days": 3,
+      "baselineBrier": 0.246797,
+      "challengerBrier": 0.254862,
+      "improvement": -0.008065,
       "status": "collecting_data"
     },
     "nba:threes": {
-      "n": 4,
-      "events": 2,
-      "days": 1,
-      "baselineBrier": 0.266758,
-      "challengerBrier": 0.270593,
-      "improvement": -0.003835,
+      "n": 35,
+      "events": 9,
+      "days": 2,
+      "baselineBrier": 0.272754,
+      "challengerBrier": 0.280468,
+      "improvement": -0.007714,
       "status": "collecting_data"
     },
     "nba:totalRebounds": {
-      "n": 17,
+      "n": 60,
+      "events": 11,
+      "days": 3,
+      "baselineBrier": 0.243356,
+      "challengerBrier": 0.244282,
+      "improvement": -0.000926,
+      "status": "collecting_data"
+    },
+    "nfl:completions": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.3008,
+      "challengerBrier": 0.352336,
+      "improvement": -0.051536,
+      "status": "collecting_data"
+    },
+    "nfl:passingYards": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.086843,
+      "challengerBrier": 0.135735,
+      "improvement": -0.048891,
+      "status": "collecting_data"
+    },
+    "nfl:receivingYards": {
+      "n": 11,
+      "events": 6,
+      "days": 1,
+      "baselineBrier": 0.191859,
+      "challengerBrier": 0.185031,
+      "improvement": 0.006828,
+      "status": "collecting_data"
+    },
+    "nfl:receptions": {
+      "n": 8,
+      "events": 3,
+      "days": 1,
+      "baselineBrier": 0.212507,
+      "challengerBrier": 0.219157,
+      "improvement": -0.00665,
+      "status": "collecting_data"
+    },
+    "nfl:rushingYards": {
+      "n": 5,
       "events": 4,
-      "days": 2,
-      "baselineBrier": 0.256769,
-      "challengerBrier": 0.268926,
-      "improvement": -0.012158,
+      "days": 1,
+      "baselineBrier": 0.114537,
+      "challengerBrier": 0.111926,
+      "improvement": 0.00261,
       "status": "collecting_data"
     },
     "nhl:assists": {
-      "n": 3,
-      "events": 3,
-      "days": 1,
-      "baselineBrier": 0.187799,
-      "challengerBrier": 0.237321,
-      "improvement": -0.049522,
+      "n": 4,
+      "events": 4,
+      "days": 2,
+      "baselineBrier": 0.169625,
+      "challengerBrier": 0.198071,
+      "improvement": -0.028446,
       "status": "collecting_data"
     },
     "nhl:points": {
-      "n": 26,
-      "events": 12,
-      "days": 2,
-      "baselineBrier": 0.236534,
-      "challengerBrier": 0.240904,
-      "improvement": -0.00437,
+      "n": 38,
+      "events": 17,
+      "days": 3,
+      "baselineBrier": 0.231638,
+      "challengerBrier": 0.233256,
+      "improvement": -0.001618,
       "status": "collecting_data"
     }
   },
   "excluded": {
     "missing": 299,
-    "pending": 191,
+    "pending": 74,
     "invalid": 0
   },
   "limitations": [
@@ -101,41 +155,68 @@
   "workloadValidation": {
     "version": 1,
     "mode": "shadow_only",
-    "n": 50,
+    "n": 219,
     "byMetric": {
       "nba:minutes": {
-        "n": 24,
-        "events": 4,
-        "days": 2,
-        "baselineMAE": 4.190972,
-        "projectedMAE": 4.582407,
-        "bias": -1.09537,
+        "n": 85,
+        "events": 11,
+        "days": 3,
+        "baselineMAE": 3.894118,
+        "projectedMAE": 3.806274,
+        "bias": -0.668497,
         "status": "collecting_data"
       },
       "nba:shot_opportunities": {
-        "n": 22,
-        "events": 3,
-        "days": 2,
-        "baselineMAE": 3.217273,
-        "projectedMAE": 3.236606,
-        "bias": -0.370747,
+        "n": 76,
+        "events": 10,
+        "days": 3,
+        "baselineMAE": 3.311798,
+        "projectedMAE": 3.307719,
+        "bias": -0.106292,
         "status": "collecting_data"
       },
       "nba:three_point_attempts": {
-        "n": 4,
+        "n": 35,
+        "events": 9,
+        "days": 2,
+        "baselineMAE": 1.957143,
+        "projectedMAE": 1.88,
+        "bias": 0.777778,
+        "status": "collecting_data"
+      },
+      "nfl:receiving_targets": {
+        "n": 16,
+        "events": 6,
+        "days": 1,
+        "baselineMAE": 3.504545,
+        "projectedMAE": 3.513393,
+        "bias": -0.617857,
+        "status": "collecting_data"
+      },
+      "nfl:carries": {
+        "n": 5,
+        "events": 4,
+        "days": 1,
+        "baselineMAE": 3.941818,
+        "projectedMAE": 3.224286,
+        "bias": 1.284286,
+        "status": "collecting_data"
+      },
+      "nfl:passing_attempts": {
+        "n": 2,
         "events": 2,
         "days": 1,
-        "baselineMAE": 3.229167,
-        "projectedMAE": 2.5,
-        "bias": 2.5,
+        "baselineMAE": 6.181818,
+        "projectedMAE": 5.171429,
+        "bias": -5.171429,
         "status": "collecting_data"
       }
     },
     "excluded": {
-      "missing": 220,
+      "missing": 116,
       "unverified": 0,
       "invalid": 0,
-      "duplicates": 5,
+      "duplicates": 25,
       "conflicts": 0
     },
     "limitations": [

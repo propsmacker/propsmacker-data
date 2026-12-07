@@ -1,0 +1,84 @@
+{
+  "updated": "2026-12-07T10:45:40.966Z",
+  "version": 1,
+  "mode": "shadow_only",
+  "coverage": {
+    "not_captured": 298,
+    "severe_forecast": 1,
+    "other_outdoor": 8
+  },
+  "latestSnapshot": {
+    "updated": "2026-12-07T09:27:57.113Z",
+    "candidates": 15,
+    "events": 2,
+    "classes": {
+      "other_outdoor": 1,
+      "wind_forecast": 1
+    },
+    "scope": "captured pregame NFL candidate events only"
+  },
+  "excluded": {
+    "not_captured": 298,
+    "unverified_or_pending": 8
+  },
+  "all": {
+    "n": 1,
+    "events": 1,
+    "days": 1,
+    "meanProbability": 0.5223,
+    "actual": 0,
+    "bias": -0.5223,
+    "brier": 0.272797
+  },
+  "byMarketWeather": {
+    "rry|severe_forecast": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "meanProbability": 0.5223,
+      "actual": 0,
+      "bias": -0.5223,
+      "brier": 0.272797,
+      "bySide": {
+        "over": {
+          "n": 1,
+          "events": 1,
+          "days": 1,
+          "meanProbability": 0.5223,
+          "actual": 0,
+          "bias": -0.5223,
+          "brier": 0.272797
+        },
+        "under": {
+          "n": 0,
+          "events": 0,
+          "days": 0,
+          "meanProbability": null,
+          "actual": null,
+          "bias": null,
+          "brier": null
+        }
+      },
+      "holdout": {
+        "n": 0,
+        "events": 0,
+        "days": 0,
+        "meanProbability": null,
+        "actual": null,
+        "bias": null,
+        "brier": null,
+        "challengerBrier": null,
+        "marketBrier": null,
+        "improvement": null,
+        "status": "collecting_data"
+      }
+    }
+  },
+  "promotion": "manual_review_only",
+  "limitations": [
+    "Only frozen pregame first snapshots with modeled city forecasts or reported indoor venues, not observed field conditions.",
+    "Weather regimes use provisional cutoffs and prioritization; associations are not causal and may reflect team or market selection.",
+    "Signed offsets are exploratory, estimated on earlier already-settled dates, evaluated against baseline and Hard Rock no-vig market, grouped by event.",
+    "Small sample thresholds are minimum review gates, not proof of reliability. No automatic promotion, no new provider requests, no retroactive scoring."
+  ]
+}

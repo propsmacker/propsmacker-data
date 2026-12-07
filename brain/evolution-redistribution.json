@@ -1,25 +1,57 @@
 {
-  "updated": "2026-12-06T16:19:54.356Z",
+  "updated": "2026-12-07T10:45:40.778Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
     "not_captured": 100,
-    "insufficient_matched_with_without_history": 162,
-    "no_team_injury_report": 21,
-    "own_availability_uncertain": 9,
-    "no_reported_out_teammate": 10
+    "insufficient_matched_with_without_history": 201,
+    "no_team_injury_report": 22,
+    "own_availability_uncertain": 10,
+    "no_reported_out_teammate": 24,
+    "eligible": 6
   },
   "all": {
-    "n": 0,
-    "events": 0,
-    "days": 0,
-    "baselineBrier": null,
-    "neutralBrier": null,
-    "challengerBrier": null,
-    "marketBrier": null,
+    "n": 6,
+    "events": 2,
+    "days": 1,
+    "baselineBrier": 0.218733,
+    "neutralBrier": 0.232323,
+    "challengerBrier": 0.240596,
+    "marketBrier": 0.25029,
     "status": "collecting_data"
   },
-  "byMarket": {},
+  "byMarket": {
+    "points": {
+      "n": 4,
+      "events": 2,
+      "days": 1,
+      "baselineBrier": 0.213712,
+      "neutralBrier": 0.228749,
+      "challengerBrier": 0.234633,
+      "marketBrier": 0.245256,
+      "status": "collecting_data"
+    },
+    "threes": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.247509,
+      "neutralBrier": 0.200392,
+      "challengerBrier": 0.203456,
+      "marketBrier": 0.270717,
+      "status": "collecting_data"
+    },
+    "assists": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "baselineBrier": 0.210039,
+      "neutralBrier": 0.27855,
+      "challengerBrier": 0.301585,
+      "marketBrier": 0.25,
+      "status": "collecting_data"
+    }
+  },
   "limitations": [
     "NBA only; no historical absence inferred from missing player logs alone.",
     "Complete final team box minutes establish historical participation, not cause of absence.",
