@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T19:35:23.078Z",
+  "updated": "2026-12-07T19:55:13.785Z",
   "status": "warning",
   "checks": [
     {
@@ -62,6 +62,11 @@
       "name": "stat_coverage",
       "status": "warning",
       "detail": "21 candidate checks lacked participation or complete stats"
+    },
+    {
+      "name": "grading_pending_evidence",
+      "status": "warning",
+      "detail": "21 unresolved grades; 1 originally featured; exact reasons in sentinel-grading.json"
     },
     {
       "name": "game_coverage_nba",
@@ -131,12 +136,12 @@
     {
       "name": "hard_rock_freshness",
       "status": "ok",
-      "detail": "Last successful published pull 1.9h ago; threshold 4h; not a live bookmaker timestamp"
+      "detail": "Last successful published pull 2.3h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "1.9h since player dataset build"
+      "detail": "2.3h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -146,7 +151,7 @@
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "1.9h since player dataset build"
+      "detail": "2.3h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -156,7 +161,7 @@
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "1.9h since player dataset build"
+      "detail": "2.3h since player dataset build"
     },
     {
       "name": "slate_alignment_nfl",
