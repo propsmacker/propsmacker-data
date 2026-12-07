@@ -186,6 +186,20 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
   if(quarantined)add("unified_capture_quarantine","warning",quarantined+" current observations rejected by Watchdog; inspect capture diagnostics");
   add("unified_forecast_integrity",w.invalid?"warning":w.checked?"ok":"collecting",w.invalid?w.invalid+" invalid unified shadow records: "+JSON.stringify(w.issues):w.checked?w.checked+" first observations inspected; "+w.eligible+" eligible, "+w.excluded+" excluded; not accuracy validation":"Awaiting first prospective unified forecasts");
  }
+ // The optional research report must not interrupt ordinary live grading.
+ if(outcomes["project-65"]!==undefined||feeds?.project65Enabled){
+  const r=inputs["project-65"],age=(now-Date.parse(r?.updated))/36e5,u=r?.unifiedIntelligence;
+  if(outcomes["project-65"]&&outcomes["project-65"]!=="success")add("project65_report","warning","Research workflow step "+outcomes["project-65"]);
+  else if(!Number.isFinite(age)||age<-.1||age>24||r?.mode!=="shadow_only"||u?.mode!=="shadow_only"||!["nba","nfl"].every(lg=>Number.isSafeInteger(u.byLeague?.[lg]?.n)&&u.byLeague[lg].n>=0))add("project65_report","warning","Missing, invalid or stale Project 65 research report");
+  else {
+   const n=u.byLeague.nba.n+u.byLeague.nfl.n;
+   add("project65_report",n?"ok":"collecting",n+" verified paired unified results; research only, no automatic promotion");
+   for(const lg of ["nba","nfl"]){
+    const x=u.byLeague[lg];
+    if(x.n>=200&&Number.isFinite(x.eventWeightedImprovement)&&x.eventWeightedImprovement<0)add("project65_"+lg,"warning","Unified challenger underperforms baseline in event-weighted Brier; manual review, no production change");
+   }
+  }
+ }
  const l=inputs["evolution-learning"];
  if(l?.byLeague)for(const [lg,r] of Object.entries(l.byLeague))add("learning_"+lg,r.holdout?.status==="manual_review_candidate"?"review":r.holdout?.status==="not_qualified"?"warning":"collecting",r.holdout?.status||"No holdout");
  const market=inputs["evolution-market"]?.all;
@@ -198,6 +212,7 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
 export function main(root=process.cwd()){
  const inputs={};for(const name of reports){try{inputs[name]=JSON.parse(fs.readFileSync(path.join(root,"brain",name+".json"),"utf8"))}catch{}}
  const outcomes=Object.fromEntries(reports.map(n=>[n,process.env["SENTINEL_"+n.toUpperCase().replaceAll("-","_")]]));
+ outcomes["project-65"]=process.env.SENTINEL_PROJECT_65;
  const read=f=>{try{return JSON.parse(fs.readFileSync(path.join(root,f),"utf8"))}catch{return null}};
  const feeds={unifyContext:read("picks-log/unify-context-health.json"),integration:read("picks-log/integration-health.json"),lines:read("lines.json"),usage:read("usage.json"),players:Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")]))};
  // Existing snapshots only; no provider requests or changes to live picks.
@@ -205,6 +220,7 @@ export function main(root=process.cwd()){
  for(const f of fs.existsSync(logDir)?fs.readdirSync(logDir).filter(f=>/^\d{4}-\d{2}-\d{2}\.json$/.test(f)&&Date.parse(f.slice(0,10))>=now-2*864e5).sort():[]){
   const data=read("picks-log/"+f);if(data?.picks)latestCandidates.push(...Object.values(data.picks));
  }
+ inputs["project-65"]=read("brain/project-65.json");feeds.project65Enabled=true;
  feeds.unifiedIntelligence=read("picks-log/unified-intelligence-health.json");feeds.watchdogEnabled=true;feeds.marketReliability=read("brain/market-reliability.json");feeds.latestCandidates=latestCandidates;
  const result=assess(inputs,now,outcomes,feeds);
  fs.mkdirSync(path.join(root,"brain"),{recursive:true});fs.writeFileSync(path.join(root,"brain","sentinel-health.json"),JSON.stringify(result,null,2)+"\n");
