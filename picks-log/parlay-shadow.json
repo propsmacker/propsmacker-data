@@ -1,0 +1,433 @@
+{
+  "2026-12-07|nba": {
+    "version": 1,
+    "day": "2026-12-07",
+    "league": "nba",
+    "capturedAt": "2026-12-07T20:41:19.130Z",
+    "sourceAt": "2026-12-07T20:41:19.130Z",
+    "reliabilityAt": "2026-12-07T20:29:28.998Z",
+    "pool": 45,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401937104",
+            "pid": "5093267",
+            "name": "Collin Murray-Boyles",
+            "k": "stocks",
+            "dir": "over",
+            "line": 1.5,
+            "price": -200,
+            "prob": 0.6770423076923078,
+            "ai": 80,
+            "time": "2026-12-08T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937106",
+            "pid": "4066436",
+            "name": "De'Anthony Melton",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -165,
+            "prob": 0.6502642746314973,
+            "ai": 80,
+            "time": "2026-12-08T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401937106",
+            "pid": "4066436",
+            "name": "De'Anthony Melton",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -165,
+            "prob": 0.6502642746314973,
+            "ai": 80,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937105",
+            "pid": "2990984",
+            "name": "Buddy Hield",
+            "k": "threes",
+            "dir": "over",
+            "line": 2.5,
+            "price": -170,
+            "prob": 0.6216639939485629,
+            "ai": 59,
+            "time": "2026-12-08T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401937106",
+            "pid": "4869780",
+            "name": "Derik Queen",
+            "k": "points",
+            "dir": "over",
+            "line": 9.5,
+            "price": -120,
+            "prob": 0.6070607287449392,
+            "ai": 80,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937103",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 28.5,
+            "price": -120,
+            "prob": 0.6143607287449393,
+            "ai": 79,
+            "time": "2026-12-08T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937104",
+            "pid": "4433134",
+            "name": "Scottie Barnes",
+            "k": "points",
+            "dir": "over",
+            "line": 24.5,
+            "price": -120,
+            "prob": 0.6052607287449393,
+            "ai": 80,
+            "time": "2026-12-08T00:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401937106",
+            "pid": "4066436",
+            "name": "De'Anthony Melton",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -165,
+            "prob": 0.6502642746314973,
+            "ai": 80,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937105",
+            "pid": "2990984",
+            "name": "Buddy Hield",
+            "k": "threes",
+            "dir": "over",
+            "line": 2.5,
+            "price": -170,
+            "prob": 0.6216639939485629,
+            "ai": 59,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937104",
+            "pid": "4433134",
+            "name": "Scottie Barnes",
+            "k": "points",
+            "dir": "over",
+            "line": 24.5,
+            "price": -120,
+            "prob": 0.6052607287449393,
+            "ai": 80,
+            "time": "2026-12-08T00:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401937103",
+            "pid": "4278053",
+            "name": "Davion Mitchell",
+            "k": "points",
+            "dir": "over",
+            "line": 14.5,
+            "price": -105,
+            "prob": 0.5838477157360406,
+            "ai": 81,
+            "time": "2026-12-08T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937106",
+            "pid": "6589",
+            "name": "Draymond Green",
+            "k": "ra",
+            "dir": "under",
+            "line": 10.5,
+            "price": 105,
+            "prob": 0.5576042989741085,
+            "ai": 71,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937105",
+            "pid": "4871145",
+            "name": "Josh Giddey",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -105,
+            "prob": 0.5721477157360406,
+            "ai": 80,
+            "time": "2026-12-08T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401937106",
+            "pid": "4066436",
+            "name": "De'Anthony Melton",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -165,
+            "prob": 0.6502642746314973,
+            "ai": 80,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937105",
+            "pid": "2990984",
+            "name": "Buddy Hield",
+            "k": "threes",
+            "dir": "over",
+            "line": 2.5,
+            "price": -170,
+            "prob": 0.6216639939485629,
+            "ai": 59,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937104",
+            "pid": "4433134",
+            "name": "Scottie Barnes",
+            "k": "points",
+            "dir": "over",
+            "line": 24.5,
+            "price": -120,
+            "prob": 0.6052607287449393,
+            "ai": 80,
+            "time": "2026-12-08T00:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401937106",
+            "pid": "6589",
+            "name": "Draymond Green",
+            "k": "ra",
+            "dir": "under",
+            "line": 10.5,
+            "price": 105,
+            "prob": 0.5576042989741085,
+            "ai": 71,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937103",
+            "pid": "4278053",
+            "name": "Davion Mitchell",
+            "k": "points",
+            "dir": "over",
+            "line": 14.5,
+            "price": -105,
+            "prob": 0.5838477157360406,
+            "ai": 81,
+            "time": "2026-12-08T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937103",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 28.5,
+            "price": -120,
+            "prob": 0.6143607287449393,
+            "ai": 79,
+            "time": "2026-12-08T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937105",
+            "pid": "4871145",
+            "name": "Josh Giddey",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -105,
+            "prob": 0.5721477157360406,
+            "ai": 80,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937106",
+            "pid": "4869780",
+            "name": "Derik Queen",
+            "k": "points",
+            "dir": "over",
+            "line": 9.5,
+            "price": -120,
+            "prob": 0.6070607287449392,
+            "ai": 80,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937104",
+            "pid": "4433134",
+            "name": "Scottie Barnes",
+            "k": "points",
+            "dir": "over",
+            "line": 24.5,
+            "price": -120,
+            "prob": 0.6052607287449393,
+            "ai": 80,
+            "time": "2026-12-08T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937105",
+            "pid": "4432822",
+            "name": "Isaac Okoro",
+            "k": "points",
+            "dir": "under",
+            "line": 9.5,
+            "price": -130,
+            "prob": 0.6124061224489796,
+            "ai": 67,
+            "time": "2026-12-08T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937104",
+            "pid": "4395724",
+            "name": "Immanuel Quickley",
+            "k": "assists",
+            "dir": "over",
+            "line": 6.5,
+            "price": -105,
+            "prob": 0.5507477157360406,
+            "ai": 80,
+            "time": "2026-12-08T00:30Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
+  },
+  "2026-12-07|nhl": {
+    "version": 1,
+    "day": "2026-12-07",
+    "league": "nhl",
+    "capturedAt": "2026-12-07T20:41:21.713Z",
+    "sourceAt": "2026-12-07T20:41:21.713Z",
+    "reliabilityAt": "2026-12-07T20:29:28.998Z",
+    "pool": 5,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892878",
+            "pid": "3042083",
+            "name": "Jake Guentzel",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -210,
+            "prob": 0.669626522767593,
+            "ai": 61,
+            "time": "2026-12-08T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892879",
+            "pid": "3067951",
+            "name": "Connor Brown",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -135,
+            "prob": 0.5926767326732674,
+            "ai": 67,
+            "time": "2026-12-08T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892880",
+            "pid": "5149172",
+            "name": "Ryan Leonard",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6337979704797048,
+            "ai": 54,
+            "time": "2026-12-08T02:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892879",
+            "pid": "4233555",
+            "name": "Nico Hischier",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -160,
+            "prob": 0.5869816993464052,
+            "ai": 46,
+            "time": "2026-12-08T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      }
+    ]
+  }
+}
