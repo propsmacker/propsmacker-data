@@ -4,6 +4,7 @@ import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {row as marketRow} from "./evolution-market.mjs";
 import {verifiedResult} from "./grade-picks.mjs";
+import {teamUsageEvidence} from "./nba-team-usage.mjs";
 const finite=x=>typeof x==="number"&&Number.isFinite(x),nonneg=x=>finite(x)&&x>=0,avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null,round=x=>x===null?null:Math.round(x*1e6)/1e6,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const id=x=>String(x??"");
 const imp=a=>finite(a)&&Math.abs(a)>=100?(a<0?-a/(-a+100):100/(a+100)):null;
@@ -25,7 +26,9 @@ export function recordBox(summary,teamId,eventId,gameTime,at=Date.now()){
  // Near-complete team minutes (48 regulation + increments of 5 overtime minutes).
  const expected=240+25*Math.max(0,Math.round((total-240)/25));
  if(values.length<5||values.length>18||expected>340||Math.abs(total-expected)>8)return null;
- return{version:1,teamId:t,eventId:e,gameTime:new Date(date).toISOString(),t:at,players};
+ const box={version:1,teamId:t,eventId:e,gameTime:new Date(date).toISOString(),t:at,players};
+ const usage=teamUsageEvidence(summary,box);if(usage)box.usage=usage;
+ return box;
 }
 export function capture(c,d,history,at){
  const def=defs[c.k],t=Date.parse(at),src=Date.parse(d?.generatedAt),start=Date.parse(c.time),inj=d?.INJ;
