@@ -7,13 +7,13 @@ const NFL={passingAttempts:"passingAttempts",passingYards:"passingYards",complet
 const outcome=(v,line,side)=>v===line?null:Number(side==="over"?v>line:v<line);
 const shrink=(rows,weights)=>{let w=0,l=0;rows.forEach((y,i)=>{if(y===1)w+=weights[i];else if(y===0)l+=weights[i]});return rows.filter(y=>y!==null).length>=5?(w+1)/(w+l+2):null;};
 const fresh=(w,at,src)=>w?.version===1&&w.capturedAt===at&&w.sourceAt===src;
-function matchedShares(c,p,games,h,src){
+function matchedShares(c,p,games,h,src,at){
  if(h?.version!==1||h.generatedAt!==src||!Array.isArray(h.boxes))return {status:"unavailable",n:0};
  const metric=c.lg==="nba"?"usg":/^rush/.test(c.k)?"carry":/^(receiving|receptions)/.test(c.k)?"target":null;
  if(!metric)return {status:"not_applicable",n:0};
  const samples=[];
  for(const g of games){
-  const boxes=h.boxes.filter(b=>id(b.teamId)===id(p.t.id)&&id(b.eventId)===id(g.eid)&&Date.parse(b.gameTime)===Date.parse(g.d)&&finite(b.t)&&b.t<=Date.parse(src)+15*60000);
+  const boxes=h.boxes.filter(b=>id(b.teamId)===id(p.t.id)&&id(b.eventId)===id(g.eid)&&Date.parse(b.gameTime)===Date.parse(g.d)&&finite(b.t)&&b.t<=Math.min(Date.parse(at),Date.parse(src)+15*60000));
   if(boxes.length!==1)continue;
   const b=boxes[0],x=metric==="usg"?b.usage?.players?.[id(p.id)]?.estimatedUSGPct:b.metrics?.[metric]?.players?.[id(p.id)]?.share;
   if(finite(x)&&x>=0&&x<=(metric==="usg"?100:1))samples.push(x);
@@ -33,7 +33,7 @@ export function captureUnified(c,d,history,at){
  const p=players[0],games=(p.g||[]).filter(g=>id(g.eid)&&Date.parse(g.d)<=src-12*36e5).sort((a,b)=>Date.parse(b.d)-Date.parse(a.d)).slice(0,12);
  if(games.length<8||new Set(games.map(g=>id(g.eid))).size!==games.length||new Set(games.map(g=>Date.parse(g.d))).size!==games.length||games.some(g=>!Number.isInteger(g.n?.[stat])))return fail("invalid_history");
  const ys=games.map(g=>outcome(g.n[stat],c.line,c.dir)),weights=games.map((_,i)=>.88**i),trend=shrink(ys,weights);
- const share=matchedShares(c,p,games,history,d.generatedAt);
+ const share=matchedShares(c,p,games,history,d.generatedAt,at);
  if(trend===null)return fail("insufficient_decided_history",{share});
  const role=c.lg==="nba"?c.evolutionRole:c.gridironShadow,raw=c.lg==="nba"?role?.rawProbability:role?.raw;
  if(!fresh(role,at,d.generatedAt)||role.line!==c.line||role.side!==c.dir||!rate(raw))return fail("missing_opportunity_efficiency",{share});
@@ -45,7 +45,7 @@ export function captureUnified(c,d,history,at){
   // Final score margin is a historical script proxy, not play-by-play game state.
   const teams=(d.teams||[]).filter(x=>id(x.eid)===id(c.eid)),a=teams.find(x=>id(x.id)===id(p.t.id)),b=teams.find(x=>x!==a);
   const h=d.gameHistory?.[id(p.t.id)],hist=h?.games;
-  if(teams.length===2&&a&&b&&a.ab===c.team&&a.opp===b.ab&&b.opp===a.ab&&a.live===false&&b.live===false&&Date.parse(a.time)===start&&Date.parse(b.time)===start&&finite(a.sp)&&finite(b.sp)&&Math.abs(a.sp+b.sp)<.01&&Math.abs(a.sp)<=30&&h.generatedAt===d.generatedAt&&Array.isArray(hist)){
+  if(teams.length===2&&a&&b&&a.ab===c.team&&a.opp===b.ab&&b.opp===a.ab&&a.live===false&&b.live===false&&Date.parse(a.time)===start&&Date.parse(b.time)===start&&finite(a.sp)&&finite(b.sp)&&Math.abs(a.sp+b.sp)<.01&&Math.abs(a.sp)<=30&&h?.generatedAt===d.generatedAt&&Array.isArray(hist)){
    const margins=games.map(g=>hist.filter(x=>id(x.eid)===id(g.eid)&&Date.parse(x.d)===Date.parse(g.d)&&x.verifiedFinal===true&&Number.isInteger(x.for)&&Number.isInteger(x.against)&&x.for>=0&&x.against>=0));
    if(margins.every(x=>x.length===1)){const ww=margins.map(([x],i)=>weights[i]*(.5+.5*Math.exp(-Math.abs((x.for-x.against)+a.sp)/14)));context=shrink(ys,ww);contextMethod="historical_final_margin_similarity";}
   }
