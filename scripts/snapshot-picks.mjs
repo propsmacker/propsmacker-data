@@ -16,6 +16,7 @@ import {opportunity as evolutionOpportunity} from "./evolution-shadow.mjs";
 import {capture as captureRole} from "./evolution-role.mjs";
 import {captureNFL} from "./sport-engines.mjs";
 import {captureUsage} from "./usage-intelligence.mjs";
+import {captureUnified} from "./unified-intelligence.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
 import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
 import {capture as captureEnvironment} from "./evolution-environment.mjs";
@@ -203,6 +204,11 @@ async function main() {
   }catch(e){console.warn("Game environment context unavailable:",e.message);}
   const unified=unifyAudit(all,read("brain/nfl-player-context.json"),at,Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")])),read("config/reviewed-availability.json"));
   fs.writeFileSync(path.join(OUT,"unify-context-health.json"),JSON.stringify(unified,null,2)+"\n");
+  const unifiedDatasets={nba:read("player-data/nba.json"),nfl:read("player-data/nfl.json")};
+  const unifiedHistories={nba:read("brain/redistribution-history.json"),nfl:read("brain/nfl-share-history.json")};
+  const unifiedCoverage={};
+  for(const c of all){if(c.lg!=="nba"&&c.lg!=="nfl")continue;const w=captureUnified(c,unifiedDatasets[c.lg],unifiedHistories[c.lg],at);c.unifiedShadow=w;const k=c.lg+":"+w.reason;unifiedCoverage[k]=(unifiedCoverage[k]||0)+1;}
+  fs.writeFileSync(path.join(OUT,"unified-intelligence-health.json"),JSON.stringify({version:1,mode:"shadow_only",updated:at,coverage:unifiedCoverage},null,2)+"\n");
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
   for (const [day, data] of Object.entries(days)) {
