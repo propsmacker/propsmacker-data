@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {recordBox} from "./evolution-redistribution.mjs";
+import {recordNFLShare} from "./nfl-team-share.mjs";
 import {selectEvidenceJobs,LIMITS as EVIDENCE_LIMITS} from "./redistribution-coverage.mjs";
 import {parseInjuryFeed} from "./injury-feed.mjs";
 import {selectTeamFixtures} from "./team-fixture-priority.mjs";
@@ -29,7 +30,7 @@ const DAY=864e5;
 
 const cache=readJson(CACHE_FILE,{});
 cache.rosters||={};cache.teamPools||={};cache.playerLogs||={};cache.boxes||={};cache.redistributionBoxes||={};
-cache.redistributionAttempts||={};
+cache.redistributionAttempts||={};cache.nflShareBoxes||={};
 let redistributionRemaining=EVIDENCE_LIMITS.perBuild;
 const now=Date.now();
 const generatedAt=new Date(now).toISOString();
@@ -195,6 +196,7 @@ async function fetchBox(lg,teamId,gameId,gameTime){
   const p=boxPlayers(lg,box);
   cache.boxes[key]={t:now,p};
   if(lg==="nba"){const evidence=recordBox(summary,teamId,gameId,gameTime,Date.now());if(evidence)cache.redistributionBoxes[key]=evidence;}
+  if(lg==="nfl"){const evidence=recordNFLShare(summary,teamId,gameId,gameTime,Date.now());if(evidence)cache.nflShareBoxes[key]=evidence;}
   return p;
 }
 // Pick each team's regulars from its last few games.
@@ -475,6 +477,7 @@ function pruneCache(){
   drop(cache.rosters,14*DAY);
   drop(cache.boxes,60*DAY);
   drop(cache.redistributionBoxes,60*DAY);
+  drop(cache.nflShareBoxes,60*DAY);
   for(const [k,t] of Object.entries(cache.redistributionAttempts))if(!Number.isFinite(t)||now-t>60*DAY)delete cache.redistributionAttempts[k];
 }
 
@@ -486,6 +489,7 @@ async function main(){
       const output=await buildLeague(lg);
       writeJson(path.join(OUT,lg+".json"),output);
       if(lg==="nba")writeJson(path.join(ROOT,"brain","redistribution-history.json"),{version:1,generatedAt:output.generatedAt,boxes:Object.values(cache.redistributionBoxes).filter(b=>Date.parse(b.gameTime)>=now-60*DAY)});
+      if(lg==="nfl")writeJson(path.join(ROOT,"brain","nfl-share-history.json"),{version:1,mode:"shadow_only",generatedAt:output.generatedAt,boxes:Object.values(cache.nflShareBoxes).filter(b=>Date.parse(b.gameTime)>=now-60*DAY)});
       console.log(lg+": "+output.TP.length+" players / "+output.teams.length+" team rows");
     }catch(error){
       failed++;
