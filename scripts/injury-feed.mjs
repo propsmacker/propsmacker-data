@@ -15,7 +15,7 @@ export function parseInjuryFeed(data,at){
    const player=typeof item?.athlete?.displayName==="string"?item.athlete.displayName.trim():"";
    if(!player||typeof item.status!=="string"||!item.status.trim()){malformed=true;continue}
    const href=item.athlete?.links?.[0]?.href||"",id=(String(href).match(/id\/(\d+)/)||[])[1]||"";
-   entries.push({n:player,s:item.status,id});
+   entries.push({n:player,s:item.status,id,...(typeof item.shortComment==="string"&&item.shortComment.trim()?{comment:item.shortComment.trim().slice(0,500)}:{})});
    byPlayer[player.toLowerCase()]={s:item.status,c:item.shortComment||""};
   }
   // An incomplete report is not reliable evidence that other players are unlisted.
