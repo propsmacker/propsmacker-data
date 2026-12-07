@@ -1,5 +1,6 @@
 // Fixed prospective challenger; not live grading. The market prior is applied only once.
 import {row as marketRow} from "./evolution-market.mjs";
+import {auditUnified} from "./watchdog-unified.mjs";
 const finite=x=>typeof x==="number"&&Number.isFinite(x),rate=x=>finite(x)&&x>=0&&x<=1,mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,round=x=>x===null?null:Math.round(x*1e6)/1e6,id=x=>String(x??"");
 const imp=x=>Number.isInteger(x)&&Math.abs(x)>=100?(x<0?-x/(100-x):100/(100+x)):null;
 const NBA={points:"points",threes:"threePointFieldGoalsMade-threePointFieldGoalsAttempted",totalRebounds:"totalRebounds",assists:"assists"};
@@ -21,7 +22,7 @@ function matchedShares(c,p,games,h,src,at){
  return {status:samples.length>=3?"matched_descriptive":"insufficient",metric,n:samples.length,mean:samples.length>=3?round(mean(samples)):null,usedInProbability:false};
 }
 export function captureUnified(c,d,history,at){
- const model="unified-v1",base={version:1,model,mode:"shadow_only",capturedAt:at},fail=(reason,extra={})=>({...base,reason,...extra});
+ const model="unified-v1",base={version:1,model,mode:"shadow_only",capturedAt:at,league:c?.lg,event:id(c?.eid),player:id(c?.pid),team:c?.team,marketKey:c?.k},fail=(reason,extra={})=>({...base,reason,...extra});
  const stat=(c?.lg==="nba"?NBA:c?.lg==="nfl"?NFL:{})[c?.k],t=Date.parse(at),src=Date.parse(d?.generatedAt),start=Date.parse(c?.time);
  if(!stat||c.model!=="sim10k-v2")return fail("unsupported_market");
  if(d?.league!==c.lg||!(src<=t&&t<start&&t-src<=6*36e5))return fail("stale_or_missing_source");
@@ -72,6 +73,7 @@ export function evaluateUnified(entries){
   const w=p.unifiedShadow,k=w?.reason??"not_captured";coverage[k]=(coverage[k]||0)+1;
   const f=p.first,v=r?.verification;
   if(k!=="eligible"||w.version!==1||w.model!=="unified-v1"||w.capturedAt!==f?.at||w.line!==f.line||w.side!==p.dir||w.price!==f.price||!rate(w.probability)||!(Date.parse(w.sourceAt)<=Date.parse(f.at)&&Date.parse(f.at)-Date.parse(w.sourceAt)<=6*36e5)||v?.version!==1||v.final!==true||v.participation!=="boxscore_active"||v.source!=="ESPN event summary + player gamelog"||!(Date.parse(v.verifiedAt)>=Date.parse(r.at)))continue;
+  if(auditUnified(p).status!=="ok")continue;
   const m=marketRow(p,r,day);if(!m||m.y===null||!/^\d{4}-\d{2}-\d{2}$/.test(day))continue;
   const key=[p.lg,p.eid,p.pid,p.k].join("|"),a=groups.get(key)||[];a.push({...m,challenger:w.probability});groups.set(key,a);
  }
