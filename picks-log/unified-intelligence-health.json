@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "mode": "shadow_only",
+  "updated": "2026-12-07T23:44:08.622Z",
+  "coverage": {
+    "nba:eligible": 82,
+    "nba:unsupported_market": 114,
+    "nfl:eligible": 15
+  }
+}
