@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "reviewedDate": "2026-12-07",
+  "scope": "Reviewed official event-specific inactive evidence for internal record, not sportsbook ticket settlement.",
+  "records": [
+    {
+      "league": "nba",
+      "event": "401909453",
+      "player": "3995",
+      "name": "Jrue Holiday",
+      "team": "POR",
+      "opp": "MEM",
+      "time": "2026-12-06T03:00Z",
+      "status": "inactive",
+      "url": "https://www.nba.com/game/0022601204/box-score"
+    },
+    {
+      "league": "nba",
+      "event": "401937099",
+      "player": "3934719",
+      "name": "OG Anunoby",
+      "team": "NY",
+      "opp": "WSH",
+      "time": "2026-12-06T23:00Z",
+      "status": "inactive",
+      "url": "https://www.nba.com/wizards/game/0022601208-wizards-vs-knicks-new-york-ny-12-06-2026/box-score"
+    },
+    {
+      "league": "nfl",
+      "event": "401873097",
+      "player": "4239993",
+      "name": "Tee Higgins",
+      "team": "CIN",
+      "opp": "CLE",
+      "time": "2026-12-06T18:00Z",
+      "status": "inactive",
+      "url": "https://www.bengals.com/news/bengals-browns-inactives-week-13-2026"
+    },
+    {
+      "league": "nfl",
+      "event": "401873105",
+      "player": "4635008",
+      "name": "Keon Coleman",
+      "team": "BUF",
+      "opp": "NE",
+      "time": "2026-12-06T21:25Z",
+      "status": "inactive",
+      "url": "https://www.buffalobills.com/news/buffalo-bills-inactives-vs-patriots-week-13"
+    }
+  ]
+}
