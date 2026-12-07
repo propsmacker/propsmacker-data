@@ -104,3 +104,18 @@ test("pending and aged grading records cannot disappear from health reporting",(
  const a=fixture();a["sentinel-grading"]={updated,unresolved:[{featured:true},{featured:false}],outsideRecheckWindow:[{featured:true}]};
  const r=assess(a,now);assert.equal(r.status,"warning");assert.match(r.checks.find(c=>c.name==="grading_pending_evidence").detail,/2 unresolved grades; 1 originally featured/);assert.match(r.checks.find(c=>c.name==="grading_older_backlog").detail,/1 unsettled records/);
 });
+
+import {nflFixtureIntegrity} from "../scripts/sentinel-health.mjs";
+test("WATCHDOG catches Seattle players bound to later fixture even when slate team rows match",()=>{
+ const at=Date.parse("2026-12-07T21:00Z"),stamp=new Date(at-60000).toISOString(),sea={id:"26",ab:"SEA",eid:"401873108",time:"2026-12-08T01:15Z",ha:"away",name:"Seattle Seahawks"},dal={id:"6",ab:"DAL",eid:sea.eid,time:sea.time,ha:"home",name:"Dallas Cowboys"},future={...sea,eid:"401873121",time:"2026-12-13T21:25Z"};
+ const d={generatedAt:stamp,teams:[sea,dal,future],TP:[{id:"1",t:future},{id:"2",t:dal}]};
+ const fixtures=[{league:"nfl",home:dal.name,away:sea.name,start:sea.time}];
+ assert.equal(slateAlignment(fixtures,d,"nfl",at).matched,1);
+ assert.deepEqual(nflFixtureIntegrity(d,at).misassigned,[{team:"SEA",event:sea.eid,kickoff:sea.time,laterEvents:[future.eid],playerRows:1}]);
+ const feeds={lines:{bookmaker:"hardrockbet",updated:stamp,games:fixtures},players:{nfl:d}};
+ assert.equal(assess(fixture(),at,{},feeds).checks.find(c=>c.name==="nfl_player_fixture_integrity").status,"warning");
+ d.TP[0].t=sea;assert.equal(nflFixtureIntegrity(d,at).misassigned.length,0);
+ assert.equal(assess(fixture(),at,{},feeds).checks.find(c=>c.name==="nfl_player_fixture_integrity").status,"ok");
+ d.TP.shift();assert.equal(nflFixtureIntegrity(d,at).missing.length,1);assert.equal(nflFixtureIntegrity(d,at).misassigned.length,0);
+ assert.equal(nflFixtureIntegrity(d,at+7*36e5),null);
+});

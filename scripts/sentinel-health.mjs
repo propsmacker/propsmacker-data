@@ -26,6 +26,33 @@ export function slateAlignment(fixtures,dataset,lg,now){
  }
  return counts;
 }
+// Check actual player rows, not only prepared team fixtures. Independent of builder selection.
+export function nflFixtureIntegrity(dataset,now){
+ const stamp=Date.parse(dataset?.generatedAt);
+ if(!Number.isFinite(stamp)||stamp>now||now-stamp>6*36e5||!Array.isArray(dataset?.teams)||!Array.isArray(dataset?.TP))return null;
+ const groups=new Map();
+ for(const t of dataset.teams){
+  const start=Date.parse(t?.time);
+  if(!t?.id||!t.eid||!t.ab||t.live===true||!(start>now))continue;
+  const rows=groups.get(String(t.id))||[];rows.push(t);groups.set(String(t.id),rows);
+ }
+ const report={checked:0,missing:[],misassigned:[],ambiguous:[]};
+ for(const [id,rows] of groups){
+  rows.sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+  const target=rows[0],start=Date.parse(target.time);
+  if(start-now>12*36e5)continue;
+  if(rows.filter(r=>Date.parse(r.time)===start).length!==1){report.ambiguous.push({team:target.ab,event:String(target.eid)});continue;}
+  report.checked++;
+  const own=dataset.TP.filter(p=>String(p.t?.id)===id&&p.t?.ab===target.ab);
+  const correct=own.filter(p=>String(p.t.eid)===String(target.eid)&&Date.parse(p.t.time)===start);
+  if(correct.length)continue;
+  const later=own.filter(p=>rows.some(r=>String(r.eid)===String(p.t.eid)&&Date.parse(r.time)===Date.parse(p.t.time)&&Date.parse(r.time)>start));
+  const evidence={team:target.ab,event:String(target.eid),kickoff:target.time};
+  if(later.length)report.misassigned.push({...evidence,laterEvents:[...new Set(later.map(p=>String(p.t.eid)))],playerRows:later.length});
+  else report.missing.push(evidence);
+ }
+ return report;
+}
 export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
  const checks=[],add=(name,status,detail)=>checks.push({name,status,detail});
  for(const name of reports){
@@ -127,6 +154,13 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
    const a=(now-Date.parse(feeds.players?.[lg]?.generatedAt))/36e5;
    add("player_freshness_"+lg,!Number.isFinite(a)||a>6||a<-.1?"warning":"ok",Number.isFinite(a)?a.toFixed(1)+"h since player dataset build":"Dataset missing");
    const fixtures=upcoming.filter(g=>String(g.league||"").toLowerCase()===lg);
+   if(lg==="nfl"){
+    const p=nflFixtureIntegrity(feeds.players?.nfl,now);
+    if(!p)add("nfl_player_fixture_integrity","warning","Fresh player data unavailable for independent fixture check");
+    else if(p.misassigned.length)add("nfl_player_fixture_integrity","warning","Upcoming team has no correct player rows and later-event rows exist: "+JSON.stringify(p.misassigned)+"; verify current board before declaring live defect");
+    else if(p.missing.length||p.ambiguous.length)add("nfl_player_fixture_integrity","warning","Player coverage missing or fixture ambiguous: "+JSON.stringify({missing:p.missing,ambiguous:p.ambiguous})+"; not proof of misassignment");
+    else add("nfl_player_fixture_integrity",p.checked?"ok":"collecting",p.checked+" imminent teams checked for exact event and kickoff");
+   }
    const coverage=slateAlignment(fixtures,feeds.players?.[lg],lg,now);
    if(!coverage)add("slate_alignment_"+lg,"warning","Prepared teams unavailable for fixture reconciliation");
    else{
