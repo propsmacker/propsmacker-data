@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T10:45:41.044Z",
+  "updated": "2026-12-07T16:33:39.511Z",
   "status": "warning",
   "checks": [
     {
@@ -76,12 +76,12 @@
     {
       "name": "unify_availability_nba",
       "status": "ok",
-      "detail": "76/76 injury contexts captured; not confirmed lineups"
+      "detail": "196/196 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_availability_nhl",
       "status": "ok",
-      "detail": "4/4 injury contexts captured; not confirmed lineups"
+      "detail": "7/7 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_availability_nfl",
@@ -91,12 +91,12 @@
     {
       "name": "unify_lineup_verification",
       "status": "warning",
-      "detail": "95 candidates lack confirmed lineup evidence"
+      "detail": "218 candidates lack confirmed lineup evidence"
     },
     {
       "name": "unify_minutes_verification",
       "status": "warning",
-      "detail": "95 candidates lack verified minutes restriction evidence"
+      "detail": "218 candidates lack verified minutes restriction evidence"
     },
     {
       "name": "unify_nfl_context",
@@ -105,8 +105,8 @@
     },
     {
       "name": "unify_environment",
-      "status": "ok",
-      "detail": "76/76 eligible NBA context captures"
+      "status": "warning",
+      "detail": "188/196 eligible NBA context captures"
     },
     {
       "name": "unify_correlation",
@@ -115,8 +115,8 @@
     },
     {
       "name": "unify_capture_nba",
-      "status": "warning",
-      "detail": "Expected=4; captured=2; missingCandidateEvents=2, missingPricedEvents=2; attempt=captured; pinned=true"
+      "status": "ok",
+      "detail": "Expected=4; captured=4; no counted gaps; attempt=captured; pinned=true"
     },
     {
       "name": "unify_capture_nfl",
@@ -125,18 +125,23 @@
     },
     {
       "name": "unify_capture_nhl",
-      "status": "warning",
-      "detail": "Expected=4; captured=3; missingCandidateEvents=1, missingPricedEvents=1; attempt=captured; pinned=true"
+      "status": "ok",
+      "detail": "Expected=4; captured=4; no counted gaps; attempt=captured; pinned=true"
     },
     {
       "name": "hard_rock_freshness",
       "status": "warning",
-      "detail": "Last successful published pull 7.3h ago; threshold 4h; not a live bookmaker timestamp"
+      "detail": "Last successful published pull 5.5h ago; threshold 1.5h; not a live bookmaker timestamp"
+    },
+    {
+      "name": "hard_rock_recovery",
+      "status": "review",
+      "detail": "pregame; eligible for watchdog recovery; not proof a refresh occurred"
     },
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "1.3h since player dataset build"
+      "detail": "3.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -146,7 +151,7 @@
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "1.3h since player dataset build"
+      "detail": "3.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -156,7 +161,7 @@
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "1.3h since player dataset build"
+      "detail": "3.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nfl",
@@ -166,7 +171,7 @@
     {
       "name": "odds_budget",
       "status": "ok",
-      "detail": "51/240 internal monthly cap"
+      "detail": "52/240 internal monthly cap"
     },
     {
       "name": "learning_nba",
