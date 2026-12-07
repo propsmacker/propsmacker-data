@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 22
       - name: Test intelligence audit
-        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs tests/evolution-shadow.test.mjs tests/evolution-role.test.mjs tests/evolution-market.test.mjs tests/evolution-injury.test.mjs tests/evolution-learning.test.mjs tests/sentinel-grading.test.mjs tests/sentinel-health.test.mjs tests/evolution-redistribution.test.mjs tests/evolution-environment.test.mjs tests/evolution-games.test.mjs tests/evolution-weather.test.mjs tests/workload-validation.test.mjs
+        run: node --test tests/intelligence-audit.test.mjs tests/grade-picks.test.mjs tests/evolution-shadow.test.mjs tests/evolution-role.test.mjs tests/evolution-market.test.mjs tests/evolution-injury.test.mjs tests/evolution-learning.test.mjs tests/sentinel-grading.test.mjs tests/sentinel-health.test.mjs tests/evolution-redistribution.test.mjs tests/evolution-environment.test.mjs tests/evolution-games.test.mjs tests/evolution-weather.test.mjs tests/workload-validation.test.mjs tests/project-65.test.mjs tests/unified-intelligence.test.mjs
       - name: Grade finished picks
         id: sentinel_grading
         env:
@@ -72,9 +72,14 @@ jobs:
         id: evolution_weather
         continue-on-error: true
         run: node scripts/evolution-weather.mjs
+      - name: Build Project 65 prospective accuracy report
+        id: project65
+        continue-on-error: true
+        run: node scripts/project-65.mjs --write
       - name: Build P$ Sentinel health report
         if: always()
         env:
+          SENTINEL_PROJECT_65: ${{ steps.project65.outcome }}
           SENTINEL_EVOLUTION_GAMES: ${{ steps.sentinel_grading.outcome }}
           SENTINEL_SENTINEL_GRADING: ${{ steps.sentinel_grading.outcome }}
           SENTINEL_INTELLIGENCE: ${{ steps.intelligence.outcome }}
