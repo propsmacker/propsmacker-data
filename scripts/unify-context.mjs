@@ -1,5 +1,6 @@
 // UNIFY prospective integration diagnostics. No live scoring or provider calls.
 import {availabilityEvidence} from "./availability-evidence.mjs";
+import {feature as workloadFeature} from "./nfl-workload-shadow.mjs";
 const count=(o,k)=>o[k]=(o[k]||0)+1;
 export function audit(candidates,context,at,datasets={},registry=null){
  const t=Date.parse(at),src=Date.parse(context?.updated),fresh=Number.isFinite(src)&&src<=t&&t-src<=6*3600000;
@@ -20,7 +21,15 @@ export function audit(candidates,context,at,datasets={},registry=null){
    const n=fresh?context.players?.[c.eid+"|"+c.pid]:null;
    const matched=n&&n.team===c.team&&Date.parse(n.kickoff)===Date.parse(c.time);
    count(report.availability,matched?"nfl_context_matched":"nfl_context_missing");
-   if(matched)c.unifyNFLContext={sourceAt:context.updated,capturedAt:at,role:n.role??null,injury:n.injury??null};
+   // Primary workload evidence and independent secondary role evidence are separate.
+   const d=datasets.nfl,dt=Date.parse(d?.generatedAt);
+   const w=d?.league==="nfl"&&dt<=t&&t-dt<=6*36e5?workloadFeature(c,d,at):null;
+   count(report.availability,w?"nfl_workload_captured":"nfl_workload_missing");
+   if(w&&!matched)count(report.availability,"nfl_workload_only");
+   if(!w&&!matched)count(report.availability,"nfl_no_usage_evidence");
+   delete c.unifyNFLContext;
+   if(matched||w)c.unifyNFLContext={capturedAt:at,...(matched?{sourceAt:context.updated,role:n.role??null,injury:n.injury??null}:{role:null,injury:null}),secondaryStatus:matched?"matched":"unverified",...(w?{workload:w}:{})};
+
   }
   if(c.lg==="nba"){const w=c.evolutionEnvironment;count(report.environment,w?.reason||"not_captured");if(w?.reason==="eligible")l.environmentEligible++;else if(w?.reason==="context_only_unsupported_market")l.environmentContextOnly++;}
   if(c.top){const key=c.lg+"|"+c.eid;const a=groups.get(key)||[];a.push(c);groups.set(key,a);}
