@@ -30,8 +30,17 @@ export function captureUnified(c,d,history,at){
  const market=(c.dir==="over"?o:u)/(o+u);
  const players=(d.TP||[]).filter(p=>id(p.id)===id(c.pid)&&id(p.t?.eid)===id(c.eid)&&p.t?.ab===c.team&&Date.parse(p.t?.time)===start&&p.t?.live===false);
  if(players.length!==1)return fail("unverified_fixture");
- const p=players[0],games=(p.g||[]).filter(g=>id(g.eid)&&Date.parse(g.d)<=src-12*36e5).sort((a,b)=>Date.parse(b.d)-Date.parse(a.d)).slice(0,12);
- if(games.length<8||new Set(games.map(g=>id(g.eid))).size!==games.length||new Set(games.map(g=>Date.parse(g.d))).size!==games.length||games.some(g=>!Number.isInteger(g.n?.[stat])))return fail("invalid_history");
+ const p=players[0],recent=(p.g||[]).filter(g=>Date.parse(g.d)<=src-12*36e5).sort((a,b)=>Date.parse(b.d)-Date.parse(a.d)).slice(0,12);
+ // NFL logs may omit event IDs. Resolve only against a unique final team-schedule
+ // entry with matching kickoff, opponent and home/away; never guess from date alone.
+ const teamHistory=d.gameHistory?.[id(p.t.id)];
+ const games=recent.map(g=>{
+  if(c.lg!=="nfl"||id(g.eid))return g;
+  if(teamHistory?.generatedAt!==d.generatedAt||!Array.isArray(teamHistory.games)||!g.o||!["h","a"].includes(g.h))return g;
+  const matches=teamHistory.games.filter(x=>id(x.eid)&&x.verifiedFinal===true&&Date.parse(x.d)===Date.parse(g.d)&&x.o===g.o&&x.ha===(g.h==="h"?"home":"away"));
+  return matches.length===1?{...g,eid:id(matches[0].eid)}:g;
+ });
+ if(games.length<8||games.some(g=>!id(g.eid))||new Set(games.map(g=>id(g.eid))).size!==games.length||new Set(games.map(g=>Date.parse(g.d))).size!==games.length||games.some(g=>!Number.isInteger(g.n?.[stat])))return fail("invalid_history");
  const ys=games.map(g=>outcome(g.n[stat],c.line,c.dir)),weights=games.map((_,i)=>.88**i),trend=shrink(ys,weights);
  const share=matchedShares(c,p,games,history,d.generatedAt,at);
  if(trend===null)return fail("insufficient_decided_history",{share});
