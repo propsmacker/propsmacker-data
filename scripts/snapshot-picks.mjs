@@ -151,6 +151,7 @@ async function main() {
     const ledger=read("picks-log/parlay-shadow.json")||{},reliability=read("brain/market-reliability.json");
     let added=0;for(const p of parlaySnapshots)added+=recordParlays(ledger,[p],reliability,p.at);
     if(added)fs.writeFileSync(path.join(OUT,"parlay-shadow.json"),JSON.stringify(ledger,null,2)+"\n");
+    fs.writeFileSync(path.join(OUT,"parlay-capture-health.json"),JSON.stringify({version:1,updated:at,mode:"shadow_only",capturedLeagues:parlaySnapshots.map(p=>p.league),newSportDays:added,storedSportDays:Object.keys(ledger).length},null,2)+"\n");
     console.log("Parlay research snapshots: "+parlaySnapshots.length+"; new sport-days: "+added);
   }catch(e){console.warn("Parlay research capture unavailable:",e.message);}
   const trace=integrationCoverage({candidates:all,lines:read("lines.json"),players:Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")])),sourceReads,attempts,at});
