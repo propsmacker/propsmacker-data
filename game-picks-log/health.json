@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T17:50:08.128Z",
+  "updated": "2026-12-07T18:56:22.634Z",
   "leagues": {
     "nba": {
       "status": "ok",
@@ -55,30 +55,22 @@
     "nhl": {
       "status": "ok",
       "added": 0,
-      "updated": 4,
+      "updated": 3,
       "rejected": 0,
-      "returned": 4,
+      "returned": 3,
       "diagnostics": {
-        "fixtures": 4,
+        "fixtures": 3,
         "unmatchedTeams": 0,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 4,
-        "excludedNhlRegulationSpreads": 4,
+        "simulated": 3,
+        "excludedNhlRegulationSpreads": 3,
         "historySources": {
           "11": {
             "available": 25,
             "used": 25
           },
-          "12": {
-            "available": 25,
-            "used": 25
-          },
           "13": {
-            "available": 25,
-            "used": 25
-          },
-          "17": {
             "available": 25,
             "used": 25
           },
@@ -99,7 +91,7 @@
             "used": 25
           }
         },
-        "generated": 4,
+        "generated": 3,
         "filtered": 0
       }
     },
