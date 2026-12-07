@@ -29,6 +29,8 @@ on:
       - 'tests/injury-feed.test.mjs'
       - 'scripts/build-player-data.mjs'
       - 'scripts/nfl-team-share.mjs'
+      - 'scripts/usage-recovery.mjs'
+      - 'tests/usage-recovery.test.mjs'
       - 'tests/nfl-team-share.test.mjs'
       - 'scripts/evolution-injury.mjs'
       - 'tests/evolution-injury.test.mjs'
@@ -61,7 +63,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/unify-context.test.mjs tests/unify-coverage.test.mjs tests/unify-freshness.test.mjs tests/evolution-weather.test.mjs tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs tests/injury-feed.test.mjs tests/evolution-injury.test.mjs tests/evolution-role.test.mjs tests/team-score-history.test.mjs tests/workload-validation.test.mjs tests/sentinel-grading.test.mjs tests/grade-picks.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs tests/fortress-sync.test.mjs tests/nfl-team-share.test.mjs tests/unified-intelligence.test.mjs
+      - run: node --test tests/unify-context.test.mjs tests/unify-coverage.test.mjs tests/unify-freshness.test.mjs tests/evolution-weather.test.mjs tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs tests/injury-feed.test.mjs tests/evolution-injury.test.mjs tests/evolution-role.test.mjs tests/team-score-history.test.mjs tests/workload-validation.test.mjs tests/sentinel-grading.test.mjs tests/grade-picks.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs tests/fortress-sync.test.mjs tests/nfl-team-share.test.mjs tests/unified-intelligence.test.mjs tests/usage-recovery.test.mjs
       - run: node scripts/project-65.mjs --write
       - name: Verify prospective report artifact
         run: node -e 'const r=require("./brain/project-65.json");if(r.mode!=="shadow_only"||r.unifiedIntelligence?.mode!=="shadow_only"||!["nba","nfl"].every(k=>Number.isSafeInteger(r.unifiedIntelligence?.byLeague?.[k]?.n)))process.exit(1)'
@@ -168,4 +170,36 @@ jobs:
           console.log(JSON.stringify({archiveReplay:{at,coverage,sourceAt:Object.fromEntries(Object.entries(datasets).map(([k,v])=>[k,v.generatedAt])),diagnosticOnly:true}}));
           assert.ok(coverage['nba:eligible']>0,'No eligible NBA forecasts');
           assert.ok(coverage['nfl:eligible']>0,'No eligible NFL forecasts');
+          NODE
+
+  usage-recovery-provider-check:
+    if: github.head_ref == 'research/project65-usage-coverage-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify bounded recovery against archived final schedules and ESPN
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {jobsFor,recoverRecord} from './scripts/usage-recovery.mjs';
+          const cache=JSON.parse(fs.readFileSync('player-cache.json','utf8'));
+          for(const lg of ['nba','nfl']){
+            const d=JSON.parse(fs.readFileSync('player-data/'+lg+'.json','utf8'));
+            const boxes=cache[lg==='nba'?'redistributionBoxes':'nflShareBoxes']||{};
+            const jobs=jobsFor(lg,d,boxes,{},Date.parse(d.generatedAt)+60000);
+            assert.ok(jobs.length>0&&jobs.length<=3);
+            const j=jobs[0],url='https://site.api.espn.com/apis/site/v2/sports/'+(lg==='nba'?'basketball/nba':'football/nfl')+'/summary?event='+j.eventId;
+            const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
+            assert.ok(response.ok);
+            const summary=await response.json(),records=j.teams.map(t=>recoverRecord(lg,summary,{...t,eventId:j.eventId,gameTime:j.gameTime},boxes[t.key],Date.now()));
+            console.log(JSON.stringify({usageRecoveryValidation:lg,planned:jobs.length,event:j.eventId,matchedTeams:j.teams.length,recovered:records.filter(Boolean).length,complete:records.filter(b=>lg==='nba'?b?.usage:b?.metrics?.carry&&b?.metrics?.target).length}));
+            assert.ok(records.some(b=>lg==='nba'?b?.usage:b?.metrics?.carry&&b?.metrics?.target),'No complete verified usage record');
+          }
           NODE
