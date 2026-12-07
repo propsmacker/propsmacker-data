@@ -51,3 +51,29 @@ test("NFL research prioritizes imminent teams without exceeding two teams or fou
  const dataset={TP:teams.map((ab,i)=>({t:{ab,time:new Date(now+(i>=2?3:48)*36e5).toISOString(),live:false}}))};
  const chosen=selectPairedGames(available,dataset,now);assert.deepEqual([...chosen.pairedTeams].sort(),["CCC","DDD"]);assert.equal(chosen.games.length,4);
 });
+
+
+import {captureParlays,recordParlays,ticketResult,parlayReport,quality} from "../scripts/parlay-shadow.mjs";
+const pa="2026-12-07T16:00:00Z",pt="2026-12-08T01:00:00Z";
+const pleg=(id,event,more={})=>({lg:"nba",eid:String(event),pid:String(id),name:"P"+id,k:"points",dir:"over",line:10.5,price:-110,prob:.65,ai:78,sample:10,history:[12,14,13,11,14,8,12,13,10,15],weatherRisk:"none",time:pt,...more});
+const p1=pleg(1,11),p2=pleg(2,12),p3=pleg(3,13,{prob:.72}),p4=pleg(4,14,{injured:true});
+const psnap={version:1,league:"nba",at:pa,pool:[p1,p2,p3,p4],sets:[{name:"Safest 2-leg",legs:[p1,p2]}]};
+test("parlay challenger is prospective, distinct-game, and never forces injury or a flagged cohort",()=>{
+ const r=captureParlays(psnap,null,pa);assert.equal(r.tickets.length,1);assert.equal(r.tickets[0].challenger.length,2);assert.ok(r.tickets[0].challenger.some(x=>x.pid==="3"));assert.ok(!r.tickets[0].challenger.some(x=>x.pid==="4"));
+ const rel={mode:"shadow_only",asOf:pa,byMarket:{"nba:points":{good:{n:10,events:5,hitRate:.2,status:"restriction_review"}}}};
+ assert.equal(captureParlays(psnap,rel,pa).tickets[0].challenger,null);
+ assert.equal(quality(p1,{...rel,asOf:"2026-12-08T00:00:00Z"},pa)>0,true);
+ const same=pleg(2,11);assert.equal(captureParlays({...psnap,pool:[p1,same],sets:[{name:"Safest 2-leg",legs:[p1,same]}]},null,pa).tickets.length,0);
+ const ledger={};assert.equal(recordParlays(ledger,[psnap],null,pa),1);assert.equal(recordParlays(ledger,[{...psnap,pool:[p1,p2],at:pa}],null,pa),0);assert.equal(Object.values(ledger)[0].pool,4);
+});
+test("parlay grades its captured line, rejects mismatched identity and excludes reduced tickets",()=>{
+ const verified=r=>r?.verified===true;
+ const lookup=x=>({pick:{...x,line:8.5},result:{r:"W",v:10,at:"2026-12-08T05:00:00Z",verified:true}});
+ assert.equal(ticketResult([p1,p2],lookup,verified,pa),"L");
+ assert.equal(ticketResult([p1,p2],x=>({...lookup(x),result:{...lookup(x).result,v:12}}),verified,pa),"W");
+ assert.equal(ticketResult([p1,p2],x=>({...lookup(x),result:{...lookup(x).result,r:"V"}}),verified,pa),"reduced");
+ assert.equal(ticketResult([p1,p2],x=>({...lookup(x),pick:{...x,eid:"99"}}),verified,pa),"pending");
+ const ledger={};recordParlays(ledger,[psnap],null,pa);
+ const report=parlayReport(ledger,lookup,verified,"2026-12-08T06:00:00Z");
+ assert.equal(report.groups["nba:Safest 2-leg"].paired,1);assert.equal(report.groups["nba:Safest 2-leg"].baselineLosses,1);assert.equal(report.promotion,"manual_only");
+});
