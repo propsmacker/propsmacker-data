@@ -58,3 +58,33 @@ jobs:
           node-version: '22'
       - run: node --test tests/unify-context.test.mjs tests/unify-coverage.test.mjs tests/unify-freshness.test.mjs tests/evolution-weather.test.mjs tests/sentinel-health.test.mjs tests/project-65.test.mjs tests/evolution-learning.test.mjs tests/slate-rollover.test.mjs tests/injury-feed.test.mjs tests/evolution-injury.test.mjs tests/evolution-role.test.mjs tests/team-score-history.test.mjs tests/workload-validation.test.mjs tests/sentinel-grading.test.mjs tests/grade-picks.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs tests/fortress-sync.test.mjs
       - run: node scripts/project-65.mjs
+
+  nba-usage-provider-check:
+    if: github.head_ref == 'research/project65-team-usage-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate one archived final ESPN response
+        run: |
+          node --input-type=module <<'NODE'
+          import {recordBox} from './scripts/evolution-redistribution.mjs';
+          const event = '401910076', date = '2026-12-03T00:00:00.000Z';
+          const url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=' + event;
+          const response = await fetch(url, {signal: AbortSignal.timeout(20000)});
+          if (!response.ok) throw Error('ESPN HTTP ' + response.status);
+          const summary = await response.json();
+          const teams = (summary.boxscore?.teams || []).map(t => ({id: String(t.team?.id), fields: (t.statistics || []).map(s => ({name: s.name, displayValue: s.displayValue}))}));
+          console.log(JSON.stringify({event, headerId: summary.header?.id, competitionDate: summary.header?.competitions?.[0]?.date, teams, playerCategories: (summary.boxscore?.players || []).map(t => ({id: t.team?.id, labels: (t.statistics || []).map(s => s.labels)}))}));
+          const results = ['8','29'].map(team => {
+            const box = recordBox(summary, team, event, date, Date.now());
+            return {team, participation: !!box, usage: !!box?.usage, players: Object.keys(box?.usage?.players || {}).length, teamMinutes: box?.usage?.teamMinutes};
+          });
+          console.log(JSON.stringify({providerValidation: results}));
+          if (!results.every(r => r.usage && r.players >= 5)) throw Error('Real provider evidence did not pass for both teams');
+          NODE
