@@ -17,6 +17,7 @@ on:
       - 'tests/sentinel-health.test.mjs'
       - 'scripts/project-65.mjs'
       - 'scripts/unified-intelligence.mjs'
+      - 'scripts/watchdog-unified.mjs'
       - 'tests/unified-intelligence.test.mjs'
       - 'tests/project-65.test.mjs'
       - 'scripts/evolution-market.mjs'
@@ -142,6 +143,7 @@ jobs:
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           import {captureUnified} from './scripts/unified-intelligence.mjs';
+          import {auditUnified} from './scripts/watchdog-unified.mjs';
           import {capture as role} from './scripts/evolution-role.mjs';
           import {capture as environment} from './scripts/evolution-environment.mjs';
           import {captureNFL} from './scripts/sport-engines.mjs';
@@ -156,6 +158,8 @@ jobs:
             else c.gridironShadow=captureNFL(c,d,at);
             const before=c.prob,w=captureUnified(c,d,null,at);
             assert.equal(c.prob,before);
+            const audit=auditUnified(c,w,{at,line:c.line,price:c.price,overOdds:f.overOdds,underOdds:f.underOdds,unifyAvailability:c.unifyAvailability});
+            assert.notEqual(audit.status,'error',JSON.stringify(audit.faults));
             if(w.reason==='eligible')assert.ok(w.probability>=0&&w.probability<=1);
             const k=c.lg+':'+w.reason;coverage[k]=(coverage[k]||0)+1;
           }
