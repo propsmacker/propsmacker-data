@@ -10,3 +10,21 @@ test("verified grade requires active participation and valid stats",async()=>{co
 test("only explicit DNP is void; missing player is pending",async()=>{const data={results:{}};await gradeDay(log,data,stats,now,async()=>({...evidence,active:[],dnp:[]}));assert.equal(data.results.a,undefined);await gradeDay(log,data,stats,now,async()=>({...evidence,active:[],dnp:["1"]}));assert.equal(data.results.a.r,"V")});
 test("unverified history quarantined and corrected grades retain audit trail",async()=>{const data={results:{a:{r:"L",v:8,at:"2026-12-04T06:00:00Z"}}};await gradeDay(log,data,stats,now,final);assert.equal(data.results.a.r,"W");assert.equal(data.quarantined.a[0].reason,"legacy_unverified");const t=data.results.a.at;await gradeDay(log,data,stats,now+3600000,final);assert.equal(data.results.a.at,t);await gradeDay(log,data,async()=>({"2":{points:8}}),now+7200000,final);assert.equal(data.results.a.r,"L");assert.equal(data.quarantined.a[1].reason,"stat_correction");assert.notEqual(data.results.a.at,t)});
 test("incomplete composite stays pending",async()=>{const data={results:{}};await gradeDay({picks:{a:{...p,k:"pra"}}},data,stats,now,final);assert.equal(data.results.a,undefined)});
+
+
+test("pending audit distinguishes missing evidence without manufacturing a grade",async()=>{
+ const cases=[
+  [async()=>null,stats,"event_evidence_unavailable"],
+  [async()=>({...evidence,final:false}),stats,"event_not_final"],
+  [async()=>({...evidence,active:[],dnp:[]}),stats,"participation_unverified"],
+  [final,async()=>{throw Error("fetch failed")},"gamelog_fetch_failed"],
+  [final,async()=>({}),"event_missing_from_gamelog"],
+  [final,async()=>({"2":{}}),"missing_or_incomplete_market_stats"]
+ ];
+ for(const [fetchEvent,fetchLog,reason] of cases){
+  const data={results:{}},a=await gradeDay({picks:{a:{...p,first:{line:p.line,top:true}}}},data,fetchLog,now,fetchEvent);
+  assert.equal(data.results.a,undefined);assert.equal(a.unresolved.length,1);assert.equal(a.unresolved[0].reason,reason);assert.equal(a.unresolved[0].featured,true);
+ }
+ const data={results:{}},a=await gradeDay(log,data,stats,now,async()=>({...evidence,active:[],dnp:["1"]}));
+ assert.equal(data.results.a.r,"V");assert.equal(a.unresolved.length,0);
+});
