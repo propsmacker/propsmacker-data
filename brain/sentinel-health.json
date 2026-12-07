@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T19:01:27.876Z",
+  "updated": "2026-12-07T19:35:23.078Z",
   "status": "warning",
   "checks": [
     {
@@ -65,13 +65,13 @@
     },
     {
       "name": "game_coverage_nba",
-      "status": "warning",
-      "detail": "unmatchedTeams=2; fixtures=6; partial coverage must not be treated as healthy"
+      "status": "collecting",
+      "detail": "4 matched and simulated; 2 future fixtures outside current Eastern build window; not a full future slate check"
     },
     {
       "name": "weather_capture_coverage",
       "status": "warning",
-      "detail": "2 of 2 captured NFL candidate events lack valid weather context; not full-slate coverage"
+      "detail": "1 of 2 captured NFL candidate events lack valid weather context; not full-slate coverage"
     },
     {
       "name": "unify_availability_nba",
@@ -121,7 +121,7 @@
     {
       "name": "unify_capture_nfl",
       "status": "warning",
-      "detail": "Expected=1; captured=2; weatherMissingEvents=2; attempt=captured; pinned=true"
+      "detail": "Expected=1; captured=2; weatherMissingEvents=1; attempt=captured; pinned=true"
     },
     {
       "name": "unify_capture_nhl",
@@ -131,12 +131,12 @@
     {
       "name": "hard_rock_freshness",
       "status": "ok",
-      "detail": "Last successful published pull 1.4h ago; threshold 4h; not a live bookmaker timestamp"
+      "detail": "Last successful published pull 1.9h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "1.4h since player dataset build"
+      "detail": "1.9h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -146,7 +146,7 @@
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "1.4h since player dataset build"
+      "detail": "1.9h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -156,7 +156,7 @@
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "1.4h since player dataset build"
+      "detail": "1.9h since player dataset build"
     },
     {
       "name": "slate_alignment_nfl",
