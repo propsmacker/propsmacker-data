@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T18:28:21.958Z",
+  "updated": "2026-12-07T19:01:27.876Z",
   "status": "warning",
   "checks": [
     {
@@ -70,8 +70,8 @@
     },
     {
       "name": "weather_capture_coverage",
-      "status": "ok",
-      "detail": "0 of 2 captured NFL candidate events lack valid weather context; not full-slate coverage"
+      "status": "warning",
+      "detail": "2 of 2 captured NFL candidate events lack valid weather context; not full-slate coverage"
     },
     {
       "name": "unify_availability_nba",
@@ -81,7 +81,7 @@
     {
       "name": "unify_availability_nhl",
       "status": "ok",
-      "detail": "7/7 injury contexts captured; not confirmed lineups"
+      "detail": "5/5 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_availability_nfl",
@@ -91,12 +91,12 @@
     {
       "name": "unify_lineup_verification",
       "status": "warning",
-      "detail": "222 candidates lack confirmed lineup evidence"
+      "detail": "220 candidates lack confirmed lineup evidence"
     },
     {
       "name": "unify_minutes_verification",
       "status": "warning",
-      "detail": "222 candidates lack verified minutes restriction evidence"
+      "detail": "220 candidates lack verified minutes restriction evidence"
     },
     {
       "name": "unify_nfl_context",
@@ -120,23 +120,23 @@
     },
     {
       "name": "unify_capture_nfl",
-      "status": "ok",
-      "detail": "Expected=1; captured=2; no counted gaps; attempt=captured; pinned=true"
+      "status": "warning",
+      "detail": "Expected=1; captured=2; weatherMissingEvents=2; attempt=captured; pinned=true"
     },
     {
       "name": "unify_capture_nhl",
       "status": "ok",
-      "detail": "Expected=4; captured=4; no counted gaps; attempt=captured; pinned=true"
+      "detail": "Expected=3; captured=3; no counted gaps; attempt=captured; pinned=true"
     },
     {
       "name": "hard_rock_freshness",
       "status": "ok",
-      "detail": "Last successful published pull 0.8h ago; threshold 4h; not a live bookmaker timestamp"
+      "detail": "Last successful published pull 1.4h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "0.8h since player dataset build"
+      "detail": "1.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -146,7 +146,7 @@
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "0.8h since player dataset build"
+      "detail": "1.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -156,7 +156,7 @@
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "0.8h since player dataset build"
+      "detail": "1.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nfl",
@@ -204,29 +204,19 @@
       "detail": "nfl:rushingYards recommended 5–13 (27.8%); review confidence restriction, not an automatic fade"
     },
     {
-      "name": "watchdog_confidence_conflict_nfl:rushingYards",
-      "status": "warning",
-      "detail": "2 recent pregame snapshots still Good/Strong or featured in a flagged market; verify live recommendation gate"
-    },
-    {
-      "name": "watchdog_confidence_conflict_nfl:rushingAttempts",
-      "status": "warning",
-      "detail": "1 recent pregame snapshots still Good/Strong or featured in a flagged market; verify live recommendation gate"
-    },
-    {
       "name": "watchdog_confidence_conflict_nba:totalRebounds",
       "status": "warning",
-      "detail": "10 recent pregame snapshots still Good/Strong or featured in a flagged market; verify live recommendation gate"
+      "detail": "7 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
     },
     {
       "name": "watchdog_confidence_conflict_nfl:receptions",
       "status": "warning",
-      "detail": "1 recent pregame snapshots still Good/Strong or featured in a flagged market; verify live recommendation gate"
+      "detail": "1 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
     },
     {
       "name": "watchdog_market_coverage",
       "status": "ok",
-      "detail": "20 evaluated markets; 4 flagged; 4 with observed conflicts; not complete live-board coverage"
+      "detail": "20 evaluated markets; 4 flagged; 2 with observed conflicts; not complete live-board coverage"
     },
     {
       "name": "learning_nba",
