@@ -127,7 +127,11 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
    if(u.availability?.lineup_unverified>0)add("unify_lineup_verification","warning",u.availability.lineup_unverified+" candidates lack confirmed lineup evidence");
    if(u.availability?.minutes_restriction_unverified>0)add("unify_minutes_verification","warning",u.availability.minutes_restriction_unverified+" candidates lack verified minutes restriction evidence");
    if(u.availability?.minutes_restriction_review_lead>0)add("unify_minutes_review_leads","collecting",u.availability.minutes_restriction_review_lead+" candidate-level injury-comment leads require independent verification; not confirmed limits");
-   if(u.availability?.nfl_context_missing>0)add("unify_nfl_context","warning",u.availability.nfl_context_missing+" candidates without matched fresh NFL context");
+   if(u.availability?.nfl_context_missing>0)add("unify_nfl_context","warning",u.availability.nfl_context_missing+" candidates without matched fresh secondary NFL role/injury context; primary workload does not verify snaps");
+   if(u.leagues?.nfl?.candidates>0&&Number.isInteger(u.availability?.nfl_workload_captured)){
+    const n=u.leagues.nfl.candidates,w=u.availability.nfl_workload_captured,none=u.availability.nfl_no_usage_evidence||0;
+    add("unify_nfl_workload",w===n?"ok":"warning",w+"/"+n+" fresh ESPN historical workload captures; "+(u.availability.nfl_workload_only||0)+" primary-only; "+none+" without either evidence lane");
+   }
    if(u.leagues?.nba?.candidates>0){
     const n=u.leagues.nba,contextOnly=n.environmentContextOnly||0;
     add("unify_environment",n.environmentEligible+contextOnly<n.candidates?"warning":"ok",n.environmentEligible+" scenario eligible + "+contextOnly+" context only / "+n.candidates+" NBA candidates; context-only markets have no scenario forecast");

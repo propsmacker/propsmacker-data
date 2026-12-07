@@ -11,7 +11,7 @@ function workloadCore(){
   if(candidate.lg!=="nfl"||!metrics[candidate.k]||!["over","under"].includes(candidate.dir))return null;
   const t=Date.parse(at),generated=Date.parse(dataset?.generatedAt),start=Date.parse(candidate.time);
   if(!Number.isFinite(t)||!Number.isFinite(generated)||generated>t||t-generated>24*36e5||!(t<start))return null;
-  const matches=(dataset.TP||[]).filter(p=>String(p.id)===String(candidate.pid)&&String(p.t?.eid)===String(candidate.eid)&&p.t?.ab===candidate.team);
+  const matches=(dataset.TP||[]).filter(p=>String(p.id)===String(candidate.pid)&&String(p.t?.eid)===String(candidate.eid)&&p.t?.ab===candidate.team&&Date.parse(p.t?.time)===start&&p.t?.live!==true);
   if(matches.length!==1)return null;
   const rows=(matches[0].g||[]).filter(g=>Number.isFinite(Date.parse(g.d))&&Date.parse(g.d)<=generated-12*36e5).sort((a,b)=>Date.parse(b.d)-Date.parse(a.d));
   if(new Set(rows.map(g=>Date.parse(g.d))).size!==rows.length||rows.length<6)return null;
