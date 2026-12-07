@@ -1,19 +1,92 @@
 {
-  "updated": "2026-12-06T16:59:11.388Z",
-  "newCaptures": 4,
+  "updated": "2026-12-07T17:13:49.172Z",
+  "newCaptures": 0,
   "version": 1,
   "mode": "shadow_only",
   "captured": 25,
   "all": {
-    "n": 0,
-    "events": 0,
-    "weeks": 0,
-    "baseBrier": null,
-    "workBrier": null,
-    "snapBrier": null,
-    "combinedBrier": null
+    "n": 25,
+    "events": 5,
+    "weeks": 2,
+    "baseBrier": 0.249161,
+    "workBrier": 0.24836,
+    "snapBrier": 0.243823,
+    "combinedBrier": 0.243823
   },
-  "byStat": {},
+  "byStat": {
+    "completions": {
+      "n": 3,
+      "events": 3,
+      "weeks": 2,
+      "baseBrier": 0.25803,
+      "workBrier": 0.269299,
+      "snapBrier": 0.269299,
+      "combinedBrier": 0.269299
+    },
+    "passingTouchdowns": {
+      "n": 1,
+      "events": 1,
+      "weeks": 1,
+      "baseBrier": 0.243221,
+      "workBrier": 0.243221,
+      "snapBrier": 0.243221,
+      "combinedBrier": 0.243221
+    },
+    "passingYards": {
+      "n": 2,
+      "events": 2,
+      "weeks": 2,
+      "baseBrier": 0.156331,
+      "workBrier": 0.156331,
+      "snapBrier": 0.156331,
+      "combinedBrier": 0.156331
+    },
+    "receivingYards": {
+      "n": 6,
+      "events": 3,
+      "weeks": 2,
+      "baseBrier": 0.253592,
+      "workBrier": 0.246487,
+      "snapBrier": 0.247653,
+      "combinedBrier": 0.247653
+    },
+    "receptions": {
+      "n": 7,
+      "events": 5,
+      "weeks": 2,
+      "baseBrier": 0.283602,
+      "workBrier": 0.266622,
+      "snapBrier": 0.264799,
+      "combinedBrier": 0.264799
+    },
+    "rry": {
+      "n": 1,
+      "events": 1,
+      "weeks": 1,
+      "baseBrier": 0.226433,
+      "workBrier": 0.255884,
+      "snapBrier": 0.226433,
+      "combinedBrier": 0.226433
+    },
+    "rushingAttempts": {
+      "n": 3,
+      "events": 3,
+      "weeks": 2,
+      "baseBrier": 0.203844,
+      "workBrier": 0.220464,
+      "snapBrier": 0.203844,
+      "combinedBrier": 0.203844
+    },
+    "rushingYards": {
+      "n": 2,
+      "events": 2,
+      "weeks": 2,
+      "baseBrier": 0.277158,
+      "workBrier": 0.29133,
+      "snapBrier": 0.277158,
+      "combinedBrier": 0.277158
+    }
+  },
   "status": "collecting_data",
   "notes": [
     "Matched cohorts, fixed experimental weights, lower Brier is better.",
