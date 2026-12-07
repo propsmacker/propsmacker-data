@@ -15,7 +15,8 @@ export function marketWatchdog(report,now=Date.now(),latest=[]){
    if(!c||!Number.isSafeInteger(c.n)||c.n<0||!Number.isSafeInteger(c.wins)||c.wins<0||!Number.isSafeInteger(c.losses)||c.losses<0||c.wins+c.losses!==c.n||(c.n>0&&(!finite(c.hitRate)||Math.abs(c.hitRate-c.wins/c.n)>0.000002))||!["restriction_review","collecting_data","strong_eligibility_review","good_eligibility_review"].includes(c.status)){
     add("watchdog_market_integrity","warning",key+" "+tier+" missing or inconsistent evidence");continue;
    }
-   if(c.status==="restriction_review"){
+   const independent=c.n>=8&&c.hitRate<.40&&Number.isSafeInteger(c.events)&&c.events>=3;
+   if(c.status==="restriction_review"||independent){
     held.add(key);
     add("watchdog_market_"+key+"_"+tier,"warning",key+" "+tier+" "+c.wins+"–"+c.losses+" ("+(100*c.hitRate).toFixed(1)+"%); review confidence restriction, not an automatic fade");
    }
