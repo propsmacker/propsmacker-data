@@ -100,7 +100,24 @@ export function parseEventEvidence(j,eid){
  }
  return{final,status:name,dnp:[...dnp].filter(id=>!active.has(id)),active:[...active]};
 }
-export function verifiedResult(r){return r?.verification?.version===1&&r.verification.source==="ESPN event summary + player gamelog"&&r.verification.final===true;}
+export function reviewedInactive(p,registry,event,now){
+ if(registry?.version!==1||!event?.final||event.active?.includes(String(p.pid)))return null;
+ const date=Date.parse(registry.reviewedDate+"T00:00:00Z");
+ if(!Number.isFinite(date)||date>now||!Array.isArray(registry.records))return null;
+ const rows=registry.records.filter(x=>x.league===p.lg&&x.event===String(p.eid)&&x.player===String(p.pid));
+ if(rows.length!==1)return null;
+ const r=rows[0];
+ if(r.status!=="inactive"||r.name!==p.n||r.team!==p.team||r.opp!==p.opp||Date.parse(r.time)!==Date.parse(p.time)||!(Date.parse(p.time)<now))return null;
+ try{
+  const u=new URL(r.url);
+  if(u.protocol!=="https:"||u.username||u.password||!["www.nba.com","www.bengals.com","www.buffalobills.com","www.patriots.com"].includes(u.hostname))return null;
+ }catch{return null;}
+ return {url:r.url,reviewedDate:registry.reviewedDate,event:r.event,player:r.player};
+}
+export function verifiedResult(r){
+ const v=r?.verification;
+ return v?.version===1&&v.final===true&&(v.source==="ESPN event summary + player gamelog"||(r.r==="V"&&v.source==="ESPN final + reviewed official inactive"&&v.participation==="reviewed_inactive"&&typeof v.evidence?.url==="string"));
+}
 function quarantine(results,key,prior,reason,at){
  if(!prior)return;
  const history=(results.quarantined||={})[key]||=[];
@@ -109,8 +126,8 @@ function quarantine(results,key,prior,reason,at){
 }
 // Verify final status before grading. Missing or ambiguous data remain pending.
 // Recent grades are rechecked; unchanged verified grades retain their initial timestamp.
-export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=async()=>null){
- let graded=0,pending=0,changed=0;const health={unverifiedRemoved:0,nonFinal:0,unavailableEvent:0,missingStats:0,corrections:0,verified:0,explicitDnp:0};
+export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=async()=>null,inactiveRegistry=null){
+ let graded=0,pending=0,changed=0;const health={unverifiedRemoved:0,nonFinal:0,unavailableEvent:0,missingStats:0,corrections:0,verified:0,explicitDnp:0,reviewedInactive:0};
  const at=new Date(nowMs).toISOString(),unresolved=[];
  for(const [key,p] of Object.entries(log.picks||{})){
   const age=(nowMs-Date.parse(p.time))/36e5;
@@ -126,8 +143,12 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
   let event;try{event=await fetchEvent(p.lg,p.eid)}catch{}
   if(!event){health.unavailableEvent++;note("event_evidence_unavailable");if(!prior)pending++;continue}
   if(!event.final){health.nonFinal++;note("event_not_final");if(prior){quarantine(results,key,prior,"event_not_final",at);changed++;}pending++;continue}
-  let r,v=null,workloadActual=null;
+  let r,v=null,workloadActual=null,official=null;
+  if(prior?.verification?.participation==="reviewed_inactive"&&event.active.includes(String(p.pid))){
+   quarantine(results,key,prior,"participation_evidence_conflict",at);prior=null;changed++;health.corrections++;
+  }
   if(event.dnp.includes(String(p.pid))){r="V";health.explicitDnp++;}
+  else if((official=reviewedInactive(p,inactiveRegistry,event,nowMs))){r="V";health.reviewedInactive++;}
   else{
    let games,logFailed=false;try{games=await fetchLog(p.lg,p.pid)}catch{logFailed=true;}
    const n=games?.[String(p.eid)];
@@ -150,7 +171,7 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
    continue;
   }
   if(prior){quarantine(results,key,prior,"stat_correction",at);health.corrections++;}
-  results.results[key]={v,r,at,clv:closingLineValue(p),...(workloadActual?{workloadActual}:{}),verification:{version:1,source:"ESPN event summary + player gamelog",final:true,status:event.status,participation:r==="V"?"explicit_dnp":"boxscore_active",verifiedAt:at}};
+  results.results[key]={v,r,at,clv:closingLineValue(p),...(workloadActual?{workloadActual}:{}),verification:{version:1,source:official?"ESPN final + reviewed official inactive":"ESPN event summary + player gamelog",final:true,status:event.status,participation:official?"reviewed_inactive":r==="V"?"explicit_dnp":"boxscore_active",verifiedAt:at,...(official?{evidence:official}:{})}};
   graded++;changed++;
  }
  return{graded,pending,changed,health,unresolved};
@@ -254,6 +275,8 @@ async function main() {
   };
   const fetchEvent=(lg,eid)=>fetchRawEvent(lg,eid).then(j=>parseEventEvidence(j,eid));
   const health={updated:new Date().toISOString(),version:1,daysBack:DAYS_BACK,eventsQueried:0,counts:{},unresolved:[],outsideRecheckWindow:[]};
+  let inactiveRegistry=null;
+  try{inactiveRegistry=JSON.parse(fs.readFileSync(path.join(ROOT,"config","verified-inactive.json"),"utf8"))}catch(e){console.warn("Reviewed inactive registry unavailable:",e.message);}
   const cutoff = Date.now() - DAYS_BACK * 864e5;
   const files = fs.readdirSync(LOG).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
   for (const f of files) {
@@ -270,7 +293,7 @@ async function main() {
     const log = JSON.parse(fs.readFileSync(path.join(LOG, f), "utf8"));
     const rf = path.join(OUT, f);
     const results = fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, "utf8")) : { version: 1, date: f.slice(0, 10), results: {} };
-    const { graded, pending, changed, health:counts, unresolved } = await gradeDay(log, results, fetchLog, Date.now(),fetchEvent);
+    const { graded, pending, changed, health:counts, unresolved } = await gradeDay(log, results, fetchLog, Date.now(),fetchEvent,inactiveRegistry);
     health.unresolved.push(...unresolved);
     for(const [k,v] of Object.entries(counts))health.counts[k]=(health.counts[k]||0)+v;
     if (changed) { results.updated = new Date().toISOString(); fs.writeFileSync(rf, JSON.stringify(results)); }
