@@ -46,3 +46,21 @@ test("mismatched line or grade is excluded and surfaced",()=>{
  const p=originalPick();assert.equal(buildRecord([[p,{v:30,r:"L"}]]).integrity.lineOrGradeMismatch,1);
  p.line=49.5;assert.equal(buildRecord([[p,{v:30,r:"W"}]]).all.n,0);
 });
+
+import {marketReliability} from "../scripts/market-reliability.mjs";
+function marketPair(i,{league="nfl",market="rushingYards",win=false,rating="Strong"}={}){
+ const at="2026-12-06T14:00:00Z",time="2026-12-06T18:00:00Z",end="2026-12-06T22:00:00Z";
+ return [{lg:league,k:market,eid:"e"+i,pid:"p"+i,dir:"over",line:50.5,time,model:"sim10k-v2",rating,prob:.6,fair:.5,features:{hasBook:true,bookLineMatches:true},first:{at,line:50.5,price:-110,overOdds:-110,underOdds:-110,prob:.6,ai:rating==="Strong"?85:70}},{v:win?60:40,r:win?"W":"L",at:end,verification:{version:1,source:"ESPN event summary + player gamelog",final:true,participation:"boxscore_active",verifiedAt:end}}];
+}
+test("market-specific early warning cannot promote or leak into a different sport",()=>{
+ const rows=Array.from({length:9},(_,i)=>marketPair(i,{win:i===0}));
+ rows.push(marketPair(20,{league:"nba",market:"points",win:true}));
+ const a=marketReliability(rows,"2026-12-07T12:00:00Z");
+ assert.equal(a.byMarket["nfl:rushingYards"].strong.status,"restriction_review");
+ assert.equal(a.byMarket["nba:points"].strong.status,"collecting_data");
+ assert.equal(a.promotion,"manual_only");
+});
+test("market reliability rejects unverified outcomes, future grades and duplicates",()=>{
+ const a=marketPair(1),b=marketPair(2),c=marketPair(3);b[1].verification.final=false;c[1].at="2026-12-08T00:00:00Z";
+ const r=marketReliability([a,a,b,c],"2026-12-07T12:00:00Z");assert.equal(r.excluded.duplicate_market,2);assert.equal(r.excluded.unverified_final,1);assert.equal(r.excluded.outside_window_or_unavailable,1);assert.equal(Object.keys(r.byMarket).length,0);
+});
