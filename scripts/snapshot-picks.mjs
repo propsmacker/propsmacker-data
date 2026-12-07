@@ -81,6 +81,10 @@ async function main() {
     }catch(e){console.warn("Pinned snapshot input unavailable:",name,e.message);await route.continue();}
   });
   page.on("pageerror", e => console.warn("page error:", e.message));
+  // Log existing weather requests' failure class without query strings or extra calls.
+  const weatherHost=url=>{try{const u=new URL(url);return ["api.open-meteo.com","geocoding-api.open-meteo.com"].includes(u.hostname)?u.hostname:null}catch{return null}};
+  page.on("requestfailed",r=>{const host=weatherHost(r.url());if(host)console.warn("Weather transport failure:",host,r.failure()?.errorText||"unknown")});
+  page.on("response",r=>{const host=weatherHost(r.url());if(host&&r.status()>=400)console.warn("Weather HTTP failure:",host,r.status())});
   await page.goto(SITE, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.waitForFunction(() => !!window.PropSmackerBrain, null, { timeout: 60_000 });
 
