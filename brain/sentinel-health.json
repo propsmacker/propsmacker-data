@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T19:55:13.785Z",
+  "updated": "2026-12-07T20:29:30.109Z",
   "status": "warning",
   "checks": [
     {
@@ -59,24 +59,14 @@
       "detail": "Report current"
     },
     {
-      "name": "stat_coverage",
-      "status": "warning",
-      "detail": "21 candidate checks lacked participation or complete stats"
-    },
-    {
-      "name": "grading_pending_evidence",
-      "status": "warning",
-      "detail": "21 unresolved grades; 1 originally featured; exact reasons in sentinel-grading.json"
-    },
-    {
       "name": "game_coverage_nba",
       "status": "collecting",
       "detail": "4 matched and simulated; 2 future fixtures outside current Eastern build window; not a full future slate check"
     },
     {
       "name": "weather_capture_coverage",
-      "status": "warning",
-      "detail": "1 of 2 captured NFL candidate events lack valid weather context; not full-slate coverage"
+      "status": "ok",
+      "detail": "0 of 2 captured NFL candidate events lack valid weather context; not full-slate coverage"
     },
     {
       "name": "unify_availability_nba",
@@ -106,7 +96,7 @@
     {
       "name": "unify_nfl_context",
       "status": "warning",
-      "detail": "15 candidates without matched fresh NFL context"
+      "detail": "8 candidates without matched fresh NFL context"
     },
     {
       "name": "unify_environment",
@@ -125,8 +115,8 @@
     },
     {
       "name": "unify_capture_nfl",
-      "status": "warning",
-      "detail": "Expected=1; captured=2; weatherMissingEvents=1; attempt=captured; pinned=true"
+      "status": "ok",
+      "detail": "Expected=1; captured=2; no counted gaps; attempt=captured; pinned=true"
     },
     {
       "name": "unify_capture_nhl",
@@ -136,12 +126,12 @@
     {
       "name": "hard_rock_freshness",
       "status": "ok",
-      "detail": "Last successful published pull 2.3h ago; threshold 4h; not a live bookmaker timestamp"
+      "detail": "Last successful published pull 2.8h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "2.3h since player dataset build"
+      "detail": "2.8h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -151,7 +141,7 @@
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "2.3h since player dataset build"
+      "detail": "2.8h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -161,7 +151,7 @@
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "2.3h since player dataset build"
+      "detail": "2.8h since player dataset build"
     },
     {
       "name": "slate_alignment_nfl",

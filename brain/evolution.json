@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T19:55:12.831Z",
+  "updated": "2026-12-07T20:29:29.353Z",
   "version": 1,
   "mode": "shadow_only",
   "model": "sim10k-v2",
@@ -13,8 +13,8 @@
     "invalidPregame": 0
   },
   "excluded": {
-    "pending": 290,
-    "void": 10
+    "void": 31,
+    "pending": 269
   },
   "all": {
     "settled": 1085,

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T19:55:12.948Z",
+  "updated": "2026-12-07T20:29:29.452Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -250,8 +250,8 @@
         "status": "collecting_data",
         "excluded": {
           "missing_forecast": 1431,
-          "pending": 92,
-          "unverified_final": 4,
+          "unverified_final": 10,
+          "pending": 86,
           "duplicate_market": 6
         },
         "byMarket": {

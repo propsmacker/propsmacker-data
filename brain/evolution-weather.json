@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T19:55:13.687Z",
+  "updated": "2026-12-07T20:29:30.028Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -8,12 +8,11 @@
     "other_outdoor": 8
   },
   "latestSnapshot": {
-    "updated": "2026-12-07T19:12:56.417Z",
+    "updated": "2026-12-07T20:21:52.016Z",
     "candidates": 15,
     "events": 2,
     "classes": {
-      "unknown": 1,
-      "severe_forecast": 1
+      "wind_forecast": 2
     },
     "scope": "captured pregame NFL candidate events only"
   },
