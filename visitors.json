@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T17:34:14Z",
+ "updated": "2026-12-07T21:29:57Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 6,
+  "today": 9,
   "yesterday": 19,
-  "last7": 156,
-  "last30": 189,
+  "last7": 159,
+  "last30": 192,
   "allTime": 192
  },
  "daily": [
@@ -132,14 +132,14 @@
   },
   {
    "day": "2026-12-07",
-   "visitors": 4
+   "visitors": 7
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 174
+   "count": 177
   },
   {
    "path": "/?v=live58",
@@ -165,11 +165,11 @@
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 137
+   "count": 138
   },
   {
    "name": "instagram.com",
-   "count": 25
+   "count": 26
   },
   {
    "name": "l.instagram.com",
