@@ -111,7 +111,7 @@ function quarantine(results,key,prior,reason,at){
 // Recent grades are rechecked; unchanged verified grades retain their initial timestamp.
 export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=async()=>null){
  let graded=0,pending=0,changed=0;const health={unverifiedRemoved:0,nonFinal:0,unavailableEvent:0,missingStats:0,corrections:0,verified:0,explicitDnp:0};
- const at=new Date(nowMs).toISOString();
+ const at=new Date(nowMs).toISOString(),unresolved=[];
  for(const [key,p] of Object.entries(log.picks||{})){
   const age=(nowMs-Date.parse(p.time))/36e5;
   let prior=results.results[key];
@@ -121,22 +121,24 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
   if(!(age>=GRADE_AFTER_H)){if(!prior)pending++;continue}
   // Bound routine correction requests; initial verification still uses the full grading window.
   if(prior&&age>48)continue;
+  // Evidence only: never infer a void or a result from a missing record.
+  const note=reason=>{if(!prior)unresolved.push({key,league:p.lg,event:String(p.eid),player:String(p.pid),market:p.k,side:p.dir,time:p.time,featured:p.first?.top===true,reason});};
   let event;try{event=await fetchEvent(p.lg,p.eid)}catch{}
-  if(!event){health.unavailableEvent++;if(!prior)pending++;continue}
-  if(!event.final){health.nonFinal++;if(prior){quarantine(results,key,prior,"event_not_final",at);changed++;}pending++;continue}
+  if(!event){health.unavailableEvent++;note("event_evidence_unavailable");if(!prior)pending++;continue}
+  if(!event.final){health.nonFinal++;note("event_not_final");if(prior){quarantine(results,key,prior,"event_not_final",at);changed++;}pending++;continue}
   let r,v=null,workloadActual=null;
   if(event.dnp.includes(String(p.pid))){r="V";health.explicitDnp++;}
   else{
-   let games;try{games=await fetchLog(p.lg,p.pid)}catch{}
+   let games,logFailed=false;try{games=await fetchLog(p.lg,p.pid)}catch{logFailed=true;}
    const n=games?.[String(p.eid)];
    if(!n||!event.active.includes(String(p.pid))||!["over","under","dd"].includes(p.dir)||!Number.isFinite(p.line)){
-    health.missingStats++;if(!prior)pending++;continue;
+    health.missingStats++;note(!event.active.includes(String(p.pid))?"participation_unverified":logFailed?"gamelog_fetch_failed":!n?"event_missing_from_gamelog":"invalid_market_or_line");if(!prior)pending++;continue;
    }
    v=tval({n},p.k);
-   if(p.first&&(!Number.isFinite(p.first.line)||p.first.line!==p.line)){health.missingStats++;if(!prior)pending++;continue;}
+   if(p.first&&(!Number.isFinite(p.first.line)||p.first.line!==p.line)){health.missingStats++;note("original_line_mismatch");if(!prior)pending++;continue;}
    r=gradeValue(v,p.first?.line??p.line,p.dir);
    if(!r||(p.dir==="dd"&&!["points","totalRebounds","assists","steals","blocks"].every(k=>Number.isFinite(n[k])))||(p.k==="rry"&&!["rushingYards","receivingYards"].every(k=>Number.isFinite(n[k])))||(p.k==="tb"&&!["hits","doubles","triples","homeRuns"].every(k=>Number.isFinite(n[k])))||(p.k==="hrr"&&!["hits","runs","RBIs"].every(k=>Number.isFinite(n[k])))){
-    health.missingStats++;if(!prior)pending++;continue;
+    health.missingStats++;note("missing_or_incomplete_market_stats");if(!prior)pending++;continue;
    }
    workloadActual=actualExposure(p,n,at);
   }
@@ -151,7 +153,7 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
   results.results[key]={v,r,at,clv:closingLineValue(p),...(workloadActual?{workloadActual}:{}),verification:{version:1,source:"ESPN event summary + player gamelog",final:true,status:event.status,participation:r==="V"?"explicit_dnp":"boxscore_active",verifiedAt:at}};
   graded++;changed++;
  }
- return{graded,pending,changed,health};
+ return{graded,pending,changed,health,unresolved};
 }
 
 // ---- scorecard ----
@@ -251,7 +253,7 @@ async function main() {
    return events.get(key);
   };
   const fetchEvent=(lg,eid)=>fetchRawEvent(lg,eid).then(j=>parseEventEvidence(j,eid));
-  const health={updated:new Date().toISOString(),version:1,daysBack:DAYS_BACK,eventsQueried:0,counts:{}};
+  const health={updated:new Date().toISOString(),version:1,daysBack:DAYS_BACK,eventsQueried:0,counts:{},unresolved:[],outsideRecheckWindow:[]};
   const cutoff = Date.now() - DAYS_BACK * 864e5;
   const files = fs.readdirSync(LOG).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
   for (const f of files) {
@@ -259,12 +261,17 @@ async function main() {
     if (Date.parse(f.slice(0, 10) + "T23:59:59Z") < cutoff) {
       // Quarantine unverified current-model history even outside the correction window.
       if(f.slice(0,10)>=MODEL_START){const rf=path.join(OUT,f);if(fs.existsSync(rf)){const data=JSON.parse(fs.readFileSync(rf,"utf8"));let changed=false;for(const [k,res] of Object.entries(data.results||{}))if(!verifiedResult(res)){quarantine(data,k,res,"legacy_unverified_outside_recheck_window",new Date().toISOString());health.counts.unverifiedRemoved=(health.counts.unverifiedRemoved||0)+1;changed=true;}if(changed)fs.writeFileSync(rf,JSON.stringify(data));}}
+      // Keep older unsettled identities visible even after the routine retry window.
+      const archived=JSON.parse(fs.readFileSync(path.join(LOG,f),"utf8")).picks||{},rf=path.join(OUT,f);
+      const settled=fs.existsSync(rf)?JSON.parse(fs.readFileSync(rf,"utf8")).results||{}:{};
+      for(const [key,p] of Object.entries(archived))if(!settled[key]&&Date.parse(p.time)<Date.now()-GRADE_AFTER_H*36e5)health.outsideRecheckWindow.push({key,league:p.lg,event:String(p.eid),player:String(p.pid),market:p.k,time:p.time,featured:p.first?.top===true,reason:"outside_routine_recheck_window"});
       continue;
     }
     const log = JSON.parse(fs.readFileSync(path.join(LOG, f), "utf8"));
     const rf = path.join(OUT, f);
     const results = fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, "utf8")) : { version: 1, date: f.slice(0, 10), results: {} };
-    const { graded, pending, changed, health:counts } = await gradeDay(log, results, fetchLog, Date.now(),fetchEvent);
+    const { graded, pending, changed, health:counts, unresolved } = await gradeDay(log, results, fetchLog, Date.now(),fetchEvent);
+    health.unresolved.push(...unresolved);
     for(const [k,v] of Object.entries(counts))health.counts[k]=(health.counts[k]||0)+v;
     if (changed) { results.updated = new Date().toISOString(); fs.writeFileSync(rf, JSON.stringify(results)); }
     const rs = Object.values(results.results);
