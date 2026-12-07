@@ -15,6 +15,7 @@ import {feature as workloadFeature} from "./nfl-workload-shadow.mjs";
 import {opportunity as evolutionOpportunity} from "./evolution-shadow.mjs";
 import {capture as captureRole} from "./evolution-role.mjs";
 import {captureNFL} from "./sport-engines.mjs";
+import {captureUsage} from "./usage-intelligence.mjs";
 import {capture as captureInjury} from "./evolution-injury.mjs";
 import {capture as captureRedistribution} from "./evolution-redistribution.mjs";
 import {capture as captureEnvironment} from "./evolution-environment.mjs";
@@ -47,10 +48,10 @@ export function mergeSnapshot(days, candidates, at) {
     const file = (days[day] ||= { version: 1, date: day, picks: {} });
     const key = keyOf(c);
     const now = { at, line: c.line, price: c.price, overOdds: c.features?.overOdds ?? null, underOdds: c.features?.underOdds ?? null,
-      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, ...(c.unifyAvailability?{unifyAvailability:c.unifyAvailability}:{}), ...(c.unifyNFLContext?{unifyNFLContext:c.unifyNFLContext}:{}), ...(c.injuryContext?{injuryContext:c.injuryContext}:{}), ...(c.features?.weather?{weather:c.features.weather,weatherRisk:c.features.weatherRisk??null}:{}) };
+      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, ...(c.usageIntelligence?{usageIntelligence:c.usageIntelligence}:{}), ...(c.unifyAvailability?{unifyAvailability:c.unifyAvailability}:{}), ...(c.unifyNFLContext?{unifyNFLContext:c.unifyNFLContext}:{}), ...(c.injuryContext?{injuryContext:c.injuryContext}:{}), ...(c.features?.weather?{weather:c.features.weather,weatherRisk:c.features.weatherRisk??null}:{}) };
     const rec = file.picks[key];
     if (!rec) {
-      const { features, injuryContext, ...rest } = c;
+      const { features, injuryContext, usageIntelligence, ...rest } = c;
       file.picks[key] = { ...rest, features, first: now, last: now, seen: 1, result: null };
       added++;
     } else {
@@ -181,6 +182,8 @@ async function main() {
     try{dataset=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data",lg+".json"),"utf8"))}catch{continue}
     for(const c of all){if(c.lg!==lg)continue;const w=captureRole(c,dataset,at);if(w)c.evolutionRole=w;}
   }
+  // Descriptive usage evidence only; retain first and latest observations separately.
+  for(const c of all){if(c.lg==="nba"||c.lg==="nfl")c.usageIntelligence=captureUsage(c,read("player-data/"+c.lg+".json"),at);}
   // Capture injury context for first and latest observations; never amend old first snapshots.
   for(const lg of ["nba","nfl","nhl","mlb"]){
     let dataset;
