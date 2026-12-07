@@ -1,0 +1,39 @@
+name: Pregame availability evidence probe
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/availability-evidence-probe.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inspect event-specific pregame evidence
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const paths={nba:'basketball/nba',nfl:'football/nfl',nhl:'hockey/nhl'};
+          const jobs=[];
+          for(const [lg,p] of Object.entries(paths)){
+            const d=JSON.parse(fs.readFileSync('player-data/'+lg+'.json','utf8'));
+            const upcoming=(d.teams||[]).filter(t=>t.ha==='home'&&Date.parse(t.time)>Date.now()).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+            for(const t of upcoming.slice(0,lg==='nba'?4:2))jobs.push({lg,p,eid:String(t.eid),time:t.time});
+          }
+          for(const job of jobs){
+            try{
+              const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+job.p+'/summary?event='+job.eid,{signal:AbortSignal.timeout(10000)});
+              if(!r.ok){console.log(JSON.stringify({...job,http:r.status}));continue}
+              const j=await r.json(),c=j.header?.competitions?.[0];
+              const groups=(j.boxscore?.players||[]).map(t=>({team:t.team?.id,groups:(t.statistics||[]).map(g=>({name:g.name,athletes:(g.athletes||[]).length,starters:(g.athletes||[]).filter(a=>a.starter===true).map(a=>({id:a.athlete?.id,starter:a.starter,active:a.active,status:a.status})).slice(0,20)}))}));
+              const injuryComments=(j.injuries||[]).flatMap(t=>(t.injuries||[]).filter(x=>/minute|restrict|limit|snap count/i.test(x.shortComment||x.longComment||'')).map(x=>({team:t.team?.id,id:x.athlete?.id,status:x.status,comment:(x.shortComment||x.longComment||'').slice(0,500)})));
+              console.log(JSON.stringify({...job,observedAt:new Date().toISOString(),matched:String(c?.id)===job.eid,state:c?.status?.type?.state,keys:Object.keys(j),boxscoreKeys:Object.keys(j.boxscore||{}),groups,rosterKeys:Array.isArray(j.rosters)?j.rosters.map(x=>Object.keys(x)):null,injuryComments}));
+            }catch(e){console.log(JSON.stringify({...job,error:e.message}));}
+          }
+          JS

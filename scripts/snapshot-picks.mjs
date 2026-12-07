@@ -198,7 +198,7 @@ async function main() {
     const d=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data","nba.json"),"utf8"));
     for(const c of all){if(c.lg!=="nba")continue;const w=captureEnvironment(c,d,at);if(w)c.evolutionEnvironment=w;}
   }catch(e){console.warn("Game environment context unavailable:",e.message);}
-  const unified=unifyAudit(all,read("brain/nfl-player-context.json"),at);
+  const unified=unifyAudit(all,read("brain/nfl-player-context.json"),at,Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")])),read("config/reviewed-availability.json"));
   fs.writeFileSync(path.join(OUT,"unify-context-health.json"),JSON.stringify(unified,null,2)+"\n");
   const { added, updated } = mergeSnapshot(days, all, at);
   fs.mkdirSync(OUT, { recursive: true });
