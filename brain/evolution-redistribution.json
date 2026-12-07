@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T16:33:39.227Z",
+  "updated": "2026-12-07T18:28:21.600Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -7,8 +7,8 @@
     "insufficient_matched_with_without_history": 233,
     "no_team_injury_report": 22,
     "own_availability_uncertain": 20,
-    "no_reported_out_teammate": 29,
-    "eligible": 6
+    "no_reported_out_teammate": 30,
+    "eligible": 9
   },
   "all": {
     "n": 6,

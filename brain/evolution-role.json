@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T16:33:38.828Z",
+  "updated": "2026-12-07T18:28:21.102Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -143,7 +143,7 @@
   },
   "excluded": {
     "missing": 299,
-    "pending": 124,
+    "pending": 128,
     "invalid": 0
   },
   "limitations": [
@@ -213,7 +213,7 @@
       }
     },
     "excluded": {
-      "missing": 166,
+      "missing": 170,
       "unverified": 0,
       "invalid": 0,
       "duplicates": 25,
@@ -224,6 +224,182 @@
       "MAE compared with historical mean of the same captured window, not another fitted model.",
       "Units differ across metrics; no pooled MAE or automatic promotion.",
       "Verified participation is required; missing fields and ambiguous clock formats are excluded."
+    ]
+  },
+  "sportEngines": {
+    "version": 1,
+    "mode": "shadow_only",
+    "leagues": {
+      "nba": {
+        "policy": {
+          "engine": "COURTVISION",
+          "model": "role-v1",
+          "minDecisions": 200,
+          "minEvents": 30,
+          "minDays": 14,
+          "minWeeks": 0
+        },
+        "decisions": 212,
+        "pushes": 0,
+        "events": 11,
+        "days": 3,
+        "weeks": 1,
+        "baselineBrier": 0.251993,
+        "challengerBrier": 0.256869,
+        "eventWeightedImprovement": -0.003635,
+        "status": "collecting_data",
+        "excluded": {
+          "missing_forecast": 1431,
+          "pending": 92,
+          "unverified_final": 4,
+          "duplicate_market": 6
+        },
+        "byMarket": {
+          "assists": {
+            "decisions": 45,
+            "pushes": 0,
+            "events": 11,
+            "days": 3,
+            "weeks": 1,
+            "baselineBrier": 0.257351,
+            "challengerBrier": 0.260954,
+            "eventWeightedImprovement": -0.006794,
+            "status": "collecting_data"
+          },
+          "points": {
+            "decisions": 74,
+            "pushes": 0,
+            "events": 10,
+            "days": 3,
+            "weeks": 1,
+            "baselineBrier": 0.245832,
+            "challengerBrier": 0.256004,
+            "eventWeightedImprovement": -0.007408,
+            "status": "collecting_data"
+          },
+          "threes": {
+            "decisions": 35,
+            "pushes": 0,
+            "events": 9,
+            "days": 2,
+            "weeks": 1,
+            "baselineBrier": 0.272754,
+            "challengerBrier": 0.280468,
+            "eventWeightedImprovement": -0.005399,
+            "status": "collecting_data"
+          },
+          "totalRebounds": {
+            "decisions": 58,
+            "pushes": 0,
+            "events": 11,
+            "days": 3,
+            "weeks": 1,
+            "baselineBrier": 0.24317,
+            "challengerBrier": 0.240562,
+            "eventWeightedImprovement": 0.003237,
+            "status": "collecting_data"
+          }
+        }
+      },
+      "nfl": {
+        "policy": {
+          "engine": "GRIDIRON",
+          "model": "nfl-volume-efficiency-v1",
+          "minDecisions": 200,
+          "minEvents": 30,
+          "minDays": 0,
+          "minWeeks": 6
+        },
+        "decisions": 0,
+        "pushes": 0,
+        "events": 0,
+        "days": 0,
+        "weeks": 0,
+        "baselineBrier": null,
+        "challengerBrier": null,
+        "eventWeightedImprovement": null,
+        "status": "collecting_data",
+        "excluded": {
+          "missing_forecast": 325
+        },
+        "byMarket": {}
+      },
+      "nhl": {
+        "policy": {
+          "engine": "ICEVISION",
+          "model": "role-v1",
+          "minDecisions": 200,
+          "minEvents": 30,
+          "minDays": 14,
+          "minWeeks": 0
+        },
+        "decisions": 40,
+        "pushes": 0,
+        "events": 17,
+        "days": 3,
+        "weeks": 1,
+        "baselineBrier": 0.224164,
+        "challengerBrier": 0.22651,
+        "eventWeightedImprovement": -0.008927,
+        "status": "collecting_data",
+        "excluded": {
+          "missing_forecast": 41,
+          "pending": 7,
+          "duplicate_market": 2
+        },
+        "byMarket": {
+          "assists": {
+            "decisions": 4,
+            "pushes": 0,
+            "events": 4,
+            "days": 2,
+            "weeks": 1,
+            "baselineBrier": 0.169625,
+            "challengerBrier": 0.198071,
+            "eventWeightedImprovement": -0.028446,
+            "status": "collecting_data"
+          },
+          "points": {
+            "decisions": 36,
+            "pushes": 0,
+            "events": 17,
+            "days": 3,
+            "weeks": 1,
+            "baselineBrier": 0.230224,
+            "challengerBrier": 0.22967,
+            "eventWeightedImprovement": -0.006999,
+            "status": "collecting_data"
+          }
+        }
+      },
+      "mlb": {
+        "policy": {
+          "engine": "DIAMOND",
+          "model": null,
+          "minDecisions": 200,
+          "minEvents": 30,
+          "minDays": 14,
+          "minWeeks": 0
+        },
+        "decisions": 0,
+        "pushes": 0,
+        "events": 0,
+        "days": 0,
+        "weeks": 0,
+        "baselineBrier": null,
+        "challengerBrier": null,
+        "eventWeightedImprovement": null,
+        "status": "data_validation_required",
+        "excluded": {},
+        "byMarket": {}
+      }
+    },
+    "promotion": "manual_only",
+    "limitations": [
+      "NBA and NHL reuse existing captured role experiments; MLB has no enabled challenger.",
+      "NFL fixed empirical volume/efficiency and beta-binomial conversion research; no snap, injury or game-script adjustment yet.",
+      "Only matched archived candidates with verified final outcomes; not an independent full-board ranking test.",
+      "No pooled promotion, production changes or additional provider requests."
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-07T16:33:39.327Z",
+  "updated": "2026-12-07T18:28:21.721Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
     "not_captured": 243,
-    "eligible": 714
+    "eligible": 725
   },
   "all": {
     "n": 500,
