@@ -77,3 +77,13 @@ test("parlay grades its captured line, rejects mismatched identity and excludes 
  const report=parlayReport(ledger,lookup,verified,"2026-12-08T06:00:00Z");
  assert.equal(report.groups["nba:Safest 2-leg"].paired,1);assert.equal(report.groups["nba:Safest 2-leg"].baselineLosses,1);assert.equal(report.promotion,"manual_only");
 });
+
+
+import {selectTeamFixtures} from "../scripts/team-fixture-priority.mjs";
+test("NFL Monday night team cannot be overwritten by next Sunday's game",()=>{
+ const now=Date.parse("2026-12-07T21:00Z"),tonight={id:"26",eid:"401873108",time:"2026-12-08T01:15Z",live:false},future={id:"26",eid:"401873121",time:"2026-12-13T21:25Z",live:false},other={id:"6",eid:"401873108",time:tonight.time,live:false};
+ for(const rows of [[tonight,future,other],[future,tonight,other]])assert.equal(selectTeamFixtures(rows,"nfl",now).find(t=>t.id==="26").eid,tonight.eid);
+ assert.equal(selectTeamFixtures([tonight,future,other],"nfl",Date.parse("2026-12-08T05:00Z")).find(t=>t.id==="26").eid,future.eid);
+ assert.equal(selectTeamFixtures([tonight,future],"nba",now)[0].eid,future.eid);
+ assert.equal(selectTeamFixtures([tonight,future,other],"nfl",now).length,2);
+});
