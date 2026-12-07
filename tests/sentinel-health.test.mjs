@@ -68,3 +68,16 @@ test("missing or stale reliability report is not green",()=>{
  assert.equal(marketWatchdog({version:1,mode:"shadow_only",asOf:new Date(now-19*36e5).toISOString(),byMarket:{}},now)[0].status,"warning");
  const r=assess(fixture(),now,{}, {watchdogEnabled:true});assert.equal(r.checks.find(c=>c.name==="watchdog_market_feed").status,"warning");
 });
+
+ test("Watchdog does not apply Good-tier evidence to Strong snapshots or vice versa",()=>{
+ const weak=marketCohort(7,13,"restriction_review"),empty=marketCohort(0,0,"collecting_data");
+ const report={version:1,mode:"shadow_only",asOf:updated,byMarket:{"nba:totalRebounds":{strong:empty,good:weak,recommended:empty}}};
+ const candidate=ai=>({lg:"nba",k:"totalRebounds",time:new Date(now+3600000).toISOString(),last:{at:updated,ai,top:true}});
+ const result=marketWatchdog(report,now,[candidate(85),candidate(70),candidate(60)]);
+ assert.match(result.find(x=>x.name==="watchdog_confidence_conflict_nba:totalRebounds").detail,/^1 recent.*historical observations only/);
+ assert.ok(!marketWatchdog(report,now,[candidate(85)]).some(x=>x.name.includes("confidence_conflict")));
+ report.byMarket["nba:totalRebounds"]={strong:weak,good:empty,recommended:empty};
+ assert.ok(!marketWatchdog(report,now,[candidate(70)]).some(x=>x.name.includes("confidence_conflict")));
+ report.byMarket["nba:totalRebounds"].recommended=weak;
+ assert.match(marketWatchdog(report,now,[candidate(70),candidate(85)]).find(x=>x.name.includes("confidence_conflict")).detail,/^2 recent/);
+ });

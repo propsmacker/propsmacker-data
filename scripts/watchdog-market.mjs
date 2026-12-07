@@ -7,7 +7,7 @@ export function marketWatchdog(report,now=Date.now(),latest=[]){
   add("watchdog_market_feed","warning","Market reliability missing, invalid or older than 18h; confidence coverage not verified");
   return checks;
  }
- const held=new Set(),entries=Object.entries(report.byMarket);
+ const held=new Map(),entries=Object.entries(report.byMarket);
  for(const [key,m] of entries){
   if(!/^(nba|nfl|nhl|mlb):[A-Za-z0-9_]+$/.test(key)){add("watchdog_market_integrity","warning","Invalid market identity");continue;}
   for(const tier of ["strong","good","recommended"]){
@@ -16,7 +16,8 @@ export function marketWatchdog(report,now=Date.now(),latest=[]){
     add("watchdog_market_integrity","warning",key+" "+tier+" missing or inconsistent evidence");continue;
    }
    if(c.status==="restriction_review"){
-    held.add(key);
+    if(!held.has(key))held.set(key,new Set());
+    held.get(key).add(tier);
     add("watchdog_market_"+key+"_"+tier,"warning",key+" "+tier+" "+c.wins+"–"+c.losses+" ("+(100*c.hitRate).toFixed(1)+"%); review confidence restriction, not an automatic fade");
    }
   }
@@ -25,9 +26,12 @@ export function marketWatchdog(report,now=Date.now(),latest=[]){
  for(const p of latest){
   const k=p?.lg+":"+p?.k,f=p?.last;
   if(!held.has(k)||!f||!(Date.parse(f.at)<=now&&now<Date.parse(p.time))||now-Date.parse(f.at)>6*36e5)continue;
-  if(f.top===true||finite(f.ai)&&f.ai>=65)conflicts.set(k,(conflicts.get(k)||0)+1);
+  // A tier-specific historical warning is not evidence against another tier.
+  const tier=finite(f.ai)?f.ai>=80?"strong":f.ai>=65?"good":null:null;
+  const flags=held.get(k);
+  if((tier&&flags.has(tier))||(flags.has("recommended")&&(tier||f.top===true)))conflicts.set(k,(conflicts.get(k)||0)+1);
  }
- for(const [key,n] of conflicts)add("watchdog_confidence_conflict_"+key,"warning",n+" recent pregame snapshots still Good/Strong or featured in a flagged market; verify live recommendation gate");
+ for(const [key,n] of conflicts)add("watchdog_confidence_conflict_"+key,"warning",n+" recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect");
  add("watchdog_market_coverage",entries.length?"ok":"collecting",entries.length+" evaluated markets; "+held.size+" flagged; "+conflicts.size+" with observed conflicts; not complete live-board coverage");
  return checks;
 }
