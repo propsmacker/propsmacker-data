@@ -43,3 +43,40 @@ test("NFL missing event IDs require exact unique schedule matches including oppo
  d.TP[0].g[0].o="U";d.gameHistory["2"].games.push({...d.gameHistory["2"].games[0],eid:"999"});
  assert.equal(captureUnified(c,d,null,at).reason,"invalid_history");
 });
+
+import {auditUnified,unifiedWatchdog} from "../scripts/watchdog-unified.mjs";
+test("Watchdog fault injection detects corrupted unified forecasts and preserves the clean control",()=>{
+ const {c,d}=fixture(),w=captureUnified(c,d,null,at);
+ const days={};mergeSnapshot(days,[{...c,unifiedShadow:w}],at);const p=Object.values(Object.values(days)[0].picks)[0];
+ assert.deepEqual(auditUnified(p),{status:"ok",faults:[]});
+ const cases=[
+ ["invalid_shadow_identity",x=>x.mode="production"],
+ ["first_snapshot_mismatch",x=>x.capturedAt="2026-12-07T21:00:00Z"],
+ ["candidate_identity_mismatch",x=>x.player="999"],
+ ["candidate_identity_mismatch",x=>x.event="999"],
+ ["candidate_identity_mismatch",x=>x.team="OTHER"],
+ ["stale_or_future_evidence",x=>x.sourceAt="2026-12-07T21:00:00Z"],
+ ["stale_or_future_evidence",x=>x.sourceAt="2026-12-07T12:00:00Z"],
+ ["market_identity_mismatch",x=>x.line=20.5],
+ ["market_prior_mismatch",x=>x.market=.8],
+ ["invalid_weights",x=>x.weights.market=.9],
+ ["invalid_signal",x=>delete x.signals.environment],
+ ["conflicting_signals",x=>{x.signals.trend=.2;x.signals.environment=.8}],
+ ["probability_reconciliation_failed",x=>x.probability=.99],
+ ["invalid_sample",x=>x.n=2],
+ ["invalid_environment_method",x=>x.contextMethod="invented"],
+ ["unapproved_share_adjustment",x=>x.share.usedInProbability=true],
+ ["availability_mismatch",x=>x.availability="confirmed"],
+ ["probability_on_excluded_forecast",x=>x.reason="conflicting_signals"]
+ ];
+ const records=[p];for(const [expected,inject] of cases){const bad=structuredClone(p);inject(bad.unifiedShadow);const a=auditUnified(bad);assert.equal(a.status,"error",expected);assert.ok(a.faults.includes(expected),expected+": "+a.faults.join(","));records.push(bad);}
+ const report=unifiedWatchdog(records);assert.equal(report.invalid,cases.length);assert.equal(report.eligible,1);assert.equal(report.checked,19);
+ assert.equal(p.first.prob,.55);assert.equal(p.unifiedShadow.probability,w.probability);
+});
+test("Watchdog quarantines corrupt archived predictions before accuracy evaluation",()=>{
+ const {c,d}=fixture(),w=captureUnified(c,d,null,at),days={};
+ mergeSnapshot(days,[{...c,unifiedShadow:w}],at);const p=Object.values(Object.values(days)[0].picks)[0];
+ const result={r:"W",v:20,at:"2026-12-08T05:00Z",verification:{version:1,final:true,participation:"boxscore_active",source:"ESPN event summary + player gamelog",verifiedAt:"2026-12-08T05:00Z"}};
+ const evalOne=pick=>evaluateUnified([{pick,result,day:"2026-12-07"}]).byLeague.nba.n;
+ assert.equal(evalOne(p),1);const bad=structuredClone(p);bad.unifiedShadow.probability=.99;assert.equal(evalOne(bad),0);
+});
