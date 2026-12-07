@@ -151,6 +151,17 @@ async function main() {
     try{dataset=JSON.parse(fs.readFileSync(path.join(process.cwd(),"player-data",lg+".json"),"utf8"))}catch{continue}
     for(const c of all){if(c.lg!==lg||c.model!=="sim10k-v2")continue;const w=evolutionOpportunity(c,dataset,at);if(w)c.evolutionOpportunity=w;}
   }
+  // Distinguish eligible new identities from previously logged picks. Never backfill.
+  const gridiron={version:1,mode:"shadow_only",updated:at,newCandidates:0,newForecasts:0,newUnavailable:0,existingCandidates:0,existingWithFirstForecast:0,existingNowEligible:0};
+  const seenNFL=new Set();
+  for(const c of all){
+    if(c.lg!=="nfl"||!c.eid||!c.pid||!c.k||!(Date.parse(c.time)>Date.parse(at)))continue;
+    const key=keyOf(c);if(seenNFL.has(key))continue;seenNFL.add(key);
+    const rec=days[etDate(c.time)]?.picks?.[key];
+    if(rec){gridiron.existingCandidates++;if(rec.gridironShadow)gridiron.existingWithFirstForecast++;else if(c.gridironShadow)gridiron.existingNowEligible++;}
+    else{gridiron.newCandidates++;if(c.gridironShadow)gridiron.newForecasts++;else gridiron.newUnavailable++;}
+  }
+  fs.writeFileSync(path.join(OUT,"gridiron-capture-health.json"),JSON.stringify(gridiron,null,2)+"\n");
   // Never backfill a first snapshot. Missing or incompatible data yields no challenger prediction.
   for(const lg of ["nba","nfl","nhl"]){
     let dataset;
