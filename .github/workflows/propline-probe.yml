@@ -1,0 +1,48 @@
+name: PropLine free lineup validation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/propline-probe.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check free feed without publishing credentials or player data
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          const key=process.env.PROPLINE_API_KEY;
+          if(!key){console.log('Secret not configured yet; no requests made.');process.exit(0)}
+          let remaining=null;
+          for(const sport of ['basketball_nba','football_nfl','hockey_nhl']){
+            if(remaining!==null&&remaining<20)break;
+            for(const endpoint of ['events','lineups']){
+              try{
+                const r=await fetch('https://api.prop-line.com/v1/sports/'+sport+'/'+endpoint,{headers:{'X-API-Key':key},signal:AbortSignal.timeout(15000),redirect:'error'});
+                const raw=r.headers.get('X-Daily-Remaining');remaining=raw!==null&&/^\d+$/.test(raw)?Number(raw):null;
+                if(!r.ok){console.log(JSON.stringify({sport,endpoint,http:r.status,remaining}));if([401,403,429].includes(r.status))process.exit(1);continue}
+                const body=await r.json();
+                if(endpoint==='events'){
+                  const rows=Array.isArray(body)?body:[];
+                  console.log(JSON.stringify({sport,endpoint,http:r.status,count:rows.length,remaining,fields:Object.keys(rows[0]||{}),espnEventIds:rows.filter(x=>x.espn_event_id).length}));
+                }else{
+                  const games=Array.isArray(body.games)?body.games:[],roles={},statuses={};
+                  let players=0,withIds=0,withTimestamp=0;
+                  for(const game of games)for(const team of game.teams||[])for(const p of team.players||[]){
+                    players++;if(p.player_id)withIds++;if(Number.isFinite(Date.parse(p.since)))withTimestamp++;
+                    const role=['starter','bench','inactive','active','scratch','goalie','reserve'].includes(p.role)?p.role:'other';
+                    const status=['expected','confirmed'].includes(p.status)?p.status:'other';
+                    roles[role]=(roles[role]||0)+1;statuses[status]=(statuses[status]||0)+1;
+                  }
+                  console.log(JSON.stringify({sport,endpoint,http:r.status,games:games.length,players,withIds,withTimestamp,roles,statuses,remaining,gameFields:Object.keys(games[0]||{}),teamFields:Object.keys(games[0]?.teams?.[0]||{}),playerFields:Object.keys(games[0]?.teams?.[0]?.players?.[0]||{})}));
+                }
+                if(remaining!==null&&remaining<20)process.exit(0);
+              }catch(e){console.log(JSON.stringify({sport,endpoint,error:e.name}));process.exitCode=1;}
+            }
+          }
+          JS
