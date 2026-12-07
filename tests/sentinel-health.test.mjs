@@ -81,3 +81,20 @@ test("missing or stale reliability report is not green",()=>{
  report.byMarket["nba:totalRebounds"].recommended=weak;
  assert.match(marketWatchdog(report,now,[candidate(70),candidate(85)]).find(x=>x.name.includes("confidence_conflict")).detail,/^2 recent/);
  });
+
+
+test("game coverage distinguishes future fixtures only with matching captured sources",()=>{
+ const a=fixture(),g={league:"NBA",home:"A",away:"B",start:"2026-12-04T20:30:00Z"},future={league:"NBA",home:"C",away:"D",start:"2026-12-05T20:30:00Z"};
+ const teams=[{name:"A",ha:"home",eid:"1",time:g.start},{name:"B",ha:"away",eid:"1",time:g.start}];
+ const feeds={lines:{bookmaker:"hardrockbet",updated,games:[g,future]},players:{nba:{generatedAt:updated,teams}}};
+ const d={fixtures:2,unmatchedTeams:1,missingMarkets:0,insufficientHistory:0,simulated:1,filtered:0};
+ a["evolution-games"].snapshotHealth={updated,sourceReads:{"lines.json":{at:updated},"player-data/nba.json":{at:updated}},leagues:{nba:{status:"ok",rejected:0,diagnostics:d}}};
+ const check=(f=feeds,t=now)=>assess(a,t,{},f).checks.find(c=>c.name==="game_coverage_nba");
+ assert.equal(check().status,"collecting");assert.match(check().detail,/1 future fixtures/);
+ assert.equal(check({...feeds,players:{nba:{generatedAt:updated,teams:[]}}}).status,"warning");
+ assert.equal(check({...feeds,lines:{...feeds.lines,updated:new Date(now-1000).toISOString()}}).status,"warning");
+ assert.equal(check({...feeds,lines:{...feeds.lines,games:[g,{...future,start:"2026-12-04T21:30:00Z"}]}}).status,"warning");
+ d.filtered=1;assert.equal(check().status,"warning");d.filtered=0;
+ d.missingMarkets=1;assert.equal(check().status,"warning");d.missingMarkets=0;
+ assert.equal(check(feeds,Date.parse("2026-12-05T06:00:00Z")).status,"warning");
+});
