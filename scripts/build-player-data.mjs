@@ -11,6 +11,7 @@ import path from "node:path";
 import {recordBox} from "./evolution-redistribution.mjs";
 import {selectEvidenceJobs,LIMITS as EVIDENCE_LIMITS} from "./redistribution-coverage.mjs";
 import {parseInjuryFeed} from "./injury-feed.mjs";
+import {selectTeamFixtures} from "./team-fixture-priority.mjs";
 
 const ROOT=process.cwd();
 const OUT=path.join(ROOT,"player-data");
@@ -384,7 +385,7 @@ async function buildLeague(lg){
       });
     }
   }
-  const uniqueTeams=[...new Map(teams.map(team=>[team.id,team])).values()];
+  const uniqueTeams=selectTeamFixtures(teams,lg,now);
   const pools=await mapLimit(uniqueTeams,6,async team=>{
     const [pool,roster]=await Promise.all([fetchTeamPool(lg,team.id),fetchRoster(lg,team.id)]);
     let players=pool.players||[];

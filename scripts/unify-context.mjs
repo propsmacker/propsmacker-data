@@ -7,7 +7,7 @@ export function audit(candidates,context,at,datasets={},registry=null){
  const groups=new Map();
  for(const c of candidates){
   if(!c||!(Date.parse(c.time)>t))continue;
-  const l=report.leagues[c.lg]??={candidates:0,injuryCaptured:0,environmentEligible:0};l.candidates++;
+  const l=report.leagues[c.lg]??={candidates:0,injuryCaptured:0,environmentEligible:0,environmentContextOnly:0};l.candidates++;
   const i=c.injuryContext;count(report.availability,i?.ownStatus||"not_captured");if(i)l.injuryCaptured++;
   // Injury status is not a confirmed starting lineup or a minutes limit.
   const a=availabilityEvidence(c,datasets[c.lg],registry,at);
@@ -22,7 +22,7 @@ export function audit(candidates,context,at,datasets={},registry=null){
    count(report.availability,matched?"nfl_context_matched":"nfl_context_missing");
    if(matched)c.unifyNFLContext={sourceAt:context.updated,capturedAt:at,role:n.role??null,injury:n.injury??null};
   }
-  if(c.lg==="nba"){const w=c.evolutionEnvironment;count(report.environment,w?.reason||"not_captured");if(w?.reason==="eligible")l.environmentEligible++;}
+  if(c.lg==="nba"){const w=c.evolutionEnvironment;count(report.environment,w?.reason||"not_captured");if(w?.reason==="eligible")l.environmentEligible++;else if(w?.reason==="context_only_unsupported_market")l.environmentContextOnly++;}
   if(c.top){const key=c.lg+"|"+c.eid;const a=groups.get(key)||[];a.push(c);groups.set(key,a);}
  }
  for(const a of groups.values())for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){
