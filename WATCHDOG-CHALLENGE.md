@@ -1,0 +1,2 @@
+# WATCHDOG fault injection challenge
+Run `node scripts/watchdog-challenge.mjs`. Synthetic data only; no live files, sports feeds, grading or deployments are changed. The challenge includes positive controls, regression scenarios and deliberately unsupported cases. A miss is a coverage gap, not a claim that no other system or scheduled AI audit could detect it. Inputs are fixtures, some are already-derived diagnostic counters rather than full pipeline integration. The script prints results and returns nonzero on any miss. Not wired into required CI until gaps are repaired.
