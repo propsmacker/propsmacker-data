@@ -32,3 +32,14 @@ test("Missing or mismatched team denominators leave original participation evide
  const q=usageBox();q.boxscore.teams=[];assert.equal(recordBox(q,"10","2","2026-12-01T00:00:00Z",Date.parse(at)).usage,undefined);
  const z=usageBox();z.boxscore.players[0].statistics[0].athletes[0].stats[3]="-";assert.equal(recordBox(z,"10","2","2026-12-01T00:00:00Z",Date.parse(at)).usage,undefined);
 });
+
+test("Whole-minute ESPN rounding permits 238 observed minutes but not missing counting statistics",()=>{
+ const p=usageBox(),cat=p.boxscore.players[0].statistics[0];p.header.competitions[0].status.period=4;
+ cat.athletes.forEach((a,i)=>a.stats[0]=i<2?"29":"30");
+ const read=()=>recordBox(p,"10","2","2026-12-01T00:00:00Z",Date.parse(at));
+ const b=read();assert.equal(b.usage.teamMinutes,240);assert.equal(b.usage.observedPlayerMinutes,238);assert.equal(b.usage.minuteRoundingAllowance,4);
+ cat.athletes[0].stats[3]="0";assert.equal(read().usage,undefined);
+ cat.athletes[0].stats[3]="1";cat.athletes[0].stats[0]="25";assert.equal(read().usage,undefined);
+ cat.athletes.forEach((a,i)=>a.stats[0]=i<2?"29:00":"30:00");assert.equal(read().usage,undefined);
+ cat.athletes.forEach(a=>a.stats[0]="30");p.header.competitions[0].status.period=5;assert.equal(read().usage,undefined);
+});
