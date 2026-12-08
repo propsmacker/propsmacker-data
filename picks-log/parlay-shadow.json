@@ -429,5 +429,436 @@
         "reason": "insufficient_eligible_legs"
       }
     ]
+  },
+  "2026-12-08|nba": {
+    "version": 1,
+    "day": "2026-12-08",
+    "league": "nba",
+    "capturedAt": "2026-12-08T06:03:00.908Z",
+    "sourceAt": "2026-12-08T06:03:00.908Z",
+    "reliabilityAt": "2026-12-07T20:29:28.998Z",
+    "pool": 27,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401937080",
+            "pid": "4845367",
+            "name": "Stephon Castle",
+            "k": "threes",
+            "dir": "over",
+            "line": 1.5,
+            "price": -190,
+            "prob": 0.6783741230972866,
+            "ai": 80,
+            "time": "2026-12-09T02:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937079",
+            "pid": "4351852",
+            "name": "Mitchell Robinson",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 6.5,
+            "price": -140,
+            "prob": 0.6288308988764045,
+            "ai": 80,
+            "time": "2026-12-09T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401937079",
+            "pid": "4397424",
+            "name": "Neemias Queta",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -120,
+            "prob": 0.6156107287449393,
+            "ai": 82,
+            "time": "2026-12-09T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937080",
+            "pid": "4432810",
+            "name": "Isaiah Stewart",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -125,
+            "prob": 0.5653522842639594,
+            "ai": 65,
+            "time": "2026-12-09T02:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401937079",
+            "pid": "4397424",
+            "name": "Neemias Queta",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -120,
+            "prob": 0.6156107287449393,
+            "ai": 82,
+            "time": "2026-12-09T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937080",
+            "pid": "4903027",
+            "name": "Cedric Coward",
+            "k": "pra",
+            "dir": "under",
+            "line": 26.5,
+            "price": -105,
+            "prob": 0.5787477157360406,
+            "ai": 79,
+            "time": "2026-12-09T02:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401937079",
+            "pid": "4397424",
+            "name": "Neemias Queta",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -120,
+            "prob": 0.6156107287449393,
+            "ai": 82,
+            "time": "2026-12-09T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401937080",
+            "pid": "4432810",
+            "name": "Isaiah Stewart",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -125,
+            "prob": 0.5653522842639594,
+            "ai": 65,
+            "time": "2026-12-09T02:30Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
+  },
+  "2026-12-08|nhl": {
+    "version": 1,
+    "day": "2026-12-08",
+    "league": "nhl",
+    "capturedAt": "2026-12-08T06:03:03.526Z",
+    "sourceAt": "2026-12-08T06:03:03.526Z",
+    "reliabilityAt": "2026-12-07T20:29:28.998Z",
+    "pool": 15,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892888",
+            "pid": "2968772",
+            "name": "Filip Forsberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -210,
+            "prob": 0.6958765227675932,
+            "ai": 80,
+            "time": "2026-12-09T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892889",
+            "pid": "4352722",
+            "name": "Evan Bouchard",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -190,
+            "prob": 0.6823800268096514,
+            "ai": 80,
+            "time": "2026-12-09T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892882",
+            "pid": "5216858",
+            "name": "Beckett Sennecke",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -120,
+            "prob": 0.5970107287449393,
+            "ai": 80,
+            "time": "2026-12-09T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892886",
+            "pid": "4233637",
+            "name": "Robert Thomas",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -115,
+            "prob": 0.5830500000000001,
+            "ai": 80,
+            "time": "2026-12-09T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892882",
+            "pid": "5216858",
+            "name": "Beckett Sennecke",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -120,
+            "prob": 0.5970107287449393,
+            "ai": 80,
+            "time": "2026-12-09T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892886",
+            "pid": "4233637",
+            "name": "Robert Thomas",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -115,
+            "prob": 0.5830500000000001,
+            "ai": 80,
+            "time": "2026-12-09T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892884",
+            "pid": "3124",
+            "name": "Evgeni Malkin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -225,
+            "prob": 0.6947092265943011,
+            "ai": 65,
+            "time": "2026-12-09T00:30Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892889",
+            "pid": "4565231",
+            "name": "Vasily Podkolzin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": 105,
+            "prob": 0.5153039848197343,
+            "ai": 64,
+            "time": "2026-12-09T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892887",
+            "pid": "5149170",
+            "name": "Matvei Michkov",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -110,
+            "prob": 0.5293392712550608,
+            "ai": 65,
+            "time": "2026-12-09T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892883",
+            "pid": "3114732",
+            "name": "Sam Bennett",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -110,
+            "prob": 0.5236892712550607,
+            "ai": 60,
+            "time": "2026-12-09T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892882",
+            "pid": "5216858",
+            "name": "Beckett Sennecke",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -120,
+            "prob": 0.5970107287449393,
+            "ai": 80,
+            "time": "2026-12-09T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892886",
+            "pid": "4233637",
+            "name": "Robert Thomas",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -115,
+            "prob": 0.5830500000000001,
+            "ai": 80,
+            "time": "2026-12-09T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892889",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "points",
+            "dir": "over",
+            "line": 1.5,
+            "price": 140,
+            "prob": 0.4378699731903485,
+            "ai": 64,
+            "time": "2026-12-09T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892889",
+            "pid": "4565231",
+            "name": "Vasily Podkolzin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": 105,
+            "prob": 0.5153039848197343,
+            "ai": 64,
+            "time": "2026-12-09T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892887",
+            "pid": "5149170",
+            "name": "Matvei Michkov",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -110,
+            "prob": 0.5293392712550608,
+            "ai": 65,
+            "time": "2026-12-09T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892888",
+            "pid": "2968772",
+            "name": "Filip Forsberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -210,
+            "prob": 0.6958765227675932,
+            "ai": 80,
+            "time": "2026-12-09T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892883",
+            "pid": "3114732",
+            "name": "Sam Bennett",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -110,
+            "prob": 0.5236892712550607,
+            "ai": 60,
+            "time": "2026-12-09T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892887",
+            "pid": "2562632",
+            "name": "Mark Scheifele",
+            "k": "points",
+            "dir": "over",
+            "line": 1.5,
+            "price": 170,
+            "prob": 0.3556647773279352,
+            "ai": 53,
+            "time": "2026-12-09T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892884",
+            "pid": "3124",
+            "name": "Evgeni Malkin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -225,
+            "prob": 0.6947092265943011,
+            "ai": 65,
+            "time": "2026-12-09T00:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892885",
+            "pid": "5103645",
+            "name": "Jackson Blake",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -190,
+            "prob": 0.6387300268096514,
+            "ai": 58,
+            "time": "2026-12-09T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
