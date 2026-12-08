@@ -111,7 +111,7 @@ export function reviewedInactive(p,registry,event,now){
  if(r.status!=="inactive"||r.name!==p.n||r.team!==p.team||r.opp!==p.opp||Date.parse(r.time)!==Date.parse(p.time)||!(Date.parse(p.time)<now))return null;
  try{
   const u=new URL(r.url);
-  if(u.protocol!=="https:"||u.username||u.password||!["www.nba.com","www.bengals.com","www.buffalobills.com","www.patriots.com"].includes(u.hostname))return null;
+  if(u.protocol!=="https:"||u.username||u.password||!["www.nba.com","ak-static.cms.nba.com","www.bengals.com","www.buffalobills.com","www.patriots.com"].includes(u.hostname))return null;
  }catch{return null;}
  return {url:r.url,reviewedDate:registry.reviewedDate,event:r.event,player:r.player};
 }
