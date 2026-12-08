@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08T10:30:36.385Z",
+  "updated": "2026-12-08T16:37:03.914Z",
   "status": "warning",
   "checks": [
     {
@@ -76,7 +76,7 @@
     {
       "name": "unify_availability_nba",
       "status": "warning",
-      "detail": "90/109 injury contexts captured; not confirmed lineups"
+      "detail": "91/111 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_availability_nhl",
@@ -86,32 +86,32 @@
     {
       "name": "unify_availability_nfl",
       "status": "ok",
-      "detail": "19/19 injury contexts captured; not confirmed lineups"
+      "detail": "20/20 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_lineup_verification",
       "status": "warning",
-      "detail": "144 candidates lack confirmed lineup evidence"
+      "detail": "147 candidates lack confirmed lineup evidence"
     },
     {
       "name": "unify_minutes_verification",
       "status": "warning",
-      "detail": "109 candidates lack verified minutes restriction evidence"
+      "detail": "111 candidates lack verified minutes restriction evidence"
     },
     {
       "name": "unify_nfl_context",
       "status": "warning",
-      "detail": "19 candidates without matched fresh secondary NFL role/injury context; primary workload does not verify snaps"
+      "detail": "20 candidates without matched fresh secondary NFL role/injury context; primary workload does not verify snaps"
     },
     {
       "name": "unify_nfl_workload",
       "status": "ok",
-      "detail": "19/19 fresh ESPN historical workload captures; 19 primary-only; 0 without either evidence lane"
+      "detail": "20/20 fresh ESPN historical workload captures; 20 primary-only; 0 without either evidence lane"
     },
     {
       "name": "unify_environment",
       "status": "ok",
-      "detail": "104 scenario eligible + 5 context only / 109 NBA candidates; context-only markets have no scenario forecast"
+      "detail": "104 scenario eligible + 7 context only / 111 NBA candidates; context-only markets have no scenario forecast"
     },
     {
       "name": "unify_correlation",
@@ -135,13 +135,13 @@
     },
     {
       "name": "hard_rock_freshness",
-      "status": "ok",
-      "detail": "Last successful published pull 7.1h ago; threshold 9h; not a live bookmaker timestamp"
+      "status": "warning",
+      "detail": "Last successful published pull 5.7h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "1.5h since player dataset build"
+      "detail": "3.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -151,7 +151,7 @@
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "1.5h since player dataset build"
+      "detail": "3.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -161,7 +161,7 @@
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "1.5h since player dataset build"
+      "detail": "3.4h since player dataset build"
     },
     {
       "name": "nfl_player_fixture_integrity",
@@ -176,7 +176,7 @@
     {
       "name": "odds_budget",
       "status": "ok",
-      "detail": "59/240 internal monthly cap"
+      "detail": "60/240 internal monthly cap"
     },
     {
       "name": "watchdog_market_nfl:receptions_good",
@@ -221,7 +221,7 @@
     {
       "name": "unified_forecast_integrity",
       "status": "ok",
-      "detail": "149 first observations inspected; 66 eligible, 83 excluded; not accuracy validation"
+      "detail": "164 first observations inspected; 69 eligible, 95 excluded; not accuracy validation"
     },
     {
       "name": "project65_report",
