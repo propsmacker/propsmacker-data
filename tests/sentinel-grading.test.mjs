@@ -42,3 +42,14 @@ test("reviewed official inactive evidence is exact event/player scoped and never
  const notFinal={results:{}};await gradeDay({picks:{a:q}},notFinal,stats,now,async()=>({...evidence,final:false,active:[],dnp:[]}),registry);assert.equal(notFinal.results.a,undefined);
  await gradeDay({picks:{a:q}},data,stats,now+3600000,final,registry);assert.equal(data.results.a.r,"W");assert.equal(data.quarantined.a[0].reason,"participation_evidence_conflict");
 });
+
+test("official NBA injury PDF resolves six matching inactive props without changing W/L",async()=>{
+ const q={lg:"nba",pid:"4871145",eid:"401937105",n:"Josh Giddey",team:"CHI",opp:"BKN",time:"2026-12-08T01:00Z",line:12.5,dir:"under"};
+ const entry={league:q.lg,event:q.eid,player:q.pid,name:q.n,team:q.team,opp:q.opp,time:q.time,status:"inactive",url:"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_08_30PM.pdf#page=2"};
+ const registry={version:1,reviewedDate:"2026-12-08",records:[entry]}, at=Date.parse("2026-12-08T10:30:00Z");
+ const picks=Object.fromEntries(["points","pr","pa","pra","assists","totalRebounds"].map(k=>[k,{...q,k}]));
+ const data={results:{}}, absent=async()=>({final:true,status:"STATUS_FINAL",active:[],dnp:[]});
+ const result=await gradeDay({picks},data,async()=>({}),at,absent,registry);
+ assert.equal(result.unresolved.length,0);assert.equal(result.health.reviewedInactive,6);
+ assert.equal(Object.keys(data.results).length,6);assert.ok(Object.values(data.results).every(x=>x.r==="V"&&verifiedResult(x)));
+});
