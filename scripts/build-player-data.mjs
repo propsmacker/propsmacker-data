@@ -13,6 +13,7 @@ import {recordNFLShare} from "./nfl-team-share.mjs";
 import {selectEvidenceJobs,LIMITS as EVIDENCE_LIMITS} from "./redistribution-coverage.mjs";
 import {parseInjuryFeed} from "./injury-feed.mjs";
 import {selectTeamFixtures} from "./team-fixture-priority.mjs";
+import {loadSnapIndex,attachSnaps} from "./nfl-snaps.mjs";
 
 const ROOT=process.cwd();
 const OUT=path.join(ROOT,"player-data");
@@ -436,6 +437,12 @@ async function buildLeague(lg){
     if(!player.teamGameId)return null;
     return fetchPlayerLog(lg,player,player.teamGameId);
   });
+  // NFL: add offensive snaps / snap % to each game (the NFL's version of minutes).
+  if(lg==="nfl"){
+    const snapIndex=await loadSnapIndex(now);let matched=0,games=0;
+    logs.forEach((log,i)=>{if(log?.ok){games+=log.g.length;matched+=attachSnaps(log.g,roster[i].id,snapIndex)}});
+    console.log("nfl: snap counts on",matched,"of",games,"player-games");
+  }
   const TP=[];
   roster.forEach((player,i)=>{
     const log=logs[i];if(log?.ok&&log.g.length>=MIN_GAMES){
