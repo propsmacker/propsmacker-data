@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedDate": "2026-12-07",
+  "reviewedDate": "2026-12-08",
   "scope": "Reviewed official event-specific inactive evidence for internal record, not sportsbook ticket settlement.",
   "records": [
     {
@@ -46,6 +46,17 @@
       "time": "2026-12-06T21:25Z",
       "status": "inactive",
       "url": "https://www.buffalobills.com/news/buffalo-bills-inactives-vs-patriots-week-13"
+    },
+    {
+      "league": "nba",
+      "event": "401937105",
+      "player": "4871145",
+      "name": "Josh Giddey",
+      "team": "CHI",
+      "opp": "BKN",
+      "time": "2026-12-08T01:00Z",
+      "status": "inactive",
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_08_30PM.pdf#page=2"
     }
   ]
 }
