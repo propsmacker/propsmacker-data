@@ -1,0 +1,215 @@
+{
+  "updated": "2026-12-08T10:30:36.265Z",
+  "version": 1,
+  "mode": "shadow_only",
+  "policy": {
+    "version": 1,
+    "target": 0.65,
+    "minDecisions": 1000,
+    "minDays": 30,
+    "minEvents": 100,
+    "minSportDecisions": 200,
+    "minSportDays": 14,
+    "minSportEvents": 30,
+    "minPrice": -130,
+    "maxPrice": 130
+  },
+  "all": {
+    "decisions": 48,
+    "wins": 26,
+    "losses": 22,
+    "pushes": 0,
+    "days": 5,
+    "events": 20,
+    "hitRate": 0.541667,
+    "meanPredicted": 0.591316,
+    "calibrationGap": 0.049649,
+    "hypotheticalUnitROI": 0.014022,
+    "brier": 0.253703,
+    "marketBrier": 0.249695,
+    "dayBlock95": null,
+    "status": "collecting_data"
+  },
+  "byLeague": {
+    "nba": {
+      "decisions": 32,
+      "wins": 18,
+      "losses": 14,
+      "pushes": 0,
+      "days": 5,
+      "events": 11,
+      "hitRate": 0.5625,
+      "meanPredicted": 0.589506,
+      "calibrationGap": 0.027006,
+      "hypotheticalUnitROI": 0.053125,
+      "brier": 0.250321,
+      "marketBrier": 0.253114,
+      "dayBlock95": null,
+      "status": "collecting_data"
+    },
+    "nfl": {
+      "decisions": 10,
+      "wins": 4,
+      "losses": 6,
+      "pushes": 0,
+      "days": 3,
+      "events": 6,
+      "hitRate": 0.4,
+      "meanPredicted": 0.633884,
+      "calibrationGap": 0.233884,
+      "hypotheticalUnitROI": -0.252174,
+      "brier": 0.286545,
+      "marketBrier": 0.247032,
+      "dayBlock95": null,
+      "status": "collecting_data"
+    },
+    "nhl": {
+      "decisions": 6,
+      "wins": 4,
+      "losses": 2,
+      "pushes": 0,
+      "days": 2,
+      "events": 3,
+      "hitRate": 0.666667,
+      "meanPredicted": 0.530024,
+      "calibrationGap": -0.136643,
+      "hypotheticalUnitROI": 0.249134,
+      "brier": 0.217001,
+      "marketBrier": 0.235899,
+      "dayBlock95": null,
+      "status": "collecting_data"
+    },
+    "mlb": {
+      "decisions": 0,
+      "wins": 0,
+      "losses": 0,
+      "pushes": 0,
+      "days": 0,
+      "events": 0,
+      "hitRate": null,
+      "meanPredicted": null,
+      "calibrationGap": null,
+      "hypotheticalUnitROI": null,
+      "brier": null,
+      "marketBrier": null,
+      "dayBlock95": null,
+      "status": "collecting_data"
+    }
+  },
+  "excluded": {
+    "unsupported_model": 775,
+    "not_first_snapshot_top": 1499,
+    "outside_fixed_price_band": 21,
+    "unverified_final": 1,
+    "pending": 12
+  },
+  "review": "manual_only",
+  "limitations": [
+    "Fixed price band -130 through +130; a retrospective descriptive subset, not proof of improved forecasting.",
+    "First snapshot top status only; do not substitute later picks or count pushes as wins.",
+    "One record per league/event/player/stat; ambiguous groups excluded and reported.",
+    "Final boxscore verification and market checks required; excluded/pending counts must accompany any figures.",
+    "Day-block interval is approximate; correlated outcomes and changing coverage limit inference.",
+    "No automatic model promotion, no actual wagers, no extra API requests."
+  ],
+  "unifiedIntelligence": {
+    "version": 1,
+    "mode": "shadow_only",
+    "coverage": {
+      "not_captured": 1362,
+      "eligible": 66,
+      "unsupported_market": 82,
+      "missing_game_environment": 1
+    },
+    "duplicateExcluded": 0,
+    "byLeague": {
+      "nba": {
+        "n": 12,
+        "events": 3,
+        "days": 1,
+        "weeks": 1,
+        "baselineBrier": 0.208515,
+        "challengerBrier": 0.221132,
+        "marketBrier": 0.234638,
+        "baselineLogLoss": 0.608183,
+        "challengerLogLoss": 0.63407,
+        "eventWeightedImprovement": -0.012,
+        "status": "collecting_data"
+      },
+      "nfl": {
+        "n": 0,
+        "events": 0,
+        "days": 0,
+        "weeks": 0,
+        "baselineBrier": null,
+        "challengerBrier": null,
+        "marketBrier": null,
+        "baselineLogLoss": null,
+        "challengerLogLoss": null,
+        "eventWeightedImprovement": null,
+        "status": "collecting_data"
+      }
+    },
+    "byMarket": {
+      "nba:points": {
+        "n": 5,
+        "events": 3,
+        "days": 1,
+        "weeks": 1,
+        "baselineBrier": 0.240327,
+        "challengerBrier": 0.246222,
+        "marketBrier": 0.254184,
+        "baselineLogLoss": 0.674047,
+        "challengerLogLoss": 0.686107,
+        "eventWeightedImprovement": 0.000963,
+        "status": "collecting_data"
+      },
+      "nba:assists": {
+        "n": 2,
+        "events": 2,
+        "days": 1,
+        "weeks": 1,
+        "baselineBrier": 0.175769,
+        "challengerBrier": 0.19806,
+        "marketBrier": 0.254009,
+        "baselineLogLoss": 0.534144,
+        "challengerLogLoss": 0.58173,
+        "eventWeightedImprovement": -0.022291,
+        "status": "collecting_data"
+      },
+      "nba:threes": {
+        "n": 2,
+        "events": 2,
+        "days": 1,
+        "weeks": 1,
+        "baselineBrier": 0.179764,
+        "challengerBrier": 0.187831,
+        "marketBrier": 0.208563,
+        "baselineLogLoss": 0.551458,
+        "challengerLogLoss": 0.56794,
+        "eventWeightedImprovement": -0.008067,
+        "status": "collecting_data"
+      },
+      "nba:totalRebounds": {
+        "n": 3,
+        "events": 1,
+        "days": 1,
+        "weeks": 1,
+        "baselineBrier": 0.196495,
+        "challengerBrier": 0.216898,
+        "marketBrier": 0.20653,
+        "baselineLogLoss": 0.585585,
+        "challengerLogLoss": 0.626323,
+        "eventWeightedImprovement": -0.020402,
+        "status": "collecting_data"
+      }
+    },
+    "promotion": "manual_only",
+    "limitations": [
+      "Fixed uncalibrated exploratory weights; correlated historical signals are not independent.",
+      "Team shares are matched descriptive evidence only, not forecast adjustments.",
+      "NFL final-margin similarity is a script proxy, not observed game state.",
+      "No live grade changes, no availability inference, no automatic promotion."
+    ]
+  }
+}

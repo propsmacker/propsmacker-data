@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "updated": "2026-12-08T10:30:34.927Z",
+  "mode": "shadow_only",
+  "promotion": "manual_only",
+  "groups": {
+    "nba:Safest 2-leg": {
+      "captured": 2,
+      "abstained": 0,
+      "paired": 1,
+      "baselineWins": 1,
+      "challengerWins": 1,
+      "baselineLosses": 0,
+      "challengerLosses": 0,
+      "pending": 1,
+      "reduced": 0,
+      "baselineOnly": {
+        "W": 0,
+        "L": 0,
+        "pending": 0,
+        "reduced": 0
+      },
+      "days": [
+        "2026-12-07"
+      ],
+      "baselineHitRate": 1,
+      "challengerHitRate": 1,
+      "status": "collecting_data"
+    },
+    "nba:Best 3-leg": {
+      "captured": 1,
+      "abstained": 0,
+      "paired": 0,
+      "baselineWins": 0,
+      "challengerWins": 0,
+      "baselineLosses": 0,
+      "challengerLosses": 0,
+      "pending": 0,
+      "reduced": 1,
+      "baselineOnly": {
+        "W": 0,
+        "L": 0,
+        "pending": 0,
+        "reduced": 0
+      },
+      "days": [],
+      "baselineHitRate": null,
+      "challengerHitRate": null,
+      "status": "collecting_data"
+    },
+    "nba:Best value": {
+      "captured": 2,
+      "abstained": 0,
+      "paired": 0,
+      "baselineWins": 0,
+      "challengerWins": 0,
+      "baselineLosses": 0,
+      "challengerLosses": 0,
+      "pending": 2,
+      "reduced": 0,
+      "baselineOnly": {
+        "W": 0,
+        "L": 0,
+        "pending": 0,
+        "reduced": 0
+      },
+      "days": [],
+      "baselineHitRate": null,
+      "challengerHitRate": null,
+      "status": "collecting_data"
+    },
+    "nba:Hail Mary": {
+      "captured": 1,
+      "abstained": 1,
+      "paired": 0,
+      "baselineWins": 0,
+      "challengerWins": 0,
+      "baselineLosses": 0,
+      "challengerLosses": 0,
+      "pending": 0,
+      "reduced": 0,
+      "baselineOnly": {
+        "W": 0,
+        "L": 0,
+        "pending": 1,
+        "reduced": 0
+      },
+      "days": [],
+      "baselineHitRate": null,
+      "challengerHitRate": null,
+      "status": "collecting_data"
+    },
+    "nhl:Safest 2-leg": {
+      "captured": 2,
+      "abstained": 1,
+      "paired": 0,
+      "baselineWins": 0,
+      "challengerWins": 0,
+      "baselineLosses": 0,
+      "challengerLosses": 0,
+      "pending": 1,
+      "reduced": 0,
+      "baselineOnly": {
+        "W": 1,
+        "L": 0,
+        "pending": 0,
+        "reduced": 0
+      },
+      "days": [],
+      "baselineHitRate": null,
+      "challengerHitRate": null,
+      "status": "collecting_data"
+    },
+    "nhl:Best value": {
+      "captured": 2,
+      "abstained": 2,
+      "paired": 0,
+      "baselineWins": 0,
+      "challengerWins": 0,
+      "baselineLosses": 0,
+      "challengerLosses": 0,
+      "pending": 0,
+      "reduced": 0,
+      "baselineOnly": {
+        "W": 1,
+        "L": 0,
+        "pending": 1,
+        "reduced": 0
+      },
+      "days": [],
+      "baselineHitRate": null,
+      "challengerHitRate": null,
+      "status": "collecting_data"
+    },
+    "nhl:Best 3-leg": {
+      "captured": 1,
+      "abstained": 1,
+      "paired": 0,
+      "baselineWins": 0,
+      "challengerWins": 0,
+      "baselineLosses": 0,
+      "challengerLosses": 0,
+      "pending": 0,
+      "reduced": 0,
+      "baselineOnly": {
+        "W": 0,
+        "L": 0,
+        "pending": 1,
+        "reduced": 0
+      },
+      "days": [],
+      "baselineHitRate": null,
+      "challengerHitRate": null,
+      "status": "collecting_data"
+    },
+    "nhl:Hail Mary": {
+      "captured": 1,
+      "abstained": 1,
+      "paired": 0,
+      "baselineWins": 0,
+      "challengerWins": 0,
+      "baselineLosses": 0,
+      "challengerLosses": 0,
+      "pending": 0,
+      "reduced": 0,
+      "baselineOnly": {
+        "W": 0,
+        "L": 0,
+        "pending": 1,
+        "reduced": 0
+      },
+      "days": [],
+      "baselineHitRate": null,
+      "challengerHitRate": null,
+      "status": "collecting_data"
+    }
+  },
+  "limitations": [
+    "Fixed experimental quality weights, not validated probabilities or production recommendations.",
+    "Exact first rendered baseline per sport and Eastern date; matched same-size full-ticket outcomes only. Abstentions and reduced tickets reported separately.",
+    "No joint price or payout estimation; same-game Hail Mary baseline descriptive only.",
+    "Only existing verified actuals; missing grades remain pending. No additional provider requests."
+  ]
+}

@@ -1,18 +1,85 @@
 {
-  "updated": "2026-12-07T20:29:28.977Z",
+  "updated": "2026-12-08T10:30:34.798Z",
   "version": 1,
   "daysBack": 5,
-  "eventsQueried": 35,
+  "eventsQueried": 34,
   "counts": {
     "unverifiedRemoved": 0,
     "nonFinal": 0,
     "unavailableEvent": 0,
-    "missingStats": 0,
+    "missingStats": 6,
     "corrections": 0,
-    "verified": 816,
-    "explicitDnp": 10,
-    "reviewedInactive": 21
+    "verified": 964,
+    "explicitDnp": 18,
+    "reviewedInactive": 14
   },
-  "unresolved": [],
+  "unresolved": [
+    {
+      "key": "nba|401937105|4871145|points|under",
+      "league": "nba",
+      "event": "401937105",
+      "player": "4871145",
+      "market": "points",
+      "side": "under",
+      "time": "2026-12-08T01:00Z",
+      "featured": true,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nba|401937105|4871145|pr|under",
+      "league": "nba",
+      "event": "401937105",
+      "player": "4871145",
+      "market": "pr",
+      "side": "under",
+      "time": "2026-12-08T01:00Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nba|401937105|4871145|pa|under",
+      "league": "nba",
+      "event": "401937105",
+      "player": "4871145",
+      "market": "pa",
+      "side": "under",
+      "time": "2026-12-08T01:00Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nba|401937105|4871145|pra|under",
+      "league": "nba",
+      "event": "401937105",
+      "player": "4871145",
+      "market": "pra",
+      "side": "under",
+      "time": "2026-12-08T01:00Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nba|401937105|4871145|assists|over",
+      "league": "nba",
+      "event": "401937105",
+      "player": "4871145",
+      "market": "assists",
+      "side": "over",
+      "time": "2026-12-08T01:00Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nba|401937105|4871145|totalRebounds|under",
+      "league": "nba",
+      "event": "401937105",
+      "player": "4871145",
+      "market": "totalRebounds",
+      "side": "under",
+      "time": "2026-12-08T01:00Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    }
+  ],
   "outsideRecheckWindow": []
 }

@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-07T20:29:29.265Z",
+  "updated": "2026-12-08T10:30:35.182Z",
   "version": 1,
   "mode": "shadow_only",
   "rule": "Fixed +/- 3 percentage point adjustment when workload changes at least 20%; direction-aware.",
   "all": {
-    "n": 249,
-    "events": 13,
+    "n": 266,
+    "events": 14,
     "weeks": 2,
-    "baselineBrier": 0.2398,
-    "challengerBrier": 0.2423,
-    "improvement": -0.0025
+    "baselineBrier": 0.2385,
+    "challengerBrier": 0.2411,
+    "improvement": -0.0026
   },
   "active": {
-    "n": 132,
-    "events": 13,
+    "n": 134,
+    "events": 14,
     "weeks": 2,
     "baselineBrier": 0.2331,
-    "challengerBrier": 0.2379,
-    "improvement": -0.0048
+    "challengerBrier": 0.2382,
+    "improvement": -0.0052
   },
   "byStat": {
     "rry": {
@@ -29,12 +29,12 @@
       "improvement": 0.0002
     },
     "receivingYards": {
-      "n": 40,
-      "events": 13,
+      "n": 42,
+      "events": 14,
       "weeks": 2,
-      "baselineBrier": 0.2337,
-      "challengerBrier": 0.2396,
-      "improvement": -0.0058
+      "baselineBrier": 0.2336,
+      "challengerBrier": 0.2405,
+      "improvement": -0.007
     },
     "rushingYards": {
       "n": 16,
@@ -87,7 +87,7 @@
   },
   "excluded": {
     "missingSnapshot": 24,
-    "ungraded": 52,
+    "ungraded": 44,
     "invalid": 0
   },
   "status": "collecting_data",
