@@ -38,7 +38,7 @@ jobs:
         run: node scripts/slate-rollover.mjs >> "$GITHUB_OUTPUT"
       - name: Test verified team scoring history
         if: steps.rollover.outputs.run == 'true'
-        run: node --test tests/team-score-history.test.mjs tests/slate-rollover.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs tests/nfl-team-share.test.mjs tests/nfl-snaps.test.mjs tests/usage-recovery.test.mjs
+        run: node --test tests/team-score-history.test.mjs tests/slate-rollover.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs tests/nfl-team-share.test.mjs tests/nfl-snaps.test.mjs tests/team-tendencies.test.mjs tests/usage-recovery.test.mjs
       - name: Build player datasets from ESPN
         if: steps.rollover.outputs.run == 'true'
         env:
@@ -49,6 +49,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: node scripts/usage-recovery.mjs
+      - name: Build team tendencies and defense by position (research)
+        if: steps.rollover.outputs.run == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/team-tendencies.mjs
       - name: Publish prepared data
         if: steps.rollover.outputs.run == 'true'
         run: |
@@ -58,6 +63,7 @@ jobs:
           if [ -f brain/redistribution-history.json ]; then git add brain/redistribution-history.json; fi
           if [ -f brain/nfl-share-history.json ]; then git add brain/nfl-share-history.json; fi
           if [ -f brain/usage-recovery-health.json ]; then git add brain/usage-recovery-health.json; fi
+          if [ -f brain/team-tendencies.json ]; then git add brain/team-tendencies.json; fi
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
           git commit -m "Refresh prepared ESPN player data"
           # The lines job saves to the same repo; if it saved first, catch up and retry.
