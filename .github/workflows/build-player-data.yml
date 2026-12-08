@@ -38,7 +38,7 @@ jobs:
         run: node scripts/slate-rollover.mjs >> "$GITHUB_OUTPUT"
       - name: Test verified team scoring history
         if: steps.rollover.outputs.run == 'true'
-        run: node --test tests/team-score-history.test.mjs tests/slate-rollover.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs tests/nfl-team-share.test.mjs tests/usage-recovery.test.mjs
+        run: node --test tests/team-score-history.test.mjs tests/slate-rollover.test.mjs tests/redistribution-coverage.test.mjs tests/evolution-redistribution.test.mjs tests/nfl-team-share.test.mjs tests/nfl-snaps.test.mjs tests/usage-recovery.test.mjs
       - name: Build player datasets from ESPN
         if: steps.rollover.outputs.run == 'true'
         env:
