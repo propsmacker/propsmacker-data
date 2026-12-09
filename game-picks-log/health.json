@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T00:30:24.918Z",
+  "updated": "2026-12-09T01:13:23.361Z",
   "leagues": {
     "nba": {
       "status": "ok",
@@ -31,42 +31,18 @@
     "nhl": {
       "status": "ok",
       "added": 0,
-      "updated": 4,
+      "updated": 1,
       "rejected": 0,
-      "returned": 4,
+      "returned": 1,
       "diagnostics": {
-        "fixtures": 7,
+        "fixtures": 4,
         "unmatchedTeams": 3,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 4,
-        "excludedNhlRegulationSpreads": 4,
+        "simulated": 1,
+        "excludedNhlRegulationSpreads": 1,
         "historySources": {
-          "3": {
-            "available": 25,
-            "used": 25
-          },
-          "6": {
-            "available": 25,
-            "used": 25
-          },
-          "17": {
-            "available": 25,
-            "used": 25
-          },
           "18": {
-            "available": 25,
-            "used": 25
-          },
-          "19": {
-            "available": 25,
-            "used": 25
-          },
-          "27": {
-            "available": 25,
-            "used": 25
-          },
-          "30": {
             "available": 25,
             "used": 25
           },
@@ -75,7 +51,7 @@
             "used": 25
           }
         },
-        "generated": 4,
+        "generated": 1,
         "filtered": 0
       }
     },
@@ -121,19 +97,19 @@
       "teamHistories": 0
     },
     "player-data/nfl.json": {
-      "at": "2026-12-09T00:27:36.985Z",
+      "at": "2026-12-09T01:10:59.578Z",
       "teamHistories": 30
     },
     "player-data/nba.json": {
-      "at": "2026-12-09T00:27:36.985Z",
+      "at": "2026-12-09T01:10:59.578Z",
       "teamHistories": 4
     },
     "player-data/nhl.json": {
-      "at": "2026-12-09T00:27:36.985Z",
+      "at": "2026-12-09T01:10:59.578Z",
       "teamHistories": 20
     },
     "player-data/mlb.json": {
-      "at": "2026-12-09T00:27:36.985Z",
+      "at": "2026-12-09T01:10:59.578Z",
       "teamHistories": 0
     }
   }
