@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T11:13:34.891Z",
+  "updated": "2026-12-09T17:08:11.129Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -143,7 +143,7 @@
   },
   "excluded": {
     "missing": 300,
-    "pending": 48,
+    "pending": 50,
     "invalid": 0
   },
   "limitations": [
@@ -213,7 +213,7 @@
       }
     },
     "excluded": {
-      "missing": 116,
+      "missing": 118,
       "unverified": 0,
       "invalid": 0,
       "duplicates": 40,
@@ -368,7 +368,7 @@
         "status": "collecting_data",
         "excluded": {
           "missing_forecast": 41,
-          "pending": 9,
+          "pending": 11,
           "duplicate_market": 2
         },
         "byMarket": {

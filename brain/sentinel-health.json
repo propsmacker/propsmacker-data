@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T11:13:35.598Z",
+  "updated": "2026-12-09T17:08:12.211Z",
   "status": "warning",
   "checks": [
     {
@@ -76,7 +76,7 @@
     {
       "name": "unify_availability_nhl",
       "status": "ok",
-      "detail": "9/9 injury contexts captured; not confirmed lineups"
+      "detail": "10/10 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_availability_nfl",
@@ -86,7 +86,7 @@
     {
       "name": "unify_lineup_verification",
       "status": "warning",
-      "detail": "26 candidates lack confirmed lineup evidence"
+      "detail": "27 candidates lack confirmed lineup evidence"
     },
     {
       "name": "unify_nfl_context",
@@ -115,13 +115,13 @@
     },
     {
       "name": "hard_rock_freshness",
-      "status": "ok",
-      "detail": "Last successful published pull 7.4h ago; threshold 9h; not a live bookmaker timestamp"
+      "status": "warning",
+      "detail": "Last successful published pull 5.5h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "1.4h since player dataset build"
+      "detail": "3.7h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -129,9 +129,19 @@
       "detail": "Matched=3; future outside build window=0; missing in active window=0; invalid=0; exact event pair and start required"
     },
     {
+      "name": "player_freshness_nba",
+      "status": "ok",
+      "detail": "3.7h since player dataset build"
+    },
+    {
+      "name": "slate_alignment_nba",
+      "status": "collecting",
+      "detail": "Matched=0; future outside build window=5; missing in active window=0; invalid=0; exact event pair and start required"
+    },
+    {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "1.4h since player dataset build"
+      "detail": "3.7h since player dataset build"
     },
     {
       "name": "nfl_player_fixture_integrity",
@@ -146,7 +156,7 @@
     {
       "name": "odds_budget",
       "status": "ok",
-      "detail": "66/240 internal monthly cap"
+      "detail": "67/240 internal monthly cap"
     },
     {
       "name": "watchdog_market_nba:threes_good",

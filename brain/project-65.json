@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T11:13:35.522Z",
+  "updated": "2026-12-09T17:08:12.118Z",
   "version": 1,
   "mode": "shadow_only",
   "policy": {
@@ -98,7 +98,7 @@
   },
   "excluded": {
     "unsupported_model": 775,
-    "not_first_snapshot_top": 1535,
+    "not_first_snapshot_top": 1537,
     "outside_fixed_price_band": 26,
     "unverified_final": 2,
     "pending": 4

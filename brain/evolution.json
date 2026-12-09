@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-09T11:13:34.806Z",
+  "updated": "2026-12-09T17:08:10.988Z",
   "version": 1,
   "mode": "shadow_only",
   "model": "sim10k-v2",
   "quality": {
-    "logged": 1623,
+    "logged": 1625,
     "missingTwoSidedOdds": 0,
     "missingBookMatch": 0,
     "smallSample": 41,
@@ -14,7 +14,7 @@
   },
   "excluded": {
     "void": 45,
-    "pending": 58
+    "pending": 60
   },
   "all": {
     "settled": 1520,
