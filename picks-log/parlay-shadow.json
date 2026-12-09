@@ -860,5 +860,82 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-09|nhl": {
+    "version": 1,
+    "day": "2026-12-09",
+    "league": "nhl",
+    "capturedAt": "2026-12-09T06:45:32.067Z",
+    "sourceAt": "2026-12-09T06:45:32.067Z",
+    "reliabilityAt": "2026-12-08T16:37:02.426Z",
+    "pool": 7,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892893",
+            "pid": "5206628",
+            "name": "Macklin Celebrini",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -260,
+            "prob": 0.7093809400544959,
+            "ai": 61,
+            "time": "2026-12-10T02:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892892",
+            "pid": "4874740",
+            "name": "Wyatt Johnston",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -210,
+            "prob": 0.6733044795978711,
+            "ai": 62,
+            "time": "2026-12-10T00:30Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892891",
+            "pid": "3067951",
+            "name": "Connor Brown",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -135,
+            "prob": 0.5783847524752476,
+            "ai": 80,
+            "time": "2026-12-10T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892893",
+            "pid": "5361709",
+            "name": "Ivar Stenberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -115,
+            "prob": 0.523135,
+            "ai": 57,
+            "time": "2026-12-10T02:30Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      }
+    ]
   }
 }
