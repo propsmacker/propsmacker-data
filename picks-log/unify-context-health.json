@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-10T13:40:11.718Z",
+  "updated": "2026-12-10T17:29:21.035Z",
   "mode": "shadow_only",
   "availability": {
-    "not_listed": 478,
+    "not_listed": 483,
     "lineup_unverified": 544,
     "minutes_restriction_unverified": 510,
     "not_captured": 21,
-    "uncertain": 26,
+    "uncertain": 21,
     "available": 19,
     "nfl_context_missing": 19,
     "nfl_workload_captured": 18,
