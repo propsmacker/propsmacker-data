@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-10T11:37:02.257Z",
+  "updated": "2026-12-10T13:40:11.718Z",
   "mode": "shadow_only",
   "availability": {
-    "not_listed": 479,
+    "not_listed": 478,
     "lineup_unverified": 544,
     "minutes_restriction_unverified": 510,
-    "not_captured": 20,
+    "not_captured": 21,
     "uncertain": 26,
     "available": 19,
     "nfl_context_missing": 19,
@@ -25,7 +25,7 @@
   "leagues": {
     "nba": {
       "candidates": 510,
-      "injuryCaptured": 491,
+      "injuryCaptured": 490,
       "environmentEligible": 489,
       "environmentContextOnly": 21
     },
