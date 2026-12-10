@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-09T17:08:11.129Z",
+  "updated": "2026-12-10T11:07:06.074Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
-    "n": 482,
-    "events": 56,
-    "days": 5,
-    "baselineBrier": 0.242893,
-    "challengerBrier": 0.248223,
-    "improvement": -0.005331,
+    "n": 493,
+    "events": 59,
+    "days": 6,
+    "baselineBrier": 0.242233,
+    "challengerBrier": 0.246942,
+    "improvement": -0.004709,
     "status": "collecting_data"
   },
   "byLeague": {
@@ -31,12 +31,12 @@
       "status": "collecting_data"
     },
     "nhl": {
-      "n": 68,
-      "events": 31,
-      "days": 5,
-      "baselineBrier": 0.226939,
-      "challengerBrier": 0.239293,
-      "improvement": -0.012354,
+      "n": 79,
+      "events": 34,
+      "days": 6,
+      "baselineBrier": 0.225046,
+      "challengerBrier": 0.232541,
+      "improvement": -0.007495,
       "status": "collecting_data"
     }
   },
@@ -123,27 +123,27 @@
       "status": "collecting_data"
     },
     "nhl:assists": {
-      "n": 7,
-      "events": 6,
-      "days": 3,
-      "baselineBrier": 0.225175,
-      "challengerBrier": 0.28134,
-      "improvement": -0.056165,
+      "n": 8,
+      "events": 7,
+      "days": 4,
+      "baselineBrier": 0.221082,
+      "challengerBrier": 0.260918,
+      "improvement": -0.039836,
       "status": "collecting_data"
     },
     "nhl:points": {
-      "n": 61,
-      "events": 31,
-      "days": 5,
-      "baselineBrier": 0.227142,
-      "challengerBrier": 0.234468,
-      "improvement": -0.007326,
+      "n": 71,
+      "events": 34,
+      "days": 6,
+      "baselineBrier": 0.225492,
+      "challengerBrier": 0.229343,
+      "improvement": -0.003851,
       "status": "collecting_data"
     }
   },
   "excluded": {
     "missing": 300,
-    "pending": 50,
+    "pending": 197,
     "invalid": 0
   },
   "limitations": [
@@ -213,7 +213,7 @@
       }
     },
     "excluded": {
-      "missing": 118,
+      "missing": 276,
       "unverified": 0,
       "invalid": 0,
       "duplicates": 40,
@@ -249,9 +249,9 @@
         "eventWeightedImprovement": -0.00288,
         "status": "collecting_data",
         "excluded": {
-          "missing_forecast": 1550,
+          "missing_forecast": 1760,
           "unverified_final": 16,
-          "pending": 3,
+          "pending": 151,
           "duplicate_market": 12
         },
         "byMarket": {
@@ -357,41 +357,41 @@
           "minDays": 14,
           "minWeeks": 0
         },
-        "decisions": 66,
+        "decisions": 75,
         "pushes": 0,
-        "events": 31,
-        "days": 5,
+        "events": 34,
+        "days": 6,
         "weeks": 2,
-        "baselineBrier": 0.226026,
-        "challengerBrier": 0.23752,
-        "eventWeightedImprovement": -0.005432,
+        "baselineBrier": 0.219678,
+        "challengerBrier": 0.224445,
+        "eventWeightedImprovement": -0.001203,
         "status": "collecting_data",
         "excluded": {
           "missing_forecast": 41,
-          "pending": 11,
-          "duplicate_market": 2
+          "pending": 10,
+          "duplicate_market": 4
         },
         "byMarket": {
           "assists": {
-            "decisions": 7,
+            "decisions": 8,
             "pushes": 0,
-            "events": 6,
-            "days": 3,
+            "events": 7,
+            "days": 4,
             "weeks": 2,
-            "baselineBrier": 0.225175,
-            "challengerBrier": 0.28134,
-            "eventWeightedImprovement": -0.042305,
+            "baselineBrier": 0.221082,
+            "challengerBrier": 0.260918,
+            "eventWeightedImprovement": -0.025622,
             "status": "collecting_data"
           },
           "points": {
-            "decisions": 59,
+            "decisions": 67,
             "pushes": 0,
-            "events": 31,
-            "days": 5,
+            "events": 34,
+            "days": 6,
             "weeks": 2,
-            "baselineBrier": 0.226127,
-            "challengerBrier": 0.232321,
-            "eventWeightedImprovement": -0.004112,
+            "baselineBrier": 0.219511,
+            "challengerBrier": 0.22009,
+            "eventWeightedImprovement": -0.000362,
             "status": "collecting_data"
           }
         }

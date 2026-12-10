@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T17:08:12.118Z",
+  "updated": "2026-12-10T11:07:06.808Z",
   "version": 1,
   "mode": "shadow_only",
   "policy": {
@@ -15,18 +15,18 @@
     "maxPrice": 130
   },
   "all": {
-    "decisions": 56,
-    "wins": 29,
+    "decisions": 57,
+    "wins": 30,
     "losses": 27,
     "pushes": 0,
-    "days": 6,
-    "events": 25,
-    "hitRate": 0.517857,
-    "meanPredicted": 0.588875,
-    "calibrationGap": 0.071018,
-    "hypotheticalUnitROI": -0.029271,
-    "brier": 0.258241,
-    "marketBrier": 0.25066,
+    "days": 7,
+    "events": 26,
+    "hitRate": 0.526316,
+    "meanPredicted": 0.58616,
+    "calibrationGap": 0.059844,
+    "hypotheticalUnitROI": -0.005951,
+    "brier": 0.259329,
+    "marketBrier": 0.252455,
     "dayBlock95": null,
     "status": "collecting_data"
   },
@@ -64,18 +64,18 @@
       "status": "collecting_data"
     },
     "nhl": {
-      "decisions": 9,
-      "wins": 6,
+      "decisions": 10,
+      "wins": 7,
       "losses": 3,
       "pushes": 0,
-      "days": 3,
-      "events": 6,
-      "hitRate": 0.666667,
-      "meanPredicted": 0.543282,
-      "calibrationGap": -0.123384,
-      "hypotheticalUnitROI": 0.252607,
-      "brier": 0.2282,
-      "marketBrier": 0.242871,
+      "days": 4,
+      "events": 7,
+      "hitRate": 0.7,
+      "meanPredicted": 0.532362,
+      "calibrationGap": -0.167638,
+      "hypotheticalUnitROI": 0.357346,
+      "brier": 0.237407,
+      "marketBrier": 0.253879,
       "dayBlock95": null,
       "status": "collecting_data"
     },
@@ -98,10 +98,10 @@
   },
   "excluded": {
     "unsupported_model": 775,
-    "not_first_snapshot_top": 1537,
-    "outside_fixed_price_band": 26,
+    "not_first_snapshot_top": 1895,
+    "outside_fixed_price_band": 31,
     "unverified_final": 2,
-    "pending": 4
+    "pending": 8
   },
   "review": "manual_only",
   "limitations": [
@@ -117,8 +117,8 @@
     "mode": "shadow_only",
     "coverage": {
       "not_captured": 1362,
-      "eligible": 75,
-      "unsupported_market": 102,
+      "eligible": 223,
+      "unsupported_market": 312,
       "missing_game_environment": 1,
       "invalid_history": 1
     },

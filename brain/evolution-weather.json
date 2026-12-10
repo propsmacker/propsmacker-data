@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T17:08:11.995Z",
+  "updated": "2026-12-10T11:07:06.718Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -9,8 +9,8 @@
     "other_outdoor": 18
   },
   "latestSnapshot": {
-    "updated": "2026-12-09T13:29:45.852Z",
-    "candidates": 17,
+    "updated": "2026-12-10T10:00:59.268Z",
+    "candidates": 16,
     "events": 1,
     "classes": {
       "other_outdoor": 1

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T17:08:12.211Z",
+  "updated": "2026-12-10T11:07:06.898Z",
   "status": "warning",
   "checks": [
     {
@@ -74,34 +74,54 @@
       "detail": "0 of 1 captured NFL candidate events lack valid weather context; not full-slate coverage"
     },
     {
+      "name": "unify_availability_nba",
+      "status": "warning",
+      "detail": "341/357 injury contexts captured; not confirmed lineups"
+    },
+    {
       "name": "unify_availability_nhl",
-      "status": "ok",
-      "detail": "10/10 injury contexts captured; not confirmed lineups"
+      "status": "warning",
+      "detail": "8/10 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_availability_nfl",
       "status": "ok",
-      "detail": "17/17 injury contexts captured; not confirmed lineups"
+      "detail": "16/16 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_lineup_verification",
       "status": "warning",
-      "detail": "27 candidates lack confirmed lineup evidence"
+      "detail": "383 candidates lack confirmed lineup evidence"
+    },
+    {
+      "name": "unify_minutes_verification",
+      "status": "warning",
+      "detail": "357 candidates lack verified minutes restriction evidence"
     },
     {
       "name": "unify_nfl_context",
       "status": "warning",
-      "detail": "17 candidates without matched fresh secondary NFL role/injury context; primary workload does not verify snaps"
+      "detail": "16 candidates without matched fresh secondary NFL role/injury context; primary workload does not verify snaps"
     },
     {
       "name": "unify_nfl_workload",
       "status": "ok",
-      "detail": "17/17 fresh ESPN historical workload captures; 17 primary-only; 0 without either evidence lane"
+      "detail": "16/16 fresh ESPN historical workload captures; 16 primary-only; 0 without either evidence lane"
+    },
+    {
+      "name": "unify_environment",
+      "status": "ok",
+      "detail": "354 scenario eligible + 3 context only / 357 NBA candidates; context-only markets have no scenario forecast"
     },
     {
       "name": "unify_correlation",
       "status": "collecting",
-      "detail": "0 shared scenario pairs; not validated joint prices"
+      "detail": "4 shared scenario pairs; not validated joint prices"
+    },
+    {
+      "name": "unify_capture_nba",
+      "status": "ok",
+      "detail": "Expected=10; captured=10; no counted gaps; attempt=captured; pinned=true"
     },
     {
       "name": "unify_capture_nfl",
@@ -110,38 +130,38 @@
     },
     {
       "name": "unify_capture_nhl",
-      "status": "ok",
-      "detail": "Expected=3; captured=3; no counted gaps; attempt=captured; pinned=true"
+      "status": "warning",
+      "detail": "Expected=11; captured=6; missingCandidateEvents=5, missingPricedEvents=5; attempt=captured; pinned=true"
     },
     {
       "name": "hard_rock_freshness",
-      "status": "warning",
-      "detail": "Last successful published pull 5.5h ago; threshold 4h; not a live bookmaker timestamp"
-    },
-    {
-      "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "3.7h since player dataset build"
-    },
-    {
-      "name": "slate_alignment_nhl",
-      "status": "ok",
-      "detail": "Matched=3; future outside build window=0; missing in active window=0; invalid=0; exact event pair and start required"
+      "detail": "Last successful published pull 7.0h ago; threshold 9h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "3.7h since player dataset build"
+      "detail": "1.1h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
-      "status": "collecting",
-      "detail": "Matched=0; future outside build window=5; missing in active window=0; invalid=0; exact event pair and start required"
+      "status": "ok",
+      "detail": "Matched=10; future outside build window=0; missing in active window=0; invalid=0; exact event pair and start required"
+    },
+    {
+      "name": "player_freshness_nhl",
+      "status": "ok",
+      "detail": "1.1h since player dataset build"
+    },
+    {
+      "name": "slate_alignment_nhl",
+      "status": "ok",
+      "detail": "Matched=11; future outside build window=0; missing in active window=0; invalid=0; exact event pair and start required"
     },
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "3.7h since player dataset build"
+      "detail": "1.1h since player dataset build"
     },
     {
       "name": "nfl_player_fixture_integrity",
@@ -156,7 +176,7 @@
     {
       "name": "odds_budget",
       "status": "ok",
-      "detail": "67/240 internal monthly cap"
+      "detail": "73/240 internal monthly cap"
     },
     {
       "name": "watchdog_market_nba:threes_good",
@@ -196,7 +216,7 @@
     {
       "name": "watchdog_confidence_conflict_nfl:receptions",
       "status": "warning",
-      "detail": "2 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
+      "detail": "1 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
     },
     {
       "name": "watchdog_market_coverage",
@@ -206,7 +226,7 @@
     {
       "name": "unified_forecast_integrity",
       "status": "ok",
-      "detail": "146 first observations inspected; 63 eligible, 83 excluded; not accuracy validation"
+      "detail": "368 first observations inspected; 156 eligible, 212 excluded; not accuracy validation"
     },
     {
       "name": "project65_report",

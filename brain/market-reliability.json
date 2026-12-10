@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "asOf": "2026-12-09T17:08:10.403Z",
+  "asOf": "2026-12-10T11:07:05.600Z",
   "policy": {
     "version": 1,
     "windowDays": 42,
@@ -1136,18 +1136,18 @@
     },
     "nhl:assists": {
       "all": {
-        "n": 3,
+        "n": 4,
         "wins": 1,
-        "losses": 2,
+        "losses": 3,
         "pushes": 0,
-        "events": 3,
-        "days": 2,
+        "events": 4,
+        "days": 3,
         "weeks": 2,
-        "hitRate": 0.333333,
-        "meanBreakEven": 0.511628,
-        "unitROI": -0.376812,
-        "brier": 0.251825,
-        "marketBrier": 0.230647,
+        "hitRate": 0.25,
+        "meanBreakEven": 0.5,
+        "unitROI": -0.532609,
+        "brier": 0.236977,
+        "marketBrier": 0.219964,
         "status": "collecting_data"
       },
       "strong": {
@@ -1198,18 +1198,18 @@
     },
     "nhl:points": {
       "all": {
-        "n": 17,
-        "wins": 8,
+        "n": 19,
+        "wins": 10,
         "losses": 9,
         "pushes": 0,
-        "events": 13,
-        "days": 4,
+        "events": 15,
+        "days": 5,
         "weeks": 2,
-        "hitRate": 0.470588,
-        "meanBreakEven": 0.50797,
-        "unitROI": -0.098105,
-        "brier": 0.240127,
-        "marketBrier": 0.238396,
+        "hitRate": 0.526316,
+        "meanBreakEven": 0.505535,
+        "unitROI": 0.02641,
+        "brier": 0.243675,
+        "marketBrier": 0.245036,
         "status": "collecting_data"
       },
       "strong": {
@@ -1261,7 +1261,7 @@
   },
   "excluded": {
     "invalid_market_or_grade": 92,
-    "outside_price_band": 310,
+    "outside_price_band": 318,
     "unverified_final": 45,
     "research_only_not_recommendation": 1,
     "duplicate_market": 48
