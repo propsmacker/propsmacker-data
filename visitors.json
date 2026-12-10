@@ -1,19 +1,15 @@
 {
- "updated": "2026-12-10T03:21:08Z",
+ "updated": "2026-12-10T05:20:50Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
   "today": 0,
-  "yesterday": 15,
-  "last7": 143,
+  "yesterday": 8,
+  "last7": 109,
   "last30": 220,
   "allTime": 220
  },
  "daily": [
-  {
-   "day": "2026-11-09",
-   "visitors": 0
-  },
   {
    "day": "2026-11-10",
    "visitors": 0
