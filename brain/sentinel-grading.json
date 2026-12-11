@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T11:06:59.171Z",
+  "updated": "2026-12-11T17:00:00.385Z",
   "version": 1,
   "daysBack": 5,
   "eventsQueried": 29,
@@ -8,7 +8,7 @@
     "nonFinal": 0,
     "unavailableEvent": 0,
     "missingStats": 9,
-    "corrections": 0,
+    "corrections": 2,
     "verified": 714,
     "explicitDnp": 8,
     "reviewedInactive": 0

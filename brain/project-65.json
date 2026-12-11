@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T11:07:00.624Z",
+  "updated": "2026-12-11T17:00:02.717Z",
   "version": 1,
   "mode": "shadow_only",
   "policy": {
@@ -98,10 +98,10 @@
   },
   "excluded": {
     "unsupported_model": 775,
-    "not_first_snapshot_top": 2364,
+    "not_first_snapshot_top": 2397,
     "outside_fixed_price_band": 35,
     "unverified_final": 2,
-    "pending": 13
+    "pending": 18
   },
   "review": "manual_only",
   "limitations": [
@@ -117,10 +117,10 @@
     "mode": "shadow_only",
     "coverage": {
       "not_captured": 1362,
-      "eligible": 467,
-      "unsupported_market": 517,
-      "missing_game_environment": 3,
-      "invalid_history": 17
+      "eligible": 485,
+      "unsupported_market": 534,
+      "missing_game_environment": 4,
+      "invalid_history": 19
     },
     "duplicateExcluded": 8,
     "byLeague": {
