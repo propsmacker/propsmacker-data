@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-11T01:24:46.106Z",
+  "updated": "2026-12-11T02:29:52.079Z",
   "leagues": {
     "nba": {
       "status": "ok",
       "added": 0,
-      "updated": 10,
+      "updated": 8,
       "rejected": 0,
-      "returned": 10,
+      "returned": 8,
       "diagnostics": {
-        "fixtures": 5,
+        "fixtures": 4,
         "unmatchedTeams": 0,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 5,
+        "simulated": 4,
         "excludedNhlRegulationSpreads": 0,
         "historySources": {
           "7": {
@@ -39,85 +39,65 @@
             "available": 24,
             "used": 24
           },
-          "21": {
-            "available": 22,
-            "used": 22
-          },
           "23": {
             "available": 22,
             "used": 22
-          },
-          "25": {
-            "available": 23,
-            "used": 23
           },
           "26": {
             "available": 24,
             "used": 24
           }
         },
-        "generated": 10,
+        "generated": 8,
         "filtered": 0
       }
     },
     "nhl": {
-      "status": "ok",
+      "status": "empty_capture",
       "added": 0,
-      "updated": 3,
+      "updated": 0,
       "rejected": 0,
-      "returned": 3,
+      "returned": 0,
       "diagnostics": {
-        "fixtures": 7,
+        "fixtures": 5,
         "unmatchedTeams": 4,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 3,
-        "excludedNhlRegulationSpreads": 3,
+        "simulated": 1,
+        "excludedNhlRegulationSpreads": 1,
         "historySources": {
-          "19": {
-            "available": 25,
-            "used": 25
-          },
-          "22": {
-            "available": 25,
-            "used": 25
-          },
           "23": {
-            "available": 25,
-            "used": 25
-          },
-          "27": {
             "available": 25,
             "used": 25
           },
           "124292": {
             "available": 25,
             "used": 25
-          },
-          "129764": {
-            "available": 25,
-            "used": 25
           }
         },
-        "generated": 3,
-        "filtered": 0
+        "generated": 1,
+        "filtered": 1
       }
     },
     "nfl": {
       "status": "ok",
-      "added": 0,
+      "added": 2,
       "updated": 24,
       "rejected": 0,
-      "returned": 24,
+      "returned": 26,
       "diagnostics": {
-        "fixtures": 12,
+        "fixtures": 13,
         "unmatchedTeams": 0,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 12,
+        "simulated": 13,
         "excludedNhlRegulationSpreads": 0,
         "historySources": {
           "1": {
+            "available": 12,
+            "used": 12
+          },
+          "2": {
             "available": 12,
             "used": 12
           },
@@ -138,6 +118,10 @@
             "used": 12
           },
           "8": {
+            "available": 12,
+            "used": 12
+          },
+          "9": {
             "available": 12,
             "used": 12
           },
@@ -214,7 +198,7 @@
             "used": 12
           }
         },
-        "generated": 24,
+        "generated": 26,
         "filtered": 0
       }
     },
@@ -229,23 +213,23 @@
   },
   "sourceReads": {
     "lines.json": {
-      "at": "2026-12-11T00:37:43.836Z",
+      "at": "2026-12-11T02:27:08.956Z",
       "teamHistories": 0
     },
     "player-data/nfl.json": {
-      "at": "2026-12-11T01:22:21.379Z",
+      "at": "2026-12-11T02:27:28.117Z",
       "teamHistories": 30
     },
     "player-data/nba.json": {
-      "at": "2026-12-11T01:22:21.379Z",
-      "teamHistories": 26
+      "at": "2026-12-11T02:27:28.117Z",
+      "teamHistories": 22
     },
     "player-data/nhl.json": {
-      "at": "2026-12-11T01:22:21.379Z",
+      "at": "2026-12-11T02:27:28.117Z",
       "teamHistories": 22
     },
     "player-data/mlb.json": {
-      "at": "2026-12-11T01:22:21.379Z",
+      "at": "2026-12-11T02:27:28.117Z",
       "teamHistories": 0
     }
   }
