@@ -1,36 +1,36 @@
 {
-  "updated": "2026-12-10T17:48:40.081Z",
-  "newCaptures": 5,
+  "updated": "2026-12-11T17:44:13.011Z",
+  "newCaptures": 0,
   "version": 1,
   "mode": "shadow_only",
   "captured": 34,
   "all": {
-    "n": 29,
-    "events": 6,
+    "n": 34,
+    "events": 7,
     "weeks": 2,
-    "baseBrier": 0.236909,
-    "workBrier": 0.236219,
-    "snapBrier": 0.234855,
-    "combinedBrier": 0.234855
+    "baseBrier": 0.237628,
+    "workBrier": 0.237038,
+    "snapBrier": 0.236716,
+    "combinedBrier": 0.236716
   },
   "byStat": {
     "completions": {
-      "n": 3,
-      "events": 3,
+      "n": 4,
+      "events": 4,
       "weeks": 2,
-      "baseBrier": 0.25803,
-      "workBrier": 0.269299,
-      "snapBrier": 0.269299,
-      "combinedBrier": 0.269299
+      "baseBrier": 0.253147,
+      "workBrier": 0.261599,
+      "snapBrier": 0.261599,
+      "combinedBrier": 0.261599
     },
     "passingTouchdowns": {
-      "n": 1,
-      "events": 1,
+      "n": 2,
+      "events": 2,
       "weeks": 1,
-      "baseBrier": 0.243221,
-      "workBrier": 0.243221,
-      "snapBrier": 0.243221,
-      "combinedBrier": 0.243221
+      "baseBrier": 0.240851,
+      "workBrier": 0.240851,
+      "snapBrier": 0.240851,
+      "combinedBrier": 0.240851
     },
     "passingYards": {
       "n": 2,
@@ -69,22 +69,22 @@
       "combinedBrier": 0.226433
     },
     "rushingAttempts": {
-      "n": 4,
-      "events": 4,
+      "n": 5,
+      "events": 5,
       "weeks": 2,
-      "baseBrier": 0.231256,
-      "workBrier": 0.243721,
-      "snapBrier": 0.23988,
-      "combinedBrier": 0.23988
+      "baseBrier": 0.227653,
+      "workBrier": 0.237625,
+      "snapBrier": 0.234552,
+      "combinedBrier": 0.234552
     },
     "rushingYards": {
-      "n": 2,
-      "events": 2,
+      "n": 4,
+      "events": 3,
       "weeks": 2,
-      "baseBrier": 0.277158,
-      "workBrier": 0.29133,
-      "snapBrier": 0.277158,
-      "combinedBrier": 0.277158
+      "baseBrier": 0.268266,
+      "workBrier": 0.275352,
+      "snapBrier": 0.275416,
+      "combinedBrier": 0.275416
     }
   },
   "status": "collecting_data",
