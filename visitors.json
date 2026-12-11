@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10T23:45:41Z",
+ "updated": "2026-12-11T02:16:53Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 21,
+  "today": 29,
   "yesterday": 8,
-  "last7": 130,
-  "last30": 241,
-  "allTime": 249
+  "last7": 138,
+  "last30": 249,
+  "allTime": 253
  },
  "daily": [
   {
@@ -132,14 +132,19 @@
   },
   {
    "day": "2026-12-10",
-   "visitors": 21
+   "visitors": 29
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 226
+   "count": 233
+  },
+  {
+   "path": "/?token_hash=e4e607822c271684fa6696163214e3113976f3825d54992b28a4edf7&type=email",
+   "title": "Prop$macker",
+   "count": 1
   },
   {
    "path": "/?v=live58",
@@ -155,17 +160,12 @@
    "path": "/?v=ai1",
    "title": "Prop$macker",
    "count": 1
-  },
-  {
-   "path": "/?v=ms9",
-   "title": "Prop$macker",
-   "count": 1
   }
  ],
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 176
+   "count": 181
   },
   {
    "name": "instagram.com",
@@ -173,19 +173,19 @@
   },
   {
    "name": "l.instagram.com",
-   "count": 9
+   "count": 10
+  },
+  {
+   "name": "snapchat",
+   "count": 6
   },
   {
    "name": "deploy-preview-58--propsmacker.netlify.app",
    "count": 6
-  },
-  {
-   "name": "snapchat",
-   "count": 5
   }
  ],
  "devices": {
-  "phone": 180,
+  "phone": 182,
   "tablet": 16,
   "computer": 53,
   "unknown": 0
@@ -193,7 +193,7 @@
  "browsers": [
   {
    "name": "Safari",
-   "count": 174
+   "count": 176
   },
   {
    "name": "Chrome",
@@ -207,7 +207,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 234
+   "count": 236
   },
   {
    "name": "Canada",
