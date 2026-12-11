@@ -14,5 +14,13 @@
   {
     "id": 234,
     "league": "NHL"
+  },
+  {
+    "id": 40401,
+    "league": "NBA",
+    "cup": true
+  },
+  {
+    "cupChecked": "2026-12-11"
   }
 ]
