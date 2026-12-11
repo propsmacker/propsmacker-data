@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-11T02:16:53Z",
+ "updated": "2026-12-11T03:17:24Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 29,
+  "today": 31,
   "yesterday": 8,
-  "last7": 138,
-  "last30": 249,
+  "last7": 140,
+  "last30": 251,
   "allTime": 253
  },
  "daily": [
@@ -132,14 +132,19 @@
   },
   {
    "day": "2026-12-10",
-   "visitors": 29
+   "visitors": 31
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 233
+   "count": 234
+  },
+  {
+   "path": "/?token_hash=8d87c4f428d2051f5435d8f3f7a19a1c4d337ba684c1bd9a8d7596ab&type=email",
+   "title": "Prop$macker",
+   "count": 1
   },
   {
    "path": "/?token_hash=e4e607822c271684fa6696163214e3113976f3825d54992b28a4edf7&type=email",
@@ -155,17 +160,12 @@
    "path": "/?v=wd2",
    "title": "Prop$macker",
    "count": 1
-  },
-  {
-   "path": "/?v=ai1",
-   "title": "Prop$macker",
-   "count": 1
   }
  ],
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 181
+   "count": 182
   },
   {
    "name": "instagram.com",
@@ -173,7 +173,7 @@
   },
   {
    "name": "l.instagram.com",
-   "count": 10
+   "count": 11
   },
   {
    "name": "snapchat",
