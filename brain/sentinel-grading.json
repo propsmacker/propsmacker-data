@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-10T17:05:43.415Z",
+  "updated": "2026-12-11T11:06:59.171Z",
   "version": 1,
   "daysBack": 5,
-  "eventsQueried": 15,
+  "eventsQueried": 29,
   "counts": {
     "unverifiedRemoved": 0,
     "nonFinal": 0,
     "unavailableEvent": 0,
-    "missingStats": 7,
+    "missingStats": 9,
     "corrections": 0,
-    "verified": 159,
-    "explicitDnp": 0,
+    "verified": 714,
+    "explicitDnp": 8,
     "reviewedInactive": 0
   },
   "unresolved": [
@@ -88,6 +88,28 @@
       "market": "assists",
       "side": "under",
       "time": "2026-12-09T02:30Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nfl|401873109|4831959|receivingYards|over",
+      "league": "nfl",
+      "event": "401873109",
+      "player": "4831959",
+      "market": "receivingYards",
+      "side": "over",
+      "time": "2026-12-11T01:15Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nfl|401873109|4831959|receptions|under",
+      "league": "nfl",
+      "event": "401873109",
+      "player": "4831959",
+      "market": "receptions",
+      "side": "under",
+      "time": "2026-12-11T01:15Z",
       "featured": false,
       "reason": "participation_unverified"
     }
