@@ -48,9 +48,36 @@ async function api(path, params = {}) {
 }
 
 // --- one-time: league IDs (cached in tournaments.json) ---
+// NBA Cup knockout games (and the Cup final) can sit under their own OddsPapi
+// tournament instead of plain "NBA". They're treated as NBA games everywhere else.
+const isNbaCup = (name) => /^NBA\b.*\b(CUP|IN-SEASON)\b/.test(name);
+
+async function addNbaCup(cached) {
+  const sports = await api("sports");
+  const bball = sports.find(s => String(s.sportName || s.slug || "").toLowerCase() === "basketball");
+  if (!bball) return cached;
+  const ts = await api("tournaments", { sportId: bball.sportId });
+  const extra = [];
+  for (const t of ts) {
+    const name = String(t.tournamentName || "").toUpperCase();
+    const usa = /usa|united states/i.test(`${t.categoryName} ${t.categorySlug}`);
+    if (usa && /^NBA\b/.test(name)) console.log(`Basketball tournament: ${t.tournamentId} ${name}`);
+    if (usa && isNbaCup(name) && !cached.some(c => c.id === t.tournamentId))
+      extra.push({ id: t.tournamentId, league: "NBA", cup: true });
+  }
+  console.log(extra.length ? `Added NBA Cup tournament(s): ${extra.map(e => e.id).join(", ")}` : "No separate NBA Cup tournament found.");
+  return [...cached, ...extra];
+}
+
 async function leagueIds() {
-  const cached = readJson("tournaments.json", null);
-  if (cached?.length) return cached;
+  let cached = readJson("tournaments.json", null);
+  if (cached?.length && !cached.some(c => c.cupChecked)) {
+    // One-time check (2 calls) for a separate NBA Cup tournament.
+    cached = await addNbaCup(cached);
+    cached.push({ cupChecked: new Date().toISOString().slice(0, 10) });
+    fs.writeFileSync("tournaments.json", JSON.stringify(cached, null, 2));
+  }
+  if (cached?.length) return cached.filter(c => c.id != null);
   const sports = await api("sports");
   const wanted = ["basketball", "american football", "ice hockey", "baseball"];
   const found = [];
@@ -60,6 +87,7 @@ async function leagueIds() {
       const name = String(t.tournamentName || "").toUpperCase();
       const usa = /usa|united states/i.test(`${t.categoryName} ${t.categorySlug}`);
       if (usa && LEAGUES.includes(name)) found.push({ id: t.tournamentId, league: name });
+      else if (usa && isNbaCup(name)) found.push({ id: t.tournamentId, league: "NBA", cup: true });
     }
   }
   if (!found.length) throw new Error("Could not find NBA/NFL/NHL/MLB league IDs");

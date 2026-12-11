@@ -11,7 +11,7 @@ if(!benchmarkBudget(usage.calls,cap,now)){console.log("SKIPPED: Hard Rock monthl
 const hr=read("lines.json"), leagues=read("tournaments.json");
 if(!["hardrockbet","hardrockbet_fl"].includes(hr.bookmaker)) throw Error("Unverified primary feed");
 const future=hr.games.filter(g=>!g.live && Date.parse(g.start)>+now);
-const ids=leagues.filter(l=>future.some(g=>g.league===l.league)).slice(0,3).map(l=>l.id);
+const ids=leagues.filter(l=>l.id!=null&&future.some(g=>g.league===l.league)).slice(0,3).map(l=>l.id);
 if(!ids.length){console.log("SKIPPED: no upcoming primary-feed games.");process.exit(0);}
 const url=new URL("https://api.oddspapi.io/v4/odds-by-tournaments");
 url.search=new URLSearchParams({apiKey:key,bookmaker:"pinnacle",tournamentIds:ids.join(","),oddsFormat:"american"});
