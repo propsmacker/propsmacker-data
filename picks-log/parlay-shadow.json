@@ -1671,5 +1671,49 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-11|nhl": {
+    "version": 1,
+    "day": "2026-12-11",
+    "league": "nhl",
+    "capturedAt": "2026-12-11T06:41:11.264Z",
+    "sourceAt": "2026-12-11T06:41:11.264Z",
+    "reliabilityAt": "2026-12-10T17:05:43.448Z",
+    "pool": 4,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892907",
+            "pid": "5103645",
+            "name": "Jackson Blake",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -220,
+            "prob": 0.6513861434977579,
+            "ai": 53,
+            "time": "2026-12-12T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892906",
+            "pid": "5149170",
+            "name": "Matvei Michkov",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5727393805309734,
+            "ai": 55,
+            "time": "2026-12-12T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      }
+    ]
   }
 }
