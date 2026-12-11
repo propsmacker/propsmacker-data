@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-11T17:22:51.379Z",
+  "updated": "2026-12-11T18:07:57.402Z",
   "candidates": 166,
   "events": 13,
   "classes": {
-    "indoor_reported": 2,
     "other_outdoor": 6,
+    "indoor_reported": 2,
     "rain_forecast": 3,
     "wind_forecast": 2
   },
