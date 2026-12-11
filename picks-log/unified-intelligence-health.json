@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "updated": "2026-12-11T11:29:17.161Z",
+  "updated": "2026-12-11T13:27:34.125Z",
   "coverage": {
     "nfl:eligible": 131,
     "nfl:missing_game_environment": 3,
