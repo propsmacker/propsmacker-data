@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-12T17:36:51Z",
+ "updated": "2026-12-12T21:40:07Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 1,
+  "today": 3,
   "yesterday": 19,
-  "last7": 116,
-  "last30": 277,
-  "allTime": 279
+  "last7": 118,
+  "last30": 279,
+  "allTime": 281
  },
  "daily": [
   {
@@ -132,14 +132,14 @@
   },
   {
    "day": "2026-12-12",
-   "visitors": 1
+   "visitors": 3
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 257
+   "count": 259
   },
   {
    "path": "/?token_hash=a9d2665a9fe3cc9b49785ef791edaa54bf528bf2ecf18fb67dda9c10&type=email",
@@ -165,7 +165,7 @@
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 200
+   "count": 202
   },
   {
    "name": "instagram.com",
@@ -185,7 +185,7 @@
   }
  ],
  "devices": {
-  "phone": 208,
+  "phone": 210,
   "tablet": 17,
   "computer": 54,
   "unknown": 0
@@ -193,7 +193,7 @@
  "browsers": [
   {
    "name": "Safari",
-   "count": 202
+   "count": 204
   },
   {
    "name": "Chrome",
@@ -207,7 +207,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 264
+   "count": 266
   },
   {
    "name": "Canada",
