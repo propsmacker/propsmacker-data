@@ -88,6 +88,14 @@ async function main() {
   // Pin the research browser to the exact checked-out published data revision.
   // Raw CDN caching can otherwise serve different revisions per sport.
   const sourceReads={};
+  // The site's Pro paywall would hold the data until a member signs in. The research robot reads the
+  // same files from this job's own checkout instead, so it needs no login and keeps working when the repo is private.
+  await page.addInitScript(()=>{Object.defineProperty(window,'PS_PAYWALL',{configurable:false,get(){return false},set(){}});});
+  await page.route(/^https:\/\/raw\.githubusercontent\.com\/propsmacker\/propsmacker-data\/main\/brain\/[a-z0-9-]+\.json(?:\?.*)?$/,async route=>{
+    const name=new URL(route.request().url()).pathname.split("/main/")[1],file=path.join(process.cwd(),name);
+    try{await route.fulfill({status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*","cache-control":"no-store"},body:fs.readFileSync(file,"utf8")});}
+    catch(e){await route.fulfill({status:404,headers:{"access-control-allow-origin":"*"},body:"{}"});}
+  });
   await page.route(/^https:\/\/raw\.githubusercontent\.com\/propsmacker\/propsmacker-data\/main\/(?:player-data\/(?:nba|nfl|nhl|mlb)\.json|lines\.json)(?:\?.*)?$/,async route=>{
     const u=new URL(route.request().url()),name=u.pathname.split("/main/")[1],file=path.join(process.cwd(),name);
     try{
