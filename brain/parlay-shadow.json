@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "updated": "2026-12-11T17:00:00.631Z",
+  "updated": "2026-12-12T10:41:55.781Z",
   "mode": "shadow_only",
   "promotion": "manual_only",
   "groups": {
     "nba:Safest 2-leg": {
-      "captured": 3,
+      "captured": 4,
       "abstained": 0,
       "paired": 3,
       "baselineWins": 2,
       "challengerWins": 2,
       "baselineLosses": 1,
       "challengerLosses": 1,
-      "pending": 0,
+      "pending": 1,
       "reduced": 0,
       "baselineOnly": {
         "W": 0,
@@ -30,14 +30,14 @@
       "status": "collecting_data"
     },
     "nba:Best 3-leg": {
-      "captured": 2,
+      "captured": 3,
       "abstained": 0,
       "paired": 1,
       "baselineWins": 0,
       "challengerWins": 0,
       "baselineLosses": 1,
       "challengerLosses": 1,
-      "pending": 0,
+      "pending": 1,
       "reduced": 1,
       "baselineOnly": {
         "W": 0,
@@ -53,14 +53,14 @@
       "status": "collecting_data"
     },
     "nba:Best value": {
-      "captured": 3,
+      "captured": 4,
       "abstained": 0,
       "paired": 2,
       "baselineWins": 1,
       "challengerWins": 0,
       "baselineLosses": 1,
       "challengerLosses": 2,
-      "pending": 0,
+      "pending": 1,
       "reduced": 1,
       "baselineOnly": {
         "W": 0,
@@ -77,8 +77,8 @@
       "status": "collecting_data"
     },
     "nba:Hail Mary": {
-      "captured": 2,
-      "abstained": 2,
+      "captured": 3,
+      "abstained": 3,
       "paired": 0,
       "baselineWins": 0,
       "challengerWins": 0,
@@ -89,7 +89,7 @@
       "baselineOnly": {
         "W": 0,
         "L": 1,
-        "pending": 0,
+        "pending": 1,
         "reduced": 1
       },
       "days": [],
@@ -98,19 +98,19 @@
       "status": "collecting_data"
     },
     "nhl:Safest 2-leg": {
-      "captured": 5,
+      "captured": 6,
       "abstained": 3,
       "paired": 2,
       "baselineWins": 0,
       "challengerWins": 0,
       "baselineLosses": 2,
       "challengerLosses": 2,
-      "pending": 0,
+      "pending": 1,
       "reduced": 0,
       "baselineOnly": {
         "W": 2,
-        "L": 0,
-        "pending": 1,
+        "L": 1,
+        "pending": 0,
         "reduced": 0
       },
       "days": [
@@ -122,14 +122,14 @@
       "status": "collecting_data"
     },
     "nhl:Best value": {
-      "captured": 4,
+      "captured": 5,
       "abstained": 3,
       "paired": 1,
       "baselineWins": 1,
       "challengerWins": 0,
       "baselineLosses": 0,
       "challengerLosses": 1,
-      "pending": 0,
+      "pending": 1,
       "reduced": 0,
       "baselineOnly": {
         "W": 2,
@@ -145,14 +145,14 @@
       "status": "collecting_data"
     },
     "nhl:Best 3-leg": {
-      "captured": 2,
+      "captured": 3,
       "abstained": 1,
       "paired": 1,
       "baselineWins": 0,
       "challengerWins": 0,
       "baselineLosses": 1,
       "challengerLosses": 1,
-      "pending": 0,
+      "pending": 1,
       "reduced": 0,
       "baselineOnly": {
         "W": 0,
@@ -168,8 +168,8 @@
       "status": "collecting_data"
     },
     "nhl:Hail Mary": {
-      "captured": 2,
-      "abstained": 2,
+      "captured": 3,
+      "abstained": 3,
       "paired": 0,
       "baselineWins": 0,
       "challengerWins": 0,
@@ -180,7 +180,7 @@
       "baselineOnly": {
         "W": 0,
         "L": 1,
-        "pending": 1,
+        "pending": 2,
         "reduced": 0
       },
       "days": [],
