@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T10:41:57.018Z",
+  "updated": "2026-12-12T16:35:34.672Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -385,7 +385,7 @@
     }
   },
   "excluded": {
-    "pending": 423,
+    "pending": 572,
     "invalidOrUnsupported": 53
   },
   "limitations": [
