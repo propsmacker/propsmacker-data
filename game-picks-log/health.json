@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T01:22:46.181Z",
+  "updated": "2026-12-12T02:32:33.671Z",
   "leagues": {
     "nba": {
       "status": "empty_capture",
@@ -48,16 +48,16 @@
     },
     "nfl": {
       "status": "ok",
-      "added": 0,
+      "added": 2,
       "updated": 26,
       "rejected": 0,
-      "returned": 26,
+      "returned": 28,
       "diagnostics": {
-        "fixtures": 13,
+        "fixtures": 14,
         "unmatchedTeams": 0,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 13,
+        "simulated": 14,
         "excludedNhlRegulationSpreads": 0,
         "historySources": {
           "1": {
@@ -132,6 +132,10 @@
             "available": 12,
             "used": 12
           },
+          "23": {
+            "available": 12,
+            "used": 12
+          },
           "24": {
             "available": 12,
             "used": 12
@@ -156,6 +160,10 @@
             "available": 12,
             "used": 12
           },
+          "30": {
+            "available": 12,
+            "used": 12
+          },
           "33": {
             "available": 12,
             "used": 12
@@ -165,7 +173,7 @@
             "used": 12
           }
         },
-        "generated": 26,
+        "generated": 28,
         "filtered": 0
       }
     },
@@ -180,23 +188,23 @@
   },
   "sourceReads": {
     "lines.json": {
-      "at": "2026-12-12T00:26:50.207Z",
+      "at": "2026-12-12T02:29:59.928Z",
       "teamHistories": 0
     },
     "player-data/nfl.json": {
-      "at": "2026-12-12T01:20:24.525Z",
+      "at": "2026-12-12T02:30:16.915Z",
       "teamHistories": 28
     },
     "player-data/nba.json": {
-      "at": "2026-12-12T01:20:24.525Z",
+      "at": "2026-12-12T02:30:16.915Z",
       "teamHistories": 2
     },
     "player-data/nhl.json": {
-      "at": "2026-12-12T01:20:24.525Z",
+      "at": "2026-12-12T02:30:16.915Z",
       "teamHistories": 8
     },
     "player-data/mlb.json": {
-      "at": "2026-12-12T01:20:24.525Z",
+      "at": "2026-12-12T02:30:16.915Z",
       "teamHistories": 0
     }
   }
