@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T21:17:30.892Z",
+  "updated": "2026-12-13T21:42:29.649Z",
   "leagues": {
     "nba": {
       "status": "ok",
@@ -98,15 +98,15 @@
     "nfl": {
       "status": "ok",
       "added": 0,
-      "updated": 8,
+      "updated": 4,
       "rejected": 0,
-      "returned": 8,
+      "returned": 4,
       "diagnostics": {
-        "fixtures": 4,
+        "fixtures": 2,
         "unmatchedTeams": 0,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 4,
+        "simulated": 2,
         "excludedNhlRegulationSpreads": 0,
         "historySources": {
           "2": {
@@ -117,23 +117,7 @@
             "available": 12,
             "used": 12
           },
-          "14": {
-            "available": 12,
-            "used": 12
-          },
-          "19": {
-            "available": 12,
-            "used": 12
-          },
           "23": {
-            "available": 12,
-            "used": 12
-          },
-          "25": {
-            "available": 12,
-            "used": 12
-          },
-          "26": {
             "available": 12,
             "used": 12
           },
@@ -142,7 +126,7 @@
             "used": 12
           }
         },
-        "generated": 8,
+        "generated": 4,
         "filtered": 0
       }
     },
@@ -157,23 +141,23 @@
   },
   "sourceReads": {
     "lines.json": {
-      "at": "2026-12-13T21:14:57.375Z",
+      "at": "2026-12-13T21:39:45.858Z",
       "teamHistories": 0
     },
     "player-data/nfl.json": {
-      "at": "2026-12-13T21:15:13.296Z",
-      "teamHistories": 16
+      "at": "2026-12-13T21:39:59.455Z",
+      "teamHistories": 12
     },
     "player-data/nba.json": {
-      "at": "2026-12-13T21:15:13.296Z",
+      "at": "2026-12-13T21:39:59.455Z",
       "teamHistories": 12
     },
     "player-data/nhl.json": {
-      "at": "2026-12-13T21:15:13.296Z",
+      "at": "2026-12-13T21:39:59.455Z",
       "teamHistories": 6
     },
     "player-data/mlb.json": {
-      "at": "2026-12-13T21:15:13.296Z",
+      "at": "2026-12-13T21:39:59.455Z",
       "teamHistories": 0
     }
   }
