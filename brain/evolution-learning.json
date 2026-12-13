@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-12T16:35:35.026Z",
+  "updated": "2026-12-13T10:52:30.817Z",
   "version": 1,
   "mode": "shadow_only",
-  "eligible": 2276,
+  "eligible": 2713,
   "byLeague": {
     "nba": {
-      "eligible": 1861,
-      "observedDays": 8,
+      "eligible": 2270,
+      "observedDays": 9,
       "holdout": {
         "n": 0,
         "days": 0,
@@ -25,8 +25,8 @@
       }
     },
     "nhl": {
-      "eligible": 110,
-      "observedDays": 9,
+      "eligible": 138,
+      "observedDays": 10,
       "holdout": {
         "n": 0,
         "days": 0,
@@ -67,100 +67,100 @@
   },
   "diagnostics": {
     "nba:points": {
-      "n": 281,
-      "events": 34,
-      "meanProbability": 0.548164,
-      "actual": 0.55516,
-      "bias": -0.006996,
-      "brier": 0.247509
+      "n": 343,
+      "events": 42,
+      "meanProbability": 0.546979,
+      "actual": 0.54519,
+      "bias": 0.001789,
+      "brier": 0.248055
     },
     "nba:totalRebounds": {
-      "n": 193,
-      "events": 34,
-      "meanProbability": 0.543469,
-      "actual": 0.487047,
-      "bias": 0.056423,
-      "brier": 0.250349
+      "n": 228,
+      "events": 42,
+      "meanProbability": 0.542242,
+      "actual": 0.504386,
+      "bias": 0.037856,
+      "brier": 0.249781
     },
     "nba:pr": {
-      "n": 290,
-      "events": 34,
-      "meanProbability": 0.546305,
-      "actual": 0.555172,
-      "bias": -0.008868,
-      "brier": 0.246096
+      "n": 353,
+      "events": 42,
+      "meanProbability": 0.545256,
+      "actual": 0.558074,
+      "bias": -0.012817,
+      "brier": 0.24576
     },
     "nba:pa": {
-      "n": 262,
-      "events": 34,
-      "meanProbability": 0.54644,
-      "actual": 0.522901,
-      "bias": 0.02354,
-      "brier": 0.246994
+      "n": 322,
+      "events": 42,
+      "meanProbability": 0.544881,
+      "actual": 0.521739,
+      "bias": 0.023142,
+      "brier": 0.247425
     },
     "nba:pra": {
-      "n": 243,
-      "events": 34,
-      "meanProbability": 0.547486,
-      "actual": 0.539095,
-      "bias": 0.008392,
-      "brier": 0.249049
+      "n": 297,
+      "events": 42,
+      "meanProbability": 0.545555,
+      "actual": 0.52862,
+      "bias": 0.016935,
+      "brier": 0.249181
     },
     "nba:assists": {
-      "n": 142,
-      "events": 34,
-      "meanProbability": 0.541774,
-      "actual": 0.542254,
-      "bias": -0.000479,
-      "brier": 0.252303
+      "n": 173,
+      "events": 42,
+      "meanProbability": 0.542162,
+      "actual": 0.514451,
+      "bias": 0.027711,
+      "brier": 0.25554
     },
     "nba:ra": {
-      "n": 225,
-      "events": 34,
-      "meanProbability": 0.541184,
-      "actual": 0.555556,
-      "bias": -0.014372,
-      "brier": 0.246382
+      "n": 267,
+      "events": 42,
+      "meanProbability": 0.539733,
+      "actual": 0.546816,
+      "bias": -0.007083,
+      "brier": 0.246094
     },
     "nba:threes": {
-      "n": 128,
-      "events": 34,
-      "meanProbability": 0.532261,
-      "actual": 0.46875,
-      "bias": 0.063511,
-      "brier": 0.244055
+      "n": 154,
+      "events": 42,
+      "meanProbability": 0.527716,
+      "actual": 0.441558,
+      "bias": 0.086158,
+      "brier": 0.243368
     },
     "nba:steals": {
-      "n": 45,
-      "events": 28,
-      "meanProbability": 0.524802,
-      "actual": 0.333333,
-      "bias": 0.191469,
-      "brier": 0.232986
+      "n": 56,
+      "events": 33,
+      "meanProbability": 0.533004,
+      "actual": 0.339286,
+      "bias": 0.193718,
+      "brier": 0.233837
     },
     "nba:blocks": {
-      "n": 15,
-      "events": 14,
-      "meanProbability": 0.587167,
-      "actual": 0.4,
-      "bias": 0.187167,
-      "brier": 0.255192
+      "n": 22,
+      "events": 19,
+      "meanProbability": 0.584666,
+      "actual": 0.5,
+      "bias": 0.084666,
+      "brier": 0.260684
     },
     "nba:stocks": {
-      "n": 37,
-      "events": 26,
-      "meanProbability": 0.537601,
-      "actual": 0.27027,
-      "bias": 0.267331,
-      "brier": 0.271774
+      "n": 55,
+      "events": 32,
+      "meanProbability": 0.532687,
+      "actual": 0.272727,
+      "bias": 0.25996,
+      "brier": 0.271326
     },
     "nhl:points": {
-      "n": 99,
-      "events": 49,
-      "meanProbability": 0.562823,
-      "actual": 0.585859,
-      "bias": -0.023036,
-      "brier": 0.230389
+      "n": 123,
+      "events": 60,
+      "meanProbability": 0.563673,
+      "actual": 0.585366,
+      "bias": -0.021693,
+      "brier": 0.223739
     },
     "nfl:rry": {
       "n": 30,
@@ -219,12 +219,12 @@
       "brier": 0.221642
     },
     "nhl:assists": {
-      "n": 11,
-      "events": 10,
-      "meanProbability": 0.561499,
-      "actual": 0.454545,
-      "bias": 0.106954,
-      "brier": 0.228909
+      "n": 15,
+      "events": 14,
+      "meanProbability": 0.554355,
+      "actual": 0.533333,
+      "bias": 0.021022,
+      "brier": 0.212576
     },
     "nfl:passingTouchdowns": {
       "n": 6,
@@ -237,46 +237,46 @@
   },
   "confidenceDiagnostics": {
     "nba:60-70%": {
-      "n": 152,
-      "events": 32,
-      "meanProbability": 0.631221,
-      "actual": 0.532895,
-      "brier": 0.257372
+      "n": 182,
+      "events": 40,
+      "meanProbability": 0.63149,
+      "actual": 0.516484,
+      "brier": 0.261146
     },
     "nba:50-60%": {
-      "n": 1480,
-      "events": 34,
-      "meanProbability": 0.546181,
-      "actual": 0.535135,
-      "brier": 0.248258
+      "n": 1802,
+      "events": 42,
+      "meanProbability": 0.545255,
+      "actual": 0.531632,
+      "brier": 0.248484
     },
     "nba:40-50%": {
-      "n": 211,
-      "events": 34,
-      "meanProbability": 0.471653,
-      "actual": 0.445498,
-      "brier": 0.243995
+      "n": 265,
+      "events": 42,
+      "meanProbability": 0.471092,
+      "actual": 0.430189,
+      "brier": 0.242739
     },
     "nba:30-40%": {
-      "n": 12,
-      "events": 10,
-      "meanProbability": 0.383685,
-      "actual": 0.083333,
-      "brier": 0.164299
+      "n": 15,
+      "events": 13,
+      "meanProbability": 0.385104,
+      "actual": 0.133333,
+      "brier": 0.176556
     },
     "nhl:40-50%": {
-      "n": 19,
-      "events": 15,
-      "meanProbability": 0.444274,
-      "actual": 0.473684,
-      "brier": 0.249485
+      "n": 25,
+      "events": 20,
+      "meanProbability": 0.442201,
+      "actual": 0.44,
+      "brier": 0.245952
     },
     "nhl:60-70%": {
-      "n": 43,
-      "events": 34,
-      "meanProbability": 0.649916,
-      "actual": 0.651163,
-      "brier": 0.225584
+      "n": 55,
+      "events": 43,
+      "meanProbability": 0.650652,
+      "actual": 0.709091,
+      "brier": 0.208474
     },
     "nfl:60-70%": {
       "n": 85,
@@ -321,18 +321,18 @@
       "brier": 0.223352
     },
     "nhl:30-40%": {
-      "n": 9,
-      "events": 9,
-      "meanProbability": 0.361598,
-      "actual": 0.222222,
-      "brier": 0.189644
+      "n": 11,
+      "events": 11,
+      "meanProbability": 0.365987,
+      "actual": 0.181818,
+      "brier": 0.182217
     },
     "nhl:50-60%": {
-      "n": 37,
-      "events": 27,
-      "meanProbability": 0.563152,
-      "actual": 0.594595,
-      "brier": 0.243504
+      "n": 45,
+      "events": 32,
+      "meanProbability": 0.563621,
+      "actual": 0.577778,
+      "brier": 0.242657
     },
     "nhl:70-80%": {
       "n": 2,
@@ -372,16 +372,16 @@
   },
   "flagDiagnostics": {
     "injured": {
-      "n": 139,
-      "events": 26,
-      "bias": 0.012785,
-      "brier": 0.251749
+      "n": 148,
+      "events": 28,
+      "bias": 0.023559,
+      "brier": 0.250287
     },
     "trap": {
-      "n": 373,
-      "events": 50,
-      "bias": 0.041376,
-      "brier": 0.248157
+      "n": 456,
+      "events": 61,
+      "bias": 0.043484,
+      "brier": 0.248703
     },
     "smallSample": {
       "n": 41,
@@ -405,8 +405,8 @@
     "No automatic production promotion or extra paid API requests."
   ],
   "excluded": {
-    "pending": 572,
-    "invalidOrUnsupported": 53,
+    "pending": 359,
+    "invalidOrUnsupported": 56,
     "push": 0
   }
 }
