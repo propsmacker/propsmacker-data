@@ -1,33 +1,31 @@
 {
-  "updated": "2026-12-13T10:52:31.485Z",
+  "updated": "2026-12-13T16:34:14.850Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
     "not_captured": 298,
-    "severe_forecast": 15,
+    "severe_forecast": 16,
     "wind_forecast": 34,
     "other_outdoor": 98,
-    "rain_forecast": 52,
+    "rain_forecast": 53,
     "unknown": 20,
     "indoor_reported": 37
   },
   "latestSnapshot": {
-    "updated": "2026-12-13T09:44:50.386Z",
-    "candidates": 205,
+    "updated": "2026-12-13T13:09:55.728Z",
+    "candidates": 201,
     "events": 14,
     "classes": {
-      "other_outdoor": 6,
+      "other_outdoor": 5,
       "indoor_reported": 2,
-      "rain_forecast": 3,
-      "wind_forecast": 1,
-      "unknown": 1,
-      "severe_forecast": 1
+      "rain_forecast": 5,
+      "wind_forecast": 2
     },
     "scope": "captured pregame NFL candidate events only"
   },
   "excluded": {
     "not_captured": 298,
-    "unverified_or_pending": 222,
+    "unverified_or_pending": 224,
     "unknown": 20
   },
   "all": {

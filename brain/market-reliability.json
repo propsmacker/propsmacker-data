@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "asOf": "2026-12-13T10:52:28.933Z",
+  "asOf": "2026-12-13T16:34:13.198Z",
   "policy": {
     "version": 1,
     "windowDays": 42,
@@ -269,16 +269,16 @@
     "nba:pr": {
       "all": {
         "n": 336,
-        "wins": 188,
-        "losses": 148,
+        "wins": 187,
+        "losses": 149,
         "pushes": 0,
         "events": 42,
         "days": 9,
         "weeks": 2,
-        "hitRate": 0.559524,
+        "hitRate": 0.556548,
         "meanBreakEven": 0.536226,
-        "unitROI": 0.043098,
-        "brier": 0.245796,
+        "unitROI": 0.037534,
+        "brier": 0.24597,
         "marketBrier": 0.249405,
         "status": "good_eligibility_review"
       },

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T10:52:30.097Z",
+  "updated": "2026-12-13T16:34:13.955Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -143,7 +143,7 @@
   },
   "excluded": {
     "missing": 325,
-    "pending": 238,
+    "pending": 302,
     "invalid": 0
   },
   "limitations": [
@@ -170,9 +170,9 @@
         "n": 296,
         "events": 38,
         "days": 8,
-        "baselineMAE": 3.269743,
+        "baselineMAE": 3.265869,
         "projectedMAE": 3.314693,
-        "bias": 0.339671,
+        "bias": 0.332914,
         "status": "collecting_data"
       },
       "nba:three_point_attempts": {
@@ -213,7 +213,7 @@
       }
     },
     "excluded": {
-      "missing": 371,
+      "missing": 435,
       "unverified": 0,
       "invalid": 0,
       "duplicates": 72,
@@ -249,9 +249,9 @@
         "eventWeightedImprovement": -0.004321,
         "status": "collecting_data",
         "excluded": {
-          "missing_forecast": 2286,
+          "missing_forecast": 2373,
           "unverified_final": 21,
-          "pending": 47,
+          "pending": 108,
           "duplicate_market": 20
         },
         "byMarket": {
@@ -321,7 +321,7 @@
         "status": "collecting_data",
         "excluded": {
           "missing_forecast": 379,
-          "pending": 181
+          "pending": 183
         },
         "byMarket": {
           "passingTouchdowns": {
@@ -401,7 +401,7 @@
         "status": "collecting_data",
         "excluded": {
           "missing_forecast": 41,
-          "pending": 5,
+          "pending": 7,
           "duplicate_market": 6
         },
         "byMarket": {

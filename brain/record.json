@@ -1,7 +1,7 @@
 {
  "modelStart": "2026-12-03",
  "version": 2,
- "updated": "2026-12-13T10:52:28.925Z",
+ "updated": "2026-12-13T16:34:13.192Z",
  "integrity": {
   "missingFirst": 0,
   "invalidGrade": 0,
@@ -13,8 +13,8 @@
  },
  "note": "First observed line, price, probability, rating and top status; no later-quote substitution. Legacy flat records counted separately in integrity.missingFirst. Expected uses available original probabilities only. beatClose is directional price movement at unchanged threshold between first and last observed pregame quotes, not verified closing odds; changed thresholds excluded. Units/ROI are hypothetical equal-unit results at original prices.",
  "all": {
-  "W": 1489,
-  "L": 1350,
+  "W": 1488,
+  "L": 1351,
   "P": 0,
   "V": 56,
   "hitRate": 0.524,
@@ -24,8 +24,8 @@
   "comparablePriceMoves": 1153,
   "changedLine": 691,
   "n": 2839,
-  "units": -91.27,
-  "roi": -0.032,
+  "units": -93.14,
+  "roi": -0.033,
   "priced": 2839
  },
  "topPicks": {
@@ -62,8 +62,8 @@
  },
  "league": {
   "nba": {
-   "W": 1222,
-   "L": 1136,
+   "W": 1221,
+   "L": 1137,
    "P": 0,
    "V": 51,
    "hitRate": 0.518,
@@ -73,8 +73,8 @@
    "comparablePriceMoves": 980,
    "changedLine": 547,
    "n": 2358,
-   "units": -77.93,
-   "roi": -0.033,
+   "units": -79.8,
+   "roi": -0.034,
    "priced": 2358
   },
   "nfl": {
@@ -112,19 +112,19 @@
  },
  "tier": {
   "55-59": {
-   "W": 495,
-   "L": 464,
+   "W": 494,
+   "L": 465,
    "P": 0,
    "V": 12,
-   "hitRate": 0.516,
+   "hitRate": 0.515,
    "expected": 0.533,
    "probabilityCount": 959,
    "beatClose": 0.412,
    "comparablePriceMoves": 364,
    "changedLine": 155,
    "n": 959,
-   "units": -39.56,
-   "roi": -0.041,
+   "units": -41.43,
+   "roi": -0.043,
    "priced": 959
   },
   "60-64": {
@@ -258,19 +258,19 @@
    "priced": 354
   },
   "nba:pr": {
-   "W": 204,
-   "L": 161,
+   "W": 203,
+   "L": 162,
    "P": 0,
    "V": 6,
-   "hitRate": 0.559,
+   "hitRate": 0.556,
    "expected": 0.545,
    "probabilityCount": 365,
    "beatClose": 0.519,
    "comparablePriceMoves": 133,
    "changedLine": 104,
    "n": 365,
-   "units": 15.25,
-   "roi": 0.042,
+   "units": 13.38,
+   "roi": 0.037,
    "priced": 365
   },
   "nba:pra": {
@@ -644,19 +644,19 @@
    "priced": 237
   },
   "0.50-0.55": {
-   "W": 622,
-   "L": 615,
+   "W": 621,
+   "L": 616,
    "P": 0,
    "V": 12,
-   "hitRate": 0.503,
+   "hitRate": 0.502,
    "expected": 0.529,
    "probabilityCount": 1237,
    "beatClose": 0.585,
    "comparablePriceMoves": 470,
    "changedLine": 247,
    "n": 1237,
-   "units": -59.09,
-   "roi": -0.048,
+   "units": -60.96,
+   "roi": -0.049,
    "priced": 1237
   },
   "0.55-0.60": {
@@ -806,19 +806,19 @@
    "priced": 812
   },
   "Lean": {
-   "W": 858,
-   "L": 819,
+   "W": 857,
+   "L": 820,
    "P": 0,
    "V": 25,
-   "hitRate": 0.512,
+   "hitRate": 0.511,
    "expected": 0.535,
    "probabilityCount": 1677,
    "beatClose": 0.488,
    "comparablePriceMoves": 687,
    "changedLine": 241,
    "n": 1677,
-   "units": -86.58,
-   "roi": -0.052,
+   "units": -88.45,
+   "roi": -0.053,
    "priced": 1677
   },
   "Strong": {
@@ -840,8 +840,8 @@
  },
  "model": {
   "sim10k-v2": {
-   "W": 1416,
-   "L": 1297,
+   "W": 1415,
+   "L": 1298,
    "P": 0,
    "V": 56,
    "hitRate": 0.522,
@@ -851,8 +851,8 @@
    "comparablePriceMoves": 1115,
    "changedLine": 672,
    "n": 2713,
-   "units": -95.3,
-   "roi": -0.035,
+   "units": -97.17,
+   "roi": -0.036,
    "priced": 2713
   },
   "unversioned": {

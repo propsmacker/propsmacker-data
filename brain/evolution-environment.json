@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-13T10:52:31.238Z",
+  "updated": "2026-12-13T16:34:14.686Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
     "not_captured": 243,
-    "eligible": 2050
+    "eligible": 2189
   },
   "all": {
     "n": 1894,
     "events": 39,
     "days": 8,
-    "baselineBrier": 0.250473,
-    "neutralBrier": 0.253242,
-    "challengerBrier": 0.253482,
+    "baselineBrier": 0.250499,
+    "neutralBrier": 0.253146,
+    "challengerBrier": 0.25342,
     "marketBrier": 0.250001,
     "status": "collecting_data"
   },
@@ -51,9 +51,9 @@
       "n": 311,
       "events": 38,
       "days": 8,
-      "baselineBrier": 0.248746,
-      "neutralBrier": 0.251247,
-      "challengerBrier": 0.250374,
+      "baselineBrier": 0.248875,
+      "neutralBrier": 0.250778,
+      "challengerBrier": 0.250071,
       "marketBrier": 0.250054,
       "status": "collecting_data"
     },
