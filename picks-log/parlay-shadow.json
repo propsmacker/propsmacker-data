@@ -2475,5 +2475,455 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-13|nba": {
+    "version": 1,
+    "day": "2026-12-13",
+    "league": "nba",
+    "capturedAt": "2026-12-13T07:03:49.045Z",
+    "sourceAt": "2026-12-13T07:03:49.045Z",
+    "reliabilityAt": "2026-12-12T16:35:33.627Z",
+    "pool": 22,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910099",
+            "pid": "4395724",
+            "name": "Immanuel Quickley",
+            "k": "assists",
+            "dir": "over",
+            "line": 6.5,
+            "price": -150,
+            "prob": 0.6035272052401747,
+            "ai": 80,
+            "time": "2026-12-13T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910101",
+            "pid": "4684740",
+            "name": "Amen Thompson",
+            "k": "assists",
+            "dir": "under",
+            "line": 3.5,
+            "price": -150,
+            "prob": 0.6047872052401746,
+            "ai": 65,
+            "time": "2026-12-13T23:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910099",
+            "pid": "3133626",
+            "name": "Kenrich Williams",
+            "k": "pr",
+            "dir": "over",
+            "line": 11.5,
+            "price": -125,
+            "prob": 0.5766179695431473,
+            "ai": 80,
+            "time": "2026-12-13T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910101",
+            "pid": "4684740",
+            "name": "Amen Thompson",
+            "k": "assists",
+            "dir": "under",
+            "line": 3.5,
+            "price": -150,
+            "prob": 0.6047872052401746,
+            "ai": 65,
+            "time": "2026-12-13T23:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910099",
+            "pid": "2991350",
+            "name": "Alex Caruso",
+            "k": "points",
+            "dir": "over",
+            "line": 7.5,
+            "price": -130,
+            "prob": 0.5866079591836735,
+            "ai": 80,
+            "time": "2026-12-13T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910100",
+            "pid": "3908845",
+            "name": "John Collins",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 5.5,
+            "price": -105,
+            "prob": 0.5377970304568528,
+            "ai": 67,
+            "time": "2026-12-13T22:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910101",
+            "pid": "4871145",
+            "name": "Josh Giddey",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -105,
+            "prob": 0.5360470304568528,
+            "ai": 67,
+            "time": "2026-12-13T23:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910099",
+            "pid": "4222252",
+            "name": "Isaiah Hartenstein",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 10.5,
+            "price": -110,
+            "prob": 0.557646052631579,
+            "ai": 80,
+            "time": "2026-12-13T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910101",
+            "pid": "4432639",
+            "name": "Jabari Smith Jr.",
+            "k": "points",
+            "dir": "over",
+            "line": 13.5,
+            "price": -115,
+            "prob": 0.5484749999999999,
+            "ai": 65,
+            "time": "2026-12-13T23:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910100",
+            "pid": "3149673",
+            "name": "Pascal Siakam",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 5.5,
+            "price": -115,
+            "prob": 0.541335,
+            "ai": 65,
+            "time": "2026-12-13T22:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      }
+    ]
+  },
+  "2026-12-13|nhl": {
+    "version": 1,
+    "day": "2026-12-13",
+    "league": "nhl",
+    "capturedAt": "2026-12-13T07:03:51.670Z",
+    "sourceAt": "2026-12-13T07:03:51.670Z",
+    "reliabilityAt": "2026-12-12T16:35:33.627Z",
+    "pool": 4,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892922",
+            "pid": "5103645",
+            "name": "Jackson Blake",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -200,
+            "prob": 0.635255,
+            "ai": 53,
+            "time": "2026-12-13T18:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892924",
+            "pid": "5216891",
+            "name": "Stian Solberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": 130,
+            "prob": 0.4790526383763838,
+            "ai": 64,
+            "time": "2026-12-14T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      }
+    ]
+  },
+  "2026-12-13|nfl": {
+    "version": 1,
+    "day": "2026-12-13",
+    "league": "nfl",
+    "capturedAt": "2026-12-13T07:03:53.900Z",
+    "sourceAt": "2026-12-13T07:03:53.900Z",
+    "reliabilityAt": "2026-12-12T16:35:33.627Z",
+    "pool": 79,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nfl",
+            "eid": "401873110",
+            "pid": "4241463",
+            "name": "Jerry Jeudy",
+            "k": "receptions",
+            "dir": "over",
+            "line": 0.5,
+            "price": -325,
+            "prob": 0.7736684470989761,
+            "ai": 69,
+            "time": "2026-12-13T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873122",
+            "pid": "4431487",
+            "name": "Savion Williams",
+            "k": "receptions",
+            "dir": "over",
+            "line": 0.5,
+            "price": -599,
+            "prob": 0.8145611268228016,
+            "ai": 56,
+            "time": "2026-12-14T01:20Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nfl",
+            "eid": "401873117",
+            "pid": "4871023",
+            "name": "Carnell Tate",
+            "k": "receptions",
+            "dir": "under",
+            "line": 6.5,
+            "price": -165,
+            "prob": 0.6076153489310205,
+            "ai": 61,
+            "time": "2026-12-13T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873118",
+            "pid": "4428718",
+            "name": "Tre Tucker",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 29.5,
+            "price": -115,
+            "prob": 0.56006,
+            "ai": 80,
+            "time": "2026-12-13T21:05Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nfl",
+            "eid": "401873115",
+            "pid": "3054850",
+            "name": "Alvin Kamara",
+            "k": "receptions",
+            "dir": "over",
+            "line": 0.5,
+            "price": -300,
+            "prob": 0.7538662781954887,
+            "ai": 66,
+            "time": "2026-12-13T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873112",
+            "pid": "4702555",
+            "name": "Jonah Coleman",
+            "k": "receptions",
+            "dir": "over",
+            "line": 1.5,
+            "price": -260,
+            "prob": 0.7290314705882354,
+            "ai": 68,
+            "time": "2026-12-13T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873118",
+            "pid": "4429086",
+            "name": "Michael Mayer",
+            "k": "receptions",
+            "dir": "over",
+            "line": 2.5,
+            "price": -130,
+            "prob": 0.5760772457200403,
+            "ai": 80,
+            "time": "2026-12-13T21:05Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nfl",
+            "eid": "401873117",
+            "pid": "4871023",
+            "name": "Carnell Tate",
+            "k": "receptions",
+            "dir": "under",
+            "line": 6.5,
+            "price": -165,
+            "prob": 0.6076153489310205,
+            "ai": 61,
+            "time": "2026-12-13T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873118",
+            "pid": "4428718",
+            "name": "Tre Tucker",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 29.5,
+            "price": -115,
+            "prob": 0.56006,
+            "ai": 80,
+            "time": "2026-12-13T21:05Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873119",
+            "pid": "4832955",
+            "name": "Emmett Johnson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 16.5,
+            "price": -110,
+            "prob": 0.568881052631579,
+            "ai": 64,
+            "time": "2026-12-13T18:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nfl",
+            "eid": "401873110",
+            "pid": "4361409",
+            "name": "Jahan Dotson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 20.5,
+            "price": -115,
+            "prob": 0.604825,
+            "ai": 64,
+            "time": "2026-12-13T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873120",
+            "pid": "4710855",
+            "name": "Konata Mumpfield",
+            "k": "receivingYards",
+            "dir": "under",
+            "line": 48.5,
+            "price": -115,
+            "prob": 0.5957950000000001,
+            "ai": 64,
+            "time": "2026-12-13T21:25Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873112",
+            "pid": "4568490",
+            "name": "RJ Harvey",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 23.5,
+            "price": -125,
+            "prob": 0.6044088235294117,
+            "ai": 64,
+            "time": "2026-12-13T18:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nfl",
+            "eid": "401873117",
+            "pid": "4871023",
+            "name": "Carnell Tate",
+            "k": "receptions",
+            "dir": "under",
+            "line": 6.5,
+            "price": -165,
+            "prob": 0.6076153489310205,
+            "ai": 61,
+            "time": "2026-12-13T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873118",
+            "pid": "4428718",
+            "name": "Tre Tucker",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 29.5,
+            "price": -115,
+            "prob": 0.56006,
+            "ai": 80,
+            "time": "2026-12-13T21:05Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873119",
+            "pid": "4832955",
+            "name": "Emmett Johnson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 16.5,
+            "price": -110,
+            "prob": 0.568881052631579,
+            "ai": 64,
+            "time": "2026-12-13T18:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
   }
 }
