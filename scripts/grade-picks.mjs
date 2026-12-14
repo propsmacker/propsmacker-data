@@ -97,12 +97,13 @@ export function parseEventEvidence(j,eid){
  for(const team of j.boxscore?.players||[])for(const category of team.statistics||[])for(const row of category.athletes||[]){
   const id=String(row.athlete?.id||"");if(!id)continue;
   if(row.didNotPlay===true||row.inactive===true)dnp.add(id);
-  else if(row.didNotPlay===false||Array.isArray(row.stats)&&row.stats.some(x=>x!==""&&x!=null&&x!=="--"))active.add(id);
+  else if(row.didNotPlay===false||Array.isArray(row.stats)&&row.stats.some(x=>typeof x==="number"?Number.isFinite(x):typeof x==="string"&&/^\s*\d+(?:\.\d+)?(?:[-:]\d+(?:\.\d+)?)?\s*$/.test(x)))active.add(id);
  }
- return{final,status:name,dnp:[...dnp].filter(id=>!active.has(id)),active:[...active]};
+ const conflicts=[...dnp].filter(id=>active.has(id));
+ return{final,status:name,dnp:[...dnp].filter(id=>!active.has(id)),active:[...active].filter(id=>!dnp.has(id)),conflicts};
 }
 export function reviewedInactive(p,registry,event,now){
- if(registry?.version!==1||!event?.final||event.active?.includes(String(p.pid)))return null;
+ if(registry?.version!==1||!event?.final||event.active?.includes(String(p.pid))||event.conflicts?.includes(String(p.pid)))return null;
  const date=Date.parse(registry.reviewedDate+"T00:00:00Z");
  if(!Number.isFinite(date)||date>now||!Array.isArray(registry.records))return null;
  const rows=registry.records.filter(x=>x.league===p.lg&&x.event===String(p.eid)&&x.player===String(p.pid));
@@ -144,6 +145,10 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
   let event;try{event=await fetchEvent(p.lg,p.eid)}catch{}
   if(!event){health.unavailableEvent++;note("event_evidence_unavailable");if(!prior)pending++;continue}
   if(!event.final){health.nonFinal++;note("event_not_final");if(prior){quarantine(results,key,prior,"event_not_final",at);changed++;}pending++;continue}
+  if(event.conflicts?.includes(String(p.pid))||(event.active.includes(String(p.pid))&&event.dnp.includes(String(p.pid)))){
+   if(prior){quarantine(results,key,prior,"participation_evidence_conflict",at);prior=null;changed++;health.corrections++;}
+   health.missingStats++;note("participation_evidence_conflict");pending++;continue;
+  }
   let r,v=null,workloadActual=null,official=null;
   if(prior?.verification?.participation==="reviewed_inactive"&&event.active.includes(String(p.pid))){
    quarantine(results,key,prior,"participation_evidence_conflict",at);prior=null;changed++;health.corrections++;
