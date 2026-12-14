@@ -80,3 +80,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run snapshot-picks.yml --repo "$GITHUB_REPOSITORY" --ref main
+      # FORTRESS: a build started by another job (every Hard Rock lines pull starts one) does not fire the
+      # private sync's workflow_run trigger, so members' private copy missed the freshest pregame lines.
+      # Scheduled builds already trigger it; dispatched builds start it here.
+      - name: Sync the private member copy
+        if: success() && steps.rollover.outputs.run == 'true' && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run fortress-sync.yml --repo "$GITHUB_REPOSITORY" --ref main
