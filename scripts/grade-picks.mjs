@@ -10,12 +10,15 @@ import {runGameIntelligence} from "./evolution-games.mjs";
 import {runParlayReport} from "./parlay-shadow.mjs";
 import {actualExposure} from "./workload-validation.mjs";
 import {marketReliability} from "./market-reliability.mjs";
+import {loadParticipation,noSnapsProof} from "./nfl-snaps.mjs";
 
 const ROOT = process.cwd();
 const LOG = path.join(ROOT, "picks-log");
 const OUT = path.join(ROOT, "picks-results");
 const BRAIN = path.join(ROOT, "brain");
 const DAYS_BACK = Number(process.env.DAYS_BACK || 5);
+// Unsettled picks keep getting retried this long (settled ones are only rechecked for 48h, so this is cheap).
+const RETRY_DAYS = Number(process.env.RETRY_DAYS || 14);
 const PATHS = { nba: "basketball/nba", nfl: "football/nfl", nhl: "hockey/nhl", mlb: "baseball/mlb" };
 const GRADE_AFTER_H = 3.5;   // wait this long after start before grading
 
@@ -93,14 +96,46 @@ export function parseEventEvidence(j,eid){
  const t=comps[0].status?.type;if(!t)return null;
  const name=String(t.name||"");
  const final=t.completed===true&&t.state==="post"&&/^STATUS_FINAL(?:_|$)/.test(name);
- const dnp=new Set(),active=new Set();
- for(const team of j.boxscore?.players||[])for(const category of team.statistics||[])for(const row of category.athletes||[]){
-  const id=String(row.athlete?.id||"");if(!id)continue;
-  if(row.didNotPlay===true||row.inactive===true)dnp.add(id);
-  else if(row.didNotPlay===false||Array.isArray(row.stats)&&row.stats.some(x=>typeof x==="number"?Number.isFinite(x):typeof x==="string"&&/^\s*\d+(?:\.\d+)?(?:[-:]\d+(?:\.\d+)?)?\s*$/.test(x)))active.add(id);
+ const dnp=new Set(),active=new Set(),teamActive={};
+ for(const team of j.boxscore?.players||[]){
+  const abbr=String(team.team?.abbreviation||""),ids=new Set();
+  for(const category of team.statistics||[])for(const row of category.athletes||[]){
+   const id=String(row.athlete?.id||"");if(!id)continue;
+   if(row.didNotPlay===true||row.inactive===true)dnp.add(id);
+   else if(row.didNotPlay===false||Array.isArray(row.stats)&&row.stats.some(x=>typeof x==="number"?Number.isFinite(x):typeof x==="string"&&/^\s*\d+(?:\.\d+)?(?:[-:]\d+(?:\.\d+)?)?\s*$/.test(x))){active.add(id);ids.add(id);}
+  }
+  if(abbr)teamActive[abbr]=[...(teamActive[abbr]||[]),...ids];
  }
  const conflicts=[...dnp].filter(id=>active.has(id));
- return{final,status:name,dnp:[...dnp].filter(id=>!active.has(id)),active:[...active].filter(id=>!dnp.has(id)),conflicts};
+ // Active players per team: proves the team's box score is really posted before anyone is called absent.
+ const teams=Object.fromEntries(Object.entries(teamActive).map(([t,ids])=>[t,new Set(ids.filter(id=>!dnp.has(id))).size]));
+ return{final,status:name,dnp:[...dnp].filter(id=>!active.has(id)),active:[...active].filter(id=>!dnp.has(id)),conflicts,teams};
+}
+// Sportsbook rule: a player who doesn't play is a void (no win, no loss). ESPN often leaves inactive
+// players out of the box score entirely, so those props used to sit unsettled until someone checked
+// by hand. A missing player is settled as a void only when every check proves he didn't play:
+//  - the game is final and at least 12 hours old (time for ESPN stat corrections),
+//  - his team's box score is posted with a full rotation of active players,
+//  - he is not listed active, DNP, or with conflicting evidence,
+//  - his own ESPN game log loaded, has other games, and does NOT contain this game,
+//  - NFL only: box scores skip players who played without recording a stat, so the free nflverse
+//    snap counts must also cover this game and show him with zero snaps in every phase.
+// Anything short of that stays pending. A later sign that he played reopens the grade.
+export const ABSENT_AFTER_H=12;
+const MIN_TEAM_ACTIVE={nba:5,nhl:8,nfl:11,mlb:9};
+export function absentFromFinal(p,event,games,nowMs,nfl=null){
+ const pid=String(p.pid),eid=String(p.eid),team=String(p.team||"");
+ if(!event?.final||!team||!MIN_TEAM_ACTIVE[p.lg])return null;
+ if(event.active?.includes(pid)||event.dnp?.includes(pid)||event.conflicts?.includes(pid))return null;
+ if(!((nowMs-Date.parse(p.time))/36e5>=ABSENT_AFTER_H))return null;
+ if(!(event.teams?.[team]>=MIN_TEAM_ACTIVE[p.lg]))return null;
+ if(!games||typeof games!=="object"||games[eid]||Object.keys(games).length<1)return null;
+ const evidence={teamActive:event.teams[team],gamelogGames:Object.keys(games).length};
+ if(p.lg==="nfl"){
+  if(!nfl||nfl.proof!==true)return null;
+  evidence.snapCountsCovered=nfl.covered;
+ }
+ return evidence;
 }
 export function reviewedInactive(p,registry,event,now){
  if(registry?.version!==1||!event?.final||event.active?.includes(String(p.pid))||event.conflicts?.includes(String(p.pid)))return null;
@@ -116,9 +151,10 @@ export function reviewedInactive(p,registry,event,now){
  }catch{return null;}
  return {url:r.url,reviewedDate:registry.reviewedDate,event:r.event,player:r.player};
 }
+export const ABSENT_SOURCE="ESPN final + absent from box score and game log";
 export function verifiedResult(r){
  const v=r?.verification;
- return v?.version===1&&v.final===true&&(v.source==="ESPN event summary + player gamelog"||(r.r==="V"&&v.source==="ESPN final + reviewed official inactive"&&v.participation==="reviewed_inactive"&&typeof v.evidence?.url==="string"));
+ return v?.version===1&&v.final===true&&(v.source==="ESPN event summary + player gamelog"||(r.r==="V"&&v.source==="ESPN final + reviewed official inactive"&&v.participation==="reviewed_inactive"&&typeof v.evidence?.url==="string")||(r.r==="V"&&v.source===ABSENT_SOURCE&&v.participation==="absent_final"&&Number.isFinite(v.evidence?.teamActive)));
 }
 function quarantine(results,key,prior,reason,at){
  if(!prior)return;
@@ -128,8 +164,8 @@ function quarantine(results,key,prior,reason,at){
 }
 // Verify final status before grading. Missing or ambiguous data remain pending.
 // Recent grades are rechecked; unchanged verified grades retain their initial timestamp.
-export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=async()=>null,inactiveRegistry=null){
- let graded=0,pending=0,changed=0;const health={unverifiedRemoved:0,nonFinal:0,unavailableEvent:0,missingStats:0,corrections:0,verified:0,explicitDnp:0,reviewedInactive:0};
+export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=async()=>null,inactiveRegistry=null,fetchParticipation=null){
+ let graded=0,pending=0,changed=0;const health={unverifiedRemoved:0,nonFinal:0,unavailableEvent:0,missingStats:0,corrections:0,verified:0,explicitDnp:0,reviewedInactive:0,absentFinal:0};
  const at=new Date(nowMs).toISOString(),unresolved=[];
  for(const [key,p] of Object.entries(log.picks||{})){
   const age=(nowMs-Date.parse(p.time))/36e5;
@@ -140,7 +176,7 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
   if(!(age>=GRADE_AFTER_H)){if(!prior)pending++;continue}
   // Bound routine correction requests; initial verification still uses the full grading window.
   if(prior&&age>48)continue;
-  // Evidence only: never infer a void or a result from a missing record.
+  // Evidence only: a missing record is never a result. A void needs proof he didn't play (absentFromFinal).
   const note=reason=>{if(!prior)unresolved.push({key,league:p.lg,event:String(p.eid),player:String(p.pid),market:p.k,side:p.dir,time:p.time,featured:p.first?.top===true,reason});};
   let event;try{event=await fetchEvent(p.lg,p.eid)}catch{}
   if(!event){health.unavailableEvent++;note("event_evidence_unavailable");if(!prior)pending++;continue}
@@ -153,21 +189,43 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
   if(prior?.verification?.participation==="reviewed_inactive"&&event.active.includes(String(p.pid))){
    quarantine(results,key,prior,"participation_evidence_conflict",at);prior=null;changed++;health.corrections++;
   }
+  if(prior?.verification?.participation==="absent_final"&&event.active.includes(String(p.pid))){
+   quarantine(results,key,prior,"participation_evidence_conflict",at);prior=null;changed++;health.corrections++;
+  }
+  let absent=null;
   if(event.dnp.includes(String(p.pid))){r="V";health.explicitDnp++;}
   else if((official=reviewedInactive(p,inactiveRegistry,event,nowMs))){r="V";health.reviewedInactive++;}
   else{
    let games,logFailed=false;try{games=await fetchLog(p.lg,p.pid)}catch{logFailed=true;}
-   const n=games?.[String(p.eid)];
-   if(!n||!event.active.includes(String(p.pid))||!["over","under","dd"].includes(p.dir)||!Number.isFinite(p.line)){
-    health.missingStats++;note(!event.active.includes(String(p.pid))?"participation_unverified":logFailed?"gamelog_fetch_failed":!n?"event_missing_from_gamelog":"invalid_market_or_line");if(!prior)pending++;continue;
+   const n=games?.[String(p.eid)],isActive=event.active.includes(String(p.pid));
+   let waitingOnSnaps=false;
+   if(!isActive&&!logFailed){
+    let nfl=null;
+    if(p.lg==="nfl"){
+     let part=null;try{part=fetchParticipation?await fetchParticipation():null}catch{}
+     const proof=noSnapsProof(part,p.pid,p.time,event.active);
+     nfl=proof?{proof:true,covered:proof.covered}:null;
+     waitingOnSnaps=!nfl&&proof!==false&&!!absentFromFinal(p,event,games,nowMs,{proof:true,covered:0});
+    }
+    absent=absentFromFinal(p,event,games,nowMs,nfl);
    }
-   v=tval({n},p.k);
-   if(p.first&&(!Number.isFinite(p.first.line)||p.first.line!==p.line)){health.missingStats++;note("original_line_mismatch");if(!prior)pending++;continue;}
-   r=gradeValue(v,p.first?.line??p.line,p.dir);
-   if(!r||(p.dir==="dd"&&!["points","totalRebounds","assists","steals","blocks"].every(k=>Number.isFinite(n[k])))||(p.k==="rry"&&!["rushingYards","receivingYards"].every(k=>Number.isFinite(n[k])))||(p.k==="tb"&&!["hits","doubles","triples","homeRuns"].every(k=>Number.isFinite(n[k])))||(p.k==="hrr"&&!["hits","runs","RBIs"].every(k=>Number.isFinite(n[k])))){
-    health.missingStats++;note("missing_or_incomplete_market_stats");if(!prior)pending++;continue;
+   if(!absent&&prior?.verification?.participation==="absent_final"){
+    // The evidence that he sat out no longer holds: reopen instead of keeping a stale void.
+    quarantine(results,key,prior,"participation_evidence_changed",at);prior=null;changed++;health.corrections++;
    }
-   workloadActual=actualExposure(p,n,at);
+   if(absent){r="V";health.absentFinal++;}
+   else{
+    if(!n||!isActive||!["over","under","dd"].includes(p.dir)||!Number.isFinite(p.line)){
+     health.missingStats++;note(!isActive?(waitingOnSnaps?"awaiting_nfl_snap_counts":"participation_unverified"):logFailed?"gamelog_fetch_failed":!n?"event_missing_from_gamelog":"invalid_market_or_line");if(!prior)pending++;continue;
+    }
+    v=tval({n},p.k);
+    if(p.first&&(!Number.isFinite(p.first.line)||p.first.line!==p.line)){health.missingStats++;note("original_line_mismatch");if(!prior)pending++;continue;}
+    r=gradeValue(v,p.first?.line??p.line,p.dir);
+    if(!r||(p.dir==="dd"&&!["points","totalRebounds","assists","steals","blocks"].every(k=>Number.isFinite(n[k])))||(p.k==="rry"&&!["rushingYards","receivingYards"].every(k=>Number.isFinite(n[k])))||(p.k==="tb"&&!["hits","doubles","triples","homeRuns"].every(k=>Number.isFinite(n[k])))||(p.k==="hrr"&&!["hits","runs","RBIs"].every(k=>Number.isFinite(n[k])))){
+     health.missingStats++;note("missing_or_incomplete_market_stats");if(!prior)pending++;continue;
+    }
+    workloadActual=actualExposure(p,n,at);
+   }
   }
   health.verified++;
   if(prior&&prior.r===r&&prior.v===v){
@@ -177,7 +235,7 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
    continue;
   }
   if(prior){quarantine(results,key,prior,"stat_correction",at);health.corrections++;}
-  results.results[key]={v,r,at,clv:closingLineValue(p),...(workloadActual?{workloadActual}:{}),verification:{version:1,source:official?"ESPN final + reviewed official inactive":"ESPN event summary + player gamelog",final:true,status:event.status,participation:official?"reviewed_inactive":r==="V"?"explicit_dnp":"boxscore_active",verifiedAt:at,...(official?{evidence:official}:{})}};
+  results.results[key]={v,r,at,clv:closingLineValue(p),...(workloadActual?{workloadActual}:{}),verification:{version:1,source:official?"ESPN final + reviewed official inactive":absent?ABSENT_SOURCE:"ESPN event summary + player gamelog",final:true,status:event.status,participation:official?"reviewed_inactive":absent?"absent_final":r==="V"?"explicit_dnp":"boxscore_active",verifiedAt:at,...(official?{evidence:official}:absent?{evidence:absent}:{})}};
   graded++;changed++;
  }
  return{graded,pending,changed,health,unresolved};
@@ -238,7 +296,7 @@ function finish(b) {
 }
 export function buildRecord(pairs) {
   const topByLeague = {}, recentTop = [];
-  const groups = { all: blank(), topPicks: blank(), strong: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {}, rating: {}, model: {} };
+  const groups = { all: blank(), topPicks: blank(), strong: blank(), research: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {}, rating: {}, model: {} };
   const integrity={missingFirst:0,invalidGrade:0,lineOrGradeMismatch:0,invalidPregame:0,missingOriginalPrice:0,missingOriginalProbability:0,missingOriginalRating:0};
   for (const [p, res] of pairs) {
     if (!["W","L","P","V"].includes(res?.r)) { integrity.invalidGrade++; continue; }
@@ -253,6 +311,9 @@ export function buildRecord(pairs) {
     const score=typeof f.ai==="number"&&Number.isFinite(f.ai)?f.ai:null;
     const rating=["Strong","Good","Lean"].includes(f.rating)?f.rating:score===null?"unknown":score>=STRONG?"Strong":score>=65?"Good":"Lean";
     if(rating==="unknown")integrity.missingOriginalRating++;
+    // Research-held markets are never A.I. recommendations (kept off the board), so they get their own
+    // line instead of being counted as Lean picks.
+    if (p.features?.researchOnly === true && f.top !== true) { add(groups.research, p, res, f); continue; }
     add(groups.all, p, res, f);
     if (f.top===true) {
       add(groups.topPicks, p, res, f);
@@ -264,7 +325,7 @@ export function buildRecord(pairs) {
     for (const [g, k] of [["league", p.lg], ["tier", score===null?"unknown":tier(score)], ["stat", p.lg + ":" + p.k], ["confidence", validProbability(f.prob)?probBucket(f.prob):"unknown"],["rating",rating],["model",p.model||"unversioned"]])
       add(by[g][k] ||= blank(), p, res, f);
   }
-  const out = { version:2, updated: new Date().toISOString(), integrity, note: "First observed line, price, probability, rating and top status; no later-quote substitution. Legacy flat records counted separately in integrity.missingFirst. Expected uses available original probabilities only. beatClose is directional price movement at unchanged threshold between first and last observed pregame quotes, not verified closing odds; changed thresholds excluded. Units/ROI are hypothetical equal-unit results at original prices.", all: finish(groups.all), topPicks: finish(groups.topPicks), strong: finish(groups.strong) };
+  const out = { version:2, updated: new Date().toISOString(), integrity, note: "First observed line, price, probability, rating and top status; no later-quote substitution. Legacy flat records counted separately in integrity.missingFirst. Expected uses available original probabilities only. beatClose is directional price movement at unchanged threshold between first and last observed pregame quotes, not verified closing odds; changed thresholds excluded. Units/ROI are hypothetical equal-unit results at original prices. Research-held markets (not recommendations) are counted only in research.", all: finish(groups.all), topPicks: finish(groups.topPicks), strong: finish(groups.strong), research: finish(groups.research) };
   for (const g of Object.keys(by)) out[g] = Object.fromEntries(Object.entries(by[g]).sort().map(([k, b]) => [k, finish(b)]));
   // Read by the site's Record tab so every user sees the same official record.
   out.topByLeague = Object.fromEntries(Object.entries(topByLeague).sort().map(([k, b]) => [k, finish(b)]));
@@ -289,10 +350,12 @@ async function main() {
    return events.get(key);
   };
   const fetchEvent=(lg,eid)=>fetchRawEvent(lg,eid).then(j=>parseEventEvidence(j,eid));
-  const health={updated:new Date().toISOString(),version:1,daysBack:DAYS_BACK,eventsQueried:0,counts:{},unresolved:[],outsideRecheckWindow:[]};
+  const health={updated:new Date().toISOString(),version:1,daysBack:DAYS_BACK,retryDays:RETRY_DAYS,eventsQueried:0,counts:{},unresolved:[],outsideRecheckWindow:[]};
   let inactiveRegistry=null;
   try{inactiveRegistry=JSON.parse(fs.readFileSync(path.join(ROOT,"config","verified-inactive.json"),"utf8"))}catch(e){console.warn("Reviewed inactive registry unavailable:",e.message);}
-  const cutoff = Date.now() - DAYS_BACK * 864e5;
+  const cutoff = Date.now() - Math.max(DAYS_BACK, RETRY_DAYS) * 864e5;
+  // NFL snap counts are only downloaded if an NFL player is missing from a final box score.
+  let participation=null;const fetchParticipation=()=>(participation||=loadParticipation());
   const files = fs.readdirSync(LOG).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
   for (const f of files) {
     if(f.slice(0,10)<MODEL_START)continue; // preserve the older model archive
@@ -308,7 +371,7 @@ async function main() {
     const log = JSON.parse(fs.readFileSync(path.join(LOG, f), "utf8"));
     const rf = path.join(OUT, f);
     const results = fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, "utf8")) : { version: 1, date: f.slice(0, 10), results: {} };
-    const { graded, pending, changed, health:counts, unresolved } = await gradeDay(log, results, fetchLog, Date.now(),fetchEvent,inactiveRegistry);
+    const { graded, pending, changed, health:counts, unresolved } = await gradeDay(log, results, fetchLog, Date.now(),fetchEvent,inactiveRegistry,fetchParticipation);
     health.unresolved.push(...unresolved);
     for(const [k,v] of Object.entries(counts))health.counts[k]=(health.counts[k]||0)+v;
     if (changed) { results.updated = new Date().toISOString(); fs.writeFileSync(rf, JSON.stringify(results)); }

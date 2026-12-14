@@ -38,6 +38,35 @@ export function buildSnapIndex(snapRows,playerRows){
   }
   return index;
 }
+// Participation proof for grading: "espnId|YYYYMMDD" -> total snaps in every phase (offense, defense,
+// special teams), including 0. Only players with a known PFR<->ESPN mapping count, and `mapped`
+// lists them, so an unmapped player can never look like a player with no snaps.
+export function buildParticipationIndex(snapRows,playerRows){
+  const pfrToEspn=new Map(),mapped=new Set(),snaps=new Map();
+  for(const p of playerRows)if(p.pfr_id&&p.espn_id&&/^\d+$/.test(p.espn_id)){pfrToEspn.set(p.pfr_id,p.espn_id);mapped.add(p.espn_id);}
+  for(const r of snapRows){
+    const espn=pfrToEspn.get(r.pfr_player_id),date=String(r.pfr_game_id||"").slice(0,8);
+    if(!espn||!/^\d{8}$/.test(date))continue;
+    const total=["offense_snaps","defense_snaps","st_snaps"].reduce((s,k)=>s+(Number.isFinite(Number(r[k]))?Number(r[k]):0),0);
+    const key=espn+"|"+date;snaps.set(key,(snaps.get(key)||0)+total);
+  }
+  return{snaps,mapped};
+}
+// Did this NFL player take zero snaps in this game? Needs the snap data to already cover the game
+// (at least 20 of the box score's active players have a row that date). Otherwise unknown (null).
+export function noSnapsProof(part,espnId,gameTime,activeIds){
+  if(!part?.snaps?.size||!part.mapped?.has(String(espnId)))return null;
+  const date=etDate(gameTime);if(!date)return null;
+  const covered=(activeIds||[]).filter(id=>part.snaps.has(String(id)+"|"+date)).length;
+  if(covered<20)return null;
+  const own=part.snaps.get(String(espnId)+"|"+date);
+  return own===undefined||own===0?{date,covered,snaps:own??0}:false;
+}
+export async function loadParticipation(now=Date.now(),fetchText=async url=>{const r=await fetch(url,{headers:{"User-Agent":"propsmacker-data"}});if(!r.ok)throw new Error(url+" "+r.status);return r.text()}){
+  const season=nflSeason(new Date(now).toISOString());
+  try{return buildParticipationIndex(parseCSV(await fetchText(BASE+"/snap_counts/snap_counts_"+season+".csv")),parseCSV(await fetchText(BASE+"/players/players.csv")));}
+  catch(error){console.warn("::warning::NFL snap counts unavailable for grading:",error.message);return null;}
+}
 // Adds n.snaps / n.snapPct to matching game rows. Returns how many rows were matched.
 export function attachSnaps(rows,espnId,index){
   let matched=0;
