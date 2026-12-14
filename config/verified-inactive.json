@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedDate": "2026-12-08",
+  "reviewedDate": "2026-12-14",
   "scope": "Reviewed official event-specific inactive evidence for internal record, not sportsbook ticket settlement.",
   "records": [
     {
@@ -57,6 +57,28 @@
       "time": "2026-12-08T01:00Z",
       "status": "inactive",
       "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_08_30PM.pdf#page=2"
+    },
+    {
+      "league": "nba",
+      "event": "401910098",
+      "player": "4066354",
+      "name": "Payton Pritchard",
+      "team": "BOS",
+      "opp": "BKN",
+      "time": "2026-12-13T20:00Z",
+      "status": "inactive",
+      "url": "https://www.nba.com/nets/game/0022600349-celtics-vs-nets-brooklyn-ny-12-13-2026"
+    },
+    {
+      "league": "nba",
+      "event": "401910102",
+      "player": "5037871",
+      "name": "Dylan Harper",
+      "team": "SA",
+      "opp": "LAC",
+      "time": "2026-12-14T00:00Z",
+      "status": "inactive",
+      "url": "https://www.nba.com/spurs/game/0022600353-clippers-vs-spurs-san-antonio-tx-12-13-2026/box-score"
     }
   ]
 }
