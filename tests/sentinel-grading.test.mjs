@@ -53,3 +53,21 @@ test("official NBA injury PDF resolves six matching inactive props without chang
  assert.equal(result.unresolved.length,0);assert.equal(result.health.reviewedInactive,6);
  assert.equal(Object.keys(data.results).length,6);assert.ok(Object.values(data.results).every(x=>x.r==="V"&&verifiedResult(x)));
 });
+
+test("placeholder statistics alone never establish participation",()=>{
+ for(const value of ["DNP","N/A","-"," ","--","Did Not Play"]){
+  const e=parseEventEvidence(payload(undefined,{athlete:{id:"1"},stats:[value]}),"2");
+  assert.deepEqual(e.active,[]);assert.deepEqual(e.dnp,[]);
+ }
+ assert.deepEqual(parseEventEvidence(payload(undefined,{athlete:{id:"1"},stats:["0"]}),"2").active,["1"]);
+});
+test("contradictory boxscore participation quarantines prior grades and blocks new grades",async()=>{
+ const j=payload();j.boxscore.players[0].statistics.push({athletes:[{athlete:{id:"1"},didNotPlay:true}]});
+ const conflict=parseEventEvidence(j,"2");
+ assert.deepEqual(conflict.conflicts,["1"]);assert.deepEqual(conflict.active,[]);assert.deepEqual(conflict.dnp,[]);
+ const data={results:{}};await gradeDay(log,data,stats,now,final);
+ const report=await gradeDay(log,data,stats,now+3600000,async()=>conflict);
+ assert.equal(data.results.a,undefined);assert.equal(data.quarantined.a[0].reason,"participation_evidence_conflict");
+ assert.equal(report.unresolved[0].reason,"participation_evidence_conflict");
+ const fresh={results:{}};await gradeDay(log,fresh,stats,now,async()=>conflict);assert.equal(fresh.results.a,undefined);
+});
