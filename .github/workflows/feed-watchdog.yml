@@ -132,6 +132,11 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/watchdog-integrity.mjs /tmp/integrity.txt
+          # FORTRESS freshness: the private member copy must keep up with the public Hard Rock lines.
+          LAST_SYNC=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow fortress-sync.yml --status success --limit 1 --json createdAt --jq '.[0].createdAt // ""' || echo "")
+          LINES_AT=$(node -e 'try{console.log(require("./lines.json").updated||"")}catch{console.log("")}')
+          node -e 'const [s,l]=process.argv.slice(1),lag=(Date.parse(l)-Date.parse(s))/6e4,wait=(Date.now()-Date.parse(l))/6e4;if(!s||(lag>10&&wait>20)){require("fs").appendFileSync("/tmp/integrity.txt","Stale private member data: FORTRESS last synced "+(s||"never")+", but Hard Rock lines were updated "+l+(s?" ("+Math.round(lag)+" min later)":"")+"\n")}' "$LAST_SYNC" "$LINES_AT"
+          cat /tmp/integrity.txt
           if [ "${SAFE_TEST:-}" = "true" ]; then echo "SAFE TEST: integrity alert not sent."; exit 0; fi
           TITLE="Alert: Prop Smacker data integrity needs attention"
           RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
