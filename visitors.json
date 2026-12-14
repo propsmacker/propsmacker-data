@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14T12:15:11Z",
+ "updated": "2026-12-14T17:59:59Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 0,
+  "today": 7,
   "yesterday": 15,
-  "last7": 103,
-  "last30": 299,
-  "allTime": 299
+  "last7": 104,
+  "last30": 300,
+  "allTime": 307
  },
  "daily": [
   {
@@ -132,7 +132,7 @@
   },
   {
    "day": "2026-12-14",
-   "visitors": 0
+   "visitors": 1
   }
  ],
  "topPages": [
@@ -140,6 +140,11 @@
    "path": "/",
    "title": "Prop$macker",
    "count": 278
+  },
+  {
+   "path": "/?usagePreview=1",
+   "title": "Prop$macker",
+   "count": 1
   },
   {
    "path": "/?token_hash=8d7e348da638604ff8d1b29bd4690bee87fdd726197d2007b55ce72c&type=email",
@@ -153,11 +158,6 @@
   },
   {
    "path": "/?token_hash=40dbe4b3d402ed94eb3fab3c9cf070923016b27cbf2fe7e241fb5ddb&type=email",
-   "title": "Prop$macker",
-   "count": 1
-  },
-  {
-   "path": "/?token_hash=11b73e6d29d471cd2901414b93e26f697489fd9ee18b31df1de6a979&type=email",
    "title": "Prop$macker",
    "count": 1
   }
@@ -180,12 +180,12 @@
    "count": 11
   },
   {
-   "name": "deploy-preview-58--propsmacker.netlify.app",
+   "name": "chatgpt.com",
    "count": 6
   }
  ],
  "devices": {
-  "phone": 228,
+  "phone": 236,
   "tablet": 17,
   "computer": 54,
   "unknown": 0
@@ -193,11 +193,11 @@
  "browsers": [
   {
    "name": "Safari",
-   "count": 222
+   "count": 229
   },
   {
    "name": "Chrome",
-   "count": 75
+   "count": 76
   },
   {
    "name": "Firefox",
@@ -207,7 +207,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 284
+   "count": 292
   },
   {
    "name": "Canada",
