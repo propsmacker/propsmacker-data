@@ -3,7 +3,8 @@
 // Normal runs use ONE OddsPapi request. Team/market name lookups are cached
 // in lookups.json and only refreshed when something new shows up.
 import fs from "node:fs";
-import { benchmarkBudget, compareBooks } from "./pinnacle-benchmark.mjs";
+import { benchmarkBudget, compareBooks, matchProps } from "./pinnacle-benchmark.mjs";
+import { saveRows } from "./pinnacle-ledger.mjs";
 
 const KEY = process.env.ODDSPAPI_KEY?.trim();
 const BOOK = process.env.BOOKMAKER || "hardrockbet";
@@ -227,6 +228,11 @@ try {
         const reference = await api("odds-by-tournaments", {bookmaker:"pinnacle",tournamentIds:ids.join(","),oddsFormat:"american"});
         const report = compareBooks(live, reference, lookups.markets, BOOK, now);
         console.log("Pinnacle benchmark (aggregate, research only):", JSON.stringify(report));
+        // Pregame pull: keep each matched prop's Pinnacle and Hard Rock no-vig chance (encrypted, research only).
+        if (process.env.PINNACLE_LEDGER === "true") {
+          const saved = saveRows(matchProps(live, reference, lookups.markets, BOOK, now), new Date(now).toISOString());
+          if (saved) console.log(`Pinnacle pregame ledger: ${saved.saved} props saved, ${saved.total} kept.`);
+        }
       } catch {
         console.log("Pinnacle benchmark unavailable; Hard Rock data remains intact. Check provider entitlement or response format.");
       }

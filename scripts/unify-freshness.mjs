@@ -2,8 +2,17 @@
 export const DEFAULT_CAP=240;
 const HOUR=36e5;
 // UTC times of the scheduled Hard Rock pulls in .github/workflows/pull-lines.yml.
-export const PULL_SLOTS=[[10,0],[16,45],[20,40],[22,0],[23,30],[0,45],[2,30]];
-export function remainingSlots(now){const d=new Date(now),m=d.getUTCHours()*60+d.getUTCMinutes();return PULL_SLOTS.filter(([h,mi])=>h*60+mi>m).length}
+// A third number limits a slot to one UTC weekday (0 = Sunday): the 3:40 PM ET pull only runs on
+// Sundays (late NFL games); on other days that call goes to the 6:30 PM ET Pinnacle pull.
+export const PULL_SLOTS=[[10,0],[16,45],[20,40,0],[22,0],[23,30],[0,45],[2,30]];
+const onDay=(slot,day)=>slot.length<3||slot[2]===day;
+export function remainingSlots(now){const d=new Date(now),m=d.getUTCHours()*60+d.getUTCMinutes();return PULL_SLOTS.filter(s=>onDay(s,d.getUTCDay())&&s[0]*60+s[1]>m).length}
+// Hard Rock pulls still scheduled this month: the rest of today plus every later day's slots.
+export function scheduledReserve(now){
+ const d=new Date(now),last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();let n=remainingSlots(now);
+ for(let day=d.getUTCDate()+1;day<=last;day++){const w=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),day)).getUTCDay();n+=PULL_SLOTS.filter(s=>onDay(s,w)).length}
+ return n;
+}
 export function assessFreshness(feed,usage,now=Date.now(),cap=DEFAULT_CAP){
  const games=Array.isArray(feed?.games)?feed.games:null;
  const age=(now-Date.parse(feed?.updated))/HOUR;
@@ -17,10 +26,9 @@ export function assessFreshness(feed,usage,now=Date.now(),cap=DEFAULT_CAP){
  const day=new Date(now),month=day.toISOString().slice(0,7);
  const validUsage=Number.isSafeInteger(usage?.calls)&&usage.calls>=0&&typeof usage.month==="string"&&/^\d{4}-\d{2}$/.test(usage.month)&&usage.month<=month;
  const calls=validUsage?(usage.month===month?usage.calls:0):null;
- const days=new Date(Date.UTC(day.getUTCFullYear(),day.getUTCMonth()+1,0)).getUTCDate()-day.getUTCDate()+1;
- // Reserve only the scheduled pulls still to come: the rest of today's slots plus 7 a day after today.
- // (Counting all 7 for today double-counted runs that already happened and blocked pregame refreshes.)
- const reserve=remainingSlots(now)+(days-1)*PULL_SLOTS.length+5;
+ // Reserve only the scheduled pulls still to come: the rest of today's slots plus each later day's.
+ // (Counting all of today double-counted runs that already happened and blocked pregame refreshes.)
+ const reserve=scheduledReserve(now)+5;
  // Three-request buffer for a discretionary refresh; real provider call count can vary.
  const budgetSafe=Number.isSafeInteger(cap)&&cap>0&&calls!==null&&calls+reserve+3<=cap;
  const reason=outage?"outage":pregame?"pregame":null;

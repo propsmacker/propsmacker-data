@@ -1,7 +1,9 @@
+import {scheduledReserve} from "./unify-freshness.mjs";
 // Read-only, aggregate comparison. Does not publish individual Pinnacle prices.
+// Pinnacle only runs if every Hard Rock pull still scheduled this month stays covered, plus 5 spare
+// calls for watchdog recoveries. Hard Rock always wins; Pinnacle simply skips when the month is tight.
 export function benchmarkBudget(usage, cap, now = new Date()) {
-  const days = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth()+1, 0)).getUTCDate();
-  const reserve = 7 * (days - now.getUTCDate() + 1) + 5;
+  const reserve = scheduledReserve(new Date(now).getTime()) + 5;
   return Number.isFinite(usage) && Number.isFinite(cap) && usage + 1 + reserve <= cap;
 }
 function pairs(market, info) {
@@ -24,21 +26,32 @@ const fairOver = p => (1/p.Over)/(1/p.Over+1/p.Under);
 const active = b => b && b.bookmakerIsActive !== false && b.suspended !== true;
 const future = (f,now) => f.statusId === 0 && Date.parse(f.startTime)>now;
 export function compareBooks(hardRock, pinnacle, markets, book="hardrockbet", now=Date.now()) {
+  const rows=matchProps(hardRock,pinnacle,markets,book,now);
+  const matchedProps=rows.length,absGap=rows.reduce((s,r)=>s+Math.abs(r.hardRockFairOver-r.pinnacleFairOver),0);
+  return {matchedFixtures:new Set(rows.map(r=>r.fixtureId)).size+rows.emptyFixtures,matchedProps,meanAbsoluteProbabilityGap:matchedProps?Math.round(absGap/matchedProps*10000)/10000:null};
+}
+// Every prop both books price on both sides: same fixture, market, line and player.
+// Pinnacle's no-vig chance is kept next to Hard Rock's for later accuracy research.
+export function matchProps(hardRock, pinnacle, markets, book="hardrockbet", now=Date.now()) {
   const byId = new Map(pinnacle.map(f=>[f.fixtureId,f]));
-  let fixtures=0,matchedProps=0,absGap=0;
+  const rows=[];let empty=0;
   for (const h of hardRock) {
     const p = byId.get(h.fixtureId),hb=h.bookmakerOdds?.[book],pb=p?.bookmakerOdds?.pinnacle;
     if (!p || !future(h,now) || !future(p,now) || !active(hb) || !active(pb) ||
         h.participant1Id!==p.participant1Id || h.participant2Id!==p.participant2Id ||
         h.tournamentId!==p.tournamentId || Date.parse(h.startTime)!==Date.parse(p.startTime)) continue;
-    fixtures++;
+    let found=0;
     for (const [mid,hm] of Object.entries(hb.markets||{})) {
-      const a=pairs(hm,markets[mid]),b=pairs(pb.markets?.[mid],markets[mid]);
+      const info=markets[mid],a=pairs(hm,info),b=pairs(pb.markets?.[mid],info);
       for (const [id,x] of a) {
         const y=b.get(id); if(!y || x.name!==y.name) continue;
-        matchedProps++;absGap+=Math.abs(fairOver(x)-fairOver(y));
+        found++;
+        rows.push({fixtureId:h.fixtureId,start:h.startTime,type:info?.type??null,market:mid,line:info.line,name:x.name,
+          hardRockFairOver:Math.round(fairOver(x)*1e4)/1e4,pinnacleFairOver:Math.round(fairOver(y)*1e4)/1e4});
       }
     }
+    if(!found)empty++;
   }
-  return {matchedFixtures:fixtures,matchedProps,meanAbsoluteProbabilityGap:matchedProps?Math.round(absGap/matchedProps*10000)/10000:null};
+  rows.emptyFixtures=empty;
+  return rows;
 }

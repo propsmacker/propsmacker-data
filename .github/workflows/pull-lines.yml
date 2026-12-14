@@ -9,9 +9,9 @@ on:
   schedule:
     - cron: "0 10 * * *"  # 5:00 a.m. EST: refresh before the morning picks window
     - cron: "45 16 * * *" # 11:45 a.m.
-    - cron: "40 20 * * *" # 3:40 p.m.
+    - cron: "40 20 * * 0" # 3:40 p.m. Sundays only (late NFL games); other days that call goes to Pinnacle
     - cron: "0 22 * * *"  # 5:00 p.m.
-    - cron: "30 23 * * *" # 6:30 p.m.
+    - cron: "30 23 * * *" # 6:30 p.m. (+ one Pinnacle request: pregame research ledger)
     - cron: "45 0 * * *"  # 7:45 p.m.
     - cron: "30 2 * * *"  # 9:30 p.m.
   workflow_dispatch:
@@ -46,14 +46,18 @@ jobs:
       - name: Pull lines
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
-          PINNACLE_CHECK: ${{ inputs.pinnacle_check == true }}
+          # The 6:30 p.m. ET pull also fetches Pinnacle once, closest to most tip-offs, if the month's
+          # Hard Rock schedule stays fully covered. Saved encrypted; never shown or used for picks yet.
+          PINNACLE_CHECK: ${{ inputs.pinnacle_check == true || github.event.schedule == '30 23 * * *' }}
+          PINNACLE_LEDGER: ${{ github.event.schedule == '30 23 * * *' }}
+          NFL_SHADOW_KEY: ${{ secrets.NFL_SHADOW_KEY }}
         run: node scripts/pull-lines.mjs
       - name: Save lines.json
         if: always()
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in lines.json usage.json tournaments.json lookups.json; do [ ! -f "$f" ] || git add "$f"; done
+          for f in lines.json usage.json tournaments.json lookups.json brain/pinnacle-pregame.enc.json; do [ ! -f "$f" ] || git add "$f"; done
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
           git commit -m "Update Hard Rock lines"
           # The player-data job saves to the same repo; if it saved first, catch up and retry.
