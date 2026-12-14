@@ -264,6 +264,16 @@ function original(p) {
   if (!p.first) return { line: p.line, price: p.price, prob: p.prob, ai: p.ai, top: p.top === true, rating: p.rating };
   return { ...p.first, rating: p.first.rating ?? p.rating };
 }
+// Cards label picks by their score. Before Dec 14 a TRAP cut lowered the score without the logged
+// rating (users saw Lean, the log said Good), so records file those under what users saw.
+export function shownRating(p, f = original(p)) {
+  const score = typeof f.ai === "number" && Number.isFinite(f.ai) ? f.ai : null;
+  const band = score === null ? null : score >= STRONG ? "Strong" : score >= 65 ? "Good" : "Lean";
+  const logged = ["Strong","Good","Lean"].includes(f.rating) ? f.rating : null;
+  const trap = Array.isArray(p.features?.trap) ? p.features.trap.length > 0 : !!p.features?.trap;
+  return band && logged && band !== logged && trap ? band : logged ?? band ?? "unknown";
+}
+export { original };
 function add(b, p, res, f) {
   b[res.r]++;
   if (res.r === "W" || res.r === "L") {
@@ -297,6 +307,7 @@ function finish(b) {
 export function buildRecord(pairs) {
   const topByLeague = {}, recentTop = [];
   const groups = { all: blank(), topPicks: blank(), strong: blank(), research: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {}, rating: {}, model: {} };
+  let relabeled=0;
   const integrity={missingFirst:0,invalidGrade:0,lineOrGradeMismatch:0,invalidPregame:0,missingOriginalPrice:0,missingOriginalProbability:0,missingOriginalRating:0};
   for (const [p, res] of pairs) {
     if (!["W","L","P","V"].includes(res?.r)) { integrity.invalidGrade++; continue; }
@@ -309,7 +320,8 @@ export function buildRecord(pairs) {
     if (["W","L","P"].includes(res.r)&&!validPrice(f.price)) integrity.missingOriginalPrice++;
     if (["W","L"].includes(res.r)&&!validProbability(f.prob)) integrity.missingOriginalProbability++;
     const score=typeof f.ai==="number"&&Number.isFinite(f.ai)?f.ai:null;
-    const rating=["Strong","Good","Lean"].includes(f.rating)?f.rating:score===null?"unknown":score>=STRONG?"Strong":score>=65?"Good":"Lean";
+    const logged=["Strong","Good","Lean"].includes(f.rating)?f.rating:null,rating=shownRating(p,f);
+    if(rating!==logged&&logged)relabeled++;
     if(rating==="unknown")integrity.missingOriginalRating++;
     // Research-held markets are never A.I. recommendations (kept off the board), so they get their own
     // line instead of being counted as Lean picks.
@@ -325,7 +337,7 @@ export function buildRecord(pairs) {
     for (const [g, k] of [["league", p.lg], ["tier", score===null?"unknown":tier(score)], ["stat", p.lg + ":" + p.k], ["confidence", validProbability(f.prob)?probBucket(f.prob):"unknown"],["rating",rating],["model",p.model||"unversioned"]])
       add(by[g][k] ||= blank(), p, res, f);
   }
-  const out = { version:2, updated: new Date().toISOString(), integrity, note: "First observed line, price, probability, rating and top status; no later-quote substitution. Legacy flat records counted separately in integrity.missingFirst. Expected uses available original probabilities only. beatClose is directional price movement at unchanged threshold between first and last observed pregame quotes, not verified closing odds; changed thresholds excluded. Units/ROI are hypothetical equal-unit results at original prices. Research-held markets (not recommendations) are counted only in research.", all: finish(groups.all), topPicks: finish(groups.topPicks), strong: finish(groups.strong), research: finish(groups.research) };
+  const out = { version:2, updated: new Date().toISOString(), integrity, note: "First observed line, price, probability, rating and top status; no later-quote substitution. Legacy flat records counted separately in integrity.missingFirst. Expected uses available original probabilities only. beatClose is directional price movement at unchanged threshold between first and last observed pregame quotes, not verified closing odds; changed thresholds excluded. Units/ROI are hypothetical equal-unit results at original prices. Research-held markets (not recommendations) are counted only in research.", relabeledToCardRating: relabeled, all: finish(groups.all), topPicks: finish(groups.topPicks), strong: finish(groups.strong), research: finish(groups.research) };
   for (const g of Object.keys(by)) out[g] = Object.fromEntries(Object.entries(by[g]).sort().map(([k, b]) => [k, finish(b)]));
   // Read by the site's Record tab so every user sees the same official record.
   out.topByLeague = Object.fromEntries(Object.entries(topByLeague).sort().map(([k, b]) => [k, finish(b)]));
@@ -393,6 +405,7 @@ async function main() {
   const record = { modelStart: MODEL_START, ...buildRecord(pairs.filter(([,res])=>verifiedResult(res))) };
   fs.writeFileSync(path.join(BRAIN, "record.json"), JSON.stringify(record, null, 1));
   fs.writeFileSync(path.join(BRAIN,"market-reliability.json"),JSON.stringify(marketReliability(pairs),null,2)+"\n");
+  try{const {buildStabilization}=await import("./stabilization.mjs");fs.writeFileSync(path.join(BRAIN,"stabilization.json"),JSON.stringify(buildStabilization(pairs.filter(([,res])=>verifiedResult(res))),null,1)+"\n");}catch(e){console.warn("Stabilization report unavailable:",e.message);}
   if (old.length) fs.writeFileSync(path.join(BRAIN, "record-archive-before-" + MODEL_START + ".json"), JSON.stringify({ modelEnd: MODEL_START, ...buildRecord(old) }, null, 1));
   try{runParlayReport(ROOT,verifiedResult,new Date().toISOString());}catch(e){console.warn("Parlay research report unavailable:",e.message);}
   const a = record.all, t = record.topPicks;

@@ -94,3 +94,10 @@ test("research-held picks are kept out of the A.I. record",()=>{
  assert.equal(rec.all.W,1);assert.equal(rec.all.L,0);
  assert.equal(rec.research.L,2);assert.equal(rec.rating.Lean.L,0);
 });
+
+test("record files TRAP-cut picks under the label users saw on the card",()=>{
+ const mk=(ai,rating,trap,r)=>[{lg:"nba",k:"points",dir:"over",line:20.5,time:start,rating,features:{trap},first:{at:"2026-12-12T20:00:00Z",line:20.5,price:-110,prob:.55,ai,top:false}},{r,v:r==="W"?25:10}];
+ const rec=buildRecord([mk(58,"Good",[{t:"x"}],"W"),mk(70,"Good",[],"L"),mk(58,"Good",[],"W")]);
+ assert.equal(rec.rating.Lean.W,1);assert.equal(rec.rating.Good.L,1);assert.equal(rec.rating.Good.W,1);
+ assert.equal(rec.relabeledToCardRating,1);
+});

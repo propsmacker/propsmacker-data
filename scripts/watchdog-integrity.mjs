@@ -120,9 +120,15 @@ export function audit(root,now=Date.now()){
   const broken=Object.entries(integ).filter(([k,v])=>k!=="missingFirst"&&Number(v)>0);
   if(broken.length)problems.push("Scorecard integrity errors: "+broken.map(([k,v])=>v+" "+k).join(", "));
 
-  // Context for the log: tier order on the official record (needs a big sample before it means much).
-  const rt=record?.rating||{};
-  if(rt.Strong?.n>=100&&rt.Lean?.n>=100&&rt.Strong.hitRate<rt.Lean.hitRate)problems.push(`Rating order broken: Strong ${pct(rt.Strong.hitRate)} over ${rt.Strong.n} is below Lean ${pct(rt.Lean.hitRate)} over ${rt.Lean.n}`);
+  // Rating order on the current rating policy (100+ decisions per tier before it counts), and the 65% target.
+  const stab=read(root,"brain/stabilization.json");
+  const policy=upcoming.map(p=>p.ratingPolicy).filter(Boolean).sort().pop();
+  const cur=stab?.byPolicy?.[policy];
+  if(cur){
+   const broken=Object.entries(cur.order||{}).filter(([,v])=>v==="broken").map(([k])=>k.replace(/Over/," over ").replace(/^./,c=>c.toUpperCase()));
+   if(broken.length)problems.push(`Rating order broken on the current rules (${policy}): ${broken.join(", ")} (Strong ${pct(cur.strong.hitRate)} n=${cur.strong.n}, Good ${pct(cur.good.hitRate)} n=${cur.good.n}, Lean ${pct(cur.lean.hitRate)} n=${cur.lean.n})`);
+  }
+  if(stab?.last7?.top?.n)notes.push(`65% target: Top Picks last 7 days ${stab.last7.top.W}-${stab.last7.top.L} (${pct(stab.last7.top.hitRate)}); stabilization day ${stab.day} status ${stab.status}`);
   notes.push(`Checked ${live.length} live of ${upcoming.length} upcoming picks, ${days.slice(-(LIMITS.recentResultDays+1)).length} days of results, rosters for ${[...loaded].join(", ")||"no leagues"}`);
   return{problems,notes};
 }

@@ -69,3 +69,23 @@ test("full audit on a small repo copy: stale grading, unsettled backlog, live-on
  assert.doesNotMatch(text,/missingFirst/);
  assert.doesNotMatch(text,/Player-team/);
 });
+
+test("rating order is judged on the current rating policy only",()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"wd2-"));
+ for(const d of ["picks-log","picks-results","brain","player-data"])fs.mkdirSync(path.join(root,d));
+ const w=(f,j)=>fs.writeFileSync(path.join(root,f),JSON.stringify(j));
+ const now=Date.parse("2026-12-14T15:00:00Z");
+ w("picks-log/2026-12-14.json",{picks:{a:{...base,ratingPolicy:"agree-v1",time:"2026-12-15T00:00Z",first:{...base.first,at:"2026-12-14T14:00:00Z"}}}});
+ w("brain/sentinel-grading.json",{updated:"2026-12-14T10:00:00Z",unresolved:[],outsideRecheckWindow:[]});
+ w("brain/record.json",{updated:"2026-12-14T10:00:00Z",integrity:{}});
+ const t=(W,L)=>({W,L,n:W+L,hitRate:W/(W+L)});
+ w("brain/stabilization.json",{day:1,status:"collecting",last7:{top:t(10,5)},byPolicy:{
+  "before-agree-v1":{strong:t(60,40),good:t(50,50),lean:t(60,40),order:{goodOverLean:"broken"}},
+  "agree-v1":{strong:t(70,40),good:t(60,50),lean:t(55,60),order:{strongOverGood:"holds",goodOverLean:"holds",strongOverLean:"holds"}}}});
+ let out=audit(root,now);
+ assert.doesNotMatch(out.problems.join("\n"),/Rating order broken/);
+ assert.match(out.notes.join("\n"),/65% target: Top Picks last 7 days 10-5/);
+ w("brain/stabilization.json",{byPolicy:{"agree-v1":{strong:t(40,70),good:t(60,50),lean:t(55,60),order:{strongOverGood:"broken",goodOverLean:"holds",strongOverLean:"broken"}}}});
+ out=audit(root,now);
+ assert.match(out.problems.join("\n"),/Rating order broken on the current rules \(agree-v1\): Strong over Good, Strong over Lean/);
+});
