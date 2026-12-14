@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-14T02:38:53.015Z",
+  "updated": "2026-12-14T04:11:00.365Z",
   "mode": "shadow_only",
   "availability": {
-    "available": 12,
+    "available": 13,
     "lineup_unverified": 15,
     "nfl_context_missing": 15,
     "nfl_workload_captured": 13,
@@ -10,7 +10,7 @@
     "uncertain": 1,
     "nfl_workload_missing": 2,
     "nfl_no_usage_evidence": 2,
-    "not_listed": 2
+    "not_listed": 1
   },
   "environment": {},
   "correlation": {
