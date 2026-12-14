@@ -1,0 +1,97 @@
+name: FORTRESS participation evidence probe
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/fortress-participation-probe.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inspect exact ESPN event participation structures without writing grades
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const pending=JSON.parse(fs.readFileSync('brain/sentinel-grading.json','utf8')).unresolved.filter(x=>x.reason==='participation_unverified');
+          const groups=new Map();
+          for(const p of pending){
+            const k=p.league+'|'+p.event;
+            if(!groups.has(k))groups.set(k,new Set());
+            groups.get(k).add(String(p.player));
+          }
+          const paths={nba:'basketball/nba',nfl:'football/nfl',nhl:'hockey/nhl',mlb:'baseball/mlb'};
+          for(const [key,players] of groups){
+            const [lg,eid]=key.split('|');
+            if(!paths[lg]||!/^\d+$/.test(eid))continue;
+            try {
+              const response=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+paths[lg]+'/summary?event='+eid,{signal:AbortSignal.timeout(15000)});
+              if(!response.ok){console.log(JSON.stringify({lg,eid,http:response.status}));continue;}
+              const j=await response.json(),h=j.header?.competitions?.[0],matches=[];
+              function visit(v,path,depth){
+                if(!v||typeof v!=='object'||depth>14||matches.length>=80)return;
+                const id=v.athlete?.id??v.player?.id??(path.includes('roster')?v.id:null);
+                if(id!=null&&players.has(String(id))){
+                  const record={path,player:String(id)};
+                  for(const field of ['didNotPlay','inactive','active','starter','played','status','reason','stats','type','participation','ejected','jersey']){
+                    if(v[field]!==undefined)record[field]=v[field];
+                  }
+                  matches.push(record);
+                }
+                for(const [k,x] of Object.entries(v))if(typeof x==='object'&&x!==null)visit(x,path+'.'+k,depth+1);
+              }
+              for(const field of ['boxscore','rosters','inactive','inactives','injuries','gameInfo'])if(j[field])visit(j[field],field,0);
+              console.log(JSON.stringify({lg,eid,matchedEvent:String(j.header?.id)===eid&&String(h?.id)===eid,status:h?.status?.type?.name,keys:Object.keys(j),rosterShape:Array.isArray(j.rosters)?j.rosters.map(r=>Object.keys(r)):null,matches}));
+            }catch(e){console.log(JSON.stringify({lg,eid,error:String(e.message)}));}
+          }
+          JS
+
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Check live public board at desktop and mobile widths
+        run: |
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          const browser=await chromium.launch();
+          const page=await browser.newPage({viewport:{width:1280,height:900}});
+          await page.route(/goatcounter|gc\.zgo\.at/,r=>r.abort());
+          const errors=[];page.on('pageerror',e=>errors.push(e.message.slice(0,160)));
+          try{
+            await page.goto('https://propsmacker.netlify.app/',{waitUntil:'domcontentloaded',timeout:60000});
+            await page.waitForFunction(()=>!!window.PropSmackerBrain,null,{timeout:60000});
+            await page.waitForFunction(()=>window.PropSmackerBrain.ready(window.PropSmackerBrain.league()),null,{timeout:90000}).catch(()=>{});
+            for(const lg of ['nba','nfl','nhl']){
+              await page.evaluate(l=>document.querySelector('#tLeague .chip[data-l="'+l+'"]')?.click(),lg);
+              const ready=await page.waitForFunction(l=>window.PropSmackerBrain.ready(l),lg,{timeout:45000}).then(()=>true,()=>false);
+              if(!ready){console.log(JSON.stringify({lg,ready:false}));continue;}
+              await page.waitForTimeout(1000);
+              const data=await page.evaluate(()=>{
+                const x=window.PropSmackerBrain.snapshot();
+                return {candidates:x.length,featured:x.filter(p=>p.top).length,heldFeatured:x.filter(p=>p.top&&p.features?.researchOnly).length,priced:x.filter(p=>p.features?.hasBook&&p.features?.bookLineMatches).length};
+              });
+              console.log(JSON.stringify({lg,ready,...data}));
+            }
+            await page.evaluate(()=>document.querySelector('#tabs [data-tab="parlay"],#tabs [data-v="parlay"],#tabs [data-t="parlay"]')?.click());
+            for(const width of [1280,390]){
+              await page.setViewportSize({width,height:900});await page.waitForTimeout(700);
+              const layout=await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,boardReady:!!window.PropSmackerBrain?.ready(window.PropSmackerBrain.league()),parlayVisible:document.querySelector('#parlayView')?.hidden===false,parlayCards:document.querySelectorAll('#parlay .pcard').length}));
+              console.log(JSON.stringify({width,...layout}));
+            }
+            console.log(JSON.stringify({pageErrors:errors.slice(0,20)}));
+          }finally{await browser.close()}
+          JS
