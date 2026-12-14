@@ -1,19 +1,15 @@
 {
- "updated": "2026-12-14T03:17:24Z",
+ "updated": "2026-12-14T05:24:46Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 11,
-  "yesterday": 8,
-  "last7": 110,
-  "last30": 293,
-  "allTime": 298
+  "today": 5,
+  "yesterday": 14,
+  "last7": 102,
+  "last30": 298,
+  "allTime": 299
  },
  "daily": [
-  {
-   "day": "2026-11-13",
-   "visitors": 0
-  },
   {
    "day": "2026-11-14",
    "visitors": 0
@@ -132,14 +128,19 @@
   },
   {
    "day": "2026-12-13",
-   "visitors": 9
+   "visitors": 14
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 273
+   "count": 277
+  },
+  {
+   "path": "/?token_hash=8d7e348da638604ff8d1b29bd4690bee87fdd726197d2007b55ce72c&type=email",
+   "title": "Prop$macker",
+   "count": 1
   },
   {
    "path": "/?token_hash=a9d2665a9fe3cc9b49785ef791edaa54bf528bf2ecf18fb67dda9c10&type=email",
@@ -155,17 +156,12 @@
    "path": "/?token_hash=11b73e6d29d471cd2901414b93e26f697489fd9ee18b31df1de6a979&type=email",
    "title": "Prop$macker",
    "count": 1
-  },
-  {
-   "path": "/?token_hash=8d87c4f428d2051f5435d8f3f7a19a1c4d337ba684c1bd9a8d7596ab&type=email",
-   "title": "Prop$macker",
-   "count": 1
   }
  ],
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 214
+   "count": 218
   },
   {
    "name": "instagram.com",
@@ -173,7 +169,7 @@
   },
   {
    "name": "snapchat",
-   "count": 15
+   "count": 16
   },
   {
    "name": "l.instagram.com",
@@ -185,7 +181,7 @@
   }
  ],
  "devices": {
-  "phone": 222,
+  "phone": 228,
   "tablet": 17,
   "computer": 54,
   "unknown": 0
@@ -193,7 +189,7 @@
  "browsers": [
   {
    "name": "Safari",
-   "count": 216
+   "count": 222
   },
   {
    "name": "Chrome",
@@ -207,7 +203,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 278
+   "count": 284
   },
   {
    "name": "Canada",
