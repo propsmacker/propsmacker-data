@@ -1,96 +1,96 @@
 {
-  "updated": "2026-12-13T16:34:13.684Z",
+  "updated": "2026-12-14T11:29:39.262Z",
   "version": 1,
   "mode": "shadow_only",
   "rule": "Fixed +/- 3 percentage point adjustment when workload changes at least 20%; direction-aware.",
   "all": {
-    "n": 298,
-    "events": 15,
-    "weeks": 2,
-    "baselineBrier": 0.2368,
-    "challengerBrier": 0.2392,
+    "n": 527,
+    "events": 28,
+    "weeks": 3,
+    "baselineBrier": 0.2399,
+    "challengerBrier": 0.2423,
     "improvement": -0.0024
   },
   "active": {
-    "n": 148,
-    "events": 15,
-    "weeks": 2,
-    "baselineBrier": 0.2283,
-    "challengerBrier": 0.2332,
-    "improvement": -0.0049
+    "n": 280,
+    "events": 28,
+    "weeks": 3,
+    "baselineBrier": 0.2391,
+    "challengerBrier": 0.2436,
+    "improvement": -0.0045
   },
   "byStat": {
     "rry": {
-      "n": 15,
-      "events": 8,
+      "n": 29,
+      "events": 18,
       "weeks": 2,
-      "baselineBrier": 0.2311,
-      "challengerBrier": 0.2326,
-      "improvement": -0.0016
-    },
-    "receivingYards": {
-      "n": 47,
-      "events": 15,
-      "weeks": 2,
-      "baselineBrier": 0.2256,
-      "challengerBrier": 0.2328,
-      "improvement": -0.0072
-    },
-    "rushingYards": {
-      "n": 18,
-      "events": 12,
-      "weeks": 2,
-      "baselineBrier": 0.2556,
-      "challengerBrier": 0.2595,
+      "baselineBrier": 0.2479,
+      "challengerBrier": 0.2518,
       "improvement": -0.0039
     },
-    "rushingAttempts": {
-      "n": 15,
-      "events": 10,
-      "weeks": 2,
-      "baselineBrier": 0.2411,
-      "challengerBrier": 0.248,
-      "improvement": -0.007
+    "receivingYards": {
+      "n": 93,
+      "events": 28,
+      "weeks": 3,
+      "baselineBrier": 0.2383,
+      "challengerBrier": 0.2417,
+      "improvement": -0.0035
     },
-    "receptions": {
-      "n": 41,
-      "events": 13,
-      "weeks": 2,
-      "baselineBrier": 0.2051,
-      "challengerBrier": 0.2087,
-      "improvement": -0.0037
-    },
-    "passingYards": {
-      "n": 6,
-      "events": 5,
-      "weeks": 1,
-      "baselineBrier": 0.2652,
-      "challengerBrier": 0.2748,
+    "rushingYards": {
+      "n": 32,
+      "events": 22,
+      "weeks": 3,
+      "baselineBrier": 0.2491,
+      "challengerBrier": 0.2587,
       "improvement": -0.0096
     },
+    "rushingAttempts": {
+      "n": 25,
+      "events": 16,
+      "weeks": 2,
+      "baselineBrier": 0.2413,
+      "challengerBrier": 0.2519,
+      "improvement": -0.0106
+    },
+    "receptions": {
+      "n": 76,
+      "events": 26,
+      "weeks": 3,
+      "baselineBrier": 0.2315,
+      "challengerBrier": 0.2336,
+      "improvement": -0.0021
+    },
+    "passingYards": {
+      "n": 12,
+      "events": 11,
+      "weeks": 3,
+      "baselineBrier": 0.2483,
+      "challengerBrier": 0.2586,
+      "improvement": -0.0102
+    },
     "completions": {
-      "n": 5,
-      "events": 4,
-      "weeks": 1,
-      "baselineBrier": 0.286,
-      "challengerBrier": 0.2792,
-      "improvement": 0.0068
+      "n": 11,
+      "events": 10,
+      "weeks": 2,
+      "baselineBrier": 0.2559,
+      "challengerBrier": 0.2532,
+      "improvement": 0.0027
     },
     "passingTouchdowns": {
-      "n": 1,
-      "events": 1,
-      "weeks": 1,
-      "baselineBrier": 0.0674,
-      "challengerBrier": 0.0839,
-      "improvement": -0.0165
+      "n": 2,
+      "events": 2,
+      "weeks": 2,
+      "baselineBrier": 0.1086,
+      "challengerBrier": 0.1057,
+      "improvement": 0.0029
     }
   },
   "excluded": {
     "missingSnapshot": 35,
-    "ungraded": 241,
+    "ungraded": 41,
     "invalid": 0
   },
-  "status": "collecting_data",
+  "status": "manual_review_required",
   "limitations": [
     "Prospective ESPN workload only; BALLDONTLIE snap counts not yet integrated.",
     "No historical backfill; no post-kickoff features.",
