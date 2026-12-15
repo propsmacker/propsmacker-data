@@ -89,3 +89,12 @@ test("rating order is judged on the current rating policy only",()=>{
  out=audit(root,now);
  assert.match(out.problems.join("\n"),/Rating order broken on the current rules \(agree-v1\): Strong over Good, Strong over Lean/);
 });
+
+test("NFL picks follow nfl-trend-v1: unders research only, Good needs 60%, no big-gap cap",()=>{
+ const nfl={...base,lg:"nfl",k:"receivingYards",label:"Rec Yds",ratingPolicy:"nfl-trend-v1"};
+ assert.deepEqual(ratingProblems({...nfl,fair:.5,simHits:7500}),[]); // big gap is allowed in NFL
+ assert.match(ratingProblems({...base,fair:.5,simHits:7500}).join(),/20 pts above/); // still flagged elsewhere
+ assert.match(ratingProblems({...nfl,dir:"under"}).join(),/NFL unders are research only/);
+ assert.match(ratingProblems({...nfl,features:{...nfl.features,hit:5}}).join(),/NFL Good needs 60%/);
+ assert.deepEqual(ratingProblems({...nfl,dir:"under",rating:"Lean",ai:60,first:{...nfl.first,ai:60}}),[]);
+});

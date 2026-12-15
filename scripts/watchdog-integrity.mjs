@@ -21,9 +21,10 @@ const who=p=>`${p.n||p.pid} ${p.label||p.k} ${p.dir} ${p.line} (${String(p.lg).t
 const pct=x=>Math.round(100*x)+"%";
 
 // ---- 1. ratings ----
-// Same rules as the site's sim-engine.js rating policy (agree-v1).
+// Same rules as the site's sim-engine.js rating policies: agree-v1, and nfl-trend-v1 for NFL (Dec 15, 2026:
+// NFL unders research only, Strong needs trend 70%+, Good trend 60%+, no big-gap cap).
 export function ratingProblems(p){
-  const out=[],r=p.rating,f=p.features||{},o=p.first||{};
+  const out=[],r=p.rating,f=p.features||{},o=p.first||{},nflTrend=p.ratingPolicy==="nfl-trend-v1";
   if(!RATINGS.includes(r))return[`${who(p)} has no valid rating ("${r}")`];
   const ai=Number(o.ai??p.ai);
   if(Number.isFinite(ai)&&!(r==="Strong"?ai>=80:r==="Good"?ai>=65&&ai<80:ai<65))out.push(`${who(p)} is rated ${r} but its score ${ai} belongs to a different tier`);
@@ -32,7 +33,9 @@ export function ratingProblems(p){
   if(f.hasBook===false||f.bookLineMatches===false)out.push(`${who(p)} is rated ${r} without a matching Hard Rock line`);
   const price=Number(o.price??p.price);
   if(Number.isFinite(price)&&price>130)out.push(`${who(p)} is rated ${r} at ${price>0?"+":""}${price}, a long shot (capped at Lean)`);
-  if(Number.isFinite(p.fair)&&Number.isFinite(p.simHits)&&p.simHits/1e4-p.fair>.2)out.push(`${who(p)} is rated ${r} but the sims are >20 pts above Hard Rock's price (capped at Lean)`);
+  if(nflTrend&&p.dir==="under")out.push(`${who(p)} is an NFL under rated ${r} (NFL unders are research only)`);
+  if(nflTrend&&r==="Good"){const n=Number(f.sampleSize),h=Number(f.hit);if(Number.isFinite(n)&&n>=5&&Number.isFinite(h)&&h/n<.6)out.push(`${who(p)} is Good but only went ${p.dir} in ${h} of ${n} recent games (NFL Good needs 60%)`);}
+  if(!nflTrend&&Number.isFinite(p.fair)&&Number.isFinite(p.simHits)&&p.simHits/1e4-p.fair>.2)out.push(`${who(p)} is rated ${r} but the sims are >20 pts above Hard Rock's price (capped at Lean)`);
   if(f.weatherRisk==="high")out.push(`${who(p)} is rated ${r} despite high weather risk (capped at Lean)`);
   if(r==="Strong"){
     const n=Number(f.sampleSize),h=Number(f.hit);
