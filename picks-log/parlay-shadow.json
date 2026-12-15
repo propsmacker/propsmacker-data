@@ -3133,5 +3133,385 @@
         "reason": "insufficient_eligible_legs"
       }
     ]
+  },
+  "2026-12-15|nhl": {
+    "version": 1,
+    "day": "2026-12-15",
+    "league": "nhl",
+    "capturedAt": "2026-12-15T06:39:36.650Z",
+    "sourceAt": "2026-12-15T06:39:36.650Z",
+    "reliabilityAt": "2026-12-14T11:29:38.732Z",
+    "pool": 15,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892941",
+            "pid": "4874740",
+            "name": "Wyatt Johnston",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -195,
+            "prob": 0.6725502394047234,
+            "ai": 80,
+            "time": "2026-12-16T02:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892934",
+            "pid": "4233555",
+            "name": "Nico Hischier",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -195,
+            "prob": 0.6661102394047234,
+            "ai": 80,
+            "time": "2026-12-16T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892932",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6551845305832148,
+            "ai": 80,
+            "time": "2026-12-16T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892938",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6541695305832148,
+            "ai": 80,
+            "time": "2026-12-16T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892932",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6551845305832148,
+            "ai": 80,
+            "time": "2026-12-16T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892938",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6541695305832148,
+            "ai": 80,
+            "time": "2026-12-16T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892934",
+            "pid": "3067951",
+            "name": "Connor Brown",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -125,
+            "prob": 0.5684629695431472,
+            "ai": 80,
+            "time": "2026-12-16T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892932",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6551845305832148,
+            "ai": 80,
+            "time": "2026-12-16T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892938",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6541695305832148,
+            "ai": 80,
+            "time": "2026-12-16T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892934",
+            "pid": "4565222",
+            "name": "Jack Hughes",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6214730844793713,
+            "ai": 61,
+            "time": "2026-12-16T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892934",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -115,
+            "prob": 0.562265,
+            "ai": 80,
+            "time": "2026-12-16T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892941",
+            "pid": "5149172",
+            "name": "Ryan Leonard",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -115,
+            "prob": 0.543295,
+            "ai": 65,
+            "time": "2026-12-16T02:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892937",
+            "pid": "5080171",
+            "name": "Jimmy Snuggerud",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -185,
+            "prob": 0.6397539649183744,
+            "ai": 61,
+            "time": "2026-12-16T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892932",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6551845305832148,
+            "ai": 80,
+            "time": "2026-12-16T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892938",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6541695305832148,
+            "ai": 80,
+            "time": "2026-12-16T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892934",
+            "pid": "4565222",
+            "name": "Jack Hughes",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6214730844793713,
+            "ai": 61,
+            "time": "2026-12-16T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892934",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -115,
+            "prob": 0.562265,
+            "ai": 80,
+            "time": "2026-12-16T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892941",
+            "pid": "5216918",
+            "name": "Cole Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.6276772052401747,
+            "ai": 61,
+            "time": "2026-12-16T02:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892934",
+            "pid": "3067951",
+            "name": "Connor Brown",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -125,
+            "prob": 0.5684629695431472,
+            "ai": 80,
+            "time": "2026-12-16T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892941",
+            "pid": "5149172",
+            "name": "Ryan Leonard",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -115,
+            "prob": 0.543295,
+            "ai": 65,
+            "time": "2026-12-16T02:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892932",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6551845305832148,
+            "ai": 80,
+            "time": "2026-12-16T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892938",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6541695305832148,
+            "ai": 80,
+            "time": "2026-12-16T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892937",
+            "pid": "5080171",
+            "name": "Jimmy Snuggerud",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -185,
+            "prob": 0.6397539649183744,
+            "ai": 61,
+            "time": "2026-12-16T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892933",
+            "pid": "3891952",
+            "name": "Artemi Panarin",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5487029591836735,
+            "ai": 47,
+            "time": "2026-12-16T00:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892939",
+            "pid": "2563026",
+            "name": "Blake Coleman",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -135,
+            "prob": 0.5572097524752475,
+            "ai": 57,
+            "time": "2026-12-16T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892940",
+            "pid": "5080143",
+            "name": "Logan Cooley",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6160773616236163,
+            "ai": 57,
+            "time": "2026-12-16T02:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
