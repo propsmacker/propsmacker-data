@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T13:34:04.476Z",
+  "updated": "2026-12-15T17:00:24.132Z",
   "version": 1,
   "mode": "shadow_only",
   "model": "sim10k-v2",
@@ -22,17 +22,17 @@
       "n": 3813,
       "days": 12,
       "events": 156,
-      "baselineBrier": 0.245609,
-      "comparisonBrier": 0.245421,
-      "improvement": 0.000189
+      "baselineBrier": 0.245581,
+      "comparisonBrier": 0.245405,
+      "improvement": 0.000177
     },
     "opportunity": {
       "n": 419,
       "days": 9,
       "events": 48,
-      "baselineBrier": 0.245514,
-      "comparisonBrier": 0.245709,
-      "improvement": -0.000195
+      "baselineBrier": 0.245258,
+      "comparisonBrier": 0.245596,
+      "improvement": -0.000338
     }
   },
   "top": {
@@ -61,17 +61,17 @@
         "n": 3091,
         "days": 11,
         "events": 59,
-        "baselineBrier": 0.247697,
-        "comparisonBrier": 0.2478,
-        "improvement": -0.000103
+        "baselineBrier": 0.247662,
+        "comparisonBrier": 0.24778,
+        "improvement": -0.000118
       },
       "opportunity": {
         "n": 417,
         "days": 9,
         "events": 46,
-        "baselineBrier": 0.245843,
-        "comparisonBrier": 0.246016,
-        "improvement": -0.000173
+        "baselineBrier": 0.245586,
+        "comparisonBrier": 0.245903,
+        "improvement": -0.000317
       }
     },
     "nfl": {

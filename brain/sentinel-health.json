@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T13:34:06.740Z",
+  "updated": "2026-12-15T17:00:26.179Z",
   "status": "warning",
   "checks": [
     {
@@ -135,13 +135,13 @@
     },
     {
       "name": "hard_rock_freshness",
-      "status": "ok",
-      "detail": "Last successful published pull 2.1h ago; threshold 9h; not a live bookmaker timestamp"
+      "status": "warning",
+      "detail": "Last successful published pull 5.5h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "0.1h since player dataset build"
+      "detail": "3.5h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -151,7 +151,7 @@
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "0.1h since player dataset build"
+      "detail": "3.5h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -161,7 +161,7 @@
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "0.1h since player dataset build"
+      "detail": "3.5h since player dataset build"
     },
     {
       "name": "nfl_player_fixture_integrity",

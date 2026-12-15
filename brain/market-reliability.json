@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "asOf": "2026-12-15T13:34:03.143Z",
+  "asOf": "2026-12-15T17:00:22.886Z",
   "policy": {
     "version": 1,
     "windowDays": 42,
@@ -145,17 +145,17 @@
     "nba:pa": {
       "all": {
         "n": 421,
-        "wins": 211,
-        "losses": 210,
+        "wins": 212,
+        "losses": 209,
         "pushes": 0,
         "events": 59,
         "days": 11,
         "weeks": 3,
-        "hitRate": 0.501188,
+        "hitRate": 0.503563,
         "meanBreakEven": 0.534365,
-        "unitROI": -0.063531,
-        "brier": 0.248756,
-        "marketBrier": 0.249005,
+        "unitROI": -0.059329,
+        "brier": 0.248502,
+        "marketBrier": 0.24886,
         "status": "restriction_review"
       },
       "strong": {

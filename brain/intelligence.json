@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T13:34:03.968Z",
+  "updated": "2026-12-15T17:00:23.680Z",
   "logged": 4226,
   "excluded": {
     "void": 140,
@@ -10,14 +10,14 @@
     "n": 3939,
     "days": 12,
     "events": 164,
-    "wins": 2050,
-    "actual": 0.5204,
+    "wins": 2051,
+    "actual": 0.5207,
     "predicted": 0.5484,
-    "brier": 0.2453,
+    "brier": 0.2452,
     "trendComparison": {
       "n": 3939,
-      "modelBrier": 0.2453,
-      "trendOnlyBrier": 0.2622
+      "modelBrier": 0.2452,
+      "trendOnlyBrier": 0.2621
     }
   },
   "firstSnapshotTop": {
@@ -39,14 +39,14 @@
       "n": 3179,
       "days": 11,
       "events": 59,
-      "wins": 1633,
-      "actual": 0.5137,
+      "wins": 1634,
+      "actual": 0.514,
       "predicted": 0.5428,
       "brier": 0.2474,
       "trendComparison": {
         "n": 3179,
         "modelBrier": 0.2474,
-        "trendOnlyBrier": 0.2649
+        "trendOnlyBrier": 0.2647
       }
     },
     "nfl": {
@@ -111,14 +111,14 @@
       "n": 449,
       "days": 11,
       "events": 59,
-      "wins": 224,
-      "actual": 0.4989,
+      "wins": 225,
+      "actual": 0.5011,
       "predicted": 0.5446,
-      "brier": 0.2491,
+      "brier": 0.2488,
       "trendComparison": {
         "n": 449,
-        "modelBrier": 0.2491,
-        "trendOnlyBrier": 0.2701
+        "modelBrier": 0.2488,
+        "trendOnlyBrier": 0.269
       }
     },
     "nba:points": {
@@ -449,14 +449,14 @@
       "n": 2960,
       "days": 12,
       "events": 130,
-      "wins": 1556,
-      "actual": 0.5257,
+      "wins": 1557,
+      "actual": 0.526,
       "predicted": 0.5457,
       "brier": 0.2487,
       "trendComparison": {
         "n": 2960,
         "modelBrier": 0.2487,
-        "trendOnlyBrier": 0.2639
+        "trendOnlyBrier": 0.2637
       }
     },
     "60-70%": {
@@ -544,9 +544,9 @@
       "testEvents": 26,
       "status": "shadow_only",
       "offset": -0.0198,
-      "baselineBrier": 0.2475,
+      "baselineBrier": 0.2474,
       "challengerBrier": 0.2462,
-      "improvement": 0.0013,
+      "improvement": 0.0012,
       "holdoutStart": "2026-12-11",
       "promotion": "manual_review_required"
     }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T13:34:05.009Z",
+  "updated": "2026-12-15T17:00:24.635Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -9,42 +9,42 @@
       "0": {
         "n": 3813,
         "events": 156,
-        "brier": 0.245421,
-        "eventWeightedBrier": 0.232727,
+        "brier": 0.245405,
+        "eventWeightedBrier": 0.23272,
         "meanProbability": 0.503623,
-        "actual": 0.518489
+        "actual": 0.518752
       },
       "1": {
         "n": 3813,
         "events": 156,
-        "brier": 0.250929,
-        "eventWeightedBrier": 0.236935,
+        "brier": 0.250889,
+        "eventWeightedBrier": 0.236915,
         "meanProbability": 0.591912,
-        "actual": 0.518489
+        "actual": 0.518752
       },
       "0.25": {
         "n": 3813,
         "events": 156,
-        "brier": 0.244873,
-        "eventWeightedBrier": 0.231978,
+        "brier": 0.244851,
+        "eventWeightedBrier": 0.231967,
         "meanProbability": 0.525695,
-        "actual": 0.518489
+        "actual": 0.518752
       },
       "0.5": {
         "n": 3813,
         "events": 156,
-        "brier": 0.245609,
-        "eventWeightedBrier": 0.232429,
+        "brier": 0.245581,
+        "eventWeightedBrier": 0.232416,
         "meanProbability": 0.547767,
-        "actual": 0.518489
+        "actual": 0.518752
       },
       "0.75": {
         "n": 3813,
         "events": 156,
-        "brier": 0.247628,
-        "eventWeightedBrier": 0.234082,
+        "brier": 0.247594,
+        "eventWeightedBrier": 0.234065,
         "meanProbability": 0.56984,
-        "actual": 0.518489
+        "actual": 0.518752
       }
     },
     "walkForward": {
@@ -66,7 +66,7 @@
     "firstSnapshot": {
       "decided": 3813,
       "pushes": 0,
-      "historicalUnitReturn": -0.039121
+      "historicalUnitReturn": -0.038657
     },
     "lastObservedPregame": {
       "n": 3541,
@@ -162,42 +162,42 @@
         "0": {
           "n": 3091,
           "events": 59,
-          "brier": 0.2478,
-          "eventWeightedBrier": 0.247902,
+          "brier": 0.24778,
+          "eventWeightedBrier": 0.247882,
           "meanProbability": 0.500257,
-          "actual": 0.512132
+          "actual": 0.512456
         },
         "1": {
           "n": 3091,
           "events": 59,
-          "brier": 0.251999,
-          "eventWeightedBrier": 0.251758,
+          "brier": 0.25195,
+          "eventWeightedBrier": 0.251706,
           "meanProbability": 0.5842,
-          "actual": 0.512132
+          "actual": 0.512456
         },
         "0.25": {
           "n": 3091,
           "events": 59,
-          "brier": 0.247198,
-          "eventWeightedBrier": 0.247255,
+          "brier": 0.24717,
+          "eventWeightedBrier": 0.247226,
           "meanProbability": 0.521243,
-          "actual": 0.512132
+          "actual": 0.512456
         },
         "0.5": {
           "n": 3091,
           "events": 59,
-          "brier": 0.247697,
-          "eventWeightedBrier": 0.247682,
+          "brier": 0.247662,
+          "eventWeightedBrier": 0.247645,
           "meanProbability": 0.542229,
-          "actual": 0.512132
+          "actual": 0.512456
         },
         "0.75": {
           "n": 3091,
           "events": 59,
-          "brier": 0.249297,
-          "eventWeightedBrier": 0.249183,
+          "brier": 0.249255,
+          "eventWeightedBrier": 0.249139,
           "meanProbability": 0.563214,
-          "actual": 0.512132
+          "actual": 0.512456
         }
       },
       "walkForward": {
@@ -219,7 +219,7 @@
       "firstSnapshot": {
         "decided": 3091,
         "pushes": 0,
-        "historicalUnitReturn": -0.043452
+        "historicalUnitReturn": -0.042879
       },
       "lastObservedPregame": {
         "n": 2848,

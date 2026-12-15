@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T13:34:06.061Z",
+  "updated": "2026-12-15T17:00:25.573Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -10,10 +10,10 @@
     "n": 2678,
     "events": 56,
     "days": 10,
-    "baselineBrier": 0.249506,
-    "neutralBrier": 0.252344,
-    "challengerBrier": 0.252676,
-    "marketBrier": 0.249609,
+    "baselineBrier": 0.249466,
+    "neutralBrier": 0.252279,
+    "challengerBrier": 0.252612,
+    "marketBrier": 0.249586,
     "status": "collecting_data"
   },
   "byMarket": {
@@ -31,10 +31,10 @@
       "n": 399,
       "events": 56,
       "days": 10,
-      "baselineBrier": 0.24972,
-      "neutralBrier": 0.253225,
-      "challengerBrier": 0.253455,
-      "marketBrier": 0.249114,
+      "baselineBrier": 0.249508,
+      "neutralBrier": 0.252881,
+      "challengerBrier": 0.25311,
+      "marketBrier": 0.248993,
       "status": "collecting_data"
     },
     "points": {

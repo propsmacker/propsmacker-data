@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T13:34:05.583Z",
+  "updated": "2026-12-15T17:00:25.147Z",
   "version": 1,
   "mode": "shadow_only",
   "eligible": 3813,
@@ -94,9 +94,9 @@
       "n": 439,
       "events": 59,
       "meanProbability": 0.544433,
-      "actual": 0.501139,
-      "bias": 0.043294,
-      "brier": 0.248856
+      "actual": 0.503417,
+      "bias": 0.041016,
+      "brier": 0.248613
     },
     "nba:pra": {
       "n": 403,
@@ -247,8 +247,8 @@
       "n": 2459,
       "events": 59,
       "meanProbability": 0.544719,
-      "actual": 0.52623,
-      "brier": 0.248524
+      "actual": 0.526637,
+      "brier": 0.248481
     },
     "nba:40-50%": {
       "n": 360,
