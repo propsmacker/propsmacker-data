@@ -1,7 +1,7 @@
 {
  "modelEnd": "2026-12-03",
  "version": 2,
- "updated": "2026-12-14T11:29:38.868Z",
+ "updated": "2026-12-15T13:34:03.554Z",
  "integrity": {
   "missingFirst": 0,
   "invalidGrade": 0,
@@ -11,7 +11,8 @@
   "missingOriginalProbability": 0,
   "missingOriginalRating": 0
  },
- "note": "First observed line, price, probability, rating and top status; no later-quote substitution. Legacy flat records counted separately in integrity.missingFirst. Expected uses available original probabilities only. beatClose is directional price movement at unchanged threshold between first and last observed pregame quotes, not verified closing odds; changed thresholds excluded. Units/ROI are hypothetical equal-unit results at original prices.",
+ "note": "First observed line, price, probability, rating and top status; no later-quote substitution. Legacy flat records counted separately in integrity.missingFirst. Expected uses available original probabilities only. beatClose is directional price movement at unchanged threshold between first and last observed pregame quotes, not verified closing odds; changed thresholds excluded. Units/ROI are hypothetical equal-unit results at original prices. Research-held markets (not recommendations) are counted only in research.",
+ "relabeledToCardRating": 0,
  "all": {
   "W": 345,
   "L": 280,
@@ -45,6 +46,22 @@
   "priced": 21
  },
  "strong": {
+  "W": 0,
+  "L": 0,
+  "P": 0,
+  "V": 0,
+  "hitRate": null,
+  "expected": null,
+  "probabilityCount": 0,
+  "beatClose": null,
+  "comparablePriceMoves": 0,
+  "changedLine": 0,
+  "n": 0,
+  "units": 0,
+  "roi": null,
+  "priced": 0
+ },
+ "research": {
   "W": 0,
   "L": 0,
   "P": 0,

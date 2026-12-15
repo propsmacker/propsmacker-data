@@ -1,0 +1,156 @@
+{
+ "version": 1,
+ "updated": "2026-12-15T13:34:03.344Z",
+ "target": 0.65,
+ "start": "2026-12-15",
+ "end": "2027-01-13",
+ "day": 1,
+ "note": "Top Picks are measured against the 65% target. Verified W/L at the first line/price users saw; card labels; research-held markets excluded. Status needs 100+ Top Pick decisions; tier order needs 100+ in each tier.",
+ "status": "collecting",
+ "sinceStart": {
+  "top": {
+   "W": 0,
+   "L": 0,
+   "n": 0,
+   "hitRate": null
+  },
+  "strong": {
+   "W": 0,
+   "L": 0,
+   "n": 0,
+   "hitRate": null
+  },
+  "good": {
+   "W": 0,
+   "L": 0,
+   "n": 0,
+   "hitRate": null
+  },
+  "lean": {
+   "W": 0,
+   "L": 0,
+   "n": 0,
+   "hitRate": null
+  },
+  "all": {
+   "W": 0,
+   "L": 0,
+   "n": 0,
+   "hitRate": null
+  },
+  "order": {
+   "strongOverGood": "collecting",
+   "goodOverLean": "collecting",
+   "strongOverLean": "collecting"
+  }
+ },
+ "last7": {
+  "top": {
+   "W": 0,
+   "L": 0,
+   "n": 0,
+   "hitRate": null
+  },
+  "strong": {
+   "W": 0,
+   "L": 0,
+   "n": 0,
+   "hitRate": null
+  },
+  "good": {
+   "W": 0,
+   "L": 0,
+   "n": 0,
+   "hitRate": null
+  },
+  "lean": {
+   "W": 0,
+   "L": 0,
+   "n": 0,
+   "hitRate": null
+  },
+  "all": {
+   "W": 0,
+   "L": 0,
+   "n": 0,
+   "hitRate": null
+  }
+ },
+ "days": [],
+ "byPolicy": {
+  "before-agree-v1": {
+   "top": {
+    "W": 56,
+    "L": 42,
+    "n": 98,
+    "hitRate": 0.571
+   },
+   "strong": {
+    "W": 164,
+    "L": 126,
+    "n": 290,
+    "hitRate": 0.566
+   },
+   "good": {
+    "W": 239,
+    "L": 241,
+    "n": 480,
+    "hitRate": 0.498
+   },
+   "lean": {
+    "W": 497,
+    "L": 402,
+    "n": 899,
+    "hitRate": 0.553
+   },
+   "all": {
+    "W": 900,
+    "L": 769,
+    "n": 1669,
+    "hitRate": 0.539
+   },
+   "order": {
+    "strongOverGood": "holds",
+    "goodOverLean": "broken",
+    "strongOverLean": "holds"
+   }
+  },
+  "agree-v1": {
+   "top": {
+    "W": 53,
+    "L": 28,
+    "n": 81,
+    "hitRate": 0.654
+   },
+   "strong": {
+    "W": 66,
+    "L": 45,
+    "n": 111,
+    "hitRate": 0.595
+   },
+   "good": {
+    "W": 226,
+    "L": 183,
+    "n": 409,
+    "hitRate": 0.553
+   },
+   "lean": {
+    "W": 707,
+    "L": 707,
+    "n": 1414,
+    "hitRate": 0.5
+   },
+   "all": {
+    "W": 999,
+    "L": 935,
+    "n": 1934,
+    "hitRate": 0.517
+   },
+   "order": {
+    "strongOverGood": "holds",
+    "goodOverLean": "holds",
+    "strongOverLean": "holds"
+   }
+  }
+ }
+}
