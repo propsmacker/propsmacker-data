@@ -412,4 +412,6 @@ async function main() {
   console.log("Scorecard since " + MODEL_START + ": all picks " + a.W + "-" + a.L + " (hit " + a.hitRate + " vs expected " + a.expected + ", beat close " + a.beatClose + ", " + a.units + "u, ROI " + a.roi + ") | top picks " + t.W + "-" + t.L + " | Strong " + record.strong.W + "-" + record.strong.L + " (" + record.strong.units + "u)");
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) await main();
+// No top-level await: stabilization.mjs imports this file, and a pending top-level await
+// here would deadlock that import (Node exits 13 before anything is saved).
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main().catch(e => { console.error(e); process.exit(1); });
