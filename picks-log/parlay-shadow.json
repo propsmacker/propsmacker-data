@@ -3513,5 +3513,136 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-15|nba": {
+    "version": 1,
+    "day": "2026-12-15",
+    "league": "nba",
+    "capturedAt": "2026-12-15T11:32:04.275Z",
+    "sourceAt": "2026-12-15T11:32:04.275Z",
+    "reliabilityAt": "2026-12-14T11:29:38.732Z",
+    "pool": 18,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910115",
+            "pid": "5104157",
+            "name": "Victor Wembanyama",
+            "k": "points",
+            "dir": "over",
+            "line": 31.5,
+            "price": -120,
+            "prob": 0.5693339473684211,
+            "ai": 80,
+            "time": "2026-12-16T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910116",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "pr",
+            "dir": "under",
+            "line": 36.5,
+            "price": -120,
+            "prob": 0.5687039473684211,
+            "ai": 80,
+            "time": "2026-12-16T04:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910115",
+            "pid": "5104157",
+            "name": "Victor Wembanyama",
+            "k": "points",
+            "dir": "over",
+            "line": 31.5,
+            "price": -120,
+            "prob": 0.5693339473684211,
+            "ai": 80,
+            "time": "2026-12-16T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910116",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "pr",
+            "dir": "under",
+            "line": 36.5,
+            "price": -120,
+            "prob": 0.5687039473684211,
+            "ai": 80,
+            "time": "2026-12-16T04:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910115",
+            "pid": "5037871",
+            "name": "Dylan Harper",
+            "k": "assists",
+            "dir": "under",
+            "line": 4.5,
+            "price": -105,
+            "prob": 0.5480520304568528,
+            "ai": 71,
+            "time": "2026-12-16T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910116",
+            "pid": "4279888",
+            "name": "Ja Morant",
+            "k": "pr",
+            "dir": "under",
+            "line": 22.5,
+            "price": -105,
+            "prob": 0.5431870304568528,
+            "ai": 69,
+            "time": "2026-12-16T04:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910115",
+            "pid": "5104157",
+            "name": "Victor Wembanyama",
+            "k": "points",
+            "dir": "over",
+            "line": 31.5,
+            "price": -120,
+            "prob": 0.5693339473684211,
+            "ai": 80,
+            "time": "2026-12-16T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910116",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "pr",
+            "dir": "under",
+            "line": 36.5,
+            "price": -120,
+            "prob": 0.5687039473684211,
+            "ai": 80,
+            "time": "2026-12-16T04:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
   }
 }
