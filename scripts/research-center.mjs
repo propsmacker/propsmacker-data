@@ -56,7 +56,10 @@ export function buildLeague(lg,cache,now=Date.now()){
   list.forEach(([ab,v],i)=>{teams[ab][P].stats[k]={v:r1(v),rank:i+1}});
  }
  for(const t of Object.values(teams))for(const p of Object.values(t))for(const k of Object.keys(p.stats))if(typeof p.stats[k]==="number")p.stats[k]={v:r1(p.stats[k]),rank:null};
- return {mode:spec.mode,positions:Object.keys(spec.pos),stats:Object.fromEntries(Object.entries(spec.pos).map(([P,ps])=>[P,ps.stats])),league,teams};
+ const out={mode:spec.mode,positions:Object.keys(spec.pos),stats:Object.fromEntries(Object.entries(spec.pos).map(([P,ps])=>[P,ps.stats])),league,teams};
+ // NBA ratings use defense vs position (site: tough-matchup check), so the site needs each player's position group.
+ if(lg==="nba")out.pos=Object.fromEntries(Object.entries(pos).map(([id,P])=>[id,spec.map?spec.map[P]:P]).filter(([,P])=>spec.pos[P]));
+ return out;
 }
 
 if(import.meta.url===`file://${process.argv[1]}`){
