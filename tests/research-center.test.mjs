@@ -11,3 +11,11 @@ test("RB1 per game vs each defense, this season only",()=>{
  assert.equal(d.teams.BAL.RB.games,3);assert.equal(d.teams.BAL.RB.stats.rushingYards.v,60);
  assert.equal(d.teams.KC,undefined);assert.equal(d.teams.BAL.WR,undefined);
 });
+
+test("NBA output carries each rostered player's position group for the site's matchup check",()=>{
+ const now=Date.parse("2026-12-10T12:00:00Z");
+ const c={rosters:{nba1:{ppl:[{id:"10",pos:"PG"},{id:"11",pos:"SF"},{id:"12",pos:"C"},{id:"13",pos:""}]}},playerLogs:{}};
+ const d=buildLeague("nba",c,now);
+ assert.deepEqual(d.pos,{"10":"G","11":"F","12":"C"});
+ assert.equal(buildLeague("nfl",{rosters:{},playerLogs:{}},now).pos,undefined);
+});
