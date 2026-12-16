@@ -80,3 +80,12 @@ test("Watchdog quarantines corrupt archived predictions before accuracy evaluati
  const evalOne=pick=>evaluateUnified([{pick,result,day:"2026-12-07"}]).byLeague.nba.n;
  assert.equal(evalOne(p),1);const bad=structuredClone(p);bad.unifiedShadow.probability=.99;assert.equal(evalOne(bad),0);
 });
+
+test("every snapshot keeps the label and the market re-check so posted and at-tip ratings can both be graded",()=>{
+ const days={},c0={lg:"nba",eid:"1",pid:"2",k:"points",dir:"over",time:"2099-01-01T00:00:00Z",line:20.5,price:-110,ai:85,prob:.6,edge:.04,top:true,rating:"Strong",features:{overOdds:-110,underOdds:-110,marketMove:null}};
+ mergeSnapshot(days,[c0],"2098-12-31T15:00:00Z");
+ mergeSnapshot(days,[{...c0,ai:79,top:false,rating:"Good",features:{overOdds:105,underOdds:-125,marketMove:{policy:"market-recheck-v1",kind:"price",dir:"against",dropped:true}}}],"2098-12-31T23:00:00Z");
+ const p=Object.values(Object.values(days)[0].picks)[0];
+ assert.equal(p.first.rating,"Strong");assert.equal(p.first.marketMove,null);
+ assert.equal(p.last.rating,"Good");assert.equal(p.last.marketMove.dropped,true);assert.equal(p.last.top,false);
+});

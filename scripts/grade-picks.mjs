@@ -307,6 +307,7 @@ function finish(b) {
 export function buildRecord(pairs) {
   const topByLeague = {}, recentTop = [];
   const groups = { all: blank(), topPicks: blank(), strong: blank(), research: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {}, rating: {}, model: {} };
+  const atTip = { topPicks: blank(), strong: blank(), good: blank(), marketMovedDown: blank(), excludedChangedLine: 0 };
   let relabeled=0;
   const integrity={missingFirst:0,invalidGrade:0,lineOrGradeMismatch:0,invalidPregame:0,missingOriginalPrice:0,missingOriginalProbability:0,missingOriginalRating:0};
   for (const [p, res] of pairs) {
@@ -334,12 +335,25 @@ export function buildRecord(pairs) {
       recentTop.push({ d: String(p.time||"").slice(0,10), time: p.time, lg: p.lg, n: p.n, team: p.team, opp: p.opp, ha: p.ha, k: p.k, label: p.label, dir: p.dir, line: f.line, price: validPrice(f.price) ? f.price : null, rating, r: res.r, v: Number.isFinite(res.v) ? res.v : null });
     }
     if (rating==="Strong") add(groups.strong, p, res, f);
+    // At tip: the label users saw on the last pregame snapshot (market re-check included), at the same graded line.
+    const l=p.last;
+    if (l && Number.isFinite(l.ai) && Date.parse(l.at) < Date.parse(p.time)) {
+      if (l.line !== f.line) atTip.excludedChangedLine++;
+      else {
+        const tipRating = l.ai >= STRONG ? "Strong" : l.ai >= 65 ? "Good" : "Lean";
+        if (l.top === true) add(atTip.topPicks, p, res, f);
+        if (tipRating === "Strong") add(atTip.strong, p, res, f);
+        if (tipRating === "Good") add(atTip.good, p, res, f);
+        if (l.marketMove?.dropped === true) add(atTip.marketMovedDown, p, res, f);
+      }
+    }
     for (const [g, k] of [["league", p.lg], ["tier", score===null?"unknown":tier(score)], ["stat", p.lg + ":" + p.k], ["confidence", validProbability(f.prob)?probBucket(f.prob):"unknown"],["rating",rating],["model",p.model||"unversioned"]])
       add(by[g][k] ||= blank(), p, res, f);
   }
   const out = { version:2, updated: new Date().toISOString(), integrity, note: "First observed line, price, probability, rating and top status; no later-quote substitution. Legacy flat records counted separately in integrity.missingFirst. Expected uses available original probabilities only. beatClose is directional price movement at unchanged threshold between first and last observed pregame quotes, not verified closing odds; changed thresholds excluded. Units/ROI are hypothetical equal-unit results at original prices. Research-held markets (not recommendations) are counted only in research.", relabeledToCardRating: relabeled, all: finish(groups.all), topPicks: finish(groups.topPicks), strong: finish(groups.strong), research: finish(groups.research) };
   for (const g of Object.keys(by)) out[g] = Object.fromEntries(Object.entries(by[g]).sort().map(([k, b]) => [k, finish(b)]));
   // Read by the site's Record tab so every user sees the same official record.
+  out.atTip = { note: "Label from the last pregame snapshot (after the market re-check, market-recheck-v1 from Dec 16, 2026), graded at the original line and price; picks whose line changed are excluded.", topPicks: finish(atTip.topPicks), strong: finish(atTip.strong), good: finish(atTip.good), marketMovedDown: finish(atTip.marketMovedDown), excludedChangedLine: atTip.excludedChangedLine };
   out.topByLeague = Object.fromEntries(Object.entries(topByLeague).sort().map(([k, b]) => [k, finish(b)]));
   out.recentTop = recentTop.sort((a, b) => String(b.time).localeCompare(String(a.time)) || String(a.n).localeCompare(String(b.n))).slice(0, 150);
   return out;

@@ -64,3 +64,19 @@ test("market reliability rejects unverified outcomes, future grades and duplicat
  const a=marketPair(1),b=marketPair(2),c=marketPair(3);b[1].verification.final=false;c[1].at="2026-12-08T00:00:00Z";
  const r=marketReliability([a,a,b,c],"2026-12-07T12:00:00Z");assert.equal(r.excluded.duplicate_market,2);assert.equal(r.excluded.unverified_final,1);assert.equal(r.excluded.outside_window_or_unavailable,1);assert.equal(Object.keys(r.byMarket).length,0);
 });
+
+test("at-tip view grades the label users saw before the game, at the original line, and tracks market drops", () => {
+  const base = (first, last) => originalPick({ first: { ...originalPick().first, ...first }, last: { ...originalPick().last, line: 26.5, price: -120, ...last } });
+  const kept = base({ ai: 88, top: true }, { ai: 88, top: true, marketMove: null });
+  const dropped = base({ ai: 88, top: true }, { ai: 79, top: false, marketMove: { policy: "market-recheck-v1", kind: "price", dir: "against", dropped: true } });
+  const moved = base({ ai: 88, top: true }, { line: 27.5, ai: 90, top: true });
+  const r = buildRecord([[kept, { v: 30, r: "W" }], [dropped, { v: 20, r: "L" }], [moved, { v: 30, r: "W" }]]);
+  // The posted record is unchanged: all three were posted as Strong Top Picks.
+  assert.equal(r.topPicks.W, 2); assert.equal(r.topPicks.L, 1); assert.equal(r.strong.n, 3);
+  // At tip: the dropped pick shows as Good (not Strong, not Top); the changed-line pick is left out.
+  assert.equal(r.atTip.topPicks.W, 1); assert.equal(r.atTip.topPicks.L, 0);
+  assert.equal(r.atTip.strong.n, 1); assert.equal(r.atTip.good.L, 1);
+  assert.equal(r.atTip.marketMovedDown.L, 1); assert.equal(r.atTip.excludedChangedLine, 1);
+  // Graded at the original price, never the later one.
+  assert.equal(r.atTip.topPicks.units, Math.round(100 * 100 / 115) / 100);
+});
