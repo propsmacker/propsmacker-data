@@ -1,48 +1,129 @@
 {
-  "updated": "2026-12-16T03:04:21.087Z",
+  "updated": "2026-12-16T05:45:05.881Z",
   "leagues": {
     "nba": {
       "status": "ok",
-      "added": 0,
-      "updated": 2,
+      "added": 14,
+      "updated": 0,
       "rejected": 0,
-      "returned": 2,
+      "returned": 14,
       "diagnostics": {
-        "fixtures": 8,
-        "unmatchedTeams": 7,
+        "fixtures": 7,
+        "unmatchedTeams": 0,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 1,
+        "simulated": 7,
         "excludedNhlRegulationSpreads": 0,
         "historySources": {
-          "7": {
-            "available": 23,
-            "used": 23
-          },
-          "22": {
+          "2": {
             "available": 25,
             "used": 25
+          },
+          "3": {
+            "available": 25,
+            "used": 25
+          },
+          "8": {
+            "available": 25,
+            "used": 25
+          },
+          "9": {
+            "available": 25,
+            "used": 25
+          },
+          "11": {
+            "available": 25,
+            "used": 25
+          },
+          "12": {
+            "available": 24,
+            "used": 24
+          },
+          "13": {
+            "available": 25,
+            "used": 25
+          },
+          "14": {
+            "available": 25,
+            "used": 25
+          },
+          "16": {
+            "available": 25,
+            "used": 25
+          },
+          "18": {
+            "available": 25,
+            "used": 25
+          },
+          "21": {
+            "available": 25,
+            "used": 25
+          },
+          "27": {
+            "available": 25,
+            "used": 25
+          },
+          "29": {
+            "available": 25,
+            "used": 25
+          },
+          "30": {
+            "available": 24,
+            "used": 24
           }
         },
-        "generated": 2,
+        "generated": 14,
         "filtered": 0
       }
     },
     "nhl": {
-      "status": "empty_capture",
-      "added": 0,
+      "status": "ok",
+      "added": 4,
       "updated": 0,
       "rejected": 0,
-      "returned": 0,
+      "returned": 4,
       "diagnostics": {
         "fixtures": 4,
-        "unmatchedTeams": 4,
+        "unmatchedTeams": 0,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 0,
-        "excludedNhlRegulationSpreads": 0,
-        "historySources": {},
-        "generated": 0,
+        "simulated": 4,
+        "excludedNhlRegulationSpreads": 4,
+        "historySources": {
+          "12": {
+            "available": 25,
+            "used": 25
+          },
+          "13": {
+            "available": 25,
+            "used": 25
+          },
+          "15": {
+            "available": 25,
+            "used": 25
+          },
+          "17": {
+            "available": 25,
+            "used": 25
+          },
+          "18": {
+            "available": 25,
+            "used": 25
+          },
+          "22": {
+            "available": 25,
+            "used": 25
+          },
+          "25": {
+            "available": 25,
+            "used": 25
+          },
+          "37": {
+            "available": 25,
+            "used": 25
+          }
+        },
+        "generated": 4,
         "filtered": 0
       }
     },
@@ -88,19 +169,19 @@
       "teamHistories": 0
     },
     "player-data/nfl.json": {
-      "at": "2026-12-16T03:01:57.933Z",
+      "at": "2026-12-16T05:42:36.328Z",
       "teamHistories": 32
     },
     "player-data/nba.json": {
-      "at": "2026-12-16T03:01:57.933Z",
-      "teamHistories": 4
+      "at": "2026-12-16T05:42:36.328Z",
+      "teamHistories": 26
     },
     "player-data/nhl.json": {
-      "at": "2026-12-16T03:01:57.933Z",
-      "teamHistories": 12
+      "at": "2026-12-16T05:42:36.328Z",
+      "teamHistories": 8
     },
     "player-data/mlb.json": {
-      "at": "2026-12-16T03:01:57.933Z",
+      "at": "2026-12-16T05:42:36.328Z",
       "teamHistories": 0
     }
   }

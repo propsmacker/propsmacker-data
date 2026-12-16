@@ -3644,5 +3644,222 @@
         "reason": null
       }
     ]
+  },
+  "2026-12-16|nba": {
+    "version": 1,
+    "day": "2026-12-16",
+    "league": "nba",
+    "capturedAt": "2026-12-16T05:43:31.356Z",
+    "sourceAt": "2026-12-16T05:43:31.356Z",
+    "reliabilityAt": "2026-12-15T17:00:22.886Z",
+    "pool": 18,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910118",
+            "pid": "4066648",
+            "name": "Rui Hachimura",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 4.5,
+            "price": -150,
+            "prob": 0.6107722052401746,
+            "ai": 80,
+            "time": "2026-12-17T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910119",
+            "pid": "3908845",
+            "name": "John Collins",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 5.5,
+            "price": -130,
+            "prob": 0.5830072457200404,
+            "ai": 80,
+            "time": "2026-12-17T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910118",
+            "pid": "4433249",
+            "name": "Moussa Diabate",
+            "k": "pr",
+            "dir": "over",
+            "line": 19.5,
+            "price": -125,
+            "prob": 0.5711929695431472,
+            "ai": 80,
+            "time": "2026-12-17T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910119",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "pr",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5811329695431472,
+            "ai": 80,
+            "time": "2026-12-17T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910119",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "pr",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5811329695431472,
+            "ai": 80,
+            "time": "2026-12-17T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910118",
+            "pid": "4433249",
+            "name": "Moussa Diabate",
+            "k": "pr",
+            "dir": "over",
+            "line": 19.5,
+            "price": -125,
+            "prob": 0.5711929695431472,
+            "ai": 80,
+            "time": "2026-12-17T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910125",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 28.5,
+            "price": -120,
+            "prob": 0.552323947368421,
+            "ai": 80,
+            "time": "2026-12-17T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910118",
+            "pid": "4433249",
+            "name": "Moussa Diabate",
+            "k": "pr",
+            "dir": "over",
+            "line": 19.5,
+            "price": -125,
+            "prob": 0.5711929695431472,
+            "ai": 80,
+            "time": "2026-12-17T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910119",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "pr",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5811329695431472,
+            "ai": 80,
+            "time": "2026-12-17T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910125",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 28.5,
+            "price": -120,
+            "prob": 0.552323947368421,
+            "ai": 80,
+            "time": "2026-12-17T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910118",
+            "pid": "3936099",
+            "name": "Derrick Jones Jr.",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -120,
+            "prob": 0.562473947368421,
+            "ai": 66,
+            "time": "2026-12-17T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910119",
+            "pid": "3136193",
+            "name": "Devin Booker",
+            "k": "ra",
+            "dir": "under",
+            "line": 7.5,
+            "price": 105,
+            "prob": 0.500960588666341,
+            "ai": 63,
+            "time": "2026-12-17T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910118",
+            "pid": "4433249",
+            "name": "Moussa Diabate",
+            "k": "pr",
+            "dir": "over",
+            "line": 19.5,
+            "price": -125,
+            "prob": 0.5711929695431472,
+            "ai": 80,
+            "time": "2026-12-17T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910119",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "pr",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5811329695431472,
+            "ai": 80,
+            "time": "2026-12-17T00:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
   }
 }
