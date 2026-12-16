@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "updated": "2026-12-15T17:00:23.288Z",
+  "updated": "2026-12-16T10:20:00.657Z",
   "mode": "shadow_only",
   "promotion": "manual_only",
   "groups": {
     "nba:Safest 2-leg": {
-      "captured": 7,
+      "captured": 8,
       "abstained": 0,
-      "paired": 6,
-      "baselineWins": 4,
-      "challengerWins": 4,
+      "paired": 7,
+      "baselineWins": 5,
+      "challengerWins": 5,
       "baselineLosses": 2,
       "challengerLosses": 2,
       "pending": 1,
@@ -26,21 +26,22 @@
         "2026-12-10",
         "2026-12-12",
         "2026-12-13",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
-      "baselineHitRate": 0.666667,
-      "challengerHitRate": 0.666667,
+      "baselineHitRate": 0.714286,
+      "challengerHitRate": 0.714286,
       "status": "collecting_data"
     },
     "nba:Best 3-leg": {
-      "captured": 4,
+      "captured": 5,
       "abstained": 1,
       "paired": 2,
       "baselineWins": 0,
       "challengerWins": 0,
       "baselineLosses": 2,
       "challengerLosses": 2,
-      "pending": 0,
+      "pending": 1,
       "reduced": 1,
       "baselineOnly": {
         "W": 0,
@@ -57,14 +58,14 @@
       "status": "collecting_data"
     },
     "nba:Best value": {
-      "captured": 7,
+      "captured": 8,
       "abstained": 1,
       "paired": 4,
       "baselineWins": 1,
       "challengerWins": 1,
       "baselineLosses": 3,
       "challengerLosses": 3,
-      "pending": 1,
+      "pending": 2,
       "reduced": 1,
       "baselineOnly": {
         "W": 0,
@@ -106,12 +107,12 @@
     "nhl:Safest 2-leg": {
       "captured": 9,
       "abstained": 5,
-      "paired": 3,
+      "paired": 4,
       "baselineWins": 1,
       "challengerWins": 1,
-      "baselineLosses": 2,
-      "challengerLosses": 2,
-      "pending": 1,
+      "baselineLosses": 3,
+      "challengerLosses": 3,
+      "pending": 0,
       "reduced": 0,
       "baselineOnly": {
         "W": 3,
@@ -122,21 +123,22 @@
       "days": [
         "2026-12-08",
         "2026-12-10",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-15"
       ],
-      "baselineHitRate": 0.333333,
-      "challengerHitRate": 0.333333,
+      "baselineHitRate": 0.25,
+      "challengerHitRate": 0.25,
       "status": "collecting_data"
     },
     "nhl:Best value": {
       "captured": 7,
       "abstained": 4,
-      "paired": 2,
+      "paired": 3,
       "baselineWins": 2,
       "challengerWins": 0,
-      "baselineLosses": 0,
-      "challengerLosses": 2,
-      "pending": 1,
+      "baselineLosses": 1,
+      "challengerLosses": 3,
+      "pending": 0,
       "reduced": 0,
       "baselineOnly": {
         "W": 2,
@@ -146,21 +148,22 @@
       },
       "days": [
         "2026-12-10",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-15"
       ],
-      "baselineHitRate": 1,
+      "baselineHitRate": 0.666667,
       "challengerHitRate": 0,
       "status": "collecting_data"
     },
     "nhl:Best 3-leg": {
       "captured": 4,
       "abstained": 1,
-      "paired": 2,
+      "paired": 3,
       "baselineWins": 0,
       "challengerWins": 0,
-      "baselineLosses": 2,
-      "challengerLosses": 2,
-      "pending": 1,
+      "baselineLosses": 3,
+      "challengerLosses": 3,
+      "pending": 0,
       "reduced": 0,
       "baselineOnly": {
         "W": 0,
@@ -170,7 +173,8 @@
       },
       "days": [
         "2026-12-10",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-15"
       ],
       "baselineHitRate": 0,
       "challengerHitRate": 0,
@@ -188,8 +192,8 @@
       "reduced": 0,
       "baselineOnly": {
         "W": 0,
-        "L": 2,
-        "pending": 2,
+        "L": 3,
+        "pending": 1,
         "reduced": 0
       },
       "days": [],

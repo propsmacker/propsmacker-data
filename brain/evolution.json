@@ -1,49 +1,49 @@
 {
-  "updated": "2026-12-15T17:00:24.132Z",
+  "updated": "2026-12-16T10:20:01.720Z",
   "version": 1,
   "mode": "shadow_only",
   "model": "sim10k-v2",
   "quality": {
-    "logged": 4100,
+    "logged": 4200,
     "missingTwoSidedOdds": 0,
     "missingBookMatch": 0,
     "smallSample": 76,
-    "injuryFlag": 328,
-    "trapFlag": 643,
+    "injuryFlag": 333,
+    "trapFlag": 670,
     "invalidPregame": 0
   },
   "excluded": {
     "void": 140,
-    "pending": 147
+    "pending": 115
   },
   "all": {
-    "settled": 3813,
+    "settled": 3945,
     "market": {
-      "n": 3813,
-      "days": 12,
-      "events": 156,
-      "baselineBrier": 0.245581,
-      "comparisonBrier": 0.245405,
-      "improvement": 0.000177
+      "n": 3945,
+      "days": 13,
+      "events": 167,
+      "baselineBrier": 0.245663,
+      "comparisonBrier": 0.245532,
+      "improvement": 0.000131
     },
     "opportunity": {
-      "n": 419,
-      "days": 9,
-      "events": 48,
-      "baselineBrier": 0.245258,
-      "comparisonBrier": 0.245596,
-      "improvement": -0.000338
+      "n": 430,
+      "days": 10,
+      "events": 51,
+      "baselineBrier": 0.245374,
+      "comparisonBrier": 0.245428,
+      "improvement": -0.000054
     }
   },
   "top": {
-    "settled": 162,
+    "settled": 171,
     "market": {
-      "n": 162,
-      "days": 12,
-      "events": 89,
-      "baselineBrier": 0.239454,
-      "comparisonBrier": 0.240842,
-      "improvement": -0.001389
+      "n": 171,
+      "days": 13,
+      "events": 94,
+      "baselineBrier": 0.242571,
+      "comparisonBrier": 0.243533,
+      "improvement": -0.000962
     },
     "opportunity": {
       "n": 12,
@@ -56,22 +56,22 @@
   },
   "byLeague": {
     "nba": {
-      "settled": 3091,
+      "settled": 3200,
       "market": {
-        "n": 3091,
-        "days": 11,
-        "events": 59,
-        "baselineBrier": 0.247662,
-        "comparisonBrier": 0.24778,
-        "improvement": -0.000118
+        "n": 3200,
+        "days": 12,
+        "events": 61,
+        "baselineBrier": 0.247384,
+        "comparisonBrier": 0.247735,
+        "improvement": -0.000351
       },
       "opportunity": {
-        "n": 417,
-        "days": 9,
-        "events": 46,
-        "baselineBrier": 0.245586,
-        "comparisonBrier": 0.245903,
-        "improvement": -0.000317
+        "n": 427,
+        "days": 10,
+        "events": 48,
+        "baselineBrier": 0.24582,
+        "comparisonBrier": 0.245789,
+        "improvement": 0.000031
       }
     },
     "nfl": {
@@ -94,22 +94,22 @@
       }
     },
     "nhl": {
-      "settled": 156,
+      "settled": 179,
       "market": {
-        "n": 156,
-        "days": 12,
-        "events": 68,
-        "baselineBrier": 0.220266,
-        "comparisonBrier": 0.219921,
-        "improvement": 0.000345
+        "n": 179,
+        "days": 13,
+        "events": 77,
+        "baselineBrier": 0.229035,
+        "comparisonBrier": 0.225367,
+        "improvement": 0.003668
       },
       "opportunity": {
-        "n": 2,
-        "days": 2,
-        "events": 2,
-        "baselineBrier": 0.176894,
-        "comparisonBrier": 0.181588,
-        "improvement": -0.004695
+        "n": 3,
+        "days": 3,
+        "events": 3,
+        "baselineBrier": 0.181848,
+        "comparisonBrier": 0.194036,
+        "improvement": -0.012188
       }
     }
   },
