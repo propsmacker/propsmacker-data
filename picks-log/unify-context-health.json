@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T20:36:43.744Z",
+  "updated": "2026-12-16T21:27:42.890Z",
   "mode": "shadow_only",
   "availability": {
     "not_listed": 393,
@@ -18,8 +18,8 @@
     "context_only_unsupported_market": 38
   },
   "correlation": {
-    "sameGamePairs": 5,
-    "sharedScenarioPairs": 1
+    "sameGamePairs": 6,
+    "sharedScenarioPairs": 2
   },
   "leagues": {
     "nba": {
