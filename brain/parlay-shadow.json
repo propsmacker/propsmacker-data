@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T10:20:00.657Z",
+  "updated": "2026-12-16T16:08:08.684Z",
   "mode": "shadow_only",
   "promotion": "manual_only",
   "groups": {
@@ -65,8 +65,8 @@
       "challengerWins": 1,
       "baselineLosses": 3,
       "challengerLosses": 3,
-      "pending": 2,
-      "reduced": 1,
+      "pending": 1,
+      "reduced": 2,
       "baselineOnly": {
         "W": 0,
         "L": 0,

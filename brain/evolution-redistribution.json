@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-16T10:20:03.235Z",
+  "updated": "2026-12-16T16:08:10.562Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
     "not_captured": 100,
-    "insufficient_matched_with_without_history": 746,
+    "insufficient_matched_with_without_history": 837,
     "no_team_injury_report": 78,
-    "own_availability_uncertain": 89,
-    "no_reported_out_teammate": 69,
-    "eligible": 283
+    "own_availability_uncertain": 112,
+    "no_reported_out_teammate": 87,
+    "eligible": 318
   },
   "all": {
     "n": 275,

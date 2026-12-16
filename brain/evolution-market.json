@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T10:20:02.314Z",
+  "updated": "2026-12-16T16:08:09.904Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -385,8 +385,8 @@
     }
   },
   "excluded": {
-    "pending": 115,
-    "invalidOrUnsupported": 140
+    "pending": 508,
+    "invalidOrUnsupported": 147
   },
   "limitations": [
     "Only Hard Rock no-vig prices; Pinnacle comparison remains separate and opt-in.",
