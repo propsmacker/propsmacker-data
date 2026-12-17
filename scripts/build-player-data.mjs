@@ -429,9 +429,13 @@ async function buildLeague(lg){
   }
   const byPlayer=injuryData?.byPlayer||{};
   const roster=[];
-  for(const row of pools)for(const player of row.players){
-    if(/out|injured reserve/i.test(byPlayer[player.n.toLowerCase()]?.s||""))continue;
-    roster.push({...player,t:row.team,teamGameId:row.pool.lastGameId||""});
+  for(const row of pools){
+    // Position from the team's ESPN roster (NBA G/F/C, NFL QB/RB/WR/TE, NHL C/LW/RW/D/G), shown on the P$ cards.
+    const posById=new Map((row.roster?.ppl||[]).map(x=>[String(x.id),x.pos||""]));
+    for(const player of row.players){
+      if(/out|injured reserve/i.test(byPlayer[player.n.toLowerCase()]?.s||""))continue;
+      roster.push({...player,pos:player.pos||posById.get(String(player.id))||"",t:row.team,teamGameId:row.pool.lastGameId||""});
+    }
   }
   const logs=await mapLimit(roster,8,async player=>{
     if(!player.teamGameId)return null;
