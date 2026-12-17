@@ -3861,5 +3861,49 @@
         "reason": null
       }
     ]
+  },
+  "2026-12-17|nhl": {
+    "version": 1,
+    "day": "2026-12-17",
+    "league": "nhl",
+    "capturedAt": "2026-12-17T05:44:32.915Z",
+    "sourceAt": "2026-12-17T05:44:32.915Z",
+    "reliabilityAt": "2026-12-16T16:08:08.407Z",
+    "pool": 2,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892953",
+            "pid": "5103645",
+            "name": "Jackson Blake",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -185,
+            "prob": 0.6513389649183744,
+            "ai": 80,
+            "time": "2026-12-18T02:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892949",
+            "pid": "3891952",
+            "name": "Artemi Panarin",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -105,
+            "prob": 0.5009809055118111,
+            "ai": 58,
+            "time": "2026-12-18T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      }
+    ]
   }
 }
