@@ -1,7 +1,7 @@
 {
  "modelEnd": "2026-12-03",
  "version": 2,
- "updated": "2026-12-16T16:08:08.684Z",
+ "updated": "2026-12-17T10:13:56.591Z",
  "integrity": {
   "missingFirst": 0,
   "invalidGrade": 0,
@@ -568,6 +568,74 @@
    "roi": 0.012,
    "priced": 625
   }
+ },
+ "atTip": {
+  "note": "Label from the last pregame snapshot (after the market re-check, market-recheck-v1 from Dec 16, 2026), graded at the original line and price; picks whose line changed are excluded.",
+  "topPicks": {
+   "W": 21,
+   "L": 13,
+   "P": 0,
+   "V": 0,
+   "hitRate": 0.618,
+   "expected": 0.623,
+   "probabilityCount": 34,
+   "beatClose": 0.55,
+   "comparablePriceMoves": 20,
+   "changedLine": 0,
+   "n": 34,
+   "units": 1.29,
+   "roi": 0.038,
+   "priced": 34
+  },
+  "strong": {
+   "W": 0,
+   "L": 0,
+   "P": 0,
+   "V": 0,
+   "hitRate": null,
+   "expected": null,
+   "probabilityCount": 0,
+   "beatClose": null,
+   "comparablePriceMoves": 0,
+   "changedLine": 0,
+   "n": 0,
+   "units": 0,
+   "roi": null,
+   "priced": 0
+  },
+  "good": {
+   "W": 13,
+   "L": 8,
+   "P": 0,
+   "V": 0,
+   "hitRate": 0.619,
+   "expected": 0.631,
+   "probabilityCount": 21,
+   "beatClose": 0.615,
+   "comparablePriceMoves": 13,
+   "changedLine": 0,
+   "n": 21,
+   "units": 1.26,
+   "roi": 0.06,
+   "priced": 21
+  },
+  "marketMovedDown": {
+   "W": 0,
+   "L": 0,
+   "P": 0,
+   "V": 0,
+   "hitRate": null,
+   "expected": null,
+   "probabilityCount": 0,
+   "beatClose": null,
+   "comparablePriceMoves": 0,
+   "changedLine": 0,
+   "n": 0,
+   "units": 0,
+   "roi": null,
+   "priced": 0
+  },
+  "excludedChangedLine": 91
  },
  "topByLeague": {
   "nba": {
