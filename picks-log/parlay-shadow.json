@@ -3905,5 +3905,248 @@
         "reason": "insufficient_eligible_legs"
       }
     ]
+  },
+  "2026-12-17|nba": {
+    "version": 1,
+    "day": "2026-12-17",
+    "league": "nba",
+    "capturedAt": "2026-12-17T10:35:47.407Z",
+    "sourceAt": "2026-12-17T10:35:47.407Z",
+    "reliabilityAt": "2026-12-17T10:13:56.121Z",
+    "pool": 27,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910132",
+            "pid": "4869342",
+            "name": "Dyson Daniels",
+            "k": "assists",
+            "dir": "under",
+            "line": 7.5,
+            "price": -150,
+            "prob": 0.6145172052401746,
+            "ai": 79,
+            "time": "2026-12-18T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910130",
+            "pid": "4017837",
+            "name": "Ivica Zubac",
+            "k": "pa",
+            "dir": "under",
+            "line": 16.5,
+            "price": -125,
+            "prob": 0.5605179695431473,
+            "ai": 80,
+            "time": "2026-12-18T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910132",
+            "pid": "4278039",
+            "name": "Nickeil Alexander-Walker",
+            "k": "points",
+            "dir": "under",
+            "line": 22.5,
+            "price": -115,
+            "prob": 0.56475,
+            "ai": 80,
+            "time": "2026-12-18T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910130",
+            "pid": "4395712",
+            "name": "Andrew Nembhard",
+            "k": "points",
+            "dir": "under",
+            "line": 14.5,
+            "price": -115,
+            "prob": 0.59583,
+            "ai": 64,
+            "time": "2026-12-18T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910132",
+            "pid": "5149077",
+            "name": "Kingston Flemings",
+            "k": "ra",
+            "dir": "under",
+            "line": 11.5,
+            "price": -135,
+            "prob": 0.5901097524752476,
+            "ai": 79,
+            "time": "2026-12-18T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910130",
+            "pid": "3133603",
+            "name": "Kelly Oubre Jr.",
+            "k": "pra",
+            "dir": "over",
+            "line": 18.5,
+            "price": -120,
+            "prob": 0.552323947368421,
+            "ai": 80,
+            "time": "2026-12-18T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910131",
+            "pid": "4873153",
+            "name": "Morez Johnson Jr.",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 6.5,
+            "price": -140,
+            "prob": 0.5901601685393258,
+            "ai": 65,
+            "time": "2026-12-18T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910132",
+            "pid": "4278039",
+            "name": "Nickeil Alexander-Walker",
+            "k": "points",
+            "dir": "under",
+            "line": 22.5,
+            "price": -115,
+            "prob": 0.56475,
+            "ai": 80,
+            "time": "2026-12-18T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910130",
+            "pid": "4395712",
+            "name": "Andrew Nembhard",
+            "k": "points",
+            "dir": "under",
+            "line": 14.5,
+            "price": -115,
+            "prob": 0.59583,
+            "ai": 64,
+            "time": "2026-12-18T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910131",
+            "pid": "4278594",
+            "name": "Naji Marshall",
+            "k": "points",
+            "dir": "under",
+            "line": 11.5,
+            "price": -110,
+            "prob": 0.568706052631579,
+            "ai": 64,
+            "time": "2026-12-18T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910130",
+            "pid": "4395712",
+            "name": "Andrew Nembhard",
+            "k": "points",
+            "dir": "under",
+            "line": 14.5,
+            "price": -115,
+            "prob": 0.59583,
+            "ai": 64,
+            "time": "2026-12-18T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910131",
+            "pid": "4278594",
+            "name": "Naji Marshall",
+            "k": "points",
+            "dir": "under",
+            "line": 11.5,
+            "price": -110,
+            "prob": 0.568706052631579,
+            "ai": 64,
+            "time": "2026-12-18T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910132",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "pr",
+            "dir": "under",
+            "line": 37.5,
+            "price": -110,
+            "prob": 0.558941052631579,
+            "ai": 80,
+            "time": "2026-12-18T02:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910132",
+            "pid": "4278039",
+            "name": "Nickeil Alexander-Walker",
+            "k": "points",
+            "dir": "under",
+            "line": 22.5,
+            "price": -115,
+            "prob": 0.56475,
+            "ai": 80,
+            "time": "2026-12-18T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910130",
+            "pid": "4395712",
+            "name": "Andrew Nembhard",
+            "k": "points",
+            "dir": "under",
+            "line": 14.5,
+            "price": -115,
+            "prob": 0.59583,
+            "ai": 64,
+            "time": "2026-12-18T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910131",
+            "pid": "4278594",
+            "name": "Naji Marshall",
+            "k": "points",
+            "dir": "under",
+            "line": 11.5,
+            "price": -110,
+            "prob": 0.568706052631579,
+            "ai": 64,
+            "time": "2026-12-18T00:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
   }
 }
