@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-17T10:13:59.124Z",
+  "updated": "2026-12-17T16:09:56.162Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
     "not_captured": 100,
-    "insufficient_matched_with_without_history": 883,
+    "insufficient_matched_with_without_history": 911,
     "no_team_injury_report": 82,
     "own_availability_uncertain": 117,
     "no_reported_out_teammate": 88,
-    "eligible": 340
+    "eligible": 362
   },
   "all": {
     "n": 338,
     "events": 41,
     "days": 9,
-    "baselineBrier": 0.240215,
-    "neutralBrier": 0.237015,
-    "challengerBrier": 0.23808,
-    "marketBrier": 0.242674,
+    "baselineBrier": 0.24053,
+    "neutralBrier": 0.237201,
+    "challengerBrier": 0.238169,
+    "marketBrier": 0.242824,
     "status": "collecting_data"
   },
   "byMarket": {
@@ -45,10 +45,10 @@
       "n": 68,
       "events": 34,
       "days": 9,
-      "baselineBrier": 0.244304,
-      "neutralBrier": 0.242513,
-      "challengerBrier": 0.243986,
-      "marketBrier": 0.249514,
+      "baselineBrier": 0.245255,
+      "neutralBrier": 0.243072,
+      "challengerBrier": 0.244254,
+      "marketBrier": 0.249964,
       "status": "collecting_data"
     },
     "totalRebounds": {

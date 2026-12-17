@@ -1,7 +1,7 @@
 {
  "modelEnd": "2026-12-03",
  "version": 2,
- "updated": "2026-12-17T10:13:56.591Z",
+ "updated": "2026-12-17T16:09:53.352Z",
  "integrity": {
   "missingFirst": 0,
   "invalidGrade": 0,
@@ -567,6 +567,40 @@
    "units": 7.33,
    "roi": 0.012,
    "priced": 625
+  }
+ },
+ "policy": {
+  "nba:legacy": {
+   "W": 336,
+   "L": 273,
+   "P": 0,
+   "V": 2,
+   "hitRate": 0.552,
+   "expected": 0.554,
+   "probabilityCount": 609,
+   "beatClose": 0.452,
+   "comparablePriceMoves": 272,
+   "changedLine": 91,
+   "n": 609,
+   "units": 8.67,
+   "roi": 0.014,
+   "priced": 609
+  },
+  "nhl:legacy": {
+   "W": 9,
+   "L": 7,
+   "P": 0,
+   "V": 0,
+   "hitRate": 0.563,
+   "expected": 0.634,
+   "probabilityCount": 16,
+   "beatClose": 0.25,
+   "comparablePriceMoves": 8,
+   "changedLine": 0,
+   "n": 16,
+   "units": -1.34,
+   "roi": -0.084,
+   "priced": 16
   }
  },
  "atTip": {

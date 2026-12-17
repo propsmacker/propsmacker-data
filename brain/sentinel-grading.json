@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T10:13:56.044Z",
+  "updated": "2026-12-17T16:09:52.698Z",
   "version": 1,
   "daysBack": 5,
   "retryDays": 14,
@@ -8,12 +8,12 @@
     "unverifiedRemoved": 0,
     "nonFinal": 0,
     "unavailableEvent": 0,
-    "missingStats": 18,
-    "corrections": 0,
-    "verified": 808,
+    "missingStats": 2,
+    "corrections": 4,
+    "verified": 824,
     "explicitDnp": 25,
     "reviewedInactive": 0,
-    "absentFinal": 7
+    "absentFinal": 23
   },
   "unresolved": [
     {
@@ -35,182 +35,6 @@
       "market": "receptions",
       "side": "under",
       "time": "2026-12-11T01:15Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910119|4395702|pa|over",
-      "league": "nba",
-      "event": "401910119",
-      "player": "4395702",
-      "market": "pa",
-      "side": "over",
-      "time": "2026-12-17T00:00Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910119|4395702|pra|over",
-      "league": "nba",
-      "event": "401910119",
-      "player": "4395702",
-      "market": "pra",
-      "side": "over",
-      "time": "2026-12-17T00:00Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910128|3134907|ra|under",
-      "league": "nba",
-      "event": "401910128",
-      "player": "3134907",
-      "market": "ra",
-      "side": "under",
-      "time": "2026-12-17T01:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910128|3134907|pra|under",
-      "league": "nba",
-      "event": "401910128",
-      "player": "3134907",
-      "market": "pra",
-      "side": "under",
-      "time": "2026-12-17T01:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910128|3134907|points|under",
-      "league": "nba",
-      "event": "401910128",
-      "player": "3134907",
-      "market": "points",
-      "side": "under",
-      "time": "2026-12-17T01:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910128|3134907|totalRebounds|under",
-      "league": "nba",
-      "event": "401910128",
-      "player": "3134907",
-      "market": "totalRebounds",
-      "side": "under",
-      "time": "2026-12-17T01:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910129|4432847|assists|over",
-      "league": "nba",
-      "event": "401910129",
-      "player": "4432847",
-      "market": "assists",
-      "side": "over",
-      "time": "2026-12-17T02:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910128|3134907|pr|under",
-      "league": "nba",
-      "event": "401910128",
-      "player": "3134907",
-      "market": "pr",
-      "side": "under",
-      "time": "2026-12-17T01:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910128|3134907|pa|under",
-      "league": "nba",
-      "event": "401910128",
-      "player": "3134907",
-      "market": "pa",
-      "side": "under",
-      "time": "2026-12-17T01:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910129|4432847|pa|over",
-      "league": "nba",
-      "event": "401910129",
-      "player": "4432847",
-      "market": "pa",
-      "side": "over",
-      "time": "2026-12-17T02:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910129|4432847|pra|over",
-      "league": "nba",
-      "event": "401910129",
-      "player": "4432847",
-      "market": "pra",
-      "side": "over",
-      "time": "2026-12-17T02:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910119|4395702|steals|over",
-      "league": "nba",
-      "event": "401910119",
-      "player": "4395702",
-      "market": "steals",
-      "side": "over",
-      "time": "2026-12-17T00:00Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910129|4432847|pr|over",
-      "league": "nba",
-      "event": "401910129",
-      "player": "4432847",
-      "market": "pr",
-      "side": "over",
-      "time": "2026-12-17T02:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910129|4432847|points|over",
-      "league": "nba",
-      "event": "401910129",
-      "player": "4432847",
-      "market": "points",
-      "side": "over",
-      "time": "2026-12-17T02:30Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910119|4395702|pr|under",
-      "league": "nba",
-      "event": "401910119",
-      "player": "4395702",
-      "market": "pr",
-      "side": "under",
-      "time": "2026-12-17T00:00Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910119|4395702|points|under",
-      "league": "nba",
-      "event": "401910119",
-      "player": "4395702",
-      "market": "points",
-      "side": "under",
-      "time": "2026-12-17T00:00Z",
       "featured": false,
       "reason": "participation_unverified"
     }

@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-17T10:13:57.929Z",
+  "updated": "2026-12-17T16:09:54.820Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
     "n": 1852,
     "events": 169,
     "days": 13,
-    "baselineBrier": 0.243389,
-    "challengerBrier": 0.247277,
-    "improvement": -0.003888,
+    "baselineBrier": 0.243459,
+    "challengerBrier": 0.247345,
+    "improvement": -0.003886,
     "status": "collecting_data"
   },
   "byLeague": {
@@ -16,9 +16,9 @@
       "n": 1444,
       "events": 71,
       "days": 12,
-      "baselineBrier": 0.246766,
-      "challengerBrier": 0.250806,
-      "improvement": -0.00404,
+      "baselineBrier": 0.246855,
+      "challengerBrier": 0.250893,
+      "improvement": -0.004038,
       "status": "collecting_data"
     },
     "nfl": {
@@ -45,9 +45,9 @@
       "n": 279,
       "events": 71,
       "days": 12,
-      "baselineBrier": 0.250844,
-      "challengerBrier": 0.260385,
-      "improvement": -0.009541,
+      "baselineBrier": 0.251308,
+      "challengerBrier": 0.260839,
+      "improvement": -0.009531,
       "status": "collecting_data"
     },
     "nba:points": {
@@ -142,8 +142,8 @@
     }
   },
   "excluded": {
-    "missing": 331,
-    "pending": 139,
+    "missing": 329,
+    "pending": 180,
     "invalid": 0
   },
   "limitations": [
@@ -213,7 +213,7 @@
       }
     },
     "excluded": {
-      "missing": 319,
+      "missing": 360,
       "unverified": 0,
       "invalid": 0,
       "duplicates": 183,
@@ -244,14 +244,14 @@
         "events": 71,
         "days": 12,
         "weeks": 3,
-        "baselineBrier": 0.246842,
-        "challengerBrier": 0.25077,
-        "eventWeightedImprovement": -0.004,
+        "baselineBrier": 0.246934,
+        "challengerBrier": 0.25086,
+        "eventWeightedImprovement": -0.003998,
         "status": "collecting_data",
         "excluded": {
-          "missing_forecast": 3221,
-          "unverified_final": 61,
-          "pending": 5,
+          "missing_forecast": 3313,
+          "unverified_final": 66,
+          "pending": 50,
           "duplicate_market": 40
         },
         "byMarket": {
@@ -261,9 +261,9 @@
             "events": 71,
             "days": 12,
             "weeks": 3,
-            "baselineBrier": 0.251122,
-            "challengerBrier": 0.260471,
-            "eventWeightedImprovement": -0.010006,
+            "baselineBrier": 0.251596,
+            "challengerBrier": 0.260934,
+            "eventWeightedImprovement": -0.009996,
             "status": "collecting_data"
           },
           "points": {
@@ -320,9 +320,9 @@
         "eventWeightedImprovement": -0.005053,
         "status": "collecting_data",
         "excluded": {
-          "missing_forecast": 398,
+          "missing_forecast": 394,
           "unverified_final": 9,
-          "pending": 65,
+          "pending": 43,
           "duplicate_market": 2
         },
         "byMarket": {
@@ -425,7 +425,7 @@
         "status": "collecting_data",
         "excluded": {
           "missing_forecast": 41,
-          "pending": 6,
+          "pending": 15,
           "duplicate_market": 10
         },
         "byMarket": {

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "asOf": "2026-12-17T10:13:56.121Z",
+  "asOf": "2026-12-17T16:09:52.783Z",
   "policy": {
     "version": 1,
     "windowDays": 42,
@@ -21,17 +21,17 @@
     "nba:assists": {
       "all": {
         "n": 199,
-        "wins": 108,
-        "losses": 91,
+        "wins": 107,
+        "losses": 92,
         "pushes": 0,
         "events": 73,
         "days": 13,
         "weeks": 3,
-        "hitRate": 0.542714,
+        "hitRate": 0.537688,
         "meanBreakEven": 0.503371,
-        "unitROI": 0.076955,
-        "brier": 0.250381,
-        "marketBrier": 0.251185,
+        "unitROI": 0.068064,
+        "brier": 0.251032,
+        "marketBrier": 0.251493,
         "status": "collecting_data"
       },
       "strong": {
@@ -1324,7 +1324,7 @@
   "excluded": {
     "invalid_market_or_grade": 92,
     "outside_price_band": 790,
-    "unverified_final": 172,
+    "unverified_final": 188,
     "research_only_not_recommendation": 271,
     "duplicate_market": 132
   },

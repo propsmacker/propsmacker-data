@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "updated": "2026-12-17T10:13:56.591Z",
+  "updated": "2026-12-17T16:09:53.352Z",
   "mode": "shadow_only",
   "promotion": "manual_only",
   "groups": {
     "nba:Safest 2-leg": {
-      "captured": 8,
+      "captured": 9,
       "abstained": 0,
       "paired": 8,
       "baselineWins": 6,
       "challengerWins": 6,
       "baselineLosses": 2,
       "challengerLosses": 2,
-      "pending": 0,
+      "pending": 1,
       "reduced": 0,
       "baselineOnly": {
         "W": 0,
@@ -35,14 +35,14 @@
       "status": "collecting_data"
     },
     "nba:Best 3-leg": {
-      "captured": 5,
+      "captured": 6,
       "abstained": 1,
       "paired": 3,
       "baselineWins": 1,
       "challengerWins": 1,
       "baselineLosses": 2,
       "challengerLosses": 2,
-      "pending": 0,
+      "pending": 1,
       "reduced": 1,
       "baselineOnly": {
         "W": 0,
@@ -60,14 +60,14 @@
       "status": "collecting_data"
     },
     "nba:Best value": {
-      "captured": 8,
+      "captured": 9,
       "abstained": 1,
       "paired": 5,
       "baselineWins": 1,
       "challengerWins": 2,
       "baselineLosses": 4,
       "challengerLosses": 3,
-      "pending": 0,
+      "pending": 1,
       "reduced": 2,
       "baselineOnly": {
         "W": 0,

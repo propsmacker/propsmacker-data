@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T10:13:59.985Z",
+  "updated": "2026-12-17T16:09:57.096Z",
   "version": 1,
   "mode": "shadow_only",
   "policy": {
@@ -101,10 +101,10 @@
   },
   "excluded": {
     "unsupported_model": 775,
-    "not_first_snapshot_top": 4658,
-    "outside_fixed_price_band": 60,
+    "not_first_snapshot_top": 4780,
+    "outside_fixed_price_band": 64,
     "unverified_final": 5,
-    "pending": 16
+    "pending": 15
   },
   "review": "manual_only",
   "limitations": [
@@ -120,10 +120,10 @@
     "mode": "shadow_only",
     "coverage": {
       "not_captured": 1362,
-      "eligible": 1455,
-      "unsupported_market": 1809,
-      "missing_game_environment": 12,
-      "invalid_history": 35,
+      "eligible": 1484,
+      "unsupported_market": 1899,
+      "missing_game_environment": 11,
+      "invalid_history": 33,
       "missing_opportunity_efficiency": 2
     },
     "duplicateExcluded": 34,
@@ -133,12 +133,12 @@
         "events": 59,
         "days": 9,
         "weeks": 2,
-        "baselineBrier": 0.245302,
-        "challengerBrier": 0.247906,
-        "marketBrier": 0.246807,
-        "baselineLogLoss": 0.683678,
-        "challengerLogLoss": 0.689159,
-        "eventWeightedImprovement": -0.003459,
+        "baselineBrier": 0.24542,
+        "challengerBrier": 0.247986,
+        "marketBrier": 0.246862,
+        "baselineLogLoss": 0.683915,
+        "challengerLogLoss": 0.68932,
+        "eventWeightedImprovement": -0.003423,
         "status": "collecting_data"
       },
       "nfl": {
@@ -174,12 +174,12 @@
         "events": 58,
         "days": 9,
         "weeks": 2,
-        "baselineBrier": 0.251737,
-        "challengerBrier": 0.26178,
-        "marketBrier": 0.250788,
-        "baselineLogLoss": 0.696678,
-        "challengerLogLoss": 0.717751,
-        "eventWeightedImprovement": -0.010263,
+        "baselineBrier": 0.252348,
+        "challengerBrier": 0.262198,
+        "marketBrier": 0.251077,
+        "baselineLogLoss": 0.697905,
+        "challengerLogLoss": 0.718588,
+        "eventWeightedImprovement": -0.010087,
         "status": "collecting_data"
       },
       "nba:threes": {

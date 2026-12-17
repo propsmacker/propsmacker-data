@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T10:13:58.225Z",
+  "updated": "2026-12-17T16:09:55.150Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -9,42 +9,42 @@
       "0": {
         "n": 4589,
         "events": 181,
-        "brier": 0.245512,
-        "eventWeightedBrier": 0.235547,
+        "brier": 0.245525,
+        "eventWeightedBrier": 0.235554,
         "meanProbability": 0.502806,
-        "actual": 0.522336
+        "actual": 0.522118
       },
       "1": {
         "n": 4589,
         "events": 181,
-        "brier": 0.249498,
-        "eventWeightedBrier": 0.241713,
+        "brier": 0.249541,
+        "eventWeightedBrier": 0.241734,
         "meanProbability": 0.588922,
-        "actual": 0.522336
+        "actual": 0.522118
       },
       "0.25": {
         "n": 4589,
         "events": 181,
-        "brier": 0.244691,
-        "eventWeightedBrier": 0.235365,
+        "brier": 0.244712,
+        "eventWeightedBrier": 0.235375,
         "meanProbability": 0.524335,
-        "actual": 0.522336
+        "actual": 0.522118
       },
       "0.5": {
         "n": 4589,
         "events": 181,
-        "brier": 0.245082,
-        "eventWeightedBrier": 0.236332,
+        "brier": 0.24511,
+        "eventWeightedBrier": 0.236346,
         "meanProbability": 0.545864,
-        "actual": 0.522336
+        "actual": 0.522118
       },
       "0.75": {
         "n": 4589,
         "events": 181,
-        "brier": 0.246684,
-        "eventWeightedBrier": 0.238448,
+        "brier": 0.246719,
+        "eventWeightedBrier": 0.238465,
         "meanProbability": 0.567393,
-        "actual": 0.522336
+        "actual": 0.522118
       }
     },
     "walkForward": {
@@ -66,7 +66,7 @@
     "firstSnapshot": {
       "decided": 4589,
       "pushes": 0,
-      "historicalUnitReturn": -0.030731
+      "historicalUnitReturn": -0.031116
     },
     "lastObservedPregame": {
       "n": 4270,
@@ -162,42 +162,42 @@
         "0": {
           "n": 3838,
           "events": 74,
-          "brier": 0.247438,
-          "eventWeightedBrier": 0.24757,
+          "brier": 0.247454,
+          "eventWeightedBrier": 0.247586,
           "meanProbability": 0.499898,
-          "actual": 0.519541
+          "actual": 0.519281
         },
         "1": {
           "n": 3838,
           "events": 74,
-          "brier": 0.249875,
-          "eventWeightedBrier": 0.249789,
+          "brier": 0.249926,
+          "eventWeightedBrier": 0.249841,
           "meanProbability": 0.582188,
-          "actual": 0.519541
+          "actual": 0.519281
         },
         "0.25": {
           "n": 3838,
           "events": 74,
-          "brier": 0.246465,
-          "eventWeightedBrier": 0.246582,
+          "brier": 0.24649,
+          "eventWeightedBrier": 0.246608,
           "meanProbability": 0.52047,
-          "actual": 0.519541
+          "actual": 0.519281
         },
         "0.5": {
           "n": 3838,
           "events": 74,
-          "brier": 0.246547,
-          "eventWeightedBrier": 0.246623,
+          "brier": 0.246581,
+          "eventWeightedBrier": 0.246657,
           "meanProbability": 0.541043,
-          "actual": 0.519541
+          "actual": 0.519281
         },
         "0.75": {
           "n": 3838,
           "events": 74,
-          "brier": 0.247684,
-          "eventWeightedBrier": 0.247692,
+          "brier": 0.247727,
+          "eventWeightedBrier": 0.247735,
           "meanProbability": 0.561615,
-          "actual": 0.519541
+          "actual": 0.519281
         }
       },
       "walkForward": {
@@ -219,7 +219,7 @@
       "firstSnapshot": {
         "decided": 3838,
         "pushes": 0,
-        "historicalUnitReturn": -0.029466
+        "historicalUnitReturn": -0.029927
       },
       "lastObservedPregame": {
         "n": 3550,
@@ -385,8 +385,8 @@
     }
   },
   "excluded": {
-    "pending": 105,
-    "invalidOrUnsupported": 172
+    "pending": 214,
+    "invalidOrUnsupported": 188
   },
   "limitations": [
     "Only Hard Rock no-vig prices; Pinnacle comparison remains separate and opt-in.",

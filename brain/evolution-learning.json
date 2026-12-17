@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T10:13:58.856Z",
+  "updated": "2026-12-17T16:09:55.863Z",
   "version": 1,
   "mode": "shadow_only",
   "eligible": 4589,
@@ -110,9 +110,9 @@
       "n": 295,
       "events": 74,
       "meanProbability": 0.537355,
-      "actual": 0.535593,
-      "bias": 0.001762,
-      "brier": 0.251907
+      "actual": 0.532203,
+      "bias": 0.005152,
+      "brier": 0.252346
     },
     "nba:ra": {
       "n": 437,
@@ -247,8 +247,8 @@
       "n": 3052,
       "events": 74,
       "meanProbability": 0.544198,
-      "actual": 0.533093,
-      "brier": 0.247896
+      "actual": 0.532765,
+      "brier": 0.247938
     },
     "nba:40-50%": {
       "n": 461,
@@ -412,8 +412,8 @@
     "No automatic production promotion or extra paid API requests."
   ],
   "excluded": {
-    "pending": 105,
-    "invalidOrUnsupported": 172,
+    "pending": 214,
+    "invalidOrUnsupported": 188,
     "push": 0
   }
 }

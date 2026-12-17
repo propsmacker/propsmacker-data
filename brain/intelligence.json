@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "updated": "2026-12-17T10:13:57.068Z",
-  "logged": 4992,
+  "updated": "2026-12-17T16:09:53.880Z",
+  "logged": 5117,
   "excluded": {
-    "void": 172,
-    "pending": 105
+    "void": 188,
+    "pending": 214
   },
   "all": {
     "n": 4715,
     "days": 14,
     "events": 189,
-    "wins": 2470,
-    "actual": 0.5239,
+    "wins": 2469,
+    "actual": 0.5236,
     "predicted": 0.5465,
     "brier": 0.2448,
     "trendComparison": {
@@ -39,13 +39,13 @@
       "n": 3926,
       "days": 13,
       "events": 74,
-      "wins": 2044,
-      "actual": 0.5206,
+      "wins": 2043,
+      "actual": 0.5204,
       "predicted": 0.5415,
-      "brier": 0.2463,
+      "brier": 0.2464,
       "trendComparison": {
         "n": 3926,
-        "modelBrier": 0.2463,
+        "modelBrier": 0.2464,
         "trendOnlyBrier": 0.2637
       }
     },
@@ -83,13 +83,13 @@
       "n": 301,
       "days": 13,
       "events": 74,
-      "wins": 161,
-      "actual": 0.5349,
+      "wins": 160,
+      "actual": 0.5316,
       "predicted": 0.5378,
-      "brier": 0.2518,
+      "brier": 0.2522,
       "trendComparison": {
         "n": 301,
-        "modelBrier": 0.2518,
+        "modelBrier": 0.2522,
         "trendOnlyBrier": 0.278
       }
     },
@@ -449,13 +449,13 @@
       "n": 3561,
       "days": 14,
       "events": 150,
-      "wins": 1894,
-      "actual": 0.5319,
+      "wins": 1893,
+      "actual": 0.5316,
       "predicted": 0.5451,
-      "brier": 0.2481,
+      "brier": 0.2482,
       "trendComparison": {
         "n": 3561,
-        "modelBrier": 0.2481,
+        "modelBrier": 0.2482,
         "trendOnlyBrier": 0.2625
       }
     },
@@ -544,9 +544,9 @@
       "testEvents": 32,
       "status": "shadow_only",
       "offset": -0.0252,
-      "baselineBrier": 0.244,
-      "challengerBrier": 0.2439,
-      "improvement": 0,
+      "baselineBrier": 0.2441,
+      "challengerBrier": 0.244,
+      "improvement": 0.0001,
       "holdoutStart": "2026-12-13",
       "promotion": "manual_review_required"
     }
