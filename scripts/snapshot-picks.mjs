@@ -40,12 +40,24 @@ export function etDate(iso) {
 }
 export const keyOf = c => [c.lg, c.eid, c.pid, c.k, c.dir].join("|");
 
+// Dec 13-14, 2026: lines from an NFL game in progress were logged as picks for the same players' NEXT game.
+// A Hard Rock-priced candidate is only logged if lines.json has this exact player line in a game that starts
+// within 3 hours of the candidate's own game. No lines file (tests, outages) = no check.
+export function fromOwnGame(c, lines) {
+  if (!lines || !Array.isArray(lines.games)) return true;
+  if (!c || c.dir === "dd" || c.features?.hasBook !== true || !c.hrName || !Number.isFinite(Number(c.line))) return true;
+  const t = Date.parse(c.time), lg = String(c.lg || "").toUpperCase();
+  return lines.games.some(g => g.league === lg && Math.abs(Date.parse(g.start) - t) <= 3 * 36e5 &&
+    (g.props || []).some(p => p[2] === c.hrName && Number(p[1]) === Number(c.line)));
+}
+
 // Merge one snapshot into the day files (pure function, easy to test).
-export function mergeSnapshot(days, candidates, at) {
-  let added = 0, updated = 0;
+export function mergeSnapshot(days, candidates, at, lines = null) {
+  let added = 0, updated = 0, rejected = 0;
   for (const c of candidates) {
     if (!c || !c.eid || !c.pid || !c.k || !c.time) continue;
     if (Date.parse(c.time) <= Date.parse(at)) continue; // never touch a game that has started
+    if (!fromOwnGame(c, lines)) { rejected++; continue; } // line came from a different game
     const day = etDate(c.time);
     const file = (days[day] ||= { version: 1, date: day, picks: {} });
     const key = keyOf(c);
@@ -63,7 +75,7 @@ export function mergeSnapshot(days, candidates, at) {
     }
     if (c.top) file.picks[key].everTop = true;
   }
-  return { added, updated };
+  return { added, updated, rejected };
 }
 
 export function gridironCaptureHealth(days,all,at){
@@ -218,7 +230,8 @@ async function main() {
   const unifiedCoverage={};
   for(const c of all){if(c.lg!=="nba"&&c.lg!=="nfl")continue;let w=captureUnified(c,unifiedDatasets[c.lg],unifiedHistories[c.lg],at);const audit=auditUnified(c,w,{at,line:c.line,price:c.price,overOdds:c.features?.overOdds,underOdds:c.features?.underOdds,unifyAvailability:c.unifyAvailability});if(audit.status==="error"){const {probability,...evidence}=w;w={...evidence,reason:"watchdog_quarantine",watchdogFaults:audit.faults};}c.unifiedShadow=w;const k=c.lg+":"+w.reason;unifiedCoverage[k]=(unifiedCoverage[k]||0)+1;}
   fs.writeFileSync(path.join(OUT,"unified-intelligence-health.json"),JSON.stringify({version:1,mode:"shadow_only",updated:at,coverage:unifiedCoverage},null,2)+"\n");
-  const { added, updated } = mergeSnapshot(days, all, at);
+  const { added, updated, rejected } = mergeSnapshot(days, all, at, read("lines.json"));
+  if (rejected) console.log("Skipped " + rejected + " candidates whose Hard Rock line came from a different game.");
   fs.mkdirSync(OUT, { recursive: true });
   for (const [day, data] of Object.entries(days)) {
     data.updated = at;
