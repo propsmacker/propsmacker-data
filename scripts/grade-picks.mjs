@@ -306,7 +306,7 @@ function finish(b) {
 }
 export function buildRecord(pairs) {
   const topByLeague = {}, recentTop = [];
-  const groups = { all: blank(), topPicks: blank(), strong: blank(), research: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {}, rating: {}, model: {} };
+  const groups = { all: blank(), topPicks: blank(), strong: blank(), research: blank() }, by = { league: {}, tier: {}, stat: {}, confidence: {}, rating: {}, model: {}, policy: {} };
   const atTip = { topPicks: blank(), strong: blank(), good: blank(), marketMovedDown: blank(), excludedChangedLine: 0 };
   let relabeled=0;
   const integrity={missingFirst:0,invalidGrade:0,lineOrGradeMismatch:0,invalidPregame:0,missingOriginalPrice:0,missingOriginalProbability:0,missingOriginalRating:0};
@@ -347,7 +347,7 @@ export function buildRecord(pairs) {
         if (l.marketMove?.dropped === true) add(atTip.marketMovedDown, p, res, f);
       }
     }
-    for (const [g, k] of [["league", p.lg], ["tier", score===null?"unknown":tier(score)], ["stat", p.lg + ":" + p.k], ["confidence", validProbability(f.prob)?probBucket(f.prob):"unknown"],["rating",rating],["model",p.model||"unversioned"]])
+    for (const [g, k] of [["league", p.lg], ["tier", score===null?"unknown":tier(score)], ["stat", p.lg + ":" + p.k], ["confidence", validProbability(f.prob)?probBucket(f.prob):"unknown"],["rating",rating],["model",p.model||"unversioned"],["policy",p.lg+":"+(p.ratingPolicy||"legacy")]])
       add(by[g][k] ||= blank(), p, res, f);
   }
   const out = { version:2, updated: new Date().toISOString(), integrity, note: "First observed line, price, probability, rating and top status; no later-quote substitution. Legacy flat records counted separately in integrity.missingFirst. Expected uses available original probabilities only. beatClose is directional price movement at unchanged threshold between first and last observed pregame quotes, not verified closing odds; changed thresholds excluded. Units/ROI are hypothetical equal-unit results at original prices. Research-held markets (not recommendations) are counted only in research.", relabeledToCardRating: relabeled, all: finish(groups.all), topPicks: finish(groups.topPicks), strong: finish(groups.strong), research: finish(groups.research) };
