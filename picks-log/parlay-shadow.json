@@ -4148,5 +4148,752 @@
         "reason": null
       }
     ]
+  },
+  "2026-12-18|nba": {
+    "version": 1,
+    "day": "2026-12-18",
+    "league": "nba",
+    "capturedAt": "2026-12-18T05:43:26.834Z",
+    "sourceAt": "2026-12-18T05:43:26.834Z",
+    "reliabilityAt": "2026-12-17T16:09:52.783Z",
+    "pool": 83,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910142",
+            "pid": "4397002",
+            "name": "Ayo Dosunmu",
+            "k": "assists",
+            "dir": "under",
+            "line": 4.5,
+            "price": -165,
+            "prob": 0.6227680844793714,
+            "ai": 79,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910134",
+            "pid": "4065778",
+            "name": "Max Strus",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 5.5,
+            "price": -145,
+            "prob": 0.6195699753030983,
+            "ai": 79,
+            "time": "2026-12-19T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910134",
+            "pid": "5254165",
+            "name": "Keaton Wagler",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -125,
+            "prob": 0.5831629695431473,
+            "ai": 80,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910143",
+            "pid": "4395628",
+            "name": "Zion Williamson",
+            "k": "points",
+            "dir": "over",
+            "line": 22.5,
+            "price": -120,
+            "prob": 0.5791689473684211,
+            "ai": 79,
+            "time": "2026-12-19T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910144",
+            "pid": "4711294",
+            "name": "Matas Buzelis",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 5.5,
+            "price": -150,
+            "prob": 0.6111525862068966,
+            "ai": 80,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910133",
+            "pid": "4222252",
+            "name": "Isaiah Hartenstein",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 9.5,
+            "price": -140,
+            "prob": 0.6095851685393259,
+            "ai": 79,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910134",
+            "pid": "5254165",
+            "name": "Keaton Wagler",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -125,
+            "prob": 0.5831629695431473,
+            "ai": 80,
+            "time": "2026-12-19T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910134",
+            "pid": "5254165",
+            "name": "Keaton Wagler",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -125,
+            "prob": 0.5831629695431473,
+            "ai": 80,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910143",
+            "pid": "4395628",
+            "name": "Zion Williamson",
+            "k": "points",
+            "dir": "over",
+            "line": 22.5,
+            "price": -120,
+            "prob": 0.5791689473684211,
+            "ai": 79,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910142",
+            "pid": "4397002",
+            "name": "Ayo Dosunmu",
+            "k": "assists",
+            "dir": "under",
+            "line": 4.5,
+            "price": -165,
+            "prob": 0.6227680844793714,
+            "ai": 79,
+            "time": "2026-12-19T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910133",
+            "pid": "3032979",
+            "name": "Dennis Schroder",
+            "k": "assists",
+            "dir": "under",
+            "line": 4.5,
+            "price": 115,
+            "prob": 0.5526427947598254,
+            "ai": 64,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910139",
+            "pid": "4395724",
+            "name": "Immanuel Quickley",
+            "k": "pr",
+            "dir": "under",
+            "line": 22.5,
+            "price": -115,
+            "prob": 0.5736399999999999,
+            "ai": 64,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910143",
+            "pid": "4395628",
+            "name": "Zion Williamson",
+            "k": "points",
+            "dir": "over",
+            "line": 22.5,
+            "price": -120,
+            "prob": 0.5791689473684211,
+            "ai": 79,
+            "time": "2026-12-19T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910134",
+            "pid": "5254165",
+            "name": "Keaton Wagler",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -125,
+            "prob": 0.5831629695431473,
+            "ai": 80,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910143",
+            "pid": "4395628",
+            "name": "Zion Williamson",
+            "k": "points",
+            "dir": "over",
+            "line": 22.5,
+            "price": -120,
+            "prob": 0.5791689473684211,
+            "ai": 79,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910142",
+            "pid": "4397002",
+            "name": "Ayo Dosunmu",
+            "k": "assists",
+            "dir": "under",
+            "line": 4.5,
+            "price": -165,
+            "prob": 0.6227680844793714,
+            "ai": 79,
+            "time": "2026-12-19T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910133",
+            "pid": "3032979",
+            "name": "Dennis Schroder",
+            "k": "assists",
+            "dir": "under",
+            "line": 4.5,
+            "price": 115,
+            "prob": 0.5526427947598254,
+            "ai": 64,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910139",
+            "pid": "4395724",
+            "name": "Immanuel Quickley",
+            "k": "pr",
+            "dir": "under",
+            "line": 22.5,
+            "price": -115,
+            "prob": 0.5736399999999999,
+            "ai": 64,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910143",
+            "pid": "4395628",
+            "name": "Zion Williamson",
+            "k": "points",
+            "dir": "over",
+            "line": 22.5,
+            "price": -120,
+            "prob": 0.5791689473684211,
+            "ai": 79,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910138",
+            "pid": "5041951",
+            "name": "Meleek Thomas",
+            "k": "pr",
+            "dir": "over",
+            "line": 9.5,
+            "price": -120,
+            "prob": 0.5765439473684211,
+            "ai": 80,
+            "time": "2026-12-19T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910138",
+            "pid": "3908845",
+            "name": "John Collins",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 5.5,
+            "price": -110,
+            "prob": 0.551626052631579,
+            "ai": 80,
+            "time": "2026-12-19T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910142",
+            "pid": "4066457",
+            "name": "Austin Reaves",
+            "k": "assists",
+            "dir": "under",
+            "line": 5.5,
+            "price": -105,
+            "prob": 0.5382170304568528,
+            "ai": 68,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910133",
+            "pid": "5241364",
+            "name": "Bennett Stirtz",
+            "k": "points",
+            "dir": "over",
+            "line": 7.5,
+            "price": -105,
+            "prob": 0.5377970304568528,
+            "ai": 64,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910139",
+            "pid": "4395625",
+            "name": "RJ Barrett",
+            "k": "pra",
+            "dir": "under",
+            "line": 32.5,
+            "price": -115,
+            "prob": 0.56286,
+            "ai": 80,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910134",
+            "pid": "5107157",
+            "name": "Ryan Conwell",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -105,
+            "prob": 0.5368870304568528,
+            "ai": 67,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910137",
+            "pid": "4432165",
+            "name": "Jalen Suggs",
+            "k": "pra",
+            "dir": "under",
+            "line": 24.5,
+            "price": -120,
+            "prob": 0.573778947368421,
+            "ai": 69,
+            "time": "2026-12-19T00:30Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
+  },
+  "2026-12-18|nhl": {
+    "version": 1,
+    "day": "2026-12-18",
+    "league": "nhl",
+    "capturedAt": "2026-12-18T05:43:29.567Z",
+    "sourceAt": "2026-12-18T05:43:29.567Z",
+    "reliabilityAt": "2026-12-17T16:09:52.783Z",
+    "pool": 10,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892959",
+            "pid": "3904173",
+            "name": "Sebastian Aho",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -210,
+            "prob": 0.6502928037383178,
+            "ai": 54,
+            "time": "2026-12-19T02:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892955",
+            "pid": "2968772",
+            "name": "Filip Forsberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -220,
+            "prob": 0.6507561434977579,
+            "ai": 53,
+            "time": "2026-12-19T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892955",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6265073616236162,
+            "ai": 60,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892954",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6160944827586207,
+            "ai": 59,
+            "time": "2026-12-19T00:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892955",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6265073616236162,
+            "ai": 60,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892954",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6160944827586207,
+            "ai": 59,
+            "time": "2026-12-19T00:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892958",
+            "pid": "4320548",
+            "name": "Quinn Hughes",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -200,
+            "prob": 0.63326,
+            "ai": 52,
+            "time": "2026-12-19T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892955",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6265073616236162,
+            "ai": 60,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892954",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6160944827586207,
+            "ai": 59,
+            "time": "2026-12-19T00:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892958",
+            "pid": "2563026",
+            "name": "Blake Coleman",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -145,
+            "prob": 0.5770510828025478,
+            "ai": 57,
+            "time": "2026-12-19T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892954",
+            "pid": "4294163",
+            "name": "Rasmus Dahlin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6092694827586207,
+            "ai": 57,
+            "time": "2026-12-19T00:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892958",
+            "pid": "2563026",
+            "name": "Blake Coleman",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -145,
+            "prob": 0.5770510828025478,
+            "ai": 57,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892960",
+            "pid": "3899937",
+            "name": "Mitch Marner",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -140,
+            "prob": 0.5630048197343454,
+            "ai": 56,
+            "time": "2026-12-19T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892955",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6265073616236162,
+            "ai": 60,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892954",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6160944827586207,
+            "ai": 59,
+            "time": "2026-12-19T00:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892958",
+            "pid": "2563026",
+            "name": "Blake Coleman",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -145,
+            "prob": 0.5770510828025478,
+            "ai": 57,
+            "time": "2026-12-19T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892959",
+            "pid": "5103645",
+            "name": "Jackson Blake",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -160,
+            "prob": 0.6093712091503268,
+            "ai": 52,
+            "time": "2026-12-19T02:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892955",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6265073616236162,
+            "ai": 60,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892958",
+            "pid": "2563026",
+            "name": "Blake Coleman",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -145,
+            "prob": 0.5770510828025478,
+            "ai": 57,
+            "time": "2026-12-19T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892954",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6160944827586207,
+            "ai": 59,
+            "time": "2026-12-19T00:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892960",
+            "pid": "3899937",
+            "name": "Mitch Marner",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -140,
+            "prob": 0.5630048197343454,
+            "ai": 56,
+            "time": "2026-12-19T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892954",
+            "pid": "4294163",
+            "name": "Rasmus Dahlin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6092694827586207,
+            "ai": 57,
+            "time": "2026-12-19T00:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892955",
+            "pid": "2562637",
+            "name": "Mika Zibanejad",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -185,
+            "prob": 0.6214839649183744,
+            "ai": 55,
+            "time": "2026-12-19T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892959",
+            "pid": "3904173",
+            "name": "Sebastian Aho",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -210,
+            "prob": 0.6502928037383178,
+            "ai": 54,
+            "time": "2026-12-19T02:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892958",
+            "pid": "4320548",
+            "name": "Quinn Hughes",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -200,
+            "prob": 0.63326,
+            "ai": 52,
+            "time": "2026-12-19T01:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
