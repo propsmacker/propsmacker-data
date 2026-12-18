@@ -225,6 +225,18 @@ export function selectPool(lg,games){
   if(lg==="mlb")return all.filter(a=>a.gp>=2||a.latest===0).sort((a,b)=>b.gp-a.gp).slice(0,12).map(strip);
   return [];
 }
+// Watchdog teammate-out guard: who actually played, from this team's own verified NBA box scores.
+// A hurt player's cached game log can be days stale, so his log dates are not proof he sat. Box scores are.
+export function boxPresence(boxes,teamId,ids,at=Date.now(),days=60){
+ const team=String(teamId),boxEids=[],played=Object.fromEntries(ids.map(id=>[String(id),[]]));
+ for(const b of Object.values(boxes||{})){
+  const when=Date.parse(b?.gameTime);
+  if(b?.version!==1||String(b.teamId)!==team||!b.players||!Number.isFinite(when)||when>at||when<at-days*864e5)continue;
+  const eid=String(b.eventId);if(boxEids.includes(eid))continue;boxEids.push(eid);
+  for(const id of Object.keys(played))if(Object.hasOwn(b.players,id))played[id].push(eid);
+ }
+ return{boxEids,played};
+}
 // Reuse the existing team schedule request; no new provider traffic.
 export function teamScoreHistory(schedule,teamId,at=Date.now()){
  const out=[],seen=new Set();
@@ -463,12 +475,16 @@ async function buildLeague(lg){
   if(injuryData&&lg!=="mlb"){
     for(const team of teams){
       const reported=(injuryData.byTeam[team.name]||[]).filter(item=>/^out/i.test(item.s)&&item.id).slice(0,4);
+      const presence=lg==="nba"?boxPresence(cache.redistributionBoxes,team.id,reported.map(item=>item.id),now):null;
+      if(presence)team.boxEids=presence.boxEids;
       for(const injured of reported){
         const log=cache.playerLogs[league.sk+"|"+injured.id];if(!log?.ok||log.g.length<3)continue;
         const minutes=mean(log.g.slice(0,10).map(game=>game.n.minutes).filter(Number.isFinite));
         if(lg==="nba"&&!(minutes>=22))continue;
         if(lg==="nhl"&&!(minutes>=15))continue;
-        team.outs.push({n:injured.n,dates:log.g.map(game=>game.d),since:log.g[log.g.length-1]?.d||"",mins:minutes||0});
+        const out={n:injured.n,dates:log.g.map(game=>game.d),since:log.g[log.g.length-1]?.d||"",mins:minutes||0};
+        if(presence)out.eids=presence.played[String(injured.id)]||[];
+        team.outs.push(out);
       }
       team.outs.sort((a,b)=>b.mins-a.mins);
     }
