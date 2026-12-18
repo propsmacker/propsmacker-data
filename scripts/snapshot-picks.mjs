@@ -62,7 +62,7 @@ export function mergeSnapshot(days, candidates, at, lines = null) {
     const file = (days[day] ||= { version: 1, date: day, picks: {} });
     const key = keyOf(c);
     const now = { at, line: c.line, price: c.price, overOdds: c.features?.overOdds ?? null, underOdds: c.features?.underOdds ?? null,
-      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, rating: c.rating ?? null, marketMove: c.features?.marketMove ?? null, positionDefense: c.features?.positionDefense ?? null, ...(c.usageIntelligence?{usageIntelligence:c.usageIntelligence}:{}), ...(c.unifyAvailability?{unifyAvailability:c.unifyAvailability}:{}), ...(c.unifyNFLContext?{unifyNFLContext:c.unifyNFLContext}:{}), ...(c.injuryContext?{injuryContext:c.injuryContext}:{}), ...(c.features?.weather?{weather:c.features.weather,weatherRisk:c.features.weatherRisk??null}:{}) };
+      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, rating: c.rating ?? null, ...(c.features?.researchOnly===true?{researchOnly:true}:{}), ...(c.features?.teammateGuard?{teammateGuard:c.features.teammateGuard}:{}), marketMove: c.features?.marketMove ?? null, positionDefense: c.features?.positionDefense ?? null, ...(c.usageIntelligence?{usageIntelligence:c.usageIntelligence}:{}), ...(c.unifyAvailability?{unifyAvailability:c.unifyAvailability}:{}), ...(c.unifyNFLContext?{unifyNFLContext:c.unifyNFLContext}:{}), ...(c.injuryContext?{injuryContext:c.injuryContext}:{}), ...(c.features?.weather?{weather:c.features.weather,weatherRisk:c.features.weatherRisk??null}:{}) };
     const rec = file.picks[key];
     if (!rec) {
       const { features, injuryContext, usageIntelligence, ...rest } = c;
