@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T21:27:21.951Z",
+  "updated": "2026-12-18T22:32:32.990Z",
   "leagues": {
     "nba": {
       "status": "ok",
@@ -123,8 +123,8 @@
       "rejected": 0,
       "returned": 7,
       "diagnostics": {
-        "fixtures": 7,
-        "unmatchedTeams": 0,
+        "fixtures": 16,
+        "unmatchedTeams": 9,
         "missingMarkets": 0,
         "insufficientHistory": 0,
         "simulated": 7,
@@ -333,23 +333,23 @@
   },
   "sourceReads": {
     "lines.json": {
-      "at": "2026-12-18T17:15:25.882Z",
+      "at": "2026-12-18T22:29:25.926Z",
       "teamHistories": 0
     },
     "player-data/nfl.json": {
-      "at": "2026-12-18T21:21:33.479Z",
+      "at": "2026-12-18T22:29:59.390Z",
       "teamHistories": 30
     },
     "player-data/nba.json": {
-      "at": "2026-12-18T21:21:33.479Z",
+      "at": "2026-12-18T22:29:59.390Z",
       "teamHistories": 24
     },
     "player-data/nhl.json": {
-      "at": "2026-12-18T21:21:33.479Z",
+      "at": "2026-12-18T22:29:59.390Z",
       "teamHistories": 14
     },
     "player-data/mlb.json": {
-      "at": "2026-12-18T21:21:33.479Z",
+      "at": "2026-12-18T22:29:59.390Z",
       "teamHistories": 0
     }
   }
