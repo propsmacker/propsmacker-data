@@ -1,64 +1,64 @@
 {
-  "updated": "2026-12-17T16:09:54.211Z",
+  "updated": "2026-12-18T10:12:13.152Z",
   "version": 1,
   "mode": "shadow_only",
   "rule": "Fixed +/- 3 percentage point adjustment when workload changes at least 20%; direction-aware.",
   "all": {
-    "n": 549,
-    "events": 29,
+    "n": 577,
+    "events": 30,
     "weeks": 3,
-    "baselineBrier": 0.2398,
-    "challengerBrier": 0.2421,
-    "improvement": -0.0022
+    "baselineBrier": 0.2399,
+    "challengerBrier": 0.2419,
+    "improvement": -0.002
   },
   "active": {
-    "n": 294,
-    "events": 29,
+    "n": 313,
+    "events": 30,
     "weeks": 3,
-    "baselineBrier": 0.239,
-    "challengerBrier": 0.2432,
-    "improvement": -0.0042
+    "baselineBrier": 0.2381,
+    "challengerBrier": 0.2418,
+    "improvement": -0.0037
   },
   "byStat": {
     "rry": {
-      "n": 29,
-      "events": 18,
-      "weeks": 2,
-      "baselineBrier": 0.2479,
-      "challengerBrier": 0.2518,
-      "improvement": -0.0039
+      "n": 31,
+      "events": 19,
+      "weeks": 3,
+      "baselineBrier": 0.2441,
+      "challengerBrier": 0.2479,
+      "improvement": -0.0038
     },
     "receivingYards": {
-      "n": 97,
-      "events": 29,
+      "n": 105,
+      "events": 30,
       "weeks": 3,
-      "baselineBrier": 0.2399,
-      "challengerBrier": 0.2432,
-      "improvement": -0.0033
+      "baselineBrier": 0.2385,
+      "challengerBrier": 0.2412,
+      "improvement": -0.0027
     },
     "rushingYards": {
-      "n": 34,
-      "events": 23,
+      "n": 37,
+      "events": 24,
       "weeks": 3,
-      "baselineBrier": 0.2439,
-      "challengerBrier": 0.2529,
-      "improvement": -0.009
+      "baselineBrier": 0.2385,
+      "challengerBrier": 0.2464,
+      "improvement": -0.0079
     },
     "rushingAttempts": {
-      "n": 25,
-      "events": 16,
-      "weeks": 2,
-      "baselineBrier": 0.2413,
-      "challengerBrier": 0.2519,
-      "improvement": -0.0106
+      "n": 26,
+      "events": 17,
+      "weeks": 3,
+      "baselineBrier": 0.2416,
+      "challengerBrier": 0.253,
+      "improvement": -0.0114
     },
     "receptions": {
-      "n": 81,
-      "events": 27,
+      "n": 86,
+      "events": 28,
       "weeks": 3,
-      "baselineBrier": 0.2331,
-      "challengerBrier": 0.234,
-      "improvement": -0.0008
+      "baselineBrier": 0.2352,
+      "challengerBrier": 0.2353,
+      "improvement": -0.0001
     },
     "passingYards": {
       "n": 13,
@@ -86,8 +86,8 @@
     }
   },
   "excluded": {
-    "missingSnapshot": 37,
-    "ungraded": 71,
+    "missingSnapshot": 42,
+    "ungraded": 189,
     "invalid": 0
   },
   "status": "manual_review_required",

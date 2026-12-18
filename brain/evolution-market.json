@@ -1,126 +1,126 @@
 {
-  "updated": "2026-12-17T16:09:55.150Z",
+  "updated": "2026-12-18T10:12:14.188Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
-    "n": 4589,
-    "days": 14,
+    "n": 4803,
+    "days": 15,
     "weights": {
       "0": {
-        "n": 4589,
-        "events": 181,
-        "brier": 0.245525,
-        "eventWeightedBrier": 0.235554,
-        "meanProbability": 0.502806,
-        "actual": 0.522118
+        "n": 4803,
+        "events": 190,
+        "brier": 0.245612,
+        "eventWeightedBrier": 0.236738,
+        "meanProbability": 0.502832,
+        "actual": 0.522174
       },
       "1": {
-        "n": 4589,
-        "events": 181,
-        "brier": 0.249541,
-        "eventWeightedBrier": 0.241734,
-        "meanProbability": 0.588922,
-        "actual": 0.522118
+        "n": 4803,
+        "events": 190,
+        "brier": 0.249863,
+        "eventWeightedBrier": 0.243327,
+        "meanProbability": 0.588851,
+        "actual": 0.522174
       },
       "0.25": {
-        "n": 4589,
-        "events": 181,
-        "brier": 0.244712,
-        "eventWeightedBrier": 0.235375,
-        "meanProbability": 0.524335,
-        "actual": 0.522118
+        "n": 4803,
+        "events": 190,
+        "brier": 0.244864,
+        "eventWeightedBrier": 0.236688,
+        "meanProbability": 0.524337,
+        "actual": 0.522174
       },
       "0.5": {
-        "n": 4589,
-        "events": 181,
-        "brier": 0.24511,
-        "eventWeightedBrier": 0.236346,
-        "meanProbability": 0.545864,
-        "actual": 0.522118
+        "n": 4803,
+        "events": 190,
+        "brier": 0.245323,
+        "eventWeightedBrier": 0.23777,
+        "meanProbability": 0.545842,
+        "actual": 0.522174
       },
       "0.75": {
-        "n": 4589,
-        "events": 181,
-        "brier": 0.246719,
-        "eventWeightedBrier": 0.238465,
-        "meanProbability": 0.567393,
-        "actual": 0.522118
+        "n": 4803,
+        "events": 190,
+        "brier": 0.246989,
+        "eventWeightedBrier": 0.239983,
+        "meanProbability": 0.567347,
+        "actual": 0.522174
       }
     },
     "walkForward": {
-      "n": 0,
-      "days": 0,
-      "events": 0,
-      "baselineBrier": null,
-      "challengerBrier": null,
-      "eventWeightedImprovement": null,
+      "n": 214,
+      "days": 1,
+      "events": 9,
+      "baselineBrier": 0.249894,
+      "challengerBrier": 0.248127,
+      "eventWeightedImprovement": 0.003317,
       "selectedWeights": {
         "0": 0,
         "1": 0,
-        "0.25": 0,
+        "0.25": 214,
         "0.5": 0,
         "0.75": 0
       },
       "status": "collecting_data"
     },
     "firstSnapshot": {
-      "decided": 4589,
+      "decided": 4803,
       "pushes": 0,
-      "historicalUnitReturn": -0.031116
+      "historicalUnitReturn": -0.030905
     },
     "lastObservedPregame": {
-      "n": 4270,
-      "lineMovedInFavor": 586,
-      "lineMovedAgainst": 564,
-      "unchangedLine": 3120,
-      "sameLinePriceComparisons": 3120,
-      "meanNoVigProbabilityChange": 0.000902,
-      "medianMinutesBeforeStart": 40.872383
+      "n": 4470,
+      "lineMovedInFavor": 618,
+      "lineMovedAgainst": 583,
+      "unchangedLine": 3269,
+      "sameLinePriceComparisons": 3269,
+      "meanNoVigProbabilityChange": 0.000957,
+      "medianMinutesBeforeStart": 40.825667
     }
   },
   "top": {
-    "n": 185,
-    "days": 14,
+    "n": 203,
+    "days": 15,
     "weights": {
       "0": {
-        "n": 185,
-        "events": 99,
-        "brier": 0.242943,
-        "eventWeightedBrier": 0.240531,
-        "meanProbability": 0.52611,
-        "actual": 0.605405
+        "n": 203,
+        "events": 107,
+        "brier": 0.246039,
+        "eventWeightedBrier": 0.244097,
+        "meanProbability": 0.526298,
+        "actual": 0.586207
       },
       "1": {
-        "n": 185,
-        "events": 99,
-        "brier": 0.246116,
-        "eventWeightedBrier": 0.243191,
-        "meanProbability": 0.647325,
-        "actual": 0.605405
+        "n": 203,
+        "events": 107,
+        "brier": 0.254062,
+        "eventWeightedBrier": 0.250428,
+        "meanProbability": 0.644665,
+        "actual": 0.586207
       },
       "0.25": {
-        "n": 185,
-        "events": 99,
-        "brier": 0.240227,
-        "eventWeightedBrier": 0.237744,
-        "meanProbability": 0.556414,
-        "actual": 0.605405
+        "n": 203,
+        "events": 107,
+        "brier": 0.244684,
+        "eventWeightedBrier": 0.242377,
+        "meanProbability": 0.55589,
+        "actual": 0.586207
       },
       "0.5": {
-        "n": 185,
-        "events": 99,
-        "brier": 0.23985,
-        "eventWeightedBrier": 0.237259,
-        "meanProbability": 0.586718,
-        "actual": 0.605405
+        "n": 203,
+        "events": 107,
+        "brier": 0.24557,
+        "eventWeightedBrier": 0.242858,
+        "meanProbability": 0.585482,
+        "actual": 0.586207
       },
       "0.75": {
-        "n": 185,
-        "events": 99,
-        "brier": 0.241813,
-        "eventWeightedBrier": 0.239075,
-        "meanProbability": 0.617022,
-        "actual": 0.605405
+        "n": 203,
+        "events": 107,
+        "brier": 0.248696,
+        "eventWeightedBrier": 0.245542,
+        "meanProbability": 0.615074,
+        "actual": 0.586207
       }
     },
     "walkForward": {
@@ -140,64 +140,64 @@
       "status": "collecting_data"
     },
     "firstSnapshot": {
-      "decided": 185,
+      "decided": 203,
       "pushes": 0,
-      "historicalUnitReturn": 0.077333
+      "historicalUnitReturn": 0.045946
     },
     "lastObservedPregame": {
-      "n": 174,
-      "lineMovedInFavor": 38,
-      "lineMovedAgainst": 13,
-      "unchangedLine": 123,
-      "sameLinePriceComparisons": 123,
-      "meanNoVigProbabilityChange": 0.008052,
-      "medianMinutesBeforeStart": 43.01155
+      "n": 192,
+      "lineMovedInFavor": 40,
+      "lineMovedAgainst": 15,
+      "unchangedLine": 137,
+      "sameLinePriceComparisons": 137,
+      "meanNoVigProbabilityChange": 0.006538,
+      "medianMinutesBeforeStart": 40.825667
     }
   },
   "byLeague": {
     "nba": {
-      "n": 3838,
-      "days": 13,
+      "n": 4006,
+      "days": 14,
       "weights": {
         "0": {
-          "n": 3838,
-          "events": 74,
-          "brier": 0.247454,
-          "eventWeightedBrier": 0.247586,
-          "meanProbability": 0.499898,
-          "actual": 0.519281
+          "n": 4006,
+          "events": 77,
+          "brier": 0.24741,
+          "eventWeightedBrier": 0.247544,
+          "meanProbability": 0.49993,
+          "actual": 0.518472
         },
         "1": {
-          "n": 3838,
-          "events": 74,
-          "brier": 0.249926,
-          "eventWeightedBrier": 0.249841,
-          "meanProbability": 0.582188,
-          "actual": 0.519281
+          "n": 4006,
+          "events": 77,
+          "brier": 0.250227,
+          "eventWeightedBrier": 0.25016,
+          "meanProbability": 0.582523,
+          "actual": 0.518472
         },
         "0.25": {
-          "n": 3838,
-          "events": 74,
-          "brier": 0.24649,
-          "eventWeightedBrier": 0.246608,
-          "meanProbability": 0.52047,
-          "actual": 0.519281
+          "n": 4006,
+          "events": 77,
+          "brier": 0.246522,
+          "eventWeightedBrier": 0.246644,
+          "meanProbability": 0.520579,
+          "actual": 0.518472
         },
         "0.5": {
-          "n": 3838,
-          "events": 74,
-          "brier": 0.246581,
-          "eventWeightedBrier": 0.246657,
-          "meanProbability": 0.541043,
-          "actual": 0.519281
+          "n": 4006,
+          "events": 77,
+          "brier": 0.246695,
+          "eventWeightedBrier": 0.24678,
+          "meanProbability": 0.541227,
+          "actual": 0.518472
         },
         "0.75": {
-          "n": 3838,
-          "events": 74,
-          "brier": 0.247727,
-          "eventWeightedBrier": 0.247735,
-          "meanProbability": 0.561615,
-          "actual": 0.519281
+          "n": 4006,
+          "events": 77,
+          "brier": 0.24793,
+          "eventWeightedBrier": 0.247952,
+          "meanProbability": 0.561875,
+          "actual": 0.518472
         }
       },
       "walkForward": {
@@ -217,63 +217,63 @@
         "status": "collecting_data"
       },
       "firstSnapshot": {
-        "decided": 3838,
+        "decided": 4006,
         "pushes": 0,
-        "historicalUnitReturn": -0.029927
+        "historicalUnitReturn": -0.031558
       },
       "lastObservedPregame": {
-        "n": 3550,
-        "lineMovedInFavor": 439,
-        "lineMovedAgainst": 454,
-        "unchangedLine": 2657,
-        "sameLinePriceComparisons": 2657,
-        "meanNoVigProbabilityChange": 0.000733,
-        "medianMinutesBeforeStart": 43.01155
+        "n": 3705,
+        "lineMovedInFavor": 463,
+        "lineMovedAgainst": 464,
+        "unchangedLine": 2778,
+        "sameLinePriceComparisons": 2778,
+        "meanNoVigProbabilityChange": 0.000824,
+        "medianMinutesBeforeStart": 40.825667
       }
     },
     "nfl": {
-      "n": 566,
-      "days": 6,
+      "n": 594,
+      "days": 7,
       "weights": {
         "0": {
-          "n": 566,
-          "events": 29,
-          "brier": 0.239456,
-          "eventWeightedBrier": 0.240846,
-          "meanProbability": 0.51611,
-          "actual": 0.538869
+          "n": 594,
+          "events": 30,
+          "brier": 0.239573,
+          "eventWeightedBrier": 0.240882,
+          "meanProbability": 0.515798,
+          "actual": 0.543771
         },
         "1": {
-          "n": 566,
-          "events": 29,
-          "brier": 0.252585,
-          "eventWeightedBrier": 0.259255,
-          "meanProbability": 0.634055,
-          "actual": 0.538869
+          "n": 594,
+          "events": 30,
+          "brier": 0.252179,
+          "eventWeightedBrier": 0.258745,
+          "meanProbability": 0.631638,
+          "actual": 0.543771
         },
         "0.25": {
-          "n": 566,
-          "events": 29,
-          "brier": 0.239117,
-          "eventWeightedBrier": 0.241859,
-          "meanProbability": 0.545596,
-          "actual": 0.538869
+          "n": 594,
+          "events": 30,
+          "brier": 0.239211,
+          "eventWeightedBrier": 0.241833,
+          "meanProbability": 0.544758,
+          "actual": 0.543771
         },
         "0.5": {
-          "n": 566,
-          "events": 29,
-          "brier": 0.241193,
-          "eventWeightedBrier": 0.245264,
-          "meanProbability": 0.575082,
-          "actual": 0.538869
+          "n": 594,
+          "events": 30,
+          "brier": 0.241191,
+          "eventWeightedBrier": 0.245127,
+          "meanProbability": 0.573718,
+          "actual": 0.543771
         },
         "0.75": {
-          "n": 566,
-          "events": 29,
-          "brier": 0.245682,
-          "eventWeightedBrier": 0.251063,
-          "meanProbability": 0.604569,
-          "actual": 0.538869
+          "n": 594,
+          "events": 30,
+          "brier": 0.245513,
+          "eventWeightedBrier": 0.250765,
+          "meanProbability": 0.602678,
+          "actual": 0.543771
         }
       },
       "walkForward": {
@@ -293,63 +293,63 @@
         "status": "collecting_data"
       },
       "firstSnapshot": {
-        "decided": 566,
+        "decided": 594,
         "pushes": 0,
-        "historicalUnitReturn": -0.020431
+        "historicalUnitReturn": -0.010762
       },
       "lastObservedPregame": {
-        "n": 541,
-        "lineMovedInFavor": 145,
-        "lineMovedAgainst": 108,
-        "unchangedLine": 288,
-        "sameLinePriceComparisons": 288,
-        "meanNoVigProbabilityChange": 0.000722,
+        "n": 568,
+        "lineMovedInFavor": 153,
+        "lineMovedAgainst": 116,
+        "unchangedLine": 299,
+        "sameLinePriceComparisons": 299,
+        "meanNoVigProbabilityChange": 0.000909,
         "medianMinutesBeforeStart": 30.10295
       }
     },
     "nhl": {
-      "n": 185,
-      "days": 14,
+      "n": 203,
+      "days": 15,
       "weights": {
         "0": {
-          "n": 185,
-          "events": 78,
-          "brier": 0.224093,
-          "eventWeightedBrier": 0.22217,
-          "meanProbability": 0.522448,
-          "actual": 0.52973
+          "n": 203,
+          "events": 83,
+          "brier": 0.227807,
+          "eventWeightedBrier": 0.225215,
+          "meanProbability": 0.52215,
+          "actual": 0.53202
         },
         "1": {
-          "n": 185,
-          "events": 78,
-          "brier": 0.232223,
-          "eventWeightedBrier": 0.227528,
-          "meanProbability": 0.590546,
-          "actual": 0.52973
+          "n": 203,
+          "events": 83,
+          "brier": 0.2359,
+          "eventWeightedBrier": 0.231415,
+          "meanProbability": 0.588531,
+          "actual": 0.53202
         },
         "0.25": {
-          "n": 185,
-          "events": 78,
-          "brier": 0.224935,
-          "eventWeightedBrier": 0.222308,
-          "meanProbability": 0.539473,
-          "actual": 0.52973
+          "n": 203,
+          "events": 83,
+          "brier": 0.228688,
+          "eventWeightedBrier": 0.225593,
+          "meanProbability": 0.538745,
+          "actual": 0.53202
         },
         "0.5": {
-          "n": 185,
-          "events": 78,
-          "brier": 0.226571,
-          "eventWeightedBrier": 0.223247,
-          "meanProbability": 0.556497,
-          "actual": 0.52973
+          "n": 203,
+          "events": 83,
+          "brier": 0.23033,
+          "eventWeightedBrier": 0.226752,
+          "meanProbability": 0.55534,
+          "actual": 0.53202
         },
         "0.75": {
-          "n": 185,
-          "events": 78,
-          "brier": 0.229,
-          "eventWeightedBrier": 0.224987,
-          "meanProbability": 0.573521,
-          "actual": 0.52973
+          "n": 203,
+          "events": 83,
+          "brier": 0.232734,
+          "eventWeightedBrier": 0.228693,
+          "meanProbability": 0.571936,
+          "actual": 0.53202
         }
       },
       "walkForward": {
@@ -369,23 +369,23 @@
         "status": "collecting_data"
       },
       "firstSnapshot": {
-        "decided": 185,
+        "decided": 203,
         "pushes": 0,
-        "historicalUnitReturn": -0.088494
+        "historicalUnitReturn": -0.076963
       },
       "lastObservedPregame": {
-        "n": 179,
+        "n": 197,
         "lineMovedInFavor": 2,
-        "lineMovedAgainst": 2,
-        "unchangedLine": 175,
-        "sameLinePriceComparisons": 175,
-        "meanNoVigProbabilityChange": 0.003748,
-        "medianMinutesBeforeStart": 44.755833
+        "lineMovedAgainst": 3,
+        "unchangedLine": 192,
+        "sameLinePriceComparisons": 192,
+        "meanNoVigProbabilityChange": 0.002957,
+        "medianMinutesBeforeStart": 43.01155
       }
     }
   },
   "excluded": {
-    "pending": 214,
+    "pending": 497,
     "invalidOrUnsupported": 188
   },
   "limitations": [
