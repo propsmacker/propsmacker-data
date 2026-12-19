@@ -1,42 +1,42 @@
 {
  "version": 1,
- "updated": "2026-12-18T16:06:54.274Z",
+ "updated": "2026-12-19T09:59:53.419Z",
  "target": 0.65,
  "start": "2026-12-15",
  "end": "2027-01-13",
- "day": 4,
+ "day": 5,
  "note": "Top Picks are measured against the 65% target. Verified W/L at the first line/price users saw; card labels; research-held markets excluded. Status needs 100+ Top Pick decisions; tier order needs 100+ in each tier.",
  "status": "collecting",
  "sinceStart": {
   "top": {
-   "W": 23,
-   "L": 18,
-   "n": 41,
-   "hitRate": 0.561
+   "W": 28,
+   "L": 23,
+   "n": 51,
+   "hitRate": 0.549
   },
   "strong": {
-   "W": 27,
-   "L": 22,
-   "n": 49,
-   "hitRate": 0.551
+   "W": 33,
+   "L": 34,
+   "n": 67,
+   "hitRate": 0.493
   },
   "good": {
-   "W": 103,
-   "L": 84,
-   "n": 187,
-   "hitRate": 0.551
+   "W": 145,
+   "L": 133,
+   "n": 278,
+   "hitRate": 0.522
   },
   "lean": {
-   "W": 319,
-   "L": 273,
-   "n": 592,
-   "hitRate": 0.539
+   "W": 486,
+   "L": 453,
+   "n": 939,
+   "hitRate": 0.518
   },
   "all": {
-   "W": 449,
-   "L": 379,
-   "n": 828,
-   "hitRate": 0.542
+   "W": 664,
+   "L": 620,
+   "n": 1284,
+   "hitRate": 0.517
   },
   "order": {
    "strongOverGood": "collecting",
@@ -46,34 +46,34 @@
  },
  "last7": {
   "top": {
-   "W": 23,
-   "L": 18,
-   "n": 41,
-   "hitRate": 0.561
+   "W": 28,
+   "L": 23,
+   "n": 51,
+   "hitRate": 0.549
   },
   "strong": {
-   "W": 27,
-   "L": 22,
-   "n": 49,
-   "hitRate": 0.551
+   "W": 33,
+   "L": 34,
+   "n": 67,
+   "hitRate": 0.493
   },
   "good": {
-   "W": 103,
-   "L": 84,
-   "n": 187,
-   "hitRate": 0.551
+   "W": 145,
+   "L": 133,
+   "n": 278,
+   "hitRate": 0.522
   },
   "lean": {
-   "W": 319,
-   "L": 273,
-   "n": 592,
-   "hitRate": 0.539
+   "W": 486,
+   "L": 453,
+   "n": 939,
+   "hitRate": 0.518
   },
   "all": {
-   "W": 449,
-   "L": 379,
-   "n": 828,
-   "hitRate": 0.542
+   "W": 664,
+   "L": 620,
+   "n": 1284,
+   "hitRate": 0.517
   }
  },
  "days": [
@@ -175,6 +175,39 @@
     "n": 170,
     "hitRate": 0.524
    }
+  },
+  {
+   "date": "2026-12-18",
+   "top": {
+    "W": 5,
+    "L": 5,
+    "n": 10,
+    "hitRate": 0.5
+   },
+   "strong": {
+    "W": 6,
+    "L": 12,
+    "n": 18,
+    "hitRate": 0.333
+   },
+   "good": {
+    "W": 42,
+    "L": 49,
+    "n": 91,
+    "hitRate": 0.462
+   },
+   "lean": {
+    "W": 167,
+    "L": 180,
+    "n": 347,
+    "hitRate": 0.481
+   },
+   "all": {
+    "W": 215,
+    "L": 241,
+    "n": 456,
+    "hitRate": 0.471
+   }
   }
  ],
  "byPolicy": {
@@ -217,34 +250,34 @@
   },
   "agree-v1": {
    "top": {
-    "W": 75,
-    "L": 46,
-    "n": 121,
-    "hitRate": 0.62
+    "W": 80,
+    "L": 51,
+    "n": 131,
+    "hitRate": 0.611
    },
    "strong": {
-    "W": 93,
-    "L": 67,
-    "n": 160,
-    "hitRate": 0.581
+    "W": 99,
+    "L": 79,
+    "n": 178,
+    "hitRate": 0.556
    },
    "good": {
-    "W": 329,
-    "L": 267,
-    "n": 596,
-    "hitRate": 0.552
+    "W": 371,
+    "L": 316,
+    "n": 687,
+    "hitRate": 0.54
    },
    "lean": {
-    "W": 1024,
-    "L": 979,
-    "n": 2003,
-    "hitRate": 0.511
+    "W": 1191,
+    "L": 1159,
+    "n": 2350,
+    "hitRate": 0.507
    },
    "all": {
-    "W": 1446,
-    "L": 1313,
-    "n": 2759,
-    "hitRate": 0.524
+    "W": 1661,
+    "L": 1554,
+    "n": 3215,
+    "hitRate": 0.517
    },
    "order": {
     "strongOverGood": "holds",
