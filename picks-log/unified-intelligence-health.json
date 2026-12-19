@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "updated": "2026-12-19T01:41:59.324Z",
+  "updated": "2026-12-19T03:07:43.542Z",
   "coverage": {
     "nfl:eligible": 164,
     "nfl:invalid_history": 13,
