@@ -4939,5 +4939,359 @@
         "reason": "insufficient_eligible_legs"
       }
     ]
+  },
+  "2026-12-19|nba": {
+    "version": 1,
+    "day": "2026-12-19",
+    "league": "nba",
+    "capturedAt": "2026-12-19T10:25:13.714Z",
+    "sourceAt": "2026-12-19T10:25:13.714Z",
+    "reliabilityAt": "2026-12-19T09:59:52.989Z",
+    "pool": 30,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910148",
+            "pid": "4066457",
+            "name": "Austin Reaves",
+            "k": "assists",
+            "dir": "under",
+            "line": 6.5,
+            "price": -150,
+            "prob": 0.6135722052401746,
+            "ai": 79,
+            "time": "2026-12-20T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910147",
+            "pid": "4395626",
+            "name": "Tre Jones",
+            "k": "assists",
+            "dir": "over",
+            "line": 3.5,
+            "price": -140,
+            "prob": 0.6018501685393258,
+            "ai": 80,
+            "time": "2026-12-20T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910147",
+            "pid": "4395626",
+            "name": "Tre Jones",
+            "k": "assists",
+            "dir": "over",
+            "line": 3.5,
+            "price": -140,
+            "prob": 0.6018501685393258,
+            "ai": 80,
+            "time": "2026-12-20T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910148",
+            "pid": "4066457",
+            "name": "Austin Reaves",
+            "k": "assists",
+            "dir": "under",
+            "line": 6.5,
+            "price": -150,
+            "prob": 0.6135722052401746,
+            "ai": 79,
+            "time": "2026-12-20T02:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910146",
+            "pid": "4432165",
+            "name": "Jalen Suggs",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 4.5,
+            "price": -130,
+            "prob": 0.5791879591836735,
+            "ai": 79,
+            "time": "2026-12-20T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910147",
+            "pid": "4871145",
+            "name": "Josh Giddey",
+            "k": "pa",
+            "dir": "under",
+            "line": 21.5,
+            "price": -130,
+            "prob": 0.5670779591836735,
+            "ai": 80,
+            "time": "2026-12-20T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910148",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 11.5,
+            "price": -115,
+            "prob": 0.560865,
+            "ai": 80,
+            "time": "2026-12-20T02:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910147",
+            "pid": "4395626",
+            "name": "Tre Jones",
+            "k": "assists",
+            "dir": "over",
+            "line": 3.5,
+            "price": -140,
+            "prob": 0.6018501685393258,
+            "ai": 80,
+            "time": "2026-12-20T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910148",
+            "pid": "4066457",
+            "name": "Austin Reaves",
+            "k": "assists",
+            "dir": "under",
+            "line": 6.5,
+            "price": -150,
+            "prob": 0.6135722052401746,
+            "ai": 79,
+            "time": "2026-12-20T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910145",
+            "pid": "4433249",
+            "name": "Moussa Diabate",
+            "k": "pr",
+            "dir": "over",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5605179695431473,
+            "ai": 79,
+            "time": "2026-12-19T23:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910147",
+            "pid": "4278594",
+            "name": "Naji Marshall",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.6020279695431472,
+            "ai": 64,
+            "time": "2026-12-20T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910146",
+            "pid": "4066320",
+            "name": "Desmond Bane",
+            "k": "pa",
+            "dir": "under",
+            "line": 23.5,
+            "price": -115,
+            "prob": 0.56762,
+            "ai": 70,
+            "time": "2026-12-20T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910145",
+            "pid": "4395651",
+            "name": "Coby White",
+            "k": "pr",
+            "dir": "under",
+            "line": 26.5,
+            "price": -115,
+            "prob": 0.55362,
+            "ai": 79,
+            "time": "2026-12-19T23:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910147",
+            "pid": "4395626",
+            "name": "Tre Jones",
+            "k": "assists",
+            "dir": "over",
+            "line": 3.5,
+            "price": -140,
+            "prob": 0.6018501685393258,
+            "ai": 80,
+            "time": "2026-12-20T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910148",
+            "pid": "4066457",
+            "name": "Austin Reaves",
+            "k": "assists",
+            "dir": "under",
+            "line": 6.5,
+            "price": -150,
+            "prob": 0.6135722052401746,
+            "ai": 79,
+            "time": "2026-12-20T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910145",
+            "pid": "4433249",
+            "name": "Moussa Diabate",
+            "k": "pr",
+            "dir": "over",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5605179695431473,
+            "ai": 79,
+            "time": "2026-12-19T23:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910147",
+            "pid": "4278594",
+            "name": "Naji Marshall",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.6020279695431472,
+            "ai": 64,
+            "time": "2026-12-20T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910146",
+            "pid": "4066320",
+            "name": "Desmond Bane",
+            "k": "pa",
+            "dir": "under",
+            "line": 23.5,
+            "price": -115,
+            "prob": 0.56762,
+            "ai": 70,
+            "time": "2026-12-20T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910146",
+            "pid": "4277847",
+            "name": "Wendell Carter Jr.",
+            "k": "points",
+            "dir": "under",
+            "line": 10.5,
+            "price": 100,
+            "prob": 0.5271070408163265,
+            "ai": 67,
+            "time": "2026-12-20T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910147",
+            "pid": "4278067",
+            "name": "Nic Claxton",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 4.5,
+            "price": 115,
+            "prob": 0.48435779475982527,
+            "ai": 64,
+            "time": "2026-12-20T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910148",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 11.5,
+            "price": -115,
+            "prob": 0.560865,
+            "ai": 80,
+            "time": "2026-12-20T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910145",
+            "pid": "4395651",
+            "name": "Coby White",
+            "k": "pr",
+            "dir": "under",
+            "line": 26.5,
+            "price": -115,
+            "prob": 0.55362,
+            "ai": 79,
+            "time": "2026-12-19T23:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910145",
+            "pid": "4396971",
+            "name": "Naz Reid",
+            "k": "points",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5724179695431473,
+            "ai": 66,
+            "time": "2026-12-19T23:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910148",
+            "pid": "4592691",
+            "name": "Jake LaRavia",
+            "k": "pr",
+            "dir": "under",
+            "line": 12.5,
+            "price": -110,
+            "prob": 0.531116052631579,
+            "ai": 65,
+            "time": "2026-12-20T02:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
