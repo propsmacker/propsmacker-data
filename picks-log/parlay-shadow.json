@@ -4895,5 +4895,49 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-19|nhl": {
+    "version": 1,
+    "day": "2026-12-19",
+    "league": "nhl",
+    "capturedAt": "2026-12-19T05:37:24.829Z",
+    "sourceAt": "2026-12-19T05:37:24.829Z",
+    "reliabilityAt": "2026-12-18T16:06:54.081Z",
+    "pool": 4,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892963",
+            "pid": "4352722",
+            "name": "Evan Bouchard",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -240,
+            "prob": 0.6797355533596838,
+            "ai": 55,
+            "time": "2026-12-19T20:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892965",
+            "pid": "5216918",
+            "name": "Cole Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6396445305832148,
+            "ai": 61,
+            "time": "2026-12-20T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      }
+    ]
   }
 }
