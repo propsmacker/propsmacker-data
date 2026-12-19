@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T09:59:55.532Z",
+  "updated": "2026-12-19T15:58:57.743Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -151,8 +151,8 @@
     }
   },
   "excluded": {
-    "missing": 341,
-    "pending": 268,
+    "missing": 342,
+    "pending": 331,
     "invalid": 0
   },
   "limitations": [
@@ -231,7 +231,7 @@
       }
     },
     "excluded": {
-      "missing": 480,
+      "missing": 543,
       "unverified": 0,
       "invalid": 0,
       "duplicates": 212,
@@ -267,9 +267,9 @@
         "eventWeightedImprovement": -0.004071,
         "status": "no_improvement",
         "excluded": {
-          "missing_forecast": 3699,
-          "unverified_final": 77,
-          "pending": 4,
+          "missing_forecast": 3787,
+          "unverified_final": 81,
+          "pending": 50,
           "duplicate_market": 46
         },
         "byMarket": {
@@ -338,9 +338,9 @@
         "eventWeightedImprovement": -0.00476,
         "status": "collecting_data",
         "excluded": {
-          "missing_forecast": 422,
+          "missing_forecast": 423,
           "unverified_final": 9,
-          "pending": 198,
+          "pending": 199,
           "duplicate_market": 8
         },
         "byMarket": {
@@ -443,7 +443,7 @@
         "status": "collecting_data",
         "excluded": {
           "missing_forecast": 41,
-          "pending": 5,
+          "pending": 17,
           "duplicate_market": 14
         },
         "byMarket": {
