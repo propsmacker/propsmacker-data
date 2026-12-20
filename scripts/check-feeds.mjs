@@ -6,11 +6,11 @@
 //   PLAYERS_STALE=nba,.. player data is old -> request a rebuild
 //   PLAYERS_DEAD=1       player data stale long after recovery -> alert
 import fs from "node:fs";
-import {assessFreshness} from "./unify-freshness.mjs";
+import {assessFreshness,DEFAULT_CAP} from "./unify-freshness.mjs";
 
 const STALE_HOURS = 9;   // longest normal gap between line pulls is ~7.5h (overnight)
 const DEAD_HOURS = 13;   // a recovery request should have fixed it by now
-const CAP = Number(process.env.MONTHLY_CAP || 240);
+const CAP = Number(process.env.MONTHLY_CAP || DEFAULT_CAP);
 const read = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return null; } };
 const hoursSince = iso => (Date.now() - Date.parse(iso || "")) / 36e5;
 const fmt = h => (Number.isFinite(h) ? h.toFixed(1) : "?") + "h ago";
@@ -18,17 +18,20 @@ const out = [];
 
 const feed = read("lines.json");
 const games = Array.isArray(feed?.games) ? feed.games : null;
-const props = (games || []).reduce((n, g) => n + (Array.isArray(g.props) ? g.props.length : 0), 0);
+const props = (games || []).reduce((n, g) => n + (Array.isArray(g?.props) ? g.props.length : 0), 0);
 const linesAge = hoursSince(feed?.updated);
 console.log("Lines: updated " + (feed?.updated || "missing") + " (" + fmt(linesAge) + "), " + (games?.length ?? 0) + " games, " + props + " props");
 const policy=assessFreshness(feed,read("usage.json"),Date.now(),CAP);
 if(policy.stale)console.log("::warning::Published Hard Rock feed age "+fmt(policy.age)+" exceeds target "+policy.limit+"h or feed invalid.");
+// The four-hour target is advisory until the pregame window or an outage.
 if(policy.reason)out.push("LINES_STALE=1");
+else if(policy.stale)out.push("LINES_ADVISORY=1");
+if(policy.calls===null||!Number.isSafeInteger(CAP)||CAP<1||CAP>DEFAULT_CAP)out.push("LEDGER_INVALID=1");
 if(policy.pregame)out.push("PREGAME_STALE=1");
 if(policy.dead)out.push("LINES_DEAD=1");
 if(policy.calls!==null&&policy.calls>=CAP)out.push("CAP_REACHED=1");
 if(!policy.budgetSafe)out.push("RECOVERY_RESERVED=1");
-console.log("OddsPapi calls: "+(policy.calls??"unknown")+"/"+CAP+"; reserve="+policy.reserve+"; recovery="+(policy.recover?"eligible":"blocked or unnecessary"));
+console.log("OddsPapi calls: "+(policy.calls??"unknown")+"/"+CAP+"; reserve="+policy.reserve+"; recovery="+(policy.recover?"eligible ("+policy.reason+")":policy.reason?"blocked by budget or invalid ledger":policy.stale?"deferred until pregame or outage":"not needed"));
 
 const staleLeagues = [];
 let worst = 0;

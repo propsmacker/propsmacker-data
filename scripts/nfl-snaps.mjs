@@ -42,24 +42,55 @@ export function buildSnapIndex(snapRows,playerRows){
 // special teams), including 0. Only players with a known PFR<->ESPN mapping count, and `mapped`
 // lists them, so an unmapped player can never look like a player with no snaps.
 export function buildParticipationIndex(snapRows,playerRows){
-  const pfrToEspn=new Map(),mapped=new Set(),snaps=new Map();
-  for(const p of playerRows)if(p.pfr_id&&p.espn_id&&/^\d+$/.test(p.espn_id)){pfrToEspn.set(p.pfr_id,p.espn_id);mapped.add(p.espn_id);}
+  const pfrToEspn=new Map(),espnToPfr=new Map(),mapped=new Set(),snaps=new Map(),rows=new Map();
+  // A conflicting identity mapping cannot prove either activity or absence.
+  function link(map,key,value){
+    if(!map.has(key))map.set(key,value);
+    else if(map.get(key)!==value)map.set(key,null);
+  }
+  for(const p of playerRows)if(p.pfr_id&&p.espn_id&&/^\d+$/.test(p.espn_id)){
+    link(pfrToEspn,p.pfr_id,p.espn_id);link(espnToPfr,p.espn_id,p.pfr_id);
+  }
+  for(const [pfr,espn] of pfrToEspn)if(espn&&espnToPfr.get(espn)===pfr)mapped.add(espn);
   for(const r of snapRows){
     const espn=pfrToEspn.get(r.pfr_player_id),date=String(r.pfr_game_id||"").slice(0,8);
-    if(!espn||!/^\d{8}$/.test(date))continue;
-    const total=["offense_snaps","defense_snaps","st_snaps"].reduce((s,k)=>s+(Number.isFinite(Number(r[k]))?Number(r[k]):0),0);
-    const key=espn+"|"+date;snaps.set(key,(snaps.get(key)||0)+total);
+    if(!mapped.has(espn)||!/^\d{8}$/.test(date))continue;
+    const key=espn+"|"+date;
+    // A duplicate or unreadable row must never become proof of zero snaps.
+    const values=["offense_snaps","defense_snaps","st_snaps"].map(k=>r[k]);
+    if(snaps.has(key)||!values.every(v=>/^\d+$/.test(String(v))&&Number.isSafeInteger(Number(v)))){
+      rows.delete(key);snaps.set(key,null);continue;
+    }
+    snaps.set(key,values.reduce((s,v)=>s+Number(v),0));
+    rows.set(key,{game:r.pfr_game_id,team:r.team,opp:r.opponent,offense:Number(r.offense_snaps)});
   }
-  return{snaps,mapped};
+  return{snaps,mapped,rows};
+}
+
+// ESPN's receiving table can omit an active blocker. Require a unique player,
+// exact matchup, local date, offensive snaps and independent game coverage.
+export function offensiveSnapEvidence(part,p,event){
+  if(!part?.rows||p.lg!=="nfl"||!event?.final||!p.team||!p.opp||p.team===p.opp||
+     !event.teams?.[p.team]||!event.teams?.[p.opp])return null;
+  const date=etDate(p.time),player=String(p.pid),row=part.rows.get(player+"|"+date);
+  if(!date||!row||row.team!==p.team||row.opp!==p.opp||row.offense<=0||
+     !/^\d{9}[a-z]{3}$/.test(row.game))return null;
+  const covered=[...new Set(event.active.map(String))].filter(id=>{
+    const other=part.rows.get(id+"|"+date);
+    return other?.game===row.game&&((other.team===p.team&&other.opp===p.opp)||(other.team===p.opp&&other.opp===p.team));
+  }).length;
+  if(covered<20)return null;
+  return {event:String(p.eid),player,team:p.team,opp:p.opp,date,game:row.game,offenseSnaps:row.offense,covered};
 }
 // Did this NFL player take zero snaps in this game? Needs the snap data to already cover the game
 // (at least 20 of the box score's active players have a row that date). Otherwise unknown (null).
 export function noSnapsProof(part,espnId,gameTime,activeIds){
   if(!part?.snaps?.size||!part.mapped?.has(String(espnId)))return null;
   const date=etDate(gameTime);if(!date)return null;
-  const covered=(activeIds||[]).filter(id=>part.snaps.has(String(id)+"|"+date)).length;
+  const covered=[...new Set((activeIds||[]).map(String))].filter(id=>Number.isSafeInteger(part.snaps.get(id+"|"+date))).length;
   if(covered<20)return null;
   const own=part.snaps.get(String(espnId)+"|"+date);
+  if(own===null)return null;
   return own===undefined||own===0?{date,covered,snaps:own??0}:false;
 }
 export async function loadParticipation(now=Date.now(),fetchText=async url=>{const r=await fetch(url,{headers:{"User-Agent":"propsmacker-data"}});if(!r.ok)throw new Error(url+" "+r.status);return r.text()}){

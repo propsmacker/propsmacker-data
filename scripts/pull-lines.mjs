@@ -4,16 +4,15 @@
 // in lookups.json and only refreshed when something new shows up.
 import fs from "node:fs";
 import { benchmarkBudget, compareBooks, matchProps } from "./pinnacle-benchmark.mjs";
+import { DEFAULT_CAP, planPull } from "./unify-freshness.mjs";
 import { saveRows } from "./pinnacle-ledger.mjs";
 
 const KEY = process.env.ODDSPAPI_KEY?.trim();
 const BOOK = process.env.BOOKMAKER || "hardrockbet";
-const MONTHLY_CAP = Number(process.env.MONTHLY_CAP || 240); // free plan = 250
+const MONTHLY_CAP = Number(process.env.MONTHLY_CAP || DEFAULT_CAP); // free plan = 250
 const DAYS_AHEAD = Number(process.env.DAYS_AHEAD || 3);
 const API = "https://api.oddspapi.io/v4";
 const LEAGUES = ["NBA", "NFL", "NHL", "MLB"];
-
-if (!KEY) { console.error("Missing ODDSPAPI_KEY secret"); process.exit(1); }
 
 const readJson = (file, fallback) => {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return fallback; }
@@ -34,12 +33,24 @@ export function buildOpens(games, prevOpens, nowIso) {
 }
 
 // --- request budget (resets each month) ---
-const month = new Date().toISOString().slice(0, 7);
-let usage = readJson("usage.json", { month, calls: 0 });
-if (usage.month !== month) usage = { month, calls: 0 };
+const started = Date.now(), month = new Date(started).toISOString().slice(0, 7);
+const ledger = readJson("usage.json", null);
+const recovery = process.env.WATCHDOG_RECOVERY === "true";
+const benchmark = !recovery && process.env.PINNACLE_CHECK === "true";
+const plan = planPull(readJson("lines.json", null), ledger, {
+  now: started, cap: MONTHLY_CAP, recovery, benchmark, scheduled: process.env.SCHEDULED_PULL === "true"
+});
+if (plan.skip) {
+  console.log("No provider call. " + plan.skip);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "skipped=true\n");
+  process.exit(0);
+}
+if (!KEY || BOOK !== "hardrockbet") throw Error("Hard Rock feed configuration missing or invalid");
+const usage = { month, calls: plan.calls, ...(ledger.month === month && ledger.lastRecovery ? {lastRecovery: ledger.lastRecovery} : {}) };
 
 async function api(path, params = {}) {
-  if (usage.calls >= MONTHLY_CAP) throw new Error(`Monthly cap of ${MONTHLY_CAP} calls reached`);
+  if (new Date().toISOString().slice(0, 7) !== month) throw Error("Month changed during pull");
+  if (usage.calls >= plan.ceiling) throw Error("Provider request limit reached for this pull");
   const qs = new URLSearchParams({ ...params, apiKey: KEY });
   usage.calls++;
   const res = await fetch(`${API}/${path}?${qs}`);
@@ -210,14 +221,16 @@ try {
   // Opening lines: the first main line (closest Over/Under prices) we saw for each
   // player prop, kept until the game drops off. Lets P$ show "line moving against".
   const updatedAt = new Date().toISOString();
-  const prevOpens = readJson("lines.json", {}).opens || {};
+  const prevOpens = readJson("lines.json", {})?.opens || {};
   const opens = buildOpens(games, prevOpens, updatedAt);
   const out = { updated: updatedAt, bookmaker: BOOK, games, opens };
   fs.writeFileSync("lines.json", JSON.stringify(out));
+  if (recovery) usage.lastRecovery = updatedAt;
+  else delete usage.lastRecovery;
   const mb = (fs.statSync("lines.json").size / 1e6).toFixed(2);
   console.log(`Saved ${games.length} games (${mb} MB). Calls this month: ${usage.calls}/${MONTHLY_CAP}`);
   // Opt-in only. Hard Rock always publishes first, and its future schedule keeps priority.
-  if (process.env.PINNACLE_CHECK === "true") {
+  if (benchmark) {
     if (BOOK !== "hardrockbet" || !benchmarkBudget(usage.calls, MONTHLY_CAP)) {
       console.log("Pinnacle benchmark skipped: reserved Hard Rock budget or unsupported primary book.");
     } else {
