@@ -5293,5 +5293,364 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-20|nba": {
+    "version": 1,
+    "day": "2026-12-20",
+    "league": "nba",
+    "capturedAt": "2026-12-20T05:36:32.539Z",
+    "sourceAt": "2026-12-20T05:36:32.539Z",
+    "reliabilityAt": "2026-12-19T15:58:55.055Z",
+    "pool": 15,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910150",
+            "pid": "2991230",
+            "name": "Fred VanVleet",
+            "k": "ra",
+            "dir": "over",
+            "line": 6.5,
+            "price": -135,
+            "prob": 0.607049411333659,
+            "ai": 80,
+            "time": "2026-12-20T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910151",
+            "pid": "3136193",
+            "name": "Devin Booker",
+            "k": "assists",
+            "dir": "under",
+            "line": 5.5,
+            "price": -140,
+            "prob": 0.5864851685393259,
+            "ai": 80,
+            "time": "2026-12-20T21:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910150",
+            "pid": "2991230",
+            "name": "Fred VanVleet",
+            "k": "ra",
+            "dir": "over",
+            "line": 6.5,
+            "price": -135,
+            "prob": 0.607049411333659,
+            "ai": 80,
+            "time": "2026-12-20T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910151",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "ra",
+            "dir": "under",
+            "line": 9.5,
+            "price": -125,
+            "prob": 0.6230979695431472,
+            "ai": 64,
+            "time": "2026-12-20T21:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910151",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "ra",
+            "dir": "under",
+            "line": 9.5,
+            "price": -125,
+            "prob": 0.6230979695431472,
+            "ai": 64,
+            "time": "2026-12-20T21:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910150",
+            "pid": "3202",
+            "name": "Kevin Durant",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 4.5,
+            "price": 110,
+            "prob": 0.5131439171974522,
+            "ai": 64,
+            "time": "2026-12-20T20:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910150",
+            "pid": "2991230",
+            "name": "Fred VanVleet",
+            "k": "ra",
+            "dir": "over",
+            "line": 6.5,
+            "price": -135,
+            "prob": 0.607049411333659,
+            "ai": 80,
+            "time": "2026-12-20T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910151",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "ra",
+            "dir": "under",
+            "line": 9.5,
+            "price": -125,
+            "prob": 0.6230979695431472,
+            "ai": 64,
+            "time": "2026-12-20T21:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
+  },
+  "2026-12-20|nhl": {
+    "version": 1,
+    "day": "2026-12-20",
+    "league": "nhl",
+    "capturedAt": "2026-12-20T05:36:35.114Z",
+    "sourceAt": "2026-12-20T05:36:35.114Z",
+    "reliabilityAt": "2026-12-19T15:58:55.055Z",
+    "pool": 11,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892972",
+            "pid": "3891952",
+            "name": "Artemi Panarin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6561645305832148,
+            "ai": 80,
+            "time": "2026-12-20T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892974",
+            "pid": "3899978",
+            "name": "Timo Meier",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5764929591836735,
+            "ai": 80,
+            "time": "2026-12-21T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892972",
+            "pid": "3891952",
+            "name": "Artemi Panarin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6561645305832148,
+            "ai": 80,
+            "time": "2026-12-20T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892974",
+            "pid": "2968772",
+            "name": "Filip Forsberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6238945305832148,
+            "ai": 57,
+            "time": "2026-12-21T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892972",
+            "pid": "4294163",
+            "name": "Rasmus Dahlin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -185,
+            "prob": 0.6549789649183745,
+            "ai": 80,
+            "time": "2026-12-20T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892974",
+            "pid": "3067951",
+            "name": "Connor Brown",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -120,
+            "prob": 0.5417189473684211,
+            "ai": 59,
+            "time": "2026-12-21T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892972",
+            "pid": "3891952",
+            "name": "Artemi Panarin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6561645305832148,
+            "ai": 80,
+            "time": "2026-12-20T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892974",
+            "pid": "2968772",
+            "name": "Filip Forsberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6238945305832148,
+            "ai": 57,
+            "time": "2026-12-21T00:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
+  },
+  "2026-12-20|nfl": {
+    "version": 1,
+    "day": "2026-12-20",
+    "league": "nfl",
+    "capturedAt": "2026-12-20T05:36:37.097Z",
+    "sourceAt": "2026-12-20T05:36:37.097Z",
+    "reliabilityAt": "2026-12-19T15:58:55.055Z",
+    "pool": 31,
+    "tickets": [
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nfl",
+            "eid": "401873132",
+            "pid": "4879194",
+            "name": "Josh Cameron",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 12.5,
+            "price": -115,
+            "prob": 0.61711,
+            "ai": 85,
+            "time": "2026-12-20T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873137",
+            "pid": "4568490",
+            "name": "RJ Harvey",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 27.5,
+            "price": -115,
+            "prob": 0.611825,
+            "ai": 84,
+            "time": "2026-12-20T21:25Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873134",
+            "pid": "3116165",
+            "name": "Chris Godwin Jr.",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 23.5,
+            "price": -120,
+            "prob": 0.5579939473684211,
+            "ai": 80,
+            "time": "2026-12-20T18:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nfl",
+            "eid": "401873137",
+            "pid": "4568490",
+            "name": "RJ Harvey",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 27.5,
+            "price": -115,
+            "prob": 0.611825,
+            "ai": 84,
+            "time": "2026-12-20T21:25Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873132",
+            "pid": "4879194",
+            "name": "Josh Cameron",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 12.5,
+            "price": -115,
+            "prob": 0.61711,
+            "ai": 85,
+            "time": "2026-12-20T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873134",
+            "pid": "3116165",
+            "name": "Chris Godwin Jr.",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 23.5,
+            "price": -120,
+            "prob": 0.5579939473684211,
+            "ai": 80,
+            "time": "2026-12-20T18:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
   }
 }
