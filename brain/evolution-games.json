@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-19T15:58:54.927Z",
+  "updated": "2026-12-20T09:59:22.972Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
-    "logged": 384,
-    "pending": 47,
+    "logged": 396,
+    "pending": 38,
     "invalid": 0,
-    "verified": 337
+    "verified": 358
   },
   "all": {
-    "n": 337,
-    "wins": 170,
-    "losses": 167,
+    "n": 358,
+    "wins": 182,
+    "losses": 176,
     "pushes": 0,
-    "events": 222,
-    "days": 15,
-    "meanProbability": 0.511786,
-    "actual": 0.504451,
-    "eventWeightedBrier": 0.248379,
-    "marketBrier": 0.248177,
+    "events": 237,
+    "days": 16,
+    "meanProbability": 0.511987,
+    "actual": 0.50838,
+    "eventWeightedBrier": 0.248329,
+    "marketBrier": 0.248301,
     "weights": {
-      "0": 0.248177,
-      "1": 0.249539,
-      "0.25": 0.248159,
-      "0.5": 0.248379,
-      "0.75": 0.248839
+      "0": 0.248301,
+      "1": 0.2493,
+      "0.25": 0.248197,
+      "0.5": 0.248329,
+      "0.75": 0.248697
     },
     "holdout": {
       "n": 0,
@@ -36,22 +36,22 @@
   },
   "byMarket": {
     "nba:spread": {
-      "n": 86,
-      "wins": 45,
-      "losses": 41,
+      "n": 90,
+      "wins": 46,
+      "losses": 44,
       "pushes": 0,
-      "events": 86,
-      "days": 14,
-      "meanProbability": 0.521467,
-      "actual": 0.523256,
-      "eventWeightedBrier": 0.247203,
-      "marketBrier": 0.248837,
+      "events": 90,
+      "days": 15,
+      "meanProbability": 0.521752,
+      "actual": 0.511111,
+      "eventWeightedBrier": 0.248189,
+      "marketBrier": 0.249254,
       "weights": {
-        "0": 0.248837,
-        "1": 0.2471,
-        "0.25": 0.247829,
-        "0.5": 0.247203,
-        "0.75": 0.24696
+        "0": 0.249254,
+        "1": 0.248655,
+        "0.25": 0.24853,
+        "0.5": 0.248189,
+        "0.75": 0.248231
       },
       "holdout": {
         "n": 0,
@@ -62,22 +62,22 @@
       }
     },
     "nba:total": {
-      "n": 86,
-      "wins": 47,
-      "losses": 39,
+      "n": 90,
+      "wins": 49,
+      "losses": 41,
       "pushes": 0,
-      "events": 86,
-      "days": 14,
-      "meanProbability": 0.515708,
-      "actual": 0.546512,
-      "eventWeightedBrier": 0.248277,
-      "marketBrier": 0.249426,
+      "events": 90,
+      "days": 15,
+      "meanProbability": 0.515577,
+      "actual": 0.544444,
+      "eventWeightedBrier": 0.248403,
+      "marketBrier": 0.249573,
       "weights": {
-        "0": 0.249426,
-        "1": 0.247863,
-        "0.25": 0.24876,
-        "0.5": 0.248277,
-        "0.75": 0.247978
+        "0": 0.249573,
+        "1": 0.247947,
+        "0.25": 0.248899,
+        "0.5": 0.248403,
+        "0.75": 0.248086
       },
       "holdout": {
         "n": 0,
@@ -88,22 +88,22 @@
       }
     },
     "nfl:spread": {
-      "n": 29,
-      "wins": 13,
+      "n": 31,
+      "wins": 15,
       "losses": 16,
       "pushes": 0,
-      "events": 29,
-      "days": 6,
-      "meanProbability": 0.51419,
-      "actual": 0.448276,
-      "eventWeightedBrier": 0.25154,
-      "marketBrier": 0.250274,
+      "events": 31,
+      "days": 7,
+      "meanProbability": 0.513767,
+      "actual": 0.483871,
+      "eventWeightedBrier": 0.250966,
+      "marketBrier": 0.250609,
       "weights": {
-        "0": 0.250274,
-        "1": 0.253681,
-        "0.25": 0.250797,
-        "0.5": 0.25154,
-        "0.75": 0.252501
+        "0": 0.250609,
+        "1": 0.252173,
+        "0.25": 0.250681,
+        "0.5": 0.250966,
+        "0.75": 0.251463
       },
       "holdout": {
         "n": 0,
@@ -114,22 +114,22 @@
       }
     },
     "nfl:total": {
-      "n": 29,
-      "wins": 16,
-      "losses": 13,
+      "n": 31,
+      "wins": 17,
+      "losses": 14,
       "pushes": 0,
-      "events": 29,
-      "days": 6,
-      "meanProbability": 0.519218,
-      "actual": 0.551724,
-      "eventWeightedBrier": 0.246278,
-      "marketBrier": 0.247791,
+      "events": 31,
+      "days": 7,
+      "meanProbability": 0.519566,
+      "actual": 0.548387,
+      "eventWeightedBrier": 0.247013,
+      "marketBrier": 0.247588,
       "weights": {
-        "0": 0.247791,
-        "1": 0.245686,
-        "0.25": 0.246919,
-        "0.5": 0.246278,
-        "0.75": 0.245867
+        "0": 0.247588,
+        "1": 0.247436,
+        "0.25": 0.247176,
+        "0.5": 0.247013,
+        "0.75": 0.2471
       },
       "holdout": {
         "n": 0,
@@ -140,22 +140,22 @@
       }
     },
     "nhl:total": {
-      "n": 107,
-      "wins": 49,
-      "losses": 58,
+      "n": 116,
+      "wins": 55,
+      "losses": 61,
       "pushes": 0,
-      "events": 107,
-      "days": 15,
-      "meanProbability": 0.498188,
-      "actual": 0.457944,
-      "eventWeightedBrier": 0.248749,
-      "marketBrier": 0.247179,
+      "events": 116,
+      "days": 16,
+      "meanProbability": 0.499124,
+      "actual": 0.474138,
+      "eventWeightedBrier": 0.248178,
+      "marketBrier": 0.247225,
       "weights": {
-        "0": 0.247179,
-        "1": 0.251152,
-        "0.25": 0.24786,
-        "0.5": 0.248749,
-        "0.75": 0.249847
+        "0": 0.247225,
+        "1": 0.24994,
+        "0.25": 0.247601,
+        "0.5": 0.248178,
+        "0.75": 0.248958
       },
       "holdout": {
         "n": 0,
@@ -173,83 +173,71 @@
     "No automatic promotion or additional paid provider requests."
   ],
   "grading": {
-    "changed": 0,
-    "pending": 47,
+    "changed": 21,
+    "pending": 38,
     "corrections": 0
   },
   "snapshotHealth": {
-    "updated": "2026-12-19T12:39:34.509Z",
+    "updated": "2026-12-20T08:39:51.342Z",
     "leagues": {
       "nba": {
         "status": "ok",
         "added": 0,
-        "updated": 8,
+        "updated": 4,
         "rejected": 0,
-        "returned": 8,
+        "returned": 4,
         "diagnostics": {
-          "fixtures": 4,
+          "fixtures": 2,
           "unmatchedTeams": 0,
           "missingMarkets": 0,
           "insufficientHistory": 0,
-          "simulated": 4,
+          "simulated": 2,
           "excludedNhlRegulationSpreads": 0,
           "historySources": {
-            "1": {
+            "10": {
               "available": 25,
               "used": 25
             },
-            "4": {
+            "21": {
               "available": 25,
               "used": 25
             },
-            "6": {
+            "28": {
               "available": 25,
               "used": 25
             },
-            "7": {
-              "available": 25,
-              "used": 25
-            },
-            "13": {
-              "available": 25,
-              "used": 25
-            },
-            "19": {
-              "available": 25,
-              "used": 25
-            },
-            "22": {
-              "available": 25,
-              "used": 25
-            },
-            "30": {
+            "29": {
               "available": 25,
               "used": 25
             }
           },
-          "generated": 8,
+          "generated": 4,
           "filtered": 0
         }
       },
       "nhl": {
         "status": "ok",
         "added": 0,
-        "updated": 9,
+        "updated": 8,
         "rejected": 0,
-        "returned": 9,
+        "returned": 8,
         "diagnostics": {
-          "fixtures": 10,
-          "unmatchedTeams": 0,
+          "fixtures": 9,
+          "unmatchedTeams": 1,
           "missingMarkets": 0,
           "insufficientHistory": 0,
-          "simulated": 10,
-          "excludedNhlRegulationSpreads": 10,
+          "simulated": 8,
+          "excludedNhlRegulationSpreads": 8,
           "historySources": {
             "1": {
               "available": 25,
               "used": 25
             },
-            "3": {
+            "2": {
+              "available": 25,
+              "used": 25
+            },
+            "5": {
               "available": 25,
               "used": 25
             },
@@ -265,19 +253,23 @@
               "available": 25,
               "used": 25
             },
-            "10": {
-              "available": 25,
-              "used": 25
-            },
             "11": {
               "available": 25,
               "used": 25
             },
-            "18": {
+            "12": {
               "available": 25,
               "used": 25
             },
-            "19": {
+            "13": {
+              "available": 25,
+              "used": 25
+            },
+            "15": {
+              "available": 25,
+              "used": 25
+            },
+            "17": {
               "available": 25,
               "used": 25
             },
@@ -285,19 +277,11 @@
               "available": 25,
               "used": 25
             },
-            "21": {
+            "25": {
               "available": 25,
               "used": 25
             },
-            "22": {
-              "available": 25,
-              "used": 25
-            },
-            "23": {
-              "available": 25,
-              "used": 25
-            },
-            "26": {
+            "27": {
               "available": 25,
               "used": 25
             },
@@ -305,46 +289,30 @@
               "available": 25,
               "used": 25
             },
-            "29": {
-              "available": 25,
-              "used": 25
-            },
-            "30": {
-              "available": 25,
-              "used": 25
-            },
-            "129764": {
+            "124292": {
               "available": 25,
               "used": 25
             }
           },
-          "generated": 10,
-          "filtered": 1
+          "generated": 8,
+          "filtered": 0
         }
       },
       "nfl": {
         "status": "ok",
         "added": 0,
-        "updated": 30,
+        "updated": 26,
         "rejected": 0,
-        "returned": 30,
+        "returned": 26,
         "diagnostics": {
-          "fixtures": 15,
+          "fixtures": 13,
           "unmatchedTeams": 0,
           "missingMarkets": 0,
           "insufficientHistory": 0,
-          "simulated": 15,
+          "simulated": 13,
           "excludedNhlRegulationSpreads": 0,
           "historySources": {
             "1": {
-              "available": 13,
-              "used": 13
-            },
-            "2": {
-              "available": 13,
-              "used": 13
-            },
-            "3": {
               "available": 13,
               "used": 13
             },
@@ -416,19 +384,11 @@
               "available": 13,
               "used": 13
             },
-            "21": {
-              "available": 13,
-              "used": 13
-            },
             "22": {
               "available": 13,
               "used": 13
             },
             "23": {
-              "available": 13,
-              "used": 13
-            },
-            "26": {
               "available": 13,
               "used": 13
             },
@@ -457,7 +417,7 @@
               "used": 13
             }
           },
-          "generated": 30,
+          "generated": 26,
           "filtered": 0
         }
       },
@@ -472,23 +432,23 @@
     },
     "sourceReads": {
       "lines.json": {
-        "at": "2026-12-19T10:23:56.547Z",
+        "at": "2026-12-20T03:00:39.152Z",
         "teamHistories": 0
       },
       "player-data/nfl.json": {
-        "at": "2026-12-19T12:37:04.137Z",
+        "at": "2026-12-20T08:37:18.852Z",
         "teamHistories": 30
       },
       "player-data/nba.json": {
-        "at": "2026-12-19T12:37:04.137Z",
-        "teamHistories": 8
+        "at": "2026-12-20T08:37:18.852Z",
+        "teamHistories": 20
       },
       "player-data/nhl.json": {
-        "at": "2026-12-19T12:37:04.137Z",
+        "at": "2026-12-20T08:37:18.852Z",
         "teamHistories": 18
       },
       "player-data/mlb.json": {
-        "at": "2026-12-19T12:37:04.137Z",
+        "at": "2026-12-20T08:37:18.852Z",
         "teamHistories": 0
       }
     }

@@ -1,49 +1,49 @@
 {
-  "updated": "2026-12-19T15:58:58.768Z",
+  "updated": "2026-12-20T09:59:25.180Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
-    "logged": 5994,
-    "firstCaptured": 5267,
-    "lastCaptured": 5584,
-    "missingFirst": 727,
-    "lateStatusChanges": 193,
-    "lateTeammateCountChanges": 2332,
-    "rotationAbsenceFlags": 1513,
-    "longGapFlags": 75,
-    "ownRiskFlags": 523
+    "logged": 6158,
+    "firstCaptured": 5429,
+    "lastCaptured": 5746,
+    "missingFirst": 729,
+    "lateStatusChanges": 212,
+    "lateTeammateCountChanges": 2462,
+    "rotationAbsenceFlags": 1585,
+    "longGapFlags": 83,
+    "ownRiskFlags": 547
   },
   "ownStatusCounts": {
-    "not_listed": 4329,
-    "uncertain": 459,
-    "available": 479
+    "not_listed": 4466,
+    "uncertain": 475,
+    "available": 488
   },
   "all": {
-    "n": 323,
-    "days": 12,
-    "events": 55,
-    "baselineBrier": 0.240777,
-    "challengerBrier": 0.243098,
-    "improvement": -0.002322,
+    "n": 348,
+    "days": 13,
+    "events": 59,
+    "baselineBrier": 0.239149,
+    "challengerBrier": 0.242851,
+    "improvement": -0.003702,
     "status": "collecting_data"
   },
   "byLeague": {
     "nba": {
-      "n": 274,
-      "days": 12,
-      "events": 41,
-      "baselineBrier": 0.244108,
-      "challengerBrier": 0.24486,
-      "improvement": -0.000752,
+      "n": 297,
+      "days": 13,
+      "events": 44,
+      "baselineBrier": 0.241938,
+      "challengerBrier": 0.244313,
+      "improvement": -0.002375,
       "status": "collecting_data"
     },
     "nfl": {
-      "n": 48,
-      "days": 6,
-      "events": 13,
-      "baselineBrier": 0.218852,
-      "challengerBrier": 0.230372,
-      "improvement": -0.01152,
+      "n": 50,
+      "days": 7,
+      "events": 14,
+      "baselineBrier": 0.219756,
+      "challengerBrier": 0.231603,
+      "improvement": -0.011847,
       "status": "collecting_data"
     },
     "nhl": {
@@ -57,9 +57,9 @@
     }
   },
   "excluded": {
-    "pending": 609,
+    "pending": 493,
     "invalid": 0,
-    "notRiskOrUnpriced": 4335
+    "notRiskOrUnpriced": 4588
   },
   "limitations": [
     "ESPN team injury listings are not confirmed starting lineups or official minutes restrictions.",
