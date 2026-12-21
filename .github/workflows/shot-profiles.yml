@@ -1,0 +1,46 @@
+name: NBA shot profiles (research)
+
+# Research only (Dec 21, 2026): each player's shots by zone from ESPN play-by-play, for testing shot quality
+# against the record. Not used for picks. ESPN only, no OddsPapi calls. Adds finished games once a day.
+on:
+  schedule:
+    - cron: "40 10 * * *"   # 5:40 a.m. EST, after late games are final
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shot-profiles
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the shot parser
+        run: node --test tests/shot-profiles.test.mjs
+      - name: Add finished games
+        run: node scripts/shot-profiles.mjs
+      - name: Save
+        run: |
+          git config user.name "propsmacker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add shot-profiles/nba.json
+          if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
+          git commit -m "NBA shot profiles (research)"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          echo "::error::Could not save shot profiles"
+          exit 1
