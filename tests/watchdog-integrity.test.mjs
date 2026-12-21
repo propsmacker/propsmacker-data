@@ -98,3 +98,10 @@ test("NFL picks follow nfl-trend-v1: unders research only, Good needs 60%, no bi
  assert.match(ratingProblems({...nfl,features:{...nfl.features,hit:5}}).join(),/NFL Good needs 60%/);
  assert.deepEqual(ratingProblems({...nfl,dir:"under",rating:"Lean",ai:60,first:{...nfl.first,ai:60}}),[]);
 });
+test("NBA agree-v2 Strong needs 5 of 10; older policies still need 7 of 10",()=>{
+ const s={...base,rating:"Strong",ai:85,first:{...base.first,ai:85}};
+ const six={...s.features,hit:6,sampleSize:10},four={...s.features,hit:4,sampleSize:10};
+ assert.deepEqual(ratingProblems({...s,ratingPolicy:"agree-v2",features:six}),[]);
+ assert.match(ratingProblems({...s,ratingPolicy:"agree-v2",features:four}).join(),/Strong needs 50%/);
+ assert.match(ratingProblems({...s,ratingPolicy:"agree-v1",features:six}).join(),/Strong needs 70%/);
+});

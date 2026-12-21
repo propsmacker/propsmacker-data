@@ -21,7 +21,7 @@ const who=p=>`${p.n||p.pid} ${p.label||p.k} ${p.dir} ${p.line} (${String(p.lg).t
 const pct=x=>Math.round(100*x)+"%";
 
 // ---- 1. ratings ----
-// Same rules as the site's sim-engine.js rating policies: agree-v1, and nfl-trend-v1 for NFL (Dec 15, 2026:
+// Same rules as the site's sim-engine.js rating policies: agree-v2 (NBA), agree-v1, and nfl-trend-v1 for NFL (Dec 15, 2026:
 // NFL unders research only, Strong needs trend 70%+, Good trend 60%+, no big-gap cap).
 export function ratingProblems(p){
   const out=[],r=p.rating,f=p.features||{},o=p.first||{},nflTrend=p.ratingPolicy==="nfl-trend-v1";
@@ -39,7 +39,9 @@ export function ratingProblems(p){
   if(f.weatherRisk==="high")out.push(`${who(p)} is rated ${r} despite high weather risk (capped at Lean)`);
   if(r==="Strong"){
     const n=Number(f.sampleSize),h=Number(f.hit);
-    if(Number.isFinite(n)&&n>=5&&Number.isFinite(h)&&h/n<.7)out.push(`${who(p)} is Strong but only went ${p.dir} in ${h} of ${n} recent games (Strong needs 70%)`);
+    // NBA agree-v2 (Dec 21, 2026): Strong needs 5 of 10 like Good; agree-v1 (NHL/MLB) and NFL still need 7 of 10.
+    const need=p.ratingPolicy==="agree-v2"?.5:.7;
+    if(Number.isFinite(n)&&n>=5&&Number.isFinite(h)&&h/n<need)out.push(`${who(p)} is Strong but only went ${p.dir} in ${h} of ${n} recent games (Strong needs ${need*100}%)`);
     if(f.injured===true)out.push(`${who(p)} is Strong while listed injured`);
     if(["moderate","unknown"].includes(f.weatherRisk))out.push(`${who(p)} is Strong despite ${f.weatherRisk} weather risk (capped at Good)`);
   }
