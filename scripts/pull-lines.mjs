@@ -3,7 +3,7 @@
 // Normal runs use ONE OddsPapi request. Team/market name lookups are cached
 // in lookups.json and only refreshed when something new shows up.
 import fs from "node:fs";
-import { benchmarkBudget, compareBooks, matchProps } from "./pinnacle-benchmark.mjs";
+import { benchmarkBudget, compareBooks, matchProps, pinnacleProps, pinnacleGameLines } from "./pinnacle-benchmark.mjs";
 import { saveRows } from "./pinnacle-ledger.mjs";
 
 const KEY = process.env.ODDSPAPI_KEY?.trim();
@@ -230,8 +230,13 @@ try {
         console.log("Pinnacle benchmark (aggregate, research only):", JSON.stringify(report));
         // Pregame pull: keep each matched prop's Pinnacle and Hard Rock no-vig chance (encrypted, research only).
         if (process.env.PINNACLE_LEDGER === "true") {
-          const saved = saveRows(matchProps(live, reference, lookups.markets, BOOK, now), new Date(now).toISOString());
-          if (saved) console.log(`Pinnacle pregame ledger: ${saved.saved} props saved, ${saved.total} kept.`);
+          // Matched props first, then Pinnacle-only lines (Hard Rock posted a different number) and Pinnacle's main game lines.
+          const matched = matchProps(live, reference, lookups.markets, BOOK, now);
+          let extra = [], games = [];
+          try { extra = pinnacleProps(reference, lookups.markets, now); games = pinnacleGameLines(reference, lookups.markets, now); }
+          catch { console.log("Pinnacle extra research rows skipped; matched props still saved."); }
+          const saved = saveRows([...matched, ...extra], new Date(now).toISOString(), {games});
+          if (saved) console.log(`Pinnacle pregame ledger: ${matched.length} matched + ${extra.length} Pinnacle-only props, ${games.length} games saved; ${saved.total} props and ${saved.games} games kept.`);
         }
       } catch {
         console.log("Pinnacle benchmark unavailable; Hard Rock data remains intact. Check provider entitlement or response format.");

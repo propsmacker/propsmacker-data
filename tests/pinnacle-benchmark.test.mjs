@@ -39,6 +39,37 @@ test("ledger is encrypted, keeps the price closest to tip-off and drops old game
  const sealed=seal(l,key);assert.equal(JSON.stringify(sealed).includes("Player"),false);assert.deepEqual(unseal(sealed,key),l);
  const file=path.join(fs.mkdtempSync(path.join(os.tmpdir(),"pin-")),"l.json");
  assert.equal(saveRows([row],"2026-12-03T15:00:00Z",{file,key:null}),null);assert.equal(fs.existsSync(file),false);
- assert.deepEqual(saveRows([row],"2026-12-03T15:00:00Z",{file,key}),{saved:1,total:1});
+ assert.deepEqual(saveRows([row],"2026-12-03T15:00:00Z",{file,key}),{saved:1,total:1,games:0});
  assert.equal(fs.readFileSync(file,"utf8").includes("Player"),false);
+});
+
+test("Pinnacle-only props are kept even when Hard Rock posts a different line (Dec 21, 2026)",async()=>{
+ const {pinnacleProps}=await import("../scripts/pinnacle-benchmark.mjs");
+ const p=fixture("pinnacle",1.8,2.2);
+ const rows=pinnacleProps([p],{42:{...info[42],type:"playertotals-points"}},now);
+ assert.equal(rows.length,1);assert.equal(rows[0].line,15.5);assert.equal(rows[0].pinnacleFairOver,.55);assert.equal("hardRockFairOver" in rows[0],false);
+ assert.equal(pinnacleProps([{...p,statusId:1}],{42:info[42]},now).length,0); // started games never saved
+});
+test("Pinnacle main game lines: closest to even, two-way only, full game only",async()=>{
+ const {pinnacleGameLines}=await import("../scripts/pinnacle-benchmark.mjs");
+ const mk=(o1,o2)=>({outcomes:{1:{players:{0:{price:o1}}},2:{players:{0:{price:o2}}}}});
+ const f={fixtureId:"g",tournamentId:1,participant1Id:1,participant2Id:2,statusId:0,startTime:"2026-12-04T00:00:00Z",
+  bookmakerOdds:{pinnacle:{markets:{1:mk(1.91,1.91),2:mk(1.5,2.6),3:mk(1.95,1.87),4:mk(1.9,1.9)}}}};
+ const m={1:{name:"Handicap (incl. overtime)",period:"result",line:-11.5,outcomes:{1:"1",2:"2"}},2:{name:"Handicap (incl. overtime)",period:"result",line:-14.5,outcomes:{1:"1",2:"2"}},
+  3:{name:"Over Under (incl. overtime)",period:"result",line:224.5,outcomes:{1:"Over",2:"Under"}},4:{name:"Handicap (incl. overtime)",period:"p1",line:-3.5,outcomes:{1:"1",2:"2"}}};
+ const g=pinnacleGameLines([f],m,now)[0];
+ assert.equal(g.lines.length,2);
+ assert.deepEqual(g.lines.find(l=>l[0].startsWith("Handicap")).slice(0,2),["Handicap (incl. overtime)",-11.5]);
+ assert.equal(g.lines.find(l=>l[0].startsWith("Over Under"))[1],224.5);
+});
+test("ledger: a Pinnacle-only row never replaces a matched row from the same pull; game lines are kept",async()=>{
+ const {mergeRows}=await import("../scripts/pinnacle-ledger.mjs");
+ const row={fixtureId:"a",start:"2026-12-04T00:00:00Z",type:"points",line:15.5,name:"Player",pinnacleFairOver:.55,hardRockFairOver:.5};
+ const l=mergeRows(null,[row,{...row,hardRockFairOver:undefined,pinnacleFairOver:.6},{...row,line:16.5,hardRockFairOver:undefined}],"2026-12-03T23:30:00Z",undefined,
+  [{fixtureId:"a",start:"2026-12-04T00:00:00Z",p1:1,p2:2,tournamentId:1,lines:[["Handicap (incl. overtime)",-3.5,"1",.5,"2"]]}]);
+ const rows=Object.values(l.rows);
+ assert.equal(rows.length,2);assert.equal(rows.find(r=>r.line===15.5).hardRock,.5);assert.equal(rows.find(r=>r.line===15.5).pinnacle,.55);
+ assert.equal("hardRock" in rows.find(r=>r.line===16.5),false);
+ assert.equal(l.games.a.lines[0][1],-3.5);
+ assert.equal(Object.keys(mergeRows(l,[],"2027-02-01T00:00:00Z").games).length,0); // 45-day window
 });

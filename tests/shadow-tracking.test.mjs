@@ -49,3 +49,24 @@ test("the published Pinnacle report holds totals only, never a price",()=>{
   const txt=fs.readFileSync(path.join(dir,"brain/pinnacle-shadow.json"),"utf8");
   assert.equal(pinOut.status,"ok");assert.equal(pinOut.matched,1);assert.ok(!txt.includes("0.5731")&&!txt.includes(".5731"));
 });
+test("line conversion: identity, direction, size and limits",async()=>{
+  const {convertOver}=await import("../scripts/shadow-tracking.mjs");
+  assert.equal(convertOver("points",.55,24.5,24.5),.55);
+  const up=convertOver("points",.5,24.5,25.5);assert.ok(up>.43&&up<.46,`points ${up}`); // sd 1.5 x sqrt(24.5) = 7.4
+  assert.ok(convertOver("points",.5,24.5,23.5)>.54);
+  const reb=convertOver("totalRebounds",.5,7.5,8.5);assert.ok(reb>.33&&reb<.42,`rebounds ${reb}`); // Poisson
+  assert.equal(convertOver("points",.5,24.5,26.5),null); // more than 1.5 apart: no conversion
+});
+test("converted matches count, and closing-line value judges the first posted price",async()=>{
+  const {pinnacleCheck,TYPE}=await import("../scripts/shadow-tracking.mjs");
+  const r={key:"z",day:"2026-12-15",time:"2026-12-15T23:00:00Z",k:"points",side:"over",hrName:"Doe, John",line:25.5,price:-110,firstLine:24.5,firstPrice:-110,
+    fairO:.48,spread:0,rating:"Strong",result:"W",overHit:true};
+  const ledger={a:{start:"2026-12-15T23:00:00Z",type:TYPE.points,line:24.5,name:"Doe, John",pinnacle:.6}};
+  const c=pinnacleCheck([r],ledger,"2026-12-14",{flags:{z:{bestBet:true}},now:Date.parse("2026-12-16T00:00:00Z")});
+  assert.equal(c.matched,1);assert.equal(c.matchedConverted,1);assert.equal(c.matchedExact,0);
+  assert.equal(c.record.psAgree.won,1); // Pinnacle at 25.5 still above Hard Rock's .48
+  // first posted at 24.5 for -110 with Pinnacle's fair .60 there: +14.5% expected
+  assert.equal(c.closingLineValue.Strong.picks,1);assert.ok(Math.abs(c.closingLineValue.Strong.avgClvPct-14.5)<.2);assert.equal(c.closingLineValue.bestBet.beatClosePct,100);
+  // a game that hasn't started is left alone
+  assert.equal(pinnacleCheck([r],ledger,"2026-12-14",{now:Date.parse("2026-12-15T20:00:00Z")}).picks,0);
+});

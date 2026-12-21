@@ -55,3 +55,44 @@ export function matchProps(hardRock, pinnacle, markets, book="hardrockbet", now=
   rows.emptyFixtures=empty;
   return rows;
 }
+// Every Pinnacle player prop priced on both sides, whether or not Hard Rock posts the same line (Dec 21, 2026).
+// Research converts Pinnacle's chance to Hard Rock's line when the books differ by a point or so.
+export function pinnacleProps(pinnacle, markets, now=Date.now()) {
+  const rows=[];
+  for (const p of pinnacle||[]) {
+    const pb=p?.bookmakerOdds?.pinnacle;
+    if (!future(p,now) || !active(pb)) continue;
+    for (const [mid,pm] of Object.entries(pb.markets||{})) {
+      const info=markets[mid];
+      for (const [,y] of pairs(pm,info))
+        rows.push({fixtureId:p.fixtureId,start:p.startTime,type:info?.type??null,market:mid,line:info.line,name:y.name,pinnacleFairOver:Math.round(fairOver(y)*1e4)/1e4});
+    }
+  }
+  return rows;
+}
+// Pinnacle's main full-game lines (spread, game total, team totals, moneyline) as two-way no-vig chances (Dec 21, 2026).
+// Main line = the one priced closest to even. Research only: blowout risk and game-line picks.
+const GAME_LINE=/^(Handicap|Over Under|Over Under Team [12]|Winner|Moneyline) \(incl\. overtime\)$/;
+export function pinnacleGameLines(pinnacle, markets, now=Date.now()) {
+  const out=[];
+  for (const p of pinnacle||[]) {
+    const pb=p?.bookmakerOdds?.pinnacle;
+    if (!future(p,now) || !active(pb)) continue;
+    const best={};
+    for (const [mid,m] of Object.entries(pb.markets||{})) {
+      const info=markets[mid];
+      if (!info || info.prop || m.marketActive===false || info.period!=="result" || !GAME_LINE.test(info.name||"")) continue;
+      const prices=[];
+      for (const [oid,o] of Object.entries(m.outcomes||{}))
+        for (const pl of Object.values(o.players||{}))
+          if (pl.active!==false && Number.isFinite(pl.price) && pl.price>1) prices.push([String(info.outcomes?.[oid]??oid),pl.price]);
+      if (prices.length!==2) continue;
+      const a=1/prices[0][1],b=1/prices[1][1],fair=a/(a+b),row=[info.name,Number.isFinite(info.line)?info.line:null,prices[0][0],Math.round(fair*1e4)/1e4,prices[1][0]];
+      const cur=best[info.name];
+      if (!cur || Math.abs(fair-.5)<Math.abs(cur[3]-.5)) best[info.name]=row;
+    }
+    const lines=Object.values(best);
+    if (lines.length) out.push({fixtureId:p.fixtureId,start:p.startTime,p1:p.participant1Id,p2:p.participant2Id,tournamentId:p.tournamentId,lines});
+  }
+  return out;
+}
