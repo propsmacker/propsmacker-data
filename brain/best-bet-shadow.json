@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "policy": "best-bet-shadow-v1",
+ "mode": "shadow_only",
+ "updated": "2026-12-21T21:33:22.832Z",
+ "startedOn": "2026-12-21",
+ "note": "Best Bet = P$ Strong pick that the market model also likes. Not shown on the site. Replay on held-out Dec 12-20: 43-26 (62.3%, +8.2u) vs other Strong 131-92 (58.7%, +14.6u).",
+ "record": {
+  "bestBet": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "strongDisagree": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "good": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  }
+ },
+ "models": {},
+ "flags": {}
+}
