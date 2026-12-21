@@ -5652,5 +5652,516 @@
         "reason": null
       }
     ]
+  },
+  "2026-12-21|nba": {
+    "version": 1,
+    "day": "2026-12-21",
+    "league": "nba",
+    "capturedAt": "2026-12-21T10:44:13.906Z",
+    "sourceAt": "2026-12-21T10:44:13.906Z",
+    "reliabilityAt": "2026-12-21T10:23:00.187Z",
+    "pool": 68,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910160",
+            "pid": "3062679",
+            "name": "Josh Hart",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 7.5,
+            "price": -145,
+            "prob": 0.6177499753030984,
+            "ai": 79,
+            "time": "2026-12-22T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910167",
+            "pid": "3945274",
+            "name": "Luka Doncic",
+            "k": "assists",
+            "dir": "over",
+            "line": 6.5,
+            "price": -145,
+            "prob": 0.6057099753030983,
+            "ai": 79,
+            "time": "2026-12-22T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910167",
+            "pid": "3945274",
+            "name": "Luka Doncic",
+            "k": "assists",
+            "dir": "over",
+            "line": 6.5,
+            "price": -145,
+            "prob": 0.6057099753030983,
+            "ai": 79,
+            "time": "2026-12-22T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910163",
+            "pid": "4395626",
+            "name": "Tre Jones",
+            "k": "pr",
+            "dir": "over",
+            "line": 14.5,
+            "price": -115,
+            "prob": 0.551625,
+            "ai": 80,
+            "time": "2026-12-22T00:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910168",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 11.5,
+            "price": -135,
+            "prob": 0.5971451928640309,
+            "ai": 80,
+            "time": "2026-12-22T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910161",
+            "pid": "5142620",
+            "name": "Darius Acuff Jr.",
+            "k": "ra",
+            "dir": "over",
+            "line": 9.5,
+            "price": -140,
+            "prob": 0.5905101685393258,
+            "ai": 80,
+            "time": "2026-12-22T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910167",
+            "pid": "4395712",
+            "name": "Andrew Nembhard",
+            "k": "pr",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5825679695431473,
+            "ai": 79,
+            "time": "2026-12-22T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910167",
+            "pid": "3945274",
+            "name": "Luka Doncic",
+            "k": "assists",
+            "dir": "over",
+            "line": 6.5,
+            "price": -145,
+            "prob": 0.6057099753030983,
+            "ai": 79,
+            "time": "2026-12-22T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910163",
+            "pid": "4395626",
+            "name": "Tre Jones",
+            "k": "pr",
+            "dir": "over",
+            "line": 14.5,
+            "price": -115,
+            "prob": 0.551625,
+            "ai": 80,
+            "time": "2026-12-22T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910161",
+            "pid": "5142620",
+            "name": "Darius Acuff Jr.",
+            "k": "ra",
+            "dir": "over",
+            "line": 9.5,
+            "price": -140,
+            "prob": 0.5905101685393258,
+            "ai": 80,
+            "time": "2026-12-22T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910161",
+            "pid": "6478",
+            "name": "Nikola Vucevic",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 8.5,
+            "price": -105,
+            "prob": 0.5979970304568528,
+            "ai": 64,
+            "time": "2026-12-22T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910159",
+            "pid": "4431678",
+            "name": "Tyrese Maxey",
+            "k": "points",
+            "dir": "under",
+            "line": 25.5,
+            "price": -110,
+            "prob": 0.579941052631579,
+            "ai": 64,
+            "time": "2026-12-22T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910168",
+            "pid": "3936099",
+            "name": "Derrick Jones Jr.",
+            "k": "points",
+            "dir": "over",
+            "line": 7.5,
+            "price": -105,
+            "prob": 0.5692970304568528,
+            "ai": 64,
+            "time": "2026-12-22T03:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910167",
+            "pid": "3945274",
+            "name": "Luka Doncic",
+            "k": "assists",
+            "dir": "over",
+            "line": 6.5,
+            "price": -145,
+            "prob": 0.6057099753030983,
+            "ai": 79,
+            "time": "2026-12-22T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910163",
+            "pid": "4395626",
+            "name": "Tre Jones",
+            "k": "pr",
+            "dir": "over",
+            "line": 14.5,
+            "price": -115,
+            "prob": 0.551625,
+            "ai": 80,
+            "time": "2026-12-22T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910161",
+            "pid": "5142620",
+            "name": "Darius Acuff Jr.",
+            "k": "ra",
+            "dir": "over",
+            "line": 9.5,
+            "price": -140,
+            "prob": 0.5905101685393258,
+            "ai": 80,
+            "time": "2026-12-22T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910161",
+            "pid": "6478",
+            "name": "Nikola Vucevic",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 8.5,
+            "price": -105,
+            "prob": 0.5979970304568528,
+            "ai": 64,
+            "time": "2026-12-22T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910163",
+            "pid": "4278067",
+            "name": "Nic Claxton",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 6.5,
+            "price": -140,
+            "prob": 0.6728651685393259,
+            "ai": 56,
+            "time": "2026-12-22T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910168",
+            "pid": "3936099",
+            "name": "Derrick Jones Jr.",
+            "k": "points",
+            "dir": "over",
+            "line": 7.5,
+            "price": -105,
+            "prob": 0.5692970304568528,
+            "ai": 64,
+            "time": "2026-12-22T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910167",
+            "pid": "4066457",
+            "name": "Austin Reaves",
+            "k": "points",
+            "dir": "over",
+            "line": 23.5,
+            "price": -105,
+            "prob": 0.5669870304568527,
+            "ai": 64,
+            "time": "2026-12-22T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910159",
+            "pid": "4431678",
+            "name": "Tyrese Maxey",
+            "k": "points",
+            "dir": "under",
+            "line": 25.5,
+            "price": -110,
+            "prob": 0.579941052631579,
+            "ai": 64,
+            "time": "2026-12-22T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910164",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -110,
+            "prob": 0.564366052631579,
+            "ai": 56,
+            "time": "2026-12-22T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910160",
+            "pid": "3934719",
+            "name": "OG Anunoby",
+            "k": "pra",
+            "dir": "under",
+            "line": 27.5,
+            "price": -110,
+            "prob": 0.559816052631579,
+            "ai": 71,
+            "time": "2026-12-22T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910160",
+            "pid": "4066757",
+            "name": "Sam Merrill",
+            "k": "points",
+            "dir": "under",
+            "line": 9.5,
+            "price": -110,
+            "prob": 0.554671052631579,
+            "ai": 69,
+            "time": "2026-12-22T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910168",
+            "pid": "3913176",
+            "name": "Brandon Ingram",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 5.5,
+            "price": -115,
+            "prob": 0.5623349999999999,
+            "ai": 80,
+            "time": "2026-12-22T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910167",
+            "pid": "4395712",
+            "name": "Andrew Nembhard",
+            "k": "pr",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5825679695431473,
+            "ai": 79,
+            "time": "2026-12-22T03:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
+  },
+  "2026-12-21|nhl": {
+    "version": 1,
+    "day": "2026-12-21",
+    "league": "nhl",
+    "capturedAt": "2026-12-21T10:44:16.581Z",
+    "sourceAt": "2026-12-21T10:44:16.581Z",
+    "reliabilityAt": "2026-12-21T10:23:00.187Z",
+    "pool": 6,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892982",
+            "pid": "3904173",
+            "name": "Sebastian Aho",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -225,
+            "prob": 0.6729019945725916,
+            "ai": 58,
+            "time": "2026-12-22T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892979",
+            "pid": "3041992",
+            "name": "Seth Jones",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5573829591836735,
+            "ai": 58,
+            "time": "2026-12-22T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892982",
+            "pid": "3899937",
+            "name": "Mitch Marner",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6235323616236162,
+            "ai": 59,
+            "time": "2026-12-22T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892979",
+            "pid": "3041992",
+            "name": "Seth Jones",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5573829591836735,
+            "ai": 58,
+            "time": "2026-12-22T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892982",
+            "pid": "3899937",
+            "name": "Mitch Marner",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6235323616236162,
+            "ai": 59,
+            "time": "2026-12-22T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892979",
+            "pid": "3041970",
+            "name": "Aleksander Barkov",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -110,
+            "prob": 0.508051052631579,
+            "ai": 55,
+            "time": "2026-12-22T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892982",
+            "pid": "3899937",
+            "name": "Mitch Marner",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6235323616236162,
+            "ai": 59,
+            "time": "2026-12-22T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892979",
+            "pid": "3041992",
+            "name": "Seth Jones",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5573829591836735,
+            "ai": 58,
+            "time": "2026-12-22T00:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
   }
 }
