@@ -1,7 +1,7 @@
-name: NBA shot profiles (research)
+name: Shot profiles NBA + NHL (research)
 
-# Research only (Dec 21, 2026): each player's shots by zone from ESPN play-by-play, for testing shot quality
-# against the record. Not used for picks. ESPN only, no OddsPapi calls. Adds finished games once a day.
+# Research only (Dec 21, 2026): NBA shots by zone from ESPN play-by-play, and NHL shot attempts from the NHL's public
+# feed, for testing shot quality against the record. Not used for picks. No OddsPapi calls. Adds finished games once a day.
 on:
   schedule:
     - cron: "40 10 * * *"   # 5:40 a.m. EST, after late games are final
@@ -27,16 +27,18 @@ jobs:
         with:
           node-version: 22
       - name: Test the shot parser
-        run: node --test tests/shot-profiles.test.mjs
-      - name: Add finished games
+        run: node --test tests/shot-profiles.test.mjs tests/nhl-shots.test.mjs
+      - name: Add finished NBA games
         run: node scripts/shot-profiles.mjs
+      - name: Add finished NHL games
+        run: node scripts/nhl-shots.mjs
       - name: Save
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add shot-profiles/nba.json
+          git add shot-profiles/nba.json shot-profiles/nhl.json
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
-          git commit -m "NBA shot profiles (research)"
+          git commit -m "Shot profiles NBA + NHL (research)"
           for attempt in 1 2 3 4; do
             if git push; then exit 0; fi
             sleep $((attempt * 5))
