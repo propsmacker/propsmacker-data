@@ -1,19 +1,19 @@
 name: Pull Hard Rock lines
 
-# Times are UTC. In Eastern time (EST) these run at about:
-# 5:00a, 11:45a, 3:40p, 5:00p, 6:30p, 7:45p, 9:30p  (7 runs/day ≈ 217 in a 31-day month)
-# That leaves ~23 calls under the 240 safety cap (free plan = 250) for watchdog
-# recoveries and manual runs. Adding an 8th daily run would hit the cap before month end.
-# GitHub can start scheduled runs 10–60+ minutes late, so near-tip-off runs are spaced out.
+# Times are UTC. GitHub starts scheduled runs late: measured Dec 2026, 36-59 min late on median (up to ~100).
+# So each cron starts ~40 min before the Eastern (EST) time the lines should land, at off-peak minutes
+# (Dec 21, 2026). Targets: 5:00a, 11:45a, 3:40p (Sun), 5:00p, 6:30p, 7:45p, 9:30p.
+# 7 runs/day ≈ 217 in a 31-day month, leaving ~23 calls under the 240 safety cap (free plan = 250) for
+# watchdog recoveries and manual runs. Adding an 8th daily run would hit the cap before month end.
 on:
   schedule:
-    - cron: "0 10 * * *"  # 5:00 a.m. EST: refresh before the morning picks window
-    - cron: "45 16 * * *" # 11:45 a.m.
-    - cron: "40 20 * * 0" # 3:40 p.m. Sundays only (late NFL games); other days that call goes to Pinnacle
-    - cron: "0 22 * * *"  # 5:00 p.m.
-    - cron: "30 23 * * *" # 6:30 p.m. (+ one Pinnacle request: pregame research ledger)
-    - cron: "45 0 * * *"  # 7:45 p.m.
-    - cron: "30 2 * * *"  # 9:30 p.m.
+    - cron: "23 9 * * *"  # lands ~5:00 a.m. EST: refresh before the morning picks window
+    - cron: "7 16 * * *"  # lands ~11:45 a.m.
+    - cron: "3 20 * * 0"  # lands ~3:40 p.m. Sundays only (late NFL games); other days that call goes to Pinnacle
+    - cron: "21 21 * * *" # lands ~5:00 p.m.
+    - cron: "51 22 * * *" # lands ~6:30 p.m. (+ one Pinnacle request: pregame research ledger)
+    - cron: "7 0 * * *"   # lands ~7:45 p.m.
+    - cron: "53 1 * * *"  # lands ~9:30 p.m.
   workflow_dispatch:
     inputs:
       pinnacle_check:
@@ -46,10 +46,10 @@ jobs:
       - name: Pull lines
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
-          # The 6:30 p.m. ET pull also fetches Pinnacle once, closest to most tip-offs, if the month's
+          # The ~6:30 p.m. ET pull also fetches Pinnacle once, closest to most tip-offs, if the month's
           # Hard Rock schedule stays fully covered. Saved encrypted; never shown or used for picks yet.
-          PINNACLE_CHECK: ${{ inputs.pinnacle_check == true || github.event.schedule == '30 23 * * *' }}
-          PINNACLE_LEDGER: ${{ github.event.schedule == '30 23 * * *' }}
+          PINNACLE_CHECK: ${{ inputs.pinnacle_check == true || github.event.schedule == '51 22 * * *' }}
+          PINNACLE_LEDGER: ${{ github.event.schedule == '51 22 * * *' }}
           NFL_SHADOW_KEY: ${{ secrets.NFL_SHADOW_KEY }}
         run: node scripts/pull-lines.mjs
       - name: Save lines.json
