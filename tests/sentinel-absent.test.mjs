@@ -101,3 +101,58 @@ test("record files TRAP-cut picks under the label users saw on the card",()=>{
  assert.equal(rec.rating.Lean.W,1);assert.equal(rec.rating.Good.L,1);assert.equal(rec.rating.Good.W,1);
  assert.equal(rec.relabeledToCardRating,1);
 });
+
+import {verifiedSnapResult} from "../scripts/grade-picks.mjs";
+import {resultProblems} from "../scripts/watchdog-integrity.mjs";
+
+// Regression fixture for MIN at NE on Dec 10. Other participant IDs and box
+// rows are synthetic. The two archived lines and the zero stats stay separate.
+const kickoff="2026-12-11T01:15Z",when=Date.parse(kickoff)+9*864e5;
+const receiver={lg:"nfl",eid:"401873109",time:kickoff,pid:"4831959",team:"NE",opp:"MIN",dir:"over",k:"receivingYards",line:21.5,first:{line:21.5}};
+const catchProp={...receiver,dir:"under",k:"receptions",line:2.5,first:{line:2.5}};
+const zeros={receptions:0,receivingYards:0,receivingTargets:0};
+const active=ids(30),finalBox={final:true,status:"STATUS_FINAL",active,dnp:[],conflicts:[],teams:{NE:15,MIN:15}};
+const roster=[receiver.pid,...active].map(id=>({pfr_id:"X"+id,espn_id:id}));
+const snap=(id,i=0)=>({pfr_player_id:"X"+id,pfr_game_id:"202612100nwe",team:i<15?"NE":"MIN",opponent:i<15?"MIN":"NE",offense_snaps:"33",defense_snaps:"0",st_snaps:"0"});
+const target=snap(receiver.pid),others=active.map(snap);
+const participation=(own=[target],rest=others,players=roster)=>buildParticipationIndex([...rest,...own],players);
+async function replay({stats=zeros,part=participation(),event=finalBox,p=receiver,data={results:{}},now=when}={}){
+ const result=await gradeDay({picks:{a:p}},data,async()=>({[receiver.eid]:stats}),now,async()=>event,null,async()=>part);
+ return {result,data};
+}
+test("an active receiver omitted from the final table can have explicit zero receiving stats",async()=>{
+ for(const [p,grade] of [[receiver,"L"],[catchProp,"W"]]){
+  const {data,result}=await replay({p});
+  const r=data.results.a;
+  assert.equal(result.pending,0);assert.equal(r.v,0);assert.equal(r.r,grade);
+  assert.equal(r.verification.participation,"offensive_snaps");assert.equal(r.verification.evidence.covered,30);
+  assert.ok(verifiedResult(r));assert.deepEqual(resultProblems(p,r),[]);
+  assert.equal(verifiedSnapResult(r,{...p,eid:"other"}),false);
+  assert.equal(verifiedResult({...r,v:1}),false);
+  const firstAt=r.at;
+  await replay({p,data,now:when+36e5});assert.equal(data.results.a.at,firstAt);
+  await replay({p,data,event:{...finalBox,active:[...active,p.pid]},now:when+2*36e5});
+  assert.equal(data.results.a.verification.participation,"boxscore_active");assert.equal(data.results.a.at,firstAt);
+ }
+});
+test("no zero inferred from a missing value, partial or ambiguous game, or different player",async()=>{
+ for(const opts of [
+  {stats:{}},{stats:{receptions:0}},{stats:{receivingYards:0}},{stats:{...zeros,receivingTargets:1}},
+  {stats:{...zeros,receptions:1}},{p:{...receiver,k:"rushingYards"}},{p:{...receiver,first:{line:32.5}}},
+  {now:Date.parse(kickoff)+6*36e5},{event:{...finalBox,final:false}},{event:{...finalBox,conflicts:[receiver.pid]}},
+  {event:{...finalBox,teams:{NE:14}}},{part:null},{part:participation([])},{part:participation([target,target])},
+  {part:participation([target],others.slice(0,19))},
+  {part:participation([target],others,[...roster,{espn_id:receiver.pid,pfr_id:"Different"}])},
+  ...[{team:"NYJ"},{opponent:"NYJ"},{pfr_game_id:"202612100min"},{pfr_game_id:"202612110nwe"},
+      {offense_snaps:"0",st_snaps:"3"},{offense_snaps:""},{offense_snaps:"bad"}].map(change=>({part:participation([{...target,...change}])}))
+ ]){
+  const {data,result}=await replay(opts);
+  assert.equal(data.results.a,undefined);assert.equal(result.pending,1);
+ }
+});
+test("lost evidence reopens a snap grade and corrupted snap counts cannot prove inactivity",async()=>{
+ const {data}=await replay();
+ await replay({data,part:null,now:when+36e5});
+ assert.equal(data.results.a,undefined);assert.equal(data.quarantined.a[0].prior.r,"L");
+ assert.equal(noSnapsProof(participation([{...target,offense_snaps:"?"}]),receiver.pid,kickoff,active),null);
+});

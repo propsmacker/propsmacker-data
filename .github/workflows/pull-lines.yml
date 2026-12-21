@@ -1,10 +1,8 @@
 name: Pull Hard Rock lines
 
-# Times are UTC. In Eastern time (EST) these run at about:
-# 5:00a, 11:45a, 3:40p, 5:00p, 6:30p, 7:45p, 9:30p  (7 runs/day ≈ 217 in a 31-day month)
-# That leaves ~23 calls under the 240 safety cap (free plan = 250) for watchdog
-# recoveries and manual runs. Adding an 8th daily run would hit the cap before month end.
-# GitHub can start scheduled runs 10–60+ minutes late, so near-tip-off runs are spaced out.
+# Six daily Hard Rock slots plus one extra Sunday slot. Reserve all remaining
+# slots before discretionary recoveries or the optional research benchmark.
+# Times are UTC. Scheduled runs can be delayed.
 on:
   schedule:
     - cron: "0 10 * * *"  # 5:00 a.m. EST: refresh before the morning picks window
@@ -16,6 +14,10 @@ on:
     - cron: "30 2 * * *"  # 9:30 p.m.
   workflow_dispatch:
     inputs:
+      watchdog_recovery:
+        description: 'Recheck freshness and remaining budget before an automatic recovery'
+        type: boolean
+        default: false
       pinnacle_check:
         description: 'Optional Pinnacle coverage check (one extra request if budget permits)'
         type: boolean
@@ -41,10 +43,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test Pinnacle benchmark logic
-        run: node --test tests/pinnacle-benchmark.test.mjs
+      - name: Test freshness and benchmark budget
+        run: node --test tests/pinnacle-benchmark.test.mjs tests/unify-freshness.test.mjs
       - name: Pull lines
+        id: lines
         env:
+          WATCHDOG_RECOVERY: ${{ inputs.watchdog_recovery == true }}
+          SCHEDULED_PULL: ${{ github.event_name == 'schedule' }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           # The 6:30 p.m. ET pull also fetches Pinnacle once, closest to most tip-offs, if the month's
           # Hard Rock schedule stays fully covered. Saved encrypted; never shown or used for picks yet.
@@ -70,7 +75,7 @@ jobs:
           echo "::error::Could not save lines.json after 4 tries."
           exit 1
       - name: Rebuild player data for the new props
-        if: success()
+        if: success() && steps.lines.outputs.skipped != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run build-player-data.yml --repo "$GITHUB_REPOSITORY" --ref main

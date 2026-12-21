@@ -2,8 +2,10 @@ name: Hard Rock feed watchdog
 
 on:
   schedule:
-    # Check every two hours. This uses GitHub Actions only, not OddsPapi or OpenAI credits.
-    - cron: "15 */2 * * *"
+    # Hourly file checks during the long daytime gaps, including 12:07 and
+    # 17:07 UTC before the early NHL and Sunday NFL starts. Allow for queue delay.
+    - cron: "7 11-21 * * *"
+    - cron: "15 0,2,4,6,8,10,22 * * *"
   workflow_dispatch:
     inputs:
       safe_test:
@@ -27,6 +29,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -51,19 +56,22 @@ jobs:
           has() { grep -q "^$1=" /tmp/health.env; }
 
           # 1) Hard Rock lines
-          if has CAP_REACHED; then
+          if has LEDGER_INVALID; then
+            PROBLEMS="$PROBLEMS\n- Invalid monthly usage or cap. Automatic recovery is disabled until verified."
+          elif has CAP_REACHED; then
             PROBLEMS="$PROBLEMS\n- OddsPapi monthly budget is used up, so lines can't refresh until next month (or a bigger plan)."
           elif has LINES_STALE && has RECOVERY_RESERVED; then
             echo "::warning::Lines stale; discretionary recovery skipped to preserve remaining free monthly budget."
           elif has LINES_STALE; then
             echo "::warning::Hard Rock lines are stale or missing props. Checking recovery eligibility."
             if [ "${SAFE_TEST:-}" = "true" ]; then
-              gh workflow run pull-lines.yml --repo "$REPO" --ref main
+              gh workflow run pull-lines.yml --repo "$REPO" --ref main -f watchdog_recovery=true
             else
               # Do not queue a redundant paid pull while a scheduled pull is active.
               ACTIVE=$(gh run list --repo "$REPO" --workflow pull-lines.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
               if [ "$ACTIVE" = "0" ]; then
-                gh workflow run pull-lines.yml --repo "$REPO" --ref main
+                gh workflow run pull-lines.yml --repo "$REPO" --ref main -f watchdog_recovery=true
+                echo "::notice::Recovery requested. Publication is still unverified."
               else
                 echo "::notice::Existing lines pull active or queued; no duplicate requested."
               fi
@@ -95,10 +103,16 @@ jobs:
             if [ "${SAFE_TEST:-}" = "true" ]; then echo "SAFE TEST: would raise an alert."; exit 0; fi
             exit 1
           fi
-          echo "All feeds healthy (or recovery requested)."
+          if has LINES_ADVISORY; then
+            echo "::warning::Hard Rock feed missed the freshness target outside the recovery window."
+          elif has LINES_STALE || has PLAYERS_STALE; then
+            echo "Stale data detected. Check recovery status above and verify the next published timestamp."
+          else
+            echo "Feed age checks passed."
+          fi
 
       - name: Create a GitHub alert if something needs attention
-        if: failure()
+        if: failure() && inputs.safe_test != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -10,7 +10,7 @@ import {runGameIntelligence} from "./evolution-games.mjs";
 import {runParlayReport} from "./parlay-shadow.mjs";
 import {actualExposure} from "./workload-validation.mjs";
 import {marketReliability} from "./market-reliability.mjs";
-import {loadParticipation,noSnapsProof} from "./nfl-snaps.mjs";
+import {loadParticipation,noSnapsProof,offensiveSnapEvidence,etDate} from "./nfl-snaps.mjs";
 
 const ROOT = process.cwd();
 const LOG = path.join(ROOT, "picks-log");
@@ -152,8 +152,20 @@ export function reviewedInactive(p,registry,event,now){
  return {url:r.url,reviewedDate:registry.reviewedDate,event:r.event,player:r.player};
 }
 export const ABSENT_SOURCE="ESPN final + absent from box score and game log";
+const SNAP_SOURCE="ESPN final + player gamelog + nflverse offensive snaps";
+const snapMarket=k=>k==="receptions"||k==="receivingYards";
+export function verifiedSnapResult(r,p){
+ const v=r?.verification,e=v?.evidence;
+ if(v?.version!==1||v.source!==SNAP_SOURCE||v.participation!=="offensive_snaps"||v.final!==true||
+    !["W","L","P"].includes(r.r)||r.v!==0||!snapMarket(e?.market)||e.receptions!==0||e.receivingYards!==0||
+    !Number.isSafeInteger(e.offenseSnaps)||e.offenseSnaps<1||!Number.isSafeInteger(e.covered)||e.covered<20||
+    !/^\d{9}[a-z]{3}$/.test(e.game)||e.game.slice(0,8)!==e.date||!e.team||!e.opp||e.team===e.opp||!e.player||!e.event)return false;
+ return !p||(p.lg==="nfl"&&e.event===String(p.eid)&&e.player===String(p.pid)&&e.market===p.k&&
+    e.team===p.team&&e.opp===p.opp&&e.date===etDate(p.time));
+}
 export function verifiedResult(r){
  const v=r?.verification;
+ if(v?.participation==="offensive_snaps")return verifiedSnapResult(r);
  return v?.version===1&&v.final===true&&(v.source==="ESPN event summary + player gamelog"||(r.r==="V"&&v.source==="ESPN final + reviewed official inactive"&&v.participation==="reviewed_inactive"&&typeof v.evidence?.url==="string")||(r.r==="V"&&v.source===ABSENT_SOURCE&&v.participation==="absent_final"&&Number.isFinite(v.evidence?.teamActive)));
 }
 function quarantine(results,key,prior,reason,at){
@@ -170,12 +182,13 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
  for(const [key,p] of Object.entries(log.picks||{})){
   const age=(nowMs-Date.parse(p.time))/36e5;
   let prior=results.results[key];
-  if(prior&&!verifiedResult(prior)){
+  if(prior&&(!verifiedResult(prior)||(prior.verification?.participation==="offensive_snaps"&&!verifiedSnapResult(prior,p)))){
    quarantine(results,key,prior,"legacy_unverified",at);prior=null;changed++;health.unverifiedRemoved++;
   }
   if(!(age>=GRADE_AFTER_H)){if(!prior)pending++;continue}
   // Bound routine correction requests; initial verification still uses the full grading window.
-  if(prior&&age>48)continue;
+  const priorSnap=prior?.verification?.participation==="offensive_snaps";
+  if(prior&&age>48&&!priorSnap)continue;
   // Evidence only: a missing record is never a result. A void needs proof he didn't play (absentFromFinal).
   const note=reason=>{if(!prior)unresolved.push({key,league:p.lg,event:String(p.eid),player:String(p.pid),market:p.k,side:p.dir,time:p.time,featured:p.first?.top===true,reason});};
   let event;try{event=await fetchEvent(p.lg,p.eid)}catch{}
@@ -192,7 +205,7 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
   if(prior?.verification?.participation==="absent_final"&&event.active.includes(String(p.pid))){
    quarantine(results,key,prior,"participation_evidence_conflict",at);prior=null;changed++;health.corrections++;
   }
-  let absent=null;
+  let absent=null,snapEvidence=null;
   if(event.dnp.includes(String(p.pid))){r="V";health.explicitDnp++;}
   else if((official=reviewedInactive(p,inactiveRegistry,event,nowMs))){r="V";health.reviewedInactive++;}
   else{
@@ -203,11 +216,21 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
     let nfl=null;
     if(p.lg==="nfl"){
      let part=null;try{part=fetchParticipation?await fetchParticipation():null}catch{}
+     // Positive participation is not a stat. Require both explicit zeros in
+     // this event’s player log and the original line before grading either.
+     if(age>=ABSENT_AFTER_H&&snapMarket(p.k)&&["over","under"].includes(p.dir)&&p.first&&n?.receptions===0&&n.receivingYards===0&&
+        (n.receivingTargets===undefined||n.receivingTargets===0)){
+      const snaps=offensiveSnapEvidence(part,p,event);
+      if(snaps)snapEvidence={...snaps,market:p.k,receptions:n.receptions,receivingYards:n.receivingYards};
+     }
      const proof=noSnapsProof(part,p.pid,p.time,event.active);
      nfl=proof?{proof:true,covered:proof.covered}:null;
      waitingOnSnaps=!nfl&&proof!==false&&!!absentFromFinal(p,event,games,nowMs,{proof:true,covered:0});
     }
     absent=absentFromFinal(p,event,games,nowMs,nfl);
+   }
+   if(priorSnap&&!isActive&&!snapEvidence&&prior){
+    quarantine(results,key,prior,"participation_evidence_changed",at);prior=null;changed++;health.corrections++;
    }
    if(!absent&&prior?.verification?.participation==="absent_final"){
     // The evidence that he sat out no longer holds: reopen instead of keeping a stale void.
@@ -215,7 +238,7 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
    }
    if(absent){r="V";health.absentFinal++;}
    else{
-    if(!n||!isActive||!["over","under","dd"].includes(p.dir)||!Number.isFinite(p.line)){
+    if(!n||(!isActive&&!snapEvidence)||!["over","under","dd"].includes(p.dir)||!Number.isFinite(p.line)){
      health.missingStats++;note(!isActive?(waitingOnSnaps?"awaiting_nfl_snap_counts":"participation_unverified"):logFailed?"gamelog_fetch_failed":!n?"event_missing_from_gamelog":"invalid_market_or_line");if(!prior)pending++;continue;
     }
     v=tval({n},p.k);
@@ -229,13 +252,18 @@ export async function gradeDay(log,results,fetchLog,nowMs=Date.now(),fetchEvent=
   }
   health.verified++;
   if(prior&&prior.r===r&&prior.v===v){
+   if(priorSnap&&!snapEvidence){
+    prior.verification={version:1,source:"ESPN event summary + player gamelog",final:true,status:event.status,participation:"boxscore_active",verifiedAt:at};changed++;
+   }
    // Preserve the original grading timestamp. Capture evidence only on existing rechecks.
    if(workloadActual&&(!prior.workloadActual||prior.workloadActual.metric!==workloadActual.metric||prior.workloadActual.value!==workloadActual.value)){prior.workloadActual=workloadActual;changed++;}
    else if(!workloadActual&&prior.workloadActual){delete prior.workloadActual;changed++;}
    continue;
   }
   if(prior){quarantine(results,key,prior,"stat_correction",at);health.corrections++;}
-  results.results[key]={v,r,at,clv:closingLineValue(p),...(workloadActual?{workloadActual}:{}),verification:{version:1,source:official?"ESPN final + reviewed official inactive":absent?ABSENT_SOURCE:"ESPN event summary + player gamelog",final:true,status:event.status,participation:official?"reviewed_inactive":absent?"absent_final":r==="V"?"explicit_dnp":"boxscore_active",verifiedAt:at,...(official?{evidence:official}:absent?{evidence:absent}:{})}};
+  results.results[key]={v,r,at,clv:closingLineValue(p),...(workloadActual?{workloadActual}:{}),verification:snapEvidence?
+   {version:1,source:SNAP_SOURCE,final:true,status:event.status,participation:"offensive_snaps",verifiedAt:at,evidence:snapEvidence}:
+   {version:1,source:official?"ESPN final + reviewed official inactive":absent?ABSENT_SOURCE:"ESPN event summary + player gamelog",final:true,status:event.status,participation:official?"reviewed_inactive":absent?"absent_final":r==="V"?"explicit_dnp":"boxscore_active",verifiedAt:at,...(official?{evidence:official}:absent?{evidence:absent}:{})}};
   graded++;changed++;
  }
  return{graded,pending,changed,health,unresolved};

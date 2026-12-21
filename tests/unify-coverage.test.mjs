@@ -13,3 +13,18 @@ test("empty snapshot is not treated as complete capture",()=>{
  const h=integrationCoverage({at,lines,players}).leagues.nfl;
  assert.equal(h.attempt,"not_attempted");assert.equal(h.missingCandidateEvents,1);assert.equal(h.missingPricedEvents,1);assert.equal(h.linesPinned,false);
 });
+
+test("reversed home/away labels are quarantined and unrelated events cannot fill a coverage gap",()=>{
+ const match={league:"NHL",home:"Chicago Blackhawks",away:"Ottawa Senators",start:time};
+ const h={ha:"home",name:match.away,eid:"401891811",time},a={ha:"away",name:match.home,eid:"401891811",time};
+ const check=teams=>integrationCoverage({at,lines:{games:[match]},players:{nhl:{teams}},candidates:[{...c,lg:"nhl"}]}).leagues.nhl;
+ const result=check([h,a]);
+ assert.equal(result.matchedEvents,0);assert.equal(result.capturedEvents,0);
+ assert.equal(result.unmatchedFixtures,1);assert.deepEqual(result.reversedEvents,["401891811"]);
+ for(const ts of [[h,a,h],[h,{...a,eid:"9"}],[h,{...a,live:true}],[h,{...a,time:at}]]){
+  assert.deepEqual(check(ts).reversedEvents,[]);
+ }
+ const normal=check([{...h,ha:"away"},{...a,ha:"home"}]);
+ assert.equal(normal.matchedEvents,1);assert.equal(normal.capturedEvents,0);
+ assert.deepEqual(normal.missingCandidates,["401891811"]);assert.deepEqual(normal.missingPrices,["401891811"]);
+});

@@ -59,7 +59,7 @@ const marketCohort=(wins,losses,status)=>({n:wins+losses,wins,losses,hitRate:win
 test("Watchdog catches flagged market and still-promoted upcoming candidates, not other sports",()=>{
  const weak=marketCohort(1,8,"restriction_review"),empty=marketCohort(0,0,"collecting_data");
  const report={version:1,mode:"shadow_only",asOf:updated,byMarket:{"nfl:rushingYards":{strong:weak,good:empty,recommended:weak}}};
- const candidates=[{lg:"nfl",k:"rushingYards",time:new Date(now+3600000).toISOString(),last:{at:updated,ai:85,top:true}},{lg:"nba",k:"rushingYards",time:new Date(now+3600000).toISOString(),last:{at:updated,ai:85,top:true}}];
+ const candidates=[{lg:"nfl",eid:"9",pid:"1",dir:"over",k:"rushingYards",time:new Date(now+3600000).toISOString(),last:{at:updated,ai:85,rating:"Strong",price:-110,top:true}},{lg:"nba",eid:"9",pid:"1",dir:"over",k:"rushingYards",time:new Date(now+3600000).toISOString(),last:{at:updated,ai:85,rating:"Strong",price:-110,top:true}}];
  const c=marketWatchdog(report,now,candidates);assert.match(c.find(x=>x.name==="watchdog_market_nfl:rushingYards_strong").detail,/1–8/);assert.match(c.find(x=>x.name==="watchdog_confidence_conflict_nfl:rushingYards").detail,/^1 recent/);
  candidates[0].last.ai=60;candidates[0].last.top=false;assert.ok(!marketWatchdog(report,now,candidates).some(x=>x.name.includes("confidence_conflict")));
 });
@@ -72,7 +72,7 @@ test("missing or stale reliability report is not green",()=>{
  test("Watchdog does not apply Good-tier evidence to Strong snapshots or vice versa",()=>{
  const weak=marketCohort(7,13,"restriction_review"),empty=marketCohort(0,0,"collecting_data");
  const report={version:1,mode:"shadow_only",asOf:updated,byMarket:{"nba:totalRebounds":{strong:empty,good:weak,recommended:empty}}};
- const candidate=ai=>({lg:"nba",k:"totalRebounds",time:new Date(now+3600000).toISOString(),last:{at:updated,ai,top:true}});
+ const candidate=ai=>({lg:"nba",eid:"9",pid:String(ai),dir:"under",k:"totalRebounds",time:new Date(now+3600000).toISOString(),last:{at:updated,ai,rating:ai>=80?"Strong":ai>=65?"Good":"Lean",price:-110,top:true}});
  const result=marketWatchdog(report,now,[candidate(85),candidate(70),candidate(60)]);
  assert.match(result.find(x=>x.name==="watchdog_confidence_conflict_nba:totalRebounds").detail,/^1 recent.*historical observations only/);
  assert.ok(!marketWatchdog(report,now,[candidate(85)]).some(x=>x.name.includes("confidence_conflict")));
@@ -128,4 +128,20 @@ test("Project 65 research report failure and underperformance are visible withou
  a["project-65"].unifiedIntelligence.byLeague.nba={n:220,eventWeightedImprovement:-.01};
  h=assess(a,now,out);assert.equal(h.checks.find(c=>c.name==="project65_nba").status,"warning");
  h=assess(a,now,{"project-65":"failure"});assert.equal(h.checks.find(c=>c.name==="project65_report").status,"warning");
+});
+
+test("market alerts require a unique, in-band, featured observation in the exact capture and tier",()=>{
+ const weak=marketCohort(1,8,"restriction_review"),empty=marketCohort(0,0,"collecting_data");
+ const report={version:1,mode:"shadow_only",asOf:updated,byMarket:{"nba:points":{strong:weak,good:empty,recommended:empty}}};
+ const p={lg:"nba",eid:"9",pid:"1",k:"points",dir:"under",time:new Date(now+3600000).toISOString(),
+  first:{top:false,researchOnly:true,at:new Date(now-36e5).toISOString()},last:{at:updated,rating:"Strong",top:true,price:-110,ai:85}};
+ const issues=(changes,stamp=updated)=>{
+  const row={...p,last:{...p.last,...changes}};
+  return marketWatchdog(report,now,[row,row],stamp).filter(x=>x.name.includes("confidence_conflict"));
+ };
+ assert.match(issues({})[0].detail,/^1 recent Top Pick/);
+ for(const changes of [{top:false},{researchOnly:true},{teammateGuard:{pull:true}},{price:-131},{price:131},{price:null},{rating:"Good"},{rating:null}]){
+  assert.deepEqual(issues(changes),[]);
+ }
+ assert.deepEqual(issues({},new Date(now-2*36e5).toISOString()),[]);
 });

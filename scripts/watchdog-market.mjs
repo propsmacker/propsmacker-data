@@ -1,6 +1,7 @@
 // Watchdog market supervision: diagnostic warnings, never automatic model promotion.
+import {latestObservations,atObservation} from "./watchdog-observations.mjs";
 const finite=x=>typeof x==="number"&&Number.isFinite(x);
-export function marketWatchdog(report,now=Date.now(),latest=[]){
+export function marketWatchdog(report,now=Date.now(),latest=[],capturedAt){
  const checks=[],add=(name,status,detail)=>checks.push({name,status,detail});
  const age=(now-Date.parse(report?.asOf))/36e5;
  if(report?.version!==1||report.mode!=="shadow_only"||!report.byMarket||typeof report.byMarket!=="object"||Array.isArray(report.byMarket)||!finite(age)||age<0||age>18){
@@ -22,16 +23,23 @@ export function marketWatchdog(report,now=Date.now(),latest=[]){
    }
   }
  }
- const conflicts=new Map();
- for(const p of latest){
-  const k=p?.lg+":"+p?.k,f=p?.last;
-  if(!held.has(k)||!f||!(Date.parse(f.at)<=now&&now<Date.parse(p.time))||now-Date.parse(f.at)>6*36e5)continue;
-  // A tier-specific historical warning is not evidence against another tier.
-  const tier=finite(f.ai)?f.ai>=80?"strong":f.ai>=65?"good":null:null;
+ const conflicts=new Map(),unconfirmed=new Map();
+ const {candidates,ambiguous}=latestObservations(latest,now,capturedAt,6);
+ if(ambiguous)add("watchdog_duplicate_candidates","warning",ambiguous+" conflicting candidate copies excluded");
+ for(const raw of candidates){
+  const p=atObservation(raw),k=p.lg+":"+p.k,f=p.first;
+  if(!held.has(k)||p.features.researchOnly||p.features.teammateGuard?.pull)continue;
+  // Same standard price band and tier as the historical comparison. Keep
+  // raw candidates separate from observations with an explicit Top flag.
+  const tier=typeof f.rating==="string"?f.rating.toLowerCase():null;
+  if(!["strong","good"].includes(tier)||!Number.isInteger(f.price)||Math.abs(f.price)<100||Math.abs(f.price)>130)continue;
   const flags=held.get(k);
-  if((tier&&flags.has(tier))||(flags.has("recommended")&&(tier||f.top===true)))conflicts.set(k,(conflicts.get(k)||0)+1);
+  if(!flags.has(tier)&&!flags.has("recommended"))continue;
+  const group=f.top===true?conflicts:unconfirmed;
+  group.set(k,(group.get(k)||0)+1);
  }
- for(const [key,n] of conflicts)add("watchdog_confidence_conflict_"+key,"warning",n+" recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect");
- add("watchdog_market_coverage",entries.length?"ok":"collecting",entries.length+" evaluated markets; "+held.size+" flagged; "+conflicts.size+" with observed conflicts; not complete live-board coverage");
+ for(const [key,n] of conflicts)add("watchdog_confidence_conflict_"+key,"warning",n+" recent Top Pick observations matched a flagged tier or Good/Strong cohort (historical observations only). Verify current eligibility and deployment before declaring a live defect.");
+ for(const [key,n] of unconfirmed)add("watchdog_candidate_review_"+key,"review",n+" additional unfeatured observations matched a flagged cohort. Recommendation status unknown.");
+ add("watchdog_market_coverage",entries.length?"ok":"collecting",entries.length+" evaluated markets; "+held.size+" flagged; "+conflicts.size+" with observed conflicts; "+candidates.length+" recent candidates checked; not complete live-board coverage");
  return checks;
 }

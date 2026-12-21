@@ -2,24 +2,25 @@
 import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
+import {fixturePair} from "./unify-coverage.mjs";
 import {assessFreshness} from "./unify-freshness.mjs";
 import {marketWatchdog} from "./watchdog-market.mjs";
 import {unifiedWatchdog} from "./watchdog-unified.mjs";
 const reports=["sentinel-grading","intelligence","evolution","evolution-role","evolution-market","evolution-injury","evolution-learning","evolution-redistribution","evolution-environment","evolution-games","evolution-weather"];
 // Compare actual prepared event pairs, not just a fresh dataset timestamp.
 const slateDay=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));
-const teamName=s=>typeof s==="string"?s.toLowerCase().replace(/[^a-z0-9]/g,""):"";
+const sideDetail=h=>h?.reversedEvents?.length?" (opposite home/away labels for event "+h.reversedEvents.join(", ")+", excluded from matching)":"";
 export function slateAlignment(fixtures,dataset,lg,now){
  const stamp=Date.parse(dataset?.generatedAt);
  if(!Number.isFinite(stamp)||stamp>now||!Array.isArray(dataset?.teams))return null;
- const counts={matched:0,notYetInWindow:0,missingInWindow:0,invalidFixture:0};
+ const counts={matched:0,notYetInWindow:0,missingInWindow:0,invalidFixture:0,reversedEvents:[]};
  const buildDay=slateDay(stamp),currentDay=slateDay(now);
  for(const g of fixtures){
-  const start=Date.parse(g.start),home=teamName(g.home),away=teamName(g.away);
-  if(!Number.isFinite(start)||!home||!away||home===away){counts.invalidFixture++;continue}
-  const eligible=dataset.teams.filter(t=>t?.eid&&t.live!==true&&Math.abs(Date.parse(t.time)-start)<=15*6e4);
-  const hs=eligible.filter(t=>t.ha==="home"&&teamName(t.name)===home),as=eligible.filter(t=>t.ha==="away"&&teamName(t.name)===away);
-  if(hs.length===1&&as.length===1&&String(hs[0].eid)===String(as[0].eid)){counts.matched++;continue}
+  const pair=fixturePair(dataset.teams,g);
+  if(pair.invalid){counts.invalidFixture++;continue}
+  if(pair.matched){counts.matched++;continue}
+  if(pair.reversed){counts.reversedEvents.push(pair.reversed);counts.missingInWindow++;continue}
+  const start=Date.parse(g.start);
   // The builder uses one Eastern calendar day outside NFL. An uncovered future
   // day is expected only until that day arrives; never excuse a current-day gap.
   if(lg!=="nfl"&&slateDay(start)>buildDay&&slateDay(start)>currentDay)counts.notYetInWindow++;
@@ -91,13 +92,13 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
    const capturedAt=Date.parse(snapshot.updated),player=feeds?.players?.[lg],lines=feeds?.lines;
    const comparable=Number.isFinite(capturedAt)&&age>=0&&age<=6&&lines?.bookmaker==="hardrockbet"&&Array.isArray(lines.games)&&!!player?.generatedAt&&
     snapshot.sourceReads?.["lines.json"]?.at===lines.updated&&snapshot.sourceReads?.["player-data/"+lg+".json"]?.at===player.generatedAt;
-   const fixtures=comparable?lines.games.filter(f=>String(f.league||"").toLowerCase()===lg&&f.live!==true&&Date.parse(f.start)>capturedAt):[];
+   const fixtures=comparable?lines.games.filter(f=>String(f?.league||"").toLowerCase()===lg&&f.live!==true&&Date.parse(f.start)>capturedAt):[];
    const scoped=comparable?slateAlignment(fixtures,player,lg,capturedAt):null;
    const futureOnly=lg!=="nfl"&&scoped&&scoped.notYetInWindow>0&&scoped.missingInWindow===0&&scoped.invalidFixture===0&&
     fixtures.length===d.fixtures&&d.unmatchedTeams===scoped.notYetInWindow&&d.simulated===scoped.matched&&d.filtered===0&&h.status==="ok"&&h.rejected===0&&
     slateDay(capturedAt)===slateDay(now)&&fixtures.every(f=>Date.parse(f.start)>now);
    const misses=["unmatchedTeams","missingMarkets","insufficientHistory"].filter(k=>Number.isSafeInteger(d[k])&&d[k]>0&&!(k==="unmatchedTeams"&&futureOnly));
-   if(misses.length)add("game_coverage_"+lg,"warning",misses.map(k=>k+"="+d[k]).join(", ")+"; fixtures="+d.fixtures+"; partial coverage must not be treated as healthy");
+   if(misses.length)add("game_coverage_"+lg,"warning",misses.map(k=>k+"="+d[k]).join(", ")+"; fixtures="+d.fixtures+sideDetail(scoped)+"; coverage incomplete");
    else if(futureOnly)add("game_coverage_"+lg,"collecting",scoped.matched+" matched and simulated; "+scoped.notYetInWindow+" future fixtures outside current Eastern build window; not a full future slate check");
    if(d.fixtures>0&&d.simulated===0)add("game_simulation_"+lg,"warning","No fixture simulated despite "+d.fixtures+" reported fixtures");
   }
@@ -145,11 +146,11 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
    if(!h.expectedFixtures)continue;
    const misses=["unmatchedFixtures","missingCandidateEvents","missingPricedEvents","weatherMissingEvents","weatherGradeConflictEvents"].filter(k=>h[k]>0);
    const valid=h.attempt==="captured"&&h.sourcePinned&&h.linesPinned&&!misses.length;
-   add("unify_capture_"+lg,valid?"ok":"warning","Expected="+h.expectedFixtures+"; captured="+h.capturedEvents+"; "+(misses.map(k=>k+"="+h[k]).join(", ")||"no counted gaps")+"; attempt="+h.attempt+"; pinned="+(h.sourcePinned&&h.linesPinned));
+   add("unify_capture_"+lg,valid?"ok":"warning","Expected="+h.expectedFixtures+"; captured="+h.capturedEvents+"; "+(misses.map(k=>k+"="+h[k]).join(", ")||"no counted gaps")+sideDetail(h)+"; attempt="+h.attempt+"; pinned="+(h.sourcePinned&&h.linesPinned));
   }
   const policy=assessFreshness(feeds.lines,feeds.usage,now);
   const games=Array.isArray(feeds.lines?.games)?feeds.lines.games:null;
-  const upcoming=(games||[]).filter(g=>Date.parse(g.start)>now&&g.live!==true);
+  const upcoming=(games||[]).filter(g=>Date.parse(g?.start)>now&&g.live!==true);
   const {age,limit}=policy;
   if(!games||feeds.lines?.bookmaker!=="hardrockbet"||!Number.isFinite(age)||age<0)add("hard_rock_freshness","error","Missing or invalid Hard Rock feed");
   else add("hard_rock_freshness",policy.stale?"warning":"ok","Last successful published pull "+age.toFixed(1)+"h ago; threshold "+limit+"h; not a live bookmaker timestamp");
@@ -171,13 +172,13 @@ export function assess(inputs,now=Date.now(),outcomes={},feeds=null){
    else{
     const {matched,notYetInWindow,missingInWindow,invalidFixture}=coverage;
     add("slate_alignment_"+lg,missingInWindow||invalidFixture?"warning":notYetInWindow?"collecting":"ok",
-     "Matched="+matched+"; future outside build window="+notYetInWindow+"; missing in active window="+missingInWindow+"; invalid="+invalidFixture+"; exact event pair and start required");
+     "Matched="+matched+"; future outside build window="+notYetInWindow+"; missing in active window="+missingInWindow+"; invalid="+invalidFixture+sideDetail(coverage)+"; exact event pair and start required");
    }
   }
-  const usage=feeds.usage,month=new Date(now).toISOString().slice(0,7);
-  if(usage?.month===month&&Number.isInteger(usage.calls))add("odds_budget",usage.calls>=240?"warning":"ok",usage.calls+"/240 internal monthly cap");
+  if(policy.calls===null)add("odds_budget","warning","Missing or invalid monthly usage. Automatic recovery blocked.");
+  else add("odds_budget",policy.calls>=policy.cap?"warning":"ok",policy.calls+"/"+policy.cap+" internal monthly cap");
  }
- if(feeds?.watchdogEnabled)checks.push(...marketWatchdog(feeds.marketReliability,now,feeds.latestCandidates||[]));
+ if(feeds?.watchdogEnabled)checks.push(...marketWatchdog(feeds.marketReliability,now,feeds.latestCandidates||[],feeds.integration?.updated));
  if(feeds?.watchdogEnabled){
   const w=unifiedWatchdog(feeds.latestCandidates||[]);
   const h=feeds.unifiedIntelligence,age=(now-Date.parse(h?.updated))/36e5;

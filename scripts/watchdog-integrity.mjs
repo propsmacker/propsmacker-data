@@ -10,7 +10,9 @@
 // prints a summary. Exit code is always 0; the workflow decides whether to raise an alert.
 import fs from "node:fs";
 import path from "node:path";
-import {gradeValue} from "./grade-picks.mjs";
+import {gradeValue,verifiedSnapResult} from "./grade-picks.mjs";
+
+import {latestObservations,atObservation} from "./watchdog-observations.mjs";
 
 const RATINGS=["Strong","Good","Lean"];
 const LEAGUES=["nba","nfl","nhl","mlb"];
@@ -28,8 +30,13 @@ export function ratingProblems(p){
   if(!RATINGS.includes(r))return[`${who(p)} has no valid rating ("${r}")`];
   const ai=Number(o.ai??p.ai);
   if(Number.isFinite(ai)&&!(r==="Strong"?ai>=80:r==="Good"?ai>=65&&ai<80:ai<65))out.push(`${who(p)} is rated ${r} but its score ${ai} belongs to a different tier`);
+  // A teammate pull preserves the simulated tier for research. A market
+  // hold caps the tier in the engine. Neither may be marked as a Top Pick.
+  const pulled=f.teammateGuard?.pull===true;
+  if((pulled||f.researchOnly===true)&&o.top===true)out.push(`${who(p)} is marked both held and Top Pick`);
+  if(pulled&&f.researchOnly!==true)out.push(`${who(p)} has a teammate pull without the research hold`);
   if(r==="Lean")return out;
-  if(f.researchOnly===true)out.push(`${who(p)} is rated ${r} on a research-held market (should never be above Lean)`);
+  if(f.researchOnly===true&&!pulled)out.push(`${who(p)} is rated ${r} on a research-held market (should never be above Lean)`);
   if(f.hasBook===false||f.bookLineMatches===false)out.push(`${who(p)} is rated ${r} without a matching Hard Rock line`);
   const price=Number(o.price??p.price);
   if(Number.isFinite(price)&&price>130)out.push(`${who(p)} is rated ${r} at ${price>0?"+":""}${price}, a long shot (capped at Lean)`);
@@ -69,7 +76,7 @@ export function resultProblems(p,res){
   if(!Number.isFinite(res.v))return[`${who(p)} is graded ${res.r} with no stat value`];
   const should=gradeValue(res.v,line,p.dir);
   if(should&&should!==res.r)return[`${who(p)} is graded ${res.r} but ${res.v} vs ${line} is a ${should}`];
-  if(res.verification?.participation&&res.verification.participation!=="boxscore_active")return[`${who(p)} is graded ${res.r} but his participation is "${res.verification.participation}"`];
+  if(res.verification?.participation&&res.verification.participation!=="boxscore_active"&&!verifiedSnapResult(res,p))return[`${who(p)} is graded ${res.r} but his participation is "${res.verification.participation}"`];
   return[];
 }
 
@@ -80,18 +87,17 @@ export function audit(root,now=Date.now()){
   const logs=Object.fromEntries(days.slice(-6).map(f=>[f,read(root,"picks-log/"+f)]));
   const upcoming=[];
   for(const log of Object.values(logs))for(const p of Object.values(log?.picks||{}))if(Date.parse(p.time)>now)upcoming.push(p);
-  const seenAt=p=>Date.parse(p.last?.at||p.first?.at||"");
-  const latestSeen=Math.max(...upcoming.map(seenAt).filter(Number.isFinite),-Infinity);
-  // Live = still on the board in the newest snapshot. Picks that dropped off earlier aren't shown to users.
-  const live=upcoming.filter(p=>seenAt(p)>=latestSeen-36e5);
-
-  // 1. ratings on every pick users can see right now
-  const rating=live.flatMap(ratingProblems);
-  if(rating.length)problems.push(`Incorrect ratings on ${rating.length} upcoming pick(s):`,...rating.slice(0,LIMITS.maxListed).map(x=>"  "+x));
+  const trace=read(root,"picks-log/integration-health.json");
+  const {candidates,observedAt:latestSeen,ambiguous}=latestObservations(upcoming,now,trace?.updated,LIMITS.snapshotHours);
+  const observed=candidates.map(atObservation);
+  if(ambiguous)problems.push(`Conflicting copies of ${ambiguous} candidate(s) at the same capture time`);
+  if(upcoming.length&&!observed.length)notes.push("No recent matching capture for upcoming picks. Rating coverage unverified.");
+  const rating=observed.map(p=>ratingProblems(p)).filter(errors=>errors.length);
+  if(rating.length)problems.push(`Incorrect ratings on ${rating.length} upcoming pick(s) in the recorded snapshot:`,...rating.slice(0,LIMITS.maxListed).map(errors=>"  "+errors.join(" | ")));
 
   // 2. stale data
   const soon=upcoming.filter(p=>Date.parse(p.time)-now<12*36e5);
-  if(soon.length&&hoursSince(new Date(latestSeen).toISOString(),now)>LIMITS.snapshotHours)
+  if(soon.length&&now-latestSeen>LIMITS.snapshotHours*36e5)
     problems.push(`Stale picks: ${soon.length} picks start within 12h but the newest pick snapshot is ${Number.isFinite(latestSeen)?Math.round((now-latestSeen)/36e5)+"h":"missing"} old (limit ${LIMITS.snapshotHours}h)`);
   const grading=read(root,"brain/sentinel-grading.json"),record=read(root,"brain/record.json"),health=read(root,"brain/sentinel-health.json");
   if(!grading||hoursSince(grading.updated,now)>LIMITS.gradingHours)problems.push(`Stale grading: the grader last finished ${grading?Math.round(hoursSince(grading.updated,now))+"h ago":"never"} (limit ${LIMITS.gradingHours}h)`);
@@ -102,7 +108,7 @@ export function audit(root,now=Date.now()){
   const playerData=Object.fromEntries(LEAGUES.map(lg=>[lg,read(root,"player-data/"+lg+".json")]));
   const loaded=new Set(LEAGUES.filter(lg=>playerData[lg]?.TP?.length&&hoursSince(playerData[lg].generatedAt,now)<24));
   const idx=rosterIndex(playerData);
-  const roster=live.filter(p=>Date.parse(p.time)-now<36*36e5).flatMap(p=>rosterProblems(p,idx,loaded));
+  const roster=observed.filter(p=>Date.parse(p.time)-now<36*36e5).flatMap(p=>rosterProblems(p,idx,loaded));
   if(roster.length)problems.push(`Player-team mismatches on ${roster.length} upcoming pick(s):`,...roster.slice(0,LIMITS.maxListed).map(x=>"  "+x));
 
   // 4. grading discrepancies
@@ -125,14 +131,14 @@ export function audit(root,now=Date.now()){
 
   // Rating order on the current rating policy (100+ decisions per tier before it counts), and the 65% target.
   const stab=read(root,"brain/stabilization.json");
-  const policy=upcoming.map(p=>p.ratingPolicy).filter(Boolean).sort().pop();
-  const cur=stab?.byPolicy?.[policy];
-  if(cur){
+  for(const policy of new Set(observed.map(p=>p.ratingPolicy).filter(Boolean))){
+   const cur=stab?.byPolicy?.[policy];
+   if(!cur)continue;
    const broken=Object.entries(cur.order||{}).filter(([,v])=>v==="broken").map(([k])=>k.replace(/Over/," over ").replace(/^./,c=>c.toUpperCase()));
    if(broken.length)problems.push(`Rating order broken on the current rules (${policy}): ${broken.join(", ")} (Strong ${pct(cur.strong.hitRate)} n=${cur.strong.n}, Good ${pct(cur.good.hitRate)} n=${cur.good.n}, Lean ${pct(cur.lean.hitRate)} n=${cur.lean.n})`);
   }
   if(stab?.last7?.top?.n)notes.push(`65% target: Top Picks last 7 days ${stab.last7.top.W}-${stab.last7.top.L} (${pct(stab.last7.top.hitRate)}); stabilization day ${stab.day} status ${stab.status}`);
-  notes.push(`Checked ${live.length} live of ${upcoming.length} upcoming picks, ${days.slice(-(LIMITS.recentResultDays+1)).length} days of results, rosters for ${[...loaded].join(", ")||"no leagues"}`);
+  notes.push(`Checked ${observed.length} of ${upcoming.length} upcoming records at ${trace?.updated||(Number.isFinite(latestSeen)?new Date(latestSeen).toISOString():"unknown time")} (snapshot only), ${days.slice(-(LIMITS.recentResultDays+1)).length} days of results, rosters for ${[...loaded].join(", ")||"no leagues"}`);
   return{problems,notes};
 }
 

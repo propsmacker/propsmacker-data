@@ -62,7 +62,12 @@ export function mergeSnapshot(days, candidates, at, lines = null) {
     const file = (days[day] ||= { version: 1, date: day, picks: {} });
     const key = keyOf(c);
     const now = { at, line: c.line, price: c.price, overOdds: c.features?.overOdds ?? null, underOdds: c.features?.underOdds ?? null,
-      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, rating: c.rating ?? null, ...(c.features?.researchOnly===true?{researchOnly:true}:{}), ...(c.features?.teammateGuard?{teammateGuard:c.features.teammateGuard}:{}), marketMove: c.features?.marketMove ?? null, positionDefense: c.features?.positionDefense ?? null, ...(c.usageIntelligence?{usageIntelligence:c.usageIntelligence}:{}), ...(c.unifyAvailability?{unifyAvailability:c.unifyAvailability}:{}), ...(c.unifyNFLContext?{unifyNFLContext:c.unifyNFLContext}:{}), ...(c.injuryContext?{injuryContext:c.injuryContext}:{}), ...(c.features?.weather?{weather:c.features.weather,weatherRisk:c.features.weatherRisk??null}:{}) };
+      // Audit each observation with its own inputs, independently of the immutable first record.
+      ratingEvidence:{ratingPolicy:c.ratingPolicy,hit:c.features?.hit,sampleSize:c.features?.sampleSize,
+        hasBook:c.features?.hasBook,bookLineMatches:c.features?.bookLineMatches,injured:c.features?.injured,
+        simHits:c.simHits,fair:c.fair},
+      ai: c.ai, prob: c.prob, edge: c.edge, top: !!c.top, rating: c.rating ?? null, researchOnly:c.features?.researchOnly===true,
+       ...(c.features?.teammateGuard?{teammateGuard:c.features.teammateGuard}:{}), marketMove: c.features?.marketMove ?? null, positionDefense: c.features?.positionDefense ?? null, ...(c.usageIntelligence?{usageIntelligence:c.usageIntelligence}:{}), ...(c.unifyAvailability?{unifyAvailability:c.unifyAvailability}:{}), ...(c.unifyNFLContext?{unifyNFLContext:c.unifyNFLContext}:{}), ...(c.injuryContext?{injuryContext:c.injuryContext}:{}), ...(c.features?.weather?{weather:c.features.weather,weatherRisk:c.features.weatherRisk??null}:{}) };
     const rec = file.picks[key];
     if (!rec) {
       const { features, injuryContext, usageIntelligence, ...rest } = c;
@@ -177,7 +182,8 @@ async function main() {
     fs.writeFileSync(path.join(OUT,"parlay-capture-health.json"),JSON.stringify({version:1,updated:at,mode:"shadow_only",capturedLeagues:parlaySnapshots.map(p=>p.league),newSportDays:added,storedSportDays:Object.keys(ledger).length},null,2)+"\n");
     console.log("Parlay research snapshots: "+parlaySnapshots.length+"; new sport-days: "+added);
   }catch(e){console.warn("Parlay research capture unavailable:",e.message);}
-  const trace=integrationCoverage({candidates:all,lines:read("lines.json"),players:Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")])),sourceReads,attempts,at});
+  const lines=read("lines.json");
+  const trace=integrationCoverage({candidates:all.filter(c=>fromOwnGame(c,lines)),lines,players:Object.fromEntries(["nba","nfl","nhl","mlb"].map(lg=>[lg,read("player-data/"+lg+".json")])),sourceReads,attempts,at});
   fs.writeFileSync(path.join(OUT,"integration-health.json"),JSON.stringify(trace,null,2)+"\n");
   fs.writeFileSync(path.join(OUT,"weather-health.json"),JSON.stringify(weatherCoverage(all,at),null,2)+"\n");
 
@@ -230,7 +236,7 @@ async function main() {
   const unifiedCoverage={};
   for(const c of all){if(c.lg!=="nba"&&c.lg!=="nfl")continue;let w=captureUnified(c,unifiedDatasets[c.lg],unifiedHistories[c.lg],at);const audit=auditUnified(c,w,{at,line:c.line,price:c.price,overOdds:c.features?.overOdds,underOdds:c.features?.underOdds,unifyAvailability:c.unifyAvailability});if(audit.status==="error"){const {probability,...evidence}=w;w={...evidence,reason:"watchdog_quarantine",watchdogFaults:audit.faults};}c.unifiedShadow=w;const k=c.lg+":"+w.reason;unifiedCoverage[k]=(unifiedCoverage[k]||0)+1;}
   fs.writeFileSync(path.join(OUT,"unified-intelligence-health.json"),JSON.stringify({version:1,mode:"shadow_only",updated:at,coverage:unifiedCoverage},null,2)+"\n");
-  const { added, updated, rejected } = mergeSnapshot(days, all, at, read("lines.json"));
+  const { added, updated, rejected } = mergeSnapshot(days, all, at, lines);
   if (rejected) console.log("Skipped " + rejected + " candidates whose Hard Rock line came from a different game.");
   fs.mkdirSync(OUT, { recursive: true });
   for (const [day, data] of Object.entries(days)) {
