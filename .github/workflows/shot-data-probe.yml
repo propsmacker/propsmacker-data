@@ -1,0 +1,39 @@
+name: Shot data probe (ESPN NBA + NHL public feed)
+
+# Manual look at what free play-by-play shot data contains (Dec 21, 2026). Plain requests with P$'s usual
+# User-Agent, same as the ESPN data job. Prints structure and a few sample shots; saves nothing.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look at one finished NBA game and one finished NHL game
+        run: |
+          node --input-type=module <<'JS'
+          const get=async u=>{const r=await fetch(u,{headers:{"User-Agent":"PropSmacker-Data/1.0"},signal:AbortSignal.timeout(25000)});console.log(u.replace(/\?.*/,''),'->',r.status);return r.ok?r.json():null};
+          // NBA (ESPN): Spurs at Pelicans, Dec 20, 2026
+          const s=await get("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910155");
+          if(s){const plays=s.plays||[];console.log('NBA plays:',plays.length,'| keys:',JSON.stringify(Object.keys(plays[0]||{})));
+            const shots=plays.filter(p=>p.shootingPlay);console.log('NBA shooting plays:',shots.length);
+            for(const p of shots.slice(0,6))console.log(' ',JSON.stringify({type:p.type?.text,text:p.text,score:p.scoreValue,made:p.scoringPlay,xy:p.coordinate,ath:(p.participants||[]).map(a=>a.athlete?.id)}));
+            const types={};for(const p of shots)types[p.type?.text]=(types[p.type?.text]||0)+1;console.log('NBA shot types:',JSON.stringify(types).slice(0,700));
+            const withXY=shots.filter(p=>p.coordinate&&p.coordinate.x>=0&&p.coordinate.x<=50).length;console.log('NBA shots with court position:',withXY,'of',shots.length);
+            const withFt=shots.filter(p=>/\d+-foot/.test(p.text||'')).length;console.log('NBA shots with distance in text:',withFt,'of',shots.length);}
+          // NHL public feed: a finished game from Dec 20, 2026
+          const sc=await get("https://api-web.nhle.com/v1/score/2026-12-20");
+          const g=(sc?.games||[]).find(x=>/OFF|FINAL/.test(x.gameState||''));
+          if(g){const pbp=await get(`https://api-web.nhle.com/v1/gamecenter/${g.id}/play-by-play`);
+            if(pbp){const plays=pbp.plays||[],sh=plays.filter(p=>['shot-on-goal','goal','missed-shot','blocked-shot'].includes(p.typeDescKey));
+              console.log('NHL game',g.id,'plays:',plays.length,'shot events:',sh.length);
+              for(const p of sh.slice(0,4))console.log(' ',JSON.stringify({type:p.typeDescKey,details:p.details}).slice(0,400));
+              console.log('NHL roster spots:',(pbp.rosterSpots||[]).length,'sample:',JSON.stringify((pbp.rosterSpots||[])[0]||{}).slice(0,250));}}
+          JS
