@@ -1,0 +1,49 @@
+name: Quiet tracking (Best Bet + Pinnacle check)
+
+# Shadow only: never shown on the site or used for picks. Runs after the grader (4:30 and 10:30 a.m. EST).
+# Uses GitHub Actions only, no OddsPapi calls.
+on:
+  schedule:
+    - cron: "20 10 * * *"
+    - cron: "20 16 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shadow-tracking
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test quiet tracking
+        run: node --test tests/shadow-tracking.test.mjs
+      - name: Update Best Bet flags and the Pinnacle check (totals only)
+        env:
+          NFL_SHADOW_KEY: ${{ secrets.NFL_SHADOW_KEY }}
+        run: node scripts/shadow-tracking.mjs
+      - name: Save
+        run: |
+          git config user.name "propsmacker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add brain/best-bet-shadow.json brain/pinnacle-shadow.json
+          if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
+          git commit -m "Quiet tracking: Best Bet + Pinnacle check"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          echo "::error::Could not save quiet tracking"
+          exit 1
