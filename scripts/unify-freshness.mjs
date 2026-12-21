@@ -5,8 +5,9 @@ const HOUR=36e5;
 // A third number limits a slot to one UTC weekday (0 = Sunday): the 3:40 PM ET pull only runs on
 // Sundays (late NFL games); on other days that call goes to the 6:30 PM ET Pinnacle pull.
 // Cron start times (UTC) from pull-lines.yml; each starts ~40 min early to absorb GitHub's delay (Dec 21, 2026).
-export const PULL_SLOTS=[[9,23],[16,7],[20,3,0],[21,21],[22,51],[0,7],[1,53]];
-const onDay=(slot,day)=>slot.length<3||slot[2]===day;
+// Third value = the UTC weekdays a slot runs on (0 = Sunday); none = every day.
+export const PULL_SLOTS=[[9,23],[16,7,[0,6]],[18,23,[1,2,3,4,5]],[20,3,[0]],[21,21],[22,51],[0,7],[1,53]];
+const onDay=(slot,day)=>slot.length<3||(Array.isArray(slot[2])?slot[2].includes(day):slot[2]===day);
 export function remainingSlots(now){const d=new Date(now),m=d.getUTCHours()*60+d.getUTCMinutes();return PULL_SLOTS.filter(s=>onDay(s,d.getUTCDay())&&s[0]*60+s[1]>m).length}
 // Hard Rock pulls still scheduled this month: the rest of today plus every later day's slots.
 export function scheduledReserve(now){

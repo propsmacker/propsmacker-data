@@ -2,13 +2,14 @@ name: Pull Hard Rock lines
 
 # Times are UTC. GitHub starts scheduled runs late: measured Dec 2026, 36-59 min late on median (up to ~100).
 # So each cron starts ~40 min before the Eastern (EST) time the lines should land, at off-peak minutes
-# (Dec 21, 2026). Targets: 5:00a, 11:45a, 3:40p (Sun), 5:00p, 6:30p, 7:45p, 9:30p.
+# (Dec 21, 2026). Targets: 5:00a, 11:45a (weekends) or 2:00p (weekdays), 3:40p (Sun), 5:00p, 6:30p, 7:45p, 9:30p.
 # 7 runs/day ≈ 217 in a 31-day month, leaving ~23 calls under the 240 safety cap (free plan = 250) for
 # watchdog recoveries and manual runs. Adding an 8th daily run would hit the cap before month end.
 on:
   schedule:
     - cron: "23 9 * * *"  # lands ~5:00 a.m. EST: refresh before the morning picks window
-    - cron: "7 16 * * *"  # lands ~11:45 a.m.
+    - cron: "7 16 * * 0,6" # lands ~11:45 a.m. weekends (NFL inactives before 1 p.m. kickoffs)
+    - cron: "23 18 * * 1-5" # lands ~2:00 p.m. weekdays: catches afternoon injury news sooner (Dec 21, 2026)
     - cron: "3 20 * * 0"  # lands ~3:40 p.m. Sundays only (late NFL games); other days that call goes to Pinnacle
     - cron: "21 21 * * *" # lands ~5:00 p.m.
     - cron: "51 22 * * *" # lands ~6:30 p.m. (+ one Pinnacle request: pregame research ledger)

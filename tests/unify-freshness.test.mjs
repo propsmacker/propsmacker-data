@@ -19,8 +19,11 @@ test("fresh, completed, invalid and outage feeds are distinguished",()=>{
 });
 test("schedule slots match the lines workflow and stop counting runs already past",async()=>{
  const fs=await import("node:fs"),{PULL_SLOTS,remainingSlots}=await import("../scripts/unify-freshness.mjs");
- const y=fs.readFileSync(".github/workflows/pull-lines.yml","utf8"),cr=[...y.matchAll(/cron: "(\d+) (\d+) \* \* (\*|\d)"/g)].map(m=>m[3]==="*"?[+m[2],+m[1]]:[+m[2],+m[1],+m[3]]);
- assert.deepEqual([...cr].map(String).sort(),[...PULL_SLOTS].map(String).sort());
+ const days=f=>f.split(",").flatMap(p=>{const [a,b]=p.split("-").map(Number);return b==null?[a]:Array.from({length:b-a+1},(_,i)=>a+i)});
+ const y=fs.readFileSync(".github/workflows/pull-lines.yml","utf8"),cr=[...y.matchAll(/cron: "(\d+) (\d+) \* \* (\*|[\d,-]+)"/g)].map(m=>m[3]==="*"?[+m[2],+m[1]]:[+m[2],+m[1],days(m[3])]);
+ assert.deepEqual([...cr].map(String).sort(),[...PULL_SLOTS].map(s=>s.length<3||Array.isArray(s[2])?s:[s[0],s[1],[s[2]]]).map(String).sort());
+ // weekdays get the 2 p.m. pull, weekends the 11:45 a.m. one: still one per day
+ assert.equal(remainingSlots(Date.parse("2026-12-21T17:00:00Z")),3);assert.equal(remainingSlots(Date.parse("2026-12-19T17:00:00Z")),2); // Monday still has its 2 p.m. pull; Saturday's late-morning pull is past
  assert.equal(remainingSlots(Date.parse("2026-12-13T17:37:00Z")),3);assert.equal(remainingSlots(Date.parse("2026-12-13T03:00:00Z")),5);
  const p=check({...feed,updated:"2026-12-13T11:10:00Z",games:[{start:"2026-12-13T18:00:00Z",props:[{}]}]},{month:"2026-12",calls:100},Date.parse("2026-12-13T16:20:00Z"));
  assert.equal(p.pregame,true);assert.equal(p.recover,true);
