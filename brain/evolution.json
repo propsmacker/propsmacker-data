@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-20T16:02:37.397Z",
+  "updated": "2026-12-21T10:23:01.743Z",
   "version": 1,
   "mode": "shadow_only",
   "model": "sim10k-v2",
   "quality": {
-    "logged": 6490,
+    "logged": 6610,
     "missingTwoSidedOdds": 0,
     "missingBookMatch": 0,
-    "smallSample": 93,
-    "injuryFlag": 552,
-    "trapFlag": 959,
+    "smallSample": 94,
+    "injuryFlag": 554,
+    "trapFlag": 1008,
     "invalidPregame": 0
   },
   "excluded": {
-    "void": 241,
-    "pending": 602
+    "void": 247,
+    "pending": 41
   },
   "all": {
-    "settled": 5647,
+    "settled": 6322,
     "market": {
-      "n": 5647,
-      "days": 17,
-      "events": 221,
-      "baselineBrier": 0.245667,
-      "comparisonBrier": 0.245601,
-      "improvement": 0.000066
+      "n": 6322,
+      "days": 18,
+      "events": 247,
+      "baselineBrier": 0.246174,
+      "comparisonBrier": 0.24549,
+      "improvement": 0.000684
     },
     "opportunity": {
-      "n": 643,
-      "days": 14,
-      "events": 77,
-      "baselineBrier": 0.245405,
-      "comparisonBrier": 0.244771,
-      "improvement": 0.000633
+      "n": 702,
+      "days": 15,
+      "events": 85,
+      "baselineBrier": 0.245228,
+      "comparisonBrier": 0.244949,
+      "improvement": 0.00028
     }
   },
   "top": {
-    "settled": 229,
+    "settled": 256,
     "market": {
-      "n": 229,
-      "days": 17,
-      "events": 123,
-      "baselineBrier": 0.242734,
-      "comparisonBrier": 0.244453,
-      "improvement": -0.001719
+      "n": 256,
+      "days": 18,
+      "events": 136,
+      "baselineBrier": 0.244945,
+      "comparisonBrier": 0.244875,
+      "improvement": 0.00007
     },
     "opportunity": {
-      "n": 16,
-      "days": 10,
-      "events": 14,
-      "baselineBrier": 0.232352,
-      "comparisonBrier": 0.233464,
-      "improvement": -0.001112
+      "n": 19,
+      "days": 11,
+      "events": 17,
+      "baselineBrier": 0.227776,
+      "comparisonBrier": 0.22465,
+      "improvement": 0.003125
     }
   },
   "byLeague": {
     "nba": {
-      "settled": 4770,
+      "settled": 5229,
       "market": {
-        "n": 4770,
-        "days": 16,
-        "events": 93,
-        "baselineBrier": 0.247118,
-        "comparisonBrier": 0.247272,
-        "improvement": -0.000154
+        "n": 5229,
+        "days": 17,
+        "events": 103,
+        "baselineBrier": 0.247891,
+        "comparisonBrier": 0.247373,
+        "improvement": 0.000518
       },
       "opportunity": {
-        "n": 639,
-        "days": 14,
-        "events": 73,
-        "baselineBrier": 0.245881,
-        "comparisonBrier": 0.245219,
-        "improvement": 0.000662
+        "n": 697,
+        "days": 15,
+        "events": 80,
+        "baselineBrier": 0.245834,
+        "comparisonBrier": 0.245559,
+        "improvement": 0.000275
       }
     },
     "nfl": {
-      "settled": 636,
+      "settled": 835,
       "market": {
-        "n": 636,
-        "days": 8,
-        "events": 32,
-        "baselineBrier": 0.242387,
-        "comparisonBrier": 0.240967,
-        "improvement": 0.00142
+        "n": 835,
+        "days": 9,
+        "events": 44,
+        "baselineBrier": 0.241669,
+        "comparisonBrier": 0.240199,
+        "improvement": 0.00147
       },
       "opportunity": {
         "n": 0,
@@ -94,22 +94,22 @@
       }
     },
     "nhl": {
-      "settled": 241,
+      "settled": 258,
       "market": {
-        "n": 241,
-        "days": 17,
-        "events": 96,
-        "baselineBrier": 0.225612,
-        "comparisonBrier": 0.224765,
-        "improvement": 0.000847
+        "n": 258,
+        "days": 18,
+        "events": 100,
+        "baselineBrier": 0.225942,
+        "comparisonBrier": 0.224444,
+        "improvement": 0.001498
       },
       "opportunity": {
-        "n": 4,
-        "days": 4,
-        "events": 4,
-        "baselineBrier": 0.169349,
-        "comparisonBrier": 0.173268,
-        "improvement": -0.003919
+        "n": 5,
+        "days": 5,
+        "events": 5,
+        "baselineBrier": 0.160853,
+        "comparisonBrier": 0.159894,
+        "improvement": 0.000959
       }
     }
   },

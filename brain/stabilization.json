@@ -1,79 +1,79 @@
 {
  "version": 1,
- "updated": "2026-12-20T16:02:35.458Z",
+ "updated": "2026-12-21T10:23:00.440Z",
  "target": 0.65,
  "start": "2026-12-15",
  "end": "2027-01-13",
- "day": 6,
+ "day": 7,
  "note": "Top Picks are measured against the 65% target. Verified W/L at the first line/price users saw; card labels; research-held markets excluded. Status needs 100+ Top Pick decisions; tier order needs 100+ in each tier.",
  "status": "collecting",
  "sinceStart": {
   "top": {
-   "W": 43,
-   "L": 24,
-   "n": 67,
-   "hitRate": 0.642
+   "W": 53,
+   "L": 41,
+   "n": 94,
+   "hitRate": 0.564
   },
   "strong": {
-   "W": 39,
-   "L": 35,
-   "n": 74,
-   "hitRate": 0.527
+   "W": 56,
+   "L": 57,
+   "n": 113,
+   "hitRate": 0.496
   },
   "good": {
-   "W": 163,
-   "L": 151,
-   "n": 314,
-   "hitRate": 0.519
+   "W": 198,
+   "L": 204,
+   "n": 402,
+   "hitRate": 0.493
   },
   "lean": {
-   "W": 567,
-   "L": 506,
-   "n": 1073,
-   "hitRate": 0.528
+   "W": 688,
+   "L": 668,
+   "n": 1356,
+   "hitRate": 0.507
   },
   "all": {
-   "W": 769,
-   "L": 692,
-   "n": 1461,
-   "hitRate": 0.526
+   "W": 942,
+   "L": 929,
+   "n": 1871,
+   "hitRate": 0.503
   },
   "order": {
-   "strongOverGood": "collecting",
+   "strongOverGood": "holds",
    "goodOverLean": "broken",
-   "strongOverLean": "collecting"
+   "strongOverLean": "broken"
   }
  },
  "last7": {
   "top": {
-   "W": 43,
-   "L": 24,
-   "n": 67,
-   "hitRate": 0.642
+   "W": 53,
+   "L": 41,
+   "n": 94,
+   "hitRate": 0.564
   },
   "strong": {
-   "W": 39,
-   "L": 35,
-   "n": 74,
-   "hitRate": 0.527
+   "W": 56,
+   "L": 57,
+   "n": 113,
+   "hitRate": 0.496
   },
   "good": {
-   "W": 163,
-   "L": 151,
-   "n": 314,
-   "hitRate": 0.519
+   "W": 198,
+   "L": 204,
+   "n": 402,
+   "hitRate": 0.493
   },
   "lean": {
-   "W": 567,
-   "L": 506,
-   "n": 1073,
-   "hitRate": 0.528
+   "W": 688,
+   "L": 668,
+   "n": 1356,
+   "hitRate": 0.507
   },
   "all": {
-   "W": 769,
-   "L": 692,
-   "n": 1461,
-   "hitRate": 0.526
+   "W": 942,
+   "L": 929,
+   "n": 1871,
+   "hitRate": 0.503
   }
  },
  "days": [
@@ -241,6 +241,39 @@
     "n": 177,
     "hitRate": 0.593
    }
+  },
+  {
+   "date": "2026-12-20",
+   "top": {
+    "W": 10,
+    "L": 17,
+    "n": 27,
+    "hitRate": 0.37
+   },
+   "strong": {
+    "W": 17,
+    "L": 22,
+    "n": 39,
+    "hitRate": 0.436
+   },
+   "good": {
+    "W": 35,
+    "L": 53,
+    "n": 88,
+    "hitRate": 0.398
+   },
+   "lean": {
+    "W": 121,
+    "L": 162,
+    "n": 283,
+    "hitRate": 0.428
+   },
+   "all": {
+    "W": 173,
+    "L": 237,
+    "n": 410,
+    "hitRate": 0.422
+   }
   }
  ],
  "byPolicy": {
@@ -283,34 +316,34 @@
   },
   "agree-v1": {
    "top": {
-    "W": 93,
-    "L": 51,
-    "n": 144,
-    "hitRate": 0.646
+    "W": 99,
+    "L": 60,
+    "n": 159,
+    "hitRate": 0.623
    },
    "strong": {
-    "W": 105,
-    "L": 79,
-    "n": 184,
-    "hitRate": 0.571
+    "W": 116,
+    "L": 93,
+    "n": 209,
+    "hitRate": 0.555
    },
    "good": {
-    "W": 388,
-    "L": 334,
-    "n": 722,
-    "hitRate": 0.537
+    "W": 419,
+    "L": 381,
+    "n": 800,
+    "hitRate": 0.524
    },
    "lean": {
-    "W": 1269,
-    "L": 1212,
-    "n": 2481,
-    "hitRate": 0.511
+    "W": 1373,
+    "L": 1352,
+    "n": 2725,
+    "hitRate": 0.504
    },
    "all": {
-    "W": 1762,
-    "L": 1625,
-    "n": 3387,
-    "hitRate": 0.52
+    "W": 1908,
+    "L": 1826,
+    "n": 3734,
+    "hitRate": 0.511
    },
    "order": {
     "strongOverGood": "holds",
@@ -320,34 +353,34 @@
   },
   "nfl-trend-v1": {
    "top": {
-    "W": 3,
-    "L": 1,
-    "n": 4,
-    "hitRate": 0.75
+    "W": 7,
+    "L": 9,
+    "n": 16,
+    "hitRate": 0.438
    },
    "strong": {
-    "W": 0,
-    "L": 1,
-    "n": 1,
-    "hitRate": 0
+    "W": 6,
+    "L": 9,
+    "n": 15,
+    "hitRate": 0.4
    },
    "good": {
-    "W": 1,
-    "L": 0,
-    "n": 1,
-    "hitRate": 1
+    "W": 5,
+    "L": 6,
+    "n": 11,
+    "hitRate": 0.455
    },
    "lean": {
-    "W": 6,
-    "L": 0,
-    "n": 6,
-    "hitRate": 1
+    "W": 23,
+    "L": 22,
+    "n": 45,
+    "hitRate": 0.511
    },
    "all": {
-    "W": 7,
-    "L": 1,
-    "n": 8,
-    "hitRate": 0.875
+    "W": 34,
+    "L": 37,
+    "n": 71,
+    "hitRate": 0.479
    },
    "order": {
     "strongOverGood": "collecting",

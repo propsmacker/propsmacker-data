@@ -1,27 +1,23 @@
 {
-  "updated": "2026-12-20T16:02:40.471Z",
+  "updated": "2026-12-21T10:23:03.905Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
     "not_captured": 298,
-    "severe_forecast": 41,
+    "severe_forecast": 42,
     "wind_forecast": 60,
-    "other_outdoor": 250,
+    "other_outdoor": 264,
     "rain_forecast": 64,
     "unknown": 22,
-    "indoor_reported": 122,
+    "indoor_reported": 128,
     "snow_forecast": 3
   },
   "latestSnapshot": {
-    "updated": "2026-12-20T12:43:01.748Z",
-    "candidates": 161,
-    "events": 13,
+    "updated": "2026-12-21T08:56:23.479Z",
+    "candidates": 22,
+    "events": 1,
     "classes": {
-      "indoor_reported": 4,
-      "other_outdoor": 6,
-      "severe_forecast": 1,
-      "rain_forecast": 1,
-      "wind_forecast": 1
+      "severe_forecast": 1
     },
     "scope": "captured pregame NFL candidate events only"
   },
@@ -29,16 +25,16 @@
     "not_captured": 298,
     "unknown": 22,
     "invalid_or_push": 12,
-    "unverified_or_pending": 204
+    "unverified_or_pending": 27
   },
   "all": {
-    "n": 324,
-    "events": 20,
-    "days": 7,
-    "meanProbability": 0.553272,
-    "actual": 0.51403,
-    "bias": -0.039243,
-    "brier": 0.244258
+    "n": 522,
+    "events": 32,
+    "days": 8,
+    "meanProbability": 0.549756,
+    "actual": 0.503969,
+    "bias": -0.045787,
+    "brier": 0.242738
   },
   "byMarketWeather": {
     "rry|severe_forecast": {
@@ -126,13 +122,13 @@
       }
     },
     "receptions|wind_forecast": {
-      "n": 11,
-      "events": 5,
-      "days": 3,
-      "meanProbability": 0.544792,
-      "actual": 0.85,
-      "bias": 0.305208,
-      "brier": 0.231372,
+      "n": 13,
+      "events": 7,
+      "days": 4,
+      "meanProbability": 0.554419,
+      "actual": 0.75,
+      "bias": 0.195581,
+      "brier": 0.262596,
       "bySide": {
         "over": {
           "n": 4,
@@ -144,13 +140,13 @@
           "brier": 0.131072
         },
         "under": {
-          "n": 7,
-          "events": 5,
-          "days": 3,
-          "meanProbability": 0.505639,
-          "actual": 0.733333,
-          "bias": 0.227694,
-          "brier": 0.268046
+          "n": 9,
+          "events": 7,
+          "days": 4,
+          "meanProbability": 0.526452,
+          "actual": 0.666667,
+          "bias": 0.140215,
+          "brier": 0.288791
         }
       },
       "holdout": {
@@ -168,31 +164,31 @@
       }
     },
     "receivingYards|other_outdoor": {
-      "n": 41,
-      "events": 10,
-      "days": 4,
-      "meanProbability": 0.543415,
-      "actual": 0.45369,
-      "bias": -0.089724,
-      "brier": 0.253846,
+      "n": 73,
+      "events": 18,
+      "days": 5,
+      "meanProbability": 0.541598,
+      "actual": 0.497024,
+      "bias": -0.044574,
+      "brier": 0.249595,
       "bySide": {
         "over": {
-          "n": 25,
-          "events": 8,
-          "days": 4,
-          "meanProbability": 0.544339,
-          "actual": 0.460417,
-          "bias": -0.083922,
-          "brier": 0.262442
+          "n": 42,
+          "events": 14,
+          "days": 5,
+          "meanProbability": 0.539795,
+          "actual": 0.459524,
+          "bias": -0.080271,
+          "brier": 0.258384
         },
         "under": {
-          "n": 16,
-          "events": 7,
-          "days": 2,
-          "meanProbability": 0.547144,
-          "actual": 0.380952,
-          "bias": -0.166192,
-          "brier": 0.244233
+          "n": 31,
+          "events": 15,
+          "days": 3,
+          "meanProbability": 0.544121,
+          "actual": 0.411111,
+          "bias": -0.13301,
+          "brier": 0.250923
         }
       },
       "holdout": {
@@ -210,13 +206,13 @@
       }
     },
     "passingTouchdowns|other_outdoor": {
-      "n": 5,
-      "events": 4,
-      "days": 2,
-      "meanProbability": 0.543396,
-      "actual": 0.125,
-      "bias": -0.418396,
-      "brier": 0.269288,
+      "n": 7,
+      "events": 6,
+      "days": 3,
+      "meanProbability": 0.55103,
+      "actual": 0.25,
+      "bias": -0.30103,
+      "brier": 0.260749,
       "bySide": {
         "over": {
           "n": 4,
@@ -228,13 +224,13 @@
           "brier": 0.234376
         },
         "under": {
-          "n": 1,
-          "events": 1,
-          "days": 1,
-          "meanProbability": 0.611573,
-          "actual": 0,
-          "bias": -0.611573,
-          "brier": 0.374022
+          "n": 3,
+          "events": 3,
+          "days": 2,
+          "meanProbability": 0.58139,
+          "actual": 0.333333,
+          "bias": -0.248057,
+          "brier": 0.287122
         }
       },
       "holdout": {
@@ -252,31 +248,31 @@
       }
     },
     "rushingYards|other_outdoor": {
-      "n": 18,
-      "events": 9,
-      "days": 4,
-      "meanProbability": 0.564175,
-      "actual": 0.574074,
-      "bias": 0.009899,
-      "brier": 0.222409,
+      "n": 30,
+      "events": 16,
+      "days": 5,
+      "meanProbability": 0.559912,
+      "actual": 0.541667,
+      "bias": -0.018245,
+      "brier": 0.240805,
       "bySide": {
         "over": {
-          "n": 8,
-          "events": 6,
-          "days": 4,
-          "meanProbability": 0.622662,
-          "actual": 0.833333,
-          "bias": 0.210672,
-          "brier": 0.167706
+          "n": 13,
+          "events": 11,
+          "days": 5,
+          "meanProbability": 0.58945,
+          "actual": 0.727273,
+          "bias": 0.137823,
+          "brier": 0.199404
         },
         "under": {
-          "n": 10,
-          "events": 6,
-          "days": 3,
-          "meanProbability": 0.529259,
-          "actual": 0.416667,
-          "bias": -0.112592,
-          "brier": 0.249511
+          "n": 17,
+          "events": 12,
+          "days": 4,
+          "meanProbability": 0.539199,
+          "actual": 0.375,
+          "bias": -0.164199,
+          "brier": 0.266172
         }
       },
       "holdout": {
@@ -294,31 +290,31 @@
       }
     },
     "receptions|other_outdoor": {
-      "n": 35,
-      "events": 10,
-      "days": 4,
-      "meanProbability": 0.565394,
-      "actual": 0.505,
-      "bias": -0.060394,
-      "brier": 0.259145,
+      "n": 67,
+      "events": 18,
+      "days": 5,
+      "meanProbability": 0.559053,
+      "actual": 0.47037,
+      "bias": -0.088682,
+      "brier": 0.236893,
       "bySide": {
         "over": {
-          "n": 14,
-          "events": 8,
-          "days": 4,
-          "meanProbability": 0.536144,
-          "actual": 0.645833,
-          "bias": 0.109689,
-          "brier": 0.213999
+          "n": 28,
+          "events": 14,
+          "days": 5,
+          "meanProbability": 0.523337,
+          "actual": 0.583333,
+          "bias": 0.059996,
+          "brier": 0.194697
         },
         "under": {
-          "n": 21,
-          "events": 8,
-          "days": 4,
-          "meanProbability": 0.596213,
-          "actual": 0.375,
-          "bias": -0.221213,
-          "brier": 0.324674
+          "n": 39,
+          "events": 16,
+          "days": 5,
+          "meanProbability": 0.583584,
+          "actual": 0.364583,
+          "bias": -0.219001,
+          "brier": 0.281419
         }
       },
       "holdout": {
@@ -336,31 +332,31 @@
       }
     },
     "passingYards|other_outdoor": {
-      "n": 11,
-      "events": 7,
-      "days": 3,
-      "meanProbability": 0.557761,
-      "actual": 0.571429,
-      "bias": 0.013667,
-      "brier": 0.238925,
+      "n": 18,
+      "events": 13,
+      "days": 4,
+      "meanProbability": 0.551188,
+      "actual": 0.692308,
+      "bias": 0.141119,
+      "brier": 0.22979,
       "bySide": {
         "over": {
-          "n": 3,
-          "events": 3,
-          "days": 2,
-          "meanProbability": 0.531908,
+          "n": 4,
+          "events": 4,
+          "days": 3,
+          "meanProbability": 0.53038,
           "actual": 1,
-          "bias": 0.468092,
-          "brier": 0.219194
+          "bias": 0.46962,
+          "brier": 0.220613
         },
         "under": {
-          "n": 8,
-          "events": 7,
-          "days": 3,
-          "meanProbability": 0.560921,
-          "actual": 0.428571,
-          "bias": -0.13235,
-          "brier": 0.253083
+          "n": 14,
+          "events": 13,
+          "days": 4,
+          "meanProbability": 0.554994,
+          "actual": 0.615385,
+          "bias": 0.060391,
+          "brier": 0.235532
         }
       },
       "holdout": {
@@ -378,31 +374,31 @@
       }
     },
     "completions|other_outdoor": {
-      "n": 12,
-      "events": 9,
-      "days": 3,
-      "meanProbability": 0.549975,
-      "actual": 0.555556,
-      "bias": 0.00558,
-      "brier": 0.245493,
+      "n": 19,
+      "events": 15,
+      "days": 4,
+      "meanProbability": 0.543221,
+      "actual": 0.733333,
+      "bias": 0.190112,
+      "brier": 0.234644,
       "bySide": {
         "over": {
-          "n": 3,
-          "events": 3,
-          "days": 2,
-          "meanProbability": 0.538261,
+          "n": 5,
+          "events": 5,
+          "days": 3,
+          "meanProbability": 0.53121,
           "actual": 1,
-          "bias": 0.461739,
-          "brier": 0.213605
+          "bias": 0.46879,
+          "brier": 0.220116
         },
         "under": {
-          "n": 9,
-          "events": 8,
-          "days": 3,
-          "meanProbability": 0.547963,
-          "actual": 0.4375,
-          "bias": -0.110463,
-          "brier": 0.258957
+          "n": 14,
+          "events": 13,
+          "days": 4,
+          "meanProbability": 0.544339,
+          "actual": 0.653846,
+          "bias": 0.109507,
+          "brier": 0.241382
         }
       },
       "holdout": {
@@ -714,31 +710,31 @@
       }
     },
     "passingTouchdowns|indoor_reported": {
-      "n": 2,
-      "events": 1,
-      "days": 1,
-      "meanProbability": 0.601722,
-      "actual": 0.5,
-      "bias": -0.101722,
-      "brier": 0.215639,
+      "n": 6,
+      "events": 5,
+      "days": 2,
+      "meanProbability": 0.45821,
+      "actual": 0.1,
+      "bias": -0.35821,
+      "brier": 0.196149,
       "bySide": {
         "over": {
-          "n": 0,
-          "events": 0,
-          "days": 0,
-          "meanProbability": null,
-          "actual": null,
-          "bias": null,
-          "brier": null
+          "n": 2,
+          "events": 2,
+          "days": 1,
+          "meanProbability": 0.33134,
+          "actual": 0,
+          "bias": -0.33134,
+          "brier": 0.118926
         },
         "under": {
-          "n": 2,
-          "events": 1,
-          "days": 1,
-          "meanProbability": 0.601722,
-          "actual": 0.5,
-          "bias": -0.101722,
-          "brier": 0.215639
+          "n": 4,
+          "events": 3,
+          "days": 2,
+          "meanProbability": 0.542791,
+          "actual": 0.166667,
+          "bias": -0.376124,
+          "brier": 0.247631
         }
       },
       "holdout": {
@@ -756,31 +752,31 @@
       }
     },
     "rushingYards|indoor_reported": {
-      "n": 5,
-      "events": 2,
-      "days": 1,
-      "meanProbability": 0.553372,
-      "actual": 0.416667,
-      "bias": -0.136705,
-      "brier": 0.262205,
+      "n": 16,
+      "events": 6,
+      "days": 2,
+      "meanProbability": 0.546276,
+      "actual": 0.555556,
+      "bias": 0.00928,
+      "brier": 0.253549,
       "bySide": {
         "over": {
-          "n": 2,
-          "events": 1,
-          "days": 1,
-          "meanProbability": 0.565573,
-          "actual": 0.5,
-          "bias": -0.065573,
-          "brier": 0.265285
+          "n": 9,
+          "events": 5,
+          "days": 2,
+          "meanProbability": 0.538004,
+          "actual": 0.666667,
+          "bias": 0.128662,
+          "brier": 0.246705
         },
         "under": {
-          "n": 3,
-          "events": 1,
-          "days": 1,
-          "meanProbability": 0.541171,
-          "actual": 0.333333,
-          "bias": -0.207838,
-          "brier": 0.259125
+          "n": 7,
+          "events": 4,
+          "days": 2,
+          "meanProbability": 0.551361,
+          "actual": 0.583333,
+          "bias": 0.031972,
+          "brier": 0.255033
         }
       },
       "holdout": {
@@ -798,31 +794,31 @@
       }
     },
     "rushingAttempts|other_outdoor": {
-      "n": 16,
-      "events": 8,
-      "days": 3,
-      "meanProbability": 0.557282,
-      "actual": 0.375,
-      "bias": -0.182282,
-      "brier": 0.274067,
+      "n": 24,
+      "events": 15,
+      "days": 4,
+      "meanProbability": 0.570354,
+      "actual": 0.366667,
+      "bias": -0.203688,
+      "brier": 0.260784,
       "bySide": {
         "over": {
-          "n": 6,
-          "events": 6,
-          "days": 2,
-          "meanProbability": 0.575992,
-          "actual": 0,
-          "bias": -0.575992,
-          "brier": 0.333362
+          "n": 8,
+          "events": 7,
+          "days": 3,
+          "meanProbability": 0.573218,
+          "actual": 0.071429,
+          "bias": -0.50179,
+          "brier": 0.322551
         },
         "under": {
-          "n": 10,
-          "events": 6,
-          "days": 3,
-          "meanProbability": 0.552309,
-          "actual": 0.75,
-          "bias": 0.197691,
-          "brier": 0.230293
+          "n": 16,
+          "events": 12,
+          "days": 4,
+          "meanProbability": 0.571194,
+          "actual": 0.541667,
+          "bias": -0.029528,
+          "brier": 0.236942
         }
       },
       "holdout": {
@@ -882,31 +878,31 @@
       }
     },
     "rry|indoor_reported": {
-      "n": 3,
-      "events": 2,
-      "days": 1,
-      "meanProbability": 0.551021,
-      "actual": 0.5,
-      "bias": -0.051021,
-      "brier": 0.258333,
+      "n": 10,
+      "events": 6,
+      "days": 2,
+      "meanProbability": 0.546926,
+      "actual": 0.666667,
+      "bias": 0.11974,
+      "brier": 0.234776,
       "bySide": {
         "over": {
-          "n": 2,
-          "events": 2,
-          "days": 1,
-          "meanProbability": 0.544345,
+          "n": 7,
+          "events": 6,
+          "days": 2,
+          "meanProbability": 0.542983,
           "actual": 0.5,
-          "bias": -0.044345,
-          "brier": 0.264402
+          "bias": -0.042983,
+          "brier": 0.248676
         },
         "under": {
-          "n": 1,
-          "events": 1,
-          "days": 1,
-          "meanProbability": 0.558765,
+          "n": 3,
+          "events": 3,
+          "days": 2,
+          "meanProbability": 0.547005,
           "actual": 1,
-          "bias": 0.441235,
-          "brier": 0.194688
+          "bias": 0.452995,
+          "brier": 0.205278
         }
       },
       "holdout": {
@@ -924,31 +920,31 @@
       }
     },
     "rry|other_outdoor": {
-      "n": 13,
-      "events": 5,
-      "days": 3,
-      "meanProbability": 0.550792,
-      "actual": 0.7,
-      "bias": 0.149208,
-      "brier": 0.229881,
+      "n": 23,
+      "events": 12,
+      "days": 4,
+      "meanProbability": 0.549599,
+      "actual": 0.458333,
+      "bias": -0.091266,
+      "brier": 0.25761,
       "bySide": {
         "over": {
-          "n": 6,
-          "events": 4,
-          "days": 3,
-          "meanProbability": 0.567502,
-          "actual": 0.875,
-          "bias": 0.307498,
-          "brier": 0.206506
+          "n": 11,
+          "events": 9,
+          "days": 4,
+          "meanProbability": 0.546964,
+          "actual": 0.611111,
+          "bias": 0.064147,
+          "brier": 0.229437
         },
         "under": {
-          "n": 7,
-          "events": 5,
-          "days": 3,
-          "meanProbability": 0.540135,
-          "actual": 0.6,
-          "bias": 0.059865,
-          "brier": 0.243006
+          "n": 12,
+          "events": 10,
+          "days": 4,
+          "meanProbability": 0.550636,
+          "actual": 0.4,
+          "bias": -0.150636,
+          "brier": 0.270564
         }
       },
       "holdout": {
@@ -1008,31 +1004,31 @@
       }
     },
     "rushingAttempts|indoor_reported": {
-      "n": 3,
-      "events": 2,
-      "days": 1,
-      "meanProbability": 0.524446,
-      "actual": 0.25,
-      "bias": -0.274446,
-      "brier": 0.24664,
+      "n": 10,
+      "events": 6,
+      "days": 2,
+      "meanProbability": 0.54739,
+      "actual": 0.416667,
+      "bias": -0.130723,
+      "brier": 0.253361,
       "bySide": {
         "over": {
-          "n": 1,
-          "events": 1,
-          "days": 1,
-          "meanProbability": 0.509992,
-          "actual": 0,
-          "bias": -0.509992,
-          "brier": 0.260092
+          "n": 2,
+          "events": 2,
+          "days": 2,
+          "meanProbability": 0.553804,
+          "actual": 0.5,
+          "bias": -0.053804,
+          "brier": 0.211002
         },
         "under": {
-          "n": 2,
-          "events": 1,
-          "days": 1,
-          "meanProbability": 0.5389,
+          "n": 8,
+          "events": 5,
+          "days": 2,
+          "meanProbability": 0.549931,
           "actual": 0.5,
-          "bias": -0.0389,
-          "brier": 0.233188
+          "bias": -0.049931,
+          "brier": 0.256233
         }
       },
       "holdout": {
@@ -1050,31 +1046,31 @@
       }
     },
     "receptions|indoor_reported": {
-      "n": 10,
-      "events": 2,
-      "days": 1,
-      "meanProbability": 0.577399,
-      "actual": 0.7,
-      "bias": 0.122601,
-      "brier": 0.263449,
+      "n": 32,
+      "events": 6,
+      "days": 2,
+      "meanProbability": 0.539581,
+      "actual": 0.501389,
+      "bias": -0.038192,
+      "brier": 0.246596,
       "bySide": {
         "over": {
-          "n": 2,
-          "events": 1,
-          "days": 1,
-          "meanProbability": 0.553,
-          "actual": 1,
-          "bias": 0.447,
-          "brier": 0.200342
+          "n": 11,
+          "events": 4,
+          "days": 2,
+          "meanProbability": 0.46781,
+          "actual": 0.466667,
+          "bias": -0.001144,
+          "brier": 0.188664
         },
         "under": {
-          "n": 8,
-          "events": 2,
-          "days": 1,
-          "meanProbability": 0.572895,
-          "actual": 0.633333,
-          "bias": 0.060439,
-          "brier": 0.280057
+          "n": 21,
+          "events": 6,
+          "days": 2,
+          "meanProbability": 0.571829,
+          "actual": 0.466667,
+          "bias": -0.105163,
+          "brier": 0.276693
         }
       },
       "holdout": {
@@ -1134,31 +1130,31 @@
       }
     },
     "receivingYards|indoor_reported": {
-      "n": 11,
-      "events": 2,
-      "days": 1,
-      "meanProbability": 0.539968,
-      "actual": 0.533333,
-      "bias": -0.006635,
-      "brier": 0.233302,
+      "n": 33,
+      "events": 6,
+      "days": 2,
+      "meanProbability": 0.550584,
+      "actual": 0.512103,
+      "bias": -0.03848,
+      "brier": 0.249247,
       "bySide": {
         "over": {
-          "n": 6,
-          "events": 2,
-          "days": 1,
-          "meanProbability": 0.545808,
-          "actual": 0.9,
-          "bias": 0.354192,
-          "brier": 0.211702
+          "n": 23,
+          "events": 6,
+          "days": 2,
+          "meanProbability": 0.556252,
+          "actual": 0.688889,
+          "bias": 0.132636,
+          "brier": 0.238929
         },
         "under": {
-          "n": 5,
-          "events": 2,
-          "days": 1,
-          "meanProbability": 0.521792,
-          "actual": 0.125,
-          "bias": -0.396792,
-          "brier": 0.266399
+          "n": 10,
+          "events": 6,
+          "days": 2,
+          "meanProbability": 0.529844,
+          "actual": 0.291667,
+          "bias": -0.238177,
+          "brier": 0.263229
         }
       },
       "holdout": {
@@ -1176,31 +1172,31 @@
       }
     },
     "passingYards|indoor_reported": {
-      "n": 2,
-      "events": 2,
-      "days": 1,
-      "meanProbability": 0.536488,
-      "actual": 0,
-      "bias": -0.536487,
-      "brier": 0.288025,
+      "n": 7,
+      "events": 6,
+      "days": 2,
+      "meanProbability": 0.536523,
+      "actual": 0.083333,
+      "bias": -0.453189,
+      "brier": 0.277811,
       "bySide": {
         "over": {
-          "n": 0,
-          "events": 0,
-          "days": 0,
-          "meanProbability": null,
-          "actual": null,
-          "bias": null,
-          "brier": null
-        },
-        "under": {
-          "n": 2,
+          "n": 3,
           "events": 2,
           "days": 1,
-          "meanProbability": 0.536488,
+          "meanProbability": 0.537695,
+          "actual": 0.25,
+          "bias": -0.287695,
+          "brier": 0.258565
+        },
+        "under": {
+          "n": 4,
+          "events": 4,
+          "days": 2,
+          "meanProbability": 0.535936,
           "actual": 0,
-          "bias": -0.536487,
-          "brier": 0.288025
+          "bias": -0.535936,
+          "brier": 0.287434
         }
       },
       "holdout": {
@@ -1218,22 +1214,22 @@
       }
     },
     "rushingYards|wind_forecast": {
-      "n": 5,
-      "events": 3,
-      "days": 2,
-      "meanProbability": 0.556094,
-      "actual": 0.444444,
-      "bias": -0.111649,
-      "brier": 0.25252,
+      "n": 6,
+      "events": 4,
+      "days": 3,
+      "meanProbability": 0.566203,
+      "actual": 0.583333,
+      "bias": 0.017131,
+      "brier": 0.230087,
       "bySide": {
         "over": {
-          "n": 3,
-          "events": 2,
-          "days": 2,
-          "meanProbability": 0.552291,
-          "actual": 0.75,
-          "bias": 0.197709,
-          "brier": 0.215238
+          "n": 4,
+          "events": 3,
+          "days": 3,
+          "meanProbability": 0.567037,
+          "actual": 0.833333,
+          "bias": 0.266296,
+          "brier": 0.197755
         },
         "under": {
           "n": 2,
@@ -1260,22 +1256,22 @@
       }
     },
     "rry|wind_forecast": {
-      "n": 7,
-      "events": 3,
-      "days": 2,
-      "meanProbability": 0.545474,
-      "actual": 0.5,
-      "bias": -0.045474,
-      "brier": 0.253343,
+      "n": 8,
+      "events": 4,
+      "days": 3,
+      "meanProbability": 0.546802,
+      "actual": 0.625,
+      "bias": 0.078198,
+      "brier": 0.240455,
       "bySide": {
         "over": {
-          "n": 4,
-          "events": 2,
-          "days": 2,
-          "meanProbability": 0.545669,
-          "actual": 0.833333,
-          "bias": 0.287664,
-          "brier": 0.216617
+          "n": 5,
+          "events": 3,
+          "days": 3,
+          "meanProbability": 0.547375,
+          "actual": 0.888889,
+          "bias": 0.341514,
+          "brier": 0.211676
         },
         "under": {
           "n": 3,
@@ -1302,31 +1298,31 @@
       }
     },
     "completions|indoor_reported": {
-      "n": 2,
-      "events": 2,
-      "days": 1,
-      "meanProbability": 0.531675,
-      "actual": 0.5,
-      "bias": -0.031675,
-      "brier": 0.238324,
+      "n": 7,
+      "events": 6,
+      "days": 2,
+      "meanProbability": 0.542849,
+      "actual": 0.666667,
+      "bias": 0.123818,
+      "brier": 0.216116,
       "bySide": {
         "over": {
-          "n": 0,
-          "events": 0,
-          "days": 0,
-          "meanProbability": null,
-          "actual": null,
-          "bias": null,
-          "brier": null
-        },
-        "under": {
           "n": 2,
           "events": 2,
           "days": 1,
-          "meanProbability": 0.531675,
-          "actual": 0.5,
-          "bias": -0.031675,
-          "brier": 0.238324
+          "meanProbability": 0.559554,
+          "actual": 1,
+          "bias": 0.440446,
+          "brier": 0.194041
+        },
+        "under": {
+          "n": 5,
+          "events": 5,
+          "days": 2,
+          "meanProbability": 0.537209,
+          "actual": 0.6,
+          "bias": 0.062791,
+          "brier": 0.222577
         }
       },
       "holdout": {
@@ -1705,6 +1701,48 @@
           "actual": 1,
           "bias": 0.563303,
           "brier": 0.31731
+        }
+      },
+      "holdout": {
+        "n": 0,
+        "events": 0,
+        "days": 0,
+        "meanProbability": null,
+        "actual": null,
+        "bias": null,
+        "brier": null,
+        "challengerBrier": null,
+        "marketBrier": null,
+        "improvement": null,
+        "status": "collecting_data"
+      }
+    },
+    "receivingYards|snow_forecast": {
+      "n": 1,
+      "events": 1,
+      "days": 1,
+      "meanProbability": 0.523345,
+      "actual": 0,
+      "bias": -0.523345,
+      "brier": 0.27389,
+      "bySide": {
+        "over": {
+          "n": 1,
+          "events": 1,
+          "days": 1,
+          "meanProbability": 0.523345,
+          "actual": 0,
+          "bias": -0.523345,
+          "brier": 0.27389
+        },
+        "under": {
+          "n": 0,
+          "events": 0,
+          "days": 0,
+          "meanProbability": null,
+          "actual": null,
+          "bias": null,
+          "brier": null
         }
       },
       "holdout": {
