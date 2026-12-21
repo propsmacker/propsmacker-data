@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T10:23:00.104Z",
+  "updated": "2026-12-21T16:17:18.927Z",
   "version": 1,
   "daysBack": 5,
   "retryDays": 14,
@@ -8,12 +8,12 @@
     "unverifiedRemoved": 0,
     "nonFinal": 0,
     "unavailableEvent": 0,
-    "missingStats": 13,
-    "corrections": 0,
-    "verified": 968,
+    "missingStats": 2,
+    "corrections": 5,
+    "verified": 979,
     "explicitDnp": 0,
     "reviewedInactive": 0,
-    "absentFinal": 15
+    "absentFinal": 26
   },
   "unresolved": [
     {
@@ -35,127 +35,6 @@
       "market": "receptions",
       "side": "under",
       "time": "2026-12-11T01:15Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nfl|401873132|4429022|receptions|over",
-      "league": "nfl",
-      "event": "401873132",
-      "player": "4429022",
-      "market": "receptions",
-      "side": "over",
-      "time": "2026-12-20T18:00Z",
-      "featured": false,
-      "reason": "awaiting_nfl_snap_counts"
-    },
-    {
-      "key": "nfl|401873132|4429022|receivingYards|over",
-      "league": "nfl",
-      "event": "401873132",
-      "player": "4429022",
-      "market": "receivingYards",
-      "side": "over",
-      "time": "2026-12-20T18:00Z",
-      "featured": false,
-      "reason": "awaiting_nfl_snap_counts"
-    },
-    {
-      "key": "nfl|401873133|4711533|rushingYards|under",
-      "league": "nfl",
-      "event": "401873133",
-      "player": "4711533",
-      "market": "rushingYards",
-      "side": "under",
-      "time": "2026-12-20T18:00Z",
-      "featured": false,
-      "reason": "awaiting_nfl_snap_counts"
-    },
-    {
-      "key": "nfl|401873133|4711533|rushingAttempts|under",
-      "league": "nfl",
-      "event": "401873133",
-      "player": "4711533",
-      "market": "rushingAttempts",
-      "side": "under",
-      "time": "2026-12-20T18:00Z",
-      "featured": false,
-      "reason": "awaiting_nfl_snap_counts"
-    },
-    {
-      "key": "nba|401910157|4395725|points|under",
-      "league": "nba",
-      "event": "401910157",
-      "player": "4395725",
-      "market": "points",
-      "side": "under",
-      "time": "2026-12-21T01:00Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910156|4397424|pr|under",
-      "league": "nba",
-      "event": "401910156",
-      "player": "4397424",
-      "market": "pr",
-      "side": "under",
-      "time": "2026-12-21T01:00Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910157|4395725|pr|under",
-      "league": "nba",
-      "event": "401910157",
-      "player": "4395725",
-      "market": "pr",
-      "side": "under",
-      "time": "2026-12-21T01:00Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910157|4395725|pa|under",
-      "league": "nba",
-      "event": "401910157",
-      "player": "4395725",
-      "market": "pa",
-      "side": "under",
-      "time": "2026-12-21T01:00Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910157|4395725|pra|under",
-      "league": "nba",
-      "event": "401910157",
-      "player": "4395725",
-      "market": "pra",
-      "side": "under",
-      "time": "2026-12-21T01:00Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910156|4397424|totalRebounds|under",
-      "league": "nba",
-      "event": "401910156",
-      "player": "4397424",
-      "market": "totalRebounds",
-      "side": "under",
-      "time": "2026-12-21T01:00Z",
-      "featured": false,
-      "reason": "participation_unverified"
-    },
-    {
-      "key": "nba|401910156|4397424|points|under",
-      "league": "nba",
-      "event": "401910156",
-      "player": "4397424",
-      "market": "points",
-      "side": "under",
-      "time": "2026-12-21T01:00Z",
       "featured": false,
       "reason": "participation_unverified"
     }

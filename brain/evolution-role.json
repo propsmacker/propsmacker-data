@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T10:23:02.010Z",
+  "updated": "2026-12-21T16:17:21.622Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -152,7 +152,7 @@
   },
   "excluded": {
     "missing": 344,
-    "pending": 127,
+    "pending": 246,
     "invalid": 0
   },
   "limitations": [
@@ -188,9 +188,9 @@
         "n": 336,
         "events": 97,
         "days": 15,
-        "baselineMAE": 2.149329,
-        "projectedMAE": 2.139421,
-        "bias": 0.070156,
+        "baselineMAE": 2.152305,
+        "projectedMAE": 2.142397,
+        "bias": 0.073132,
         "status": "manual_review_required"
       },
       "nfl:receiving_targets": {
@@ -231,7 +231,7 @@
       }
     },
     "excluded": {
-      "missing": 379,
+      "missing": 498,
       "unverified": 0,
       "invalid": 0,
       "duplicates": 286,
@@ -267,9 +267,9 @@
         "eventWeightedImprovement": -0.004072,
         "status": "no_improvement",
         "excluded": {
-          "missing_forecast": 4117,
-          "unverified_final": 86,
-          "pending": 3,
+          "missing_forecast": 4300,
+          "unverified_final": 89,
+          "pending": 116,
           "duplicate_market": 54
         },
         "byMarket": {
@@ -339,8 +339,8 @@
         "status": "collecting_data",
         "excluded": {
           "missing_forecast": 429,
-          "unverified_final": 10,
-          "pending": 25,
+          "unverified_final": 14,
+          "pending": 21,
           "duplicate_market": 8
         },
         "byMarket": {
@@ -443,7 +443,7 @@
         "status": "no_improvement",
         "excluded": {
           "missing_forecast": 41,
-          "pending": 5,
+          "pending": 8,
           "duplicate_market": 14
         },
         "byMarket": {
