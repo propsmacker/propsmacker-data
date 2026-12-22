@@ -474,7 +474,8 @@ async function buildLeague(lg){
   // Add meaningful injured teammates from logs already present in the persistent cache.
   if(injuryData&&lg!=="mlb"){
     for(const team of teams){
-      const reported=(injuryData.byTeam[team.name]||[]).filter(item=>/^out/i.test(item.s)&&item.id).slice(0,4);
+      // Read every reported-out player (P.J. Washington, 28 min, sat 6th on Dallas' list on Dec 22 and was missed); the minutes check below keeps the key ones.
+      const reported=(injuryData.byTeam[team.name]||[]).filter(item=>/^out/i.test(item.s)&&item.id).slice(0,lg==="nfl"?4:20);
       const presence=lg==="nba"?boxPresence(cache.redistributionBoxes,team.id,reported.map(item=>item.id),now):null;
       if(presence)team.boxEids=presence.boxEids;
       for(const injured of reported){
