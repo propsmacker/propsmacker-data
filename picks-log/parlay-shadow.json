@@ -6163,5 +6163,372 @@
         "reason": null
       }
     ]
+  },
+  "2026-12-22|nhl": {
+    "version": 1,
+    "day": "2026-12-22",
+    "league": "nhl",
+    "capturedAt": "2026-12-22T06:01:48.158Z",
+    "sourceAt": "2026-12-22T06:01:48.158Z",
+    "reliabilityAt": "2026-12-21T16:17:19.026Z",
+    "pool": 13,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892986",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -195,
+            "prob": 0.6665302394047233,
+            "ai": 80,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892992",
+            "pid": "5206628",
+            "name": "Macklin Celebrini",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6387744827586207,
+            "ai": 80,
+            "time": "2026-12-23T02:40Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892992",
+            "pid": "5206628",
+            "name": "Macklin Celebrini",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6387744827586207,
+            "ai": 80,
+            "time": "2026-12-23T02:40Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892985",
+            "pid": "4233555",
+            "name": "Nico Hischier",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5907172052401747,
+            "ai": 58,
+            "time": "2026-12-23T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892986",
+            "pid": "4294163",
+            "name": "Rasmus Dahlin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -210,
+            "prob": 0.6595976347305389,
+            "ai": 59,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892989",
+            "pid": "2968772",
+            "name": "Filip Forsberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -225,
+            "prob": 0.6607569945725915,
+            "ai": 54,
+            "time": "2026-12-23T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892992",
+            "pid": "5149155",
+            "name": "Will Smith",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6094330844793714,
+            "ai": 58,
+            "time": "2026-12-23T02:40Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892992",
+            "pid": "5206628",
+            "name": "Macklin Celebrini",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6387744827586207,
+            "ai": 80,
+            "time": "2026-12-23T02:40Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892985",
+            "pid": "4233555",
+            "name": "Nico Hischier",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5907172052401747,
+            "ai": 58,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892990",
+            "pid": "4233875",
+            "name": "Jason Robertson",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -180,
+            "prob": 0.6072345305832147,
+            "ai": 52,
+            "time": "2026-12-23T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892985",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -105,
+            "prob": 0.5526759055118111,
+            "ai": 64,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892989",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -195,
+            "prob": 0.6371652394047234,
+            "ai": 56,
+            "time": "2026-12-23T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892990",
+            "pid": "4233875",
+            "name": "Jason Robertson",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -180,
+            "prob": 0.6072345305832147,
+            "ai": 52,
+            "time": "2026-12-23T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892992",
+            "pid": "5206628",
+            "name": "Macklin Celebrini",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6387744827586207,
+            "ai": 80,
+            "time": "2026-12-23T02:40Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892985",
+            "pid": "4233555",
+            "name": "Nico Hischier",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5907172052401747,
+            "ai": 58,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892990",
+            "pid": "4233875",
+            "name": "Jason Robertson",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -180,
+            "prob": 0.6072345305832147,
+            "ai": 52,
+            "time": "2026-12-23T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892985",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -105,
+            "prob": 0.5526759055118111,
+            "ai": 64,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892985",
+            "pid": "3899978",
+            "name": "Timo Meier",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -135,
+            "prob": 0.5936447524752475,
+            "ai": 60,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892992",
+            "pid": "5206628",
+            "name": "Macklin Celebrini",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6387744827586207,
+            "ai": 80,
+            "time": "2026-12-23T02:40Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892986",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -195,
+            "prob": 0.6665302394047233,
+            "ai": 80,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892992",
+            "pid": "5361709",
+            "name": "Ivar Stenberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6341723616236162,
+            "ai": 54,
+            "time": "2026-12-23T02:40Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892986",
+            "pid": "4294163",
+            "name": "Rasmus Dahlin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -210,
+            "prob": 0.6595976347305389,
+            "ai": 59,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892989",
+            "pid": "5037",
+            "name": "Steven Stamkos",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -195,
+            "prob": 0.6371652394047234,
+            "ai": 56,
+            "time": "2026-12-23T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892989",
+            "pid": "2968772",
+            "name": "Filip Forsberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -225,
+            "prob": 0.6607569945725915,
+            "ai": 54,
+            "time": "2026-12-23T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892990",
+            "pid": "4233875",
+            "name": "Jason Robertson",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -180,
+            "prob": 0.6072345305832147,
+            "ai": 52,
+            "time": "2026-12-23T01:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
