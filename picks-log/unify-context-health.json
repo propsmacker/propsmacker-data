@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-22T12:50:33.052Z",
+  "updated": "2026-12-22T16:46:21.987Z",
   "mode": "shadow_only",
   "availability": {
-    "not_listed": 125,
-    "lineup_unverified": 148,
-    "minutes_restriction_unverified": 119,
-    "uncertain": 13,
+    "not_listed": 119,
+    "lineup_unverified": 145,
+    "minutes_restriction_unverified": 116,
+    "uncertain": 16,
     "not_captured": 2,
     "available": 8,
     "nfl_context_missing": 14,
@@ -15,7 +15,7 @@
     "nfl_workload_only": 13
   },
   "environment": {
-    "eligible": 110,
+    "eligible": 107,
     "context_only_unsupported_market": 9
   },
   "correlation": {
@@ -24,9 +24,9 @@
   },
   "leagues": {
     "nba": {
-      "candidates": 119,
-      "injuryCaptured": 119,
-      "environmentEligible": 110,
+      "candidates": 116,
+      "injuryCaptured": 116,
+      "environmentEligible": 107,
       "environmentContextOnly": 9
     },
     "nhl": {
