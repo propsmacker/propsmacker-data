@@ -2,7 +2,7 @@
  "version": 1,
  "policy": "best-bet-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-21T21:44:56.105Z",
+ "updated": "2026-12-22T01:06:10.420Z",
  "startedOn": "2026-12-21",
  "note": "Best Bet = P$ Strong pick that the market model also likes. Not shown on the site. Replay on held-out Dec 12-20: 43-26 (62.3%, +8.2u) vs other Strong 131-92 (58.7%, +14.6u).",
  "record": {
@@ -25,6 +25,296 @@
    "units": 0
   }
  },
- "models": {},
- "flags": {}
+ "models": {
+  "2026-12-21": {
+   "w": [
+    -0.1406,
+    1.2393,
+    0.0195
+   ],
+   "trainedRows": 6165
+  }
+ },
+ "flags": {
+  "nba|401910163|4395626|pr|over": {
+   "day": "2026-12-21",
+   "rating": "Strong",
+   "side": "over",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.124
+  },
+  "nba|401910160|3062679|totalRebounds|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": true,
+   "bestBet": false,
+   "ev": 0.0137
+  },
+  "nba|401910160|3934719|pra|under": {
+   "day": "2026-12-21",
+   "rating": "Strong",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0047
+  },
+  "nba|401910160|4066757|points|under": {
+   "day": "2026-12-21",
+   "rating": "Strong",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0047
+  },
+  "nba|401910163|4395626|points|over": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "over",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.134
+  },
+  "nba|401910163|4395626|pra|over": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "over",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.1293
+  },
+  "nba|401910160|4066328|points|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0047
+  },
+  "nba|401910163|2595516|pr|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0093
+  },
+  "nba|401910161|4066320|ra|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0064
+  },
+  "nba|401910163|2595516|pra|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0028
+  },
+  "nba|401910160|3136195|points|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0019
+  },
+  "nba|401910163|2595516|points|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0093
+  },
+  "nba|401910166|3134907|totalRebounds|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0045
+  },
+  "nba|401910159|4433287|pa|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0019
+  },
+  "nba|401910160|4066328|pa|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": true,
+   "bestBet": false,
+   "ev": 0.0016
+  },
+  "nba|401910163|2595516|pa|under": {
+   "day": "2026-12-21",
+   "rating": "Strong",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0028
+  },
+  "nba|401910160|3147657|ra|over": {
+   "day": "2026-12-21",
+   "rating": "Strong",
+   "side": "over",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0933
+  },
+  "nba|401910161|4066320|pra|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0101
+  },
+  "nba|401910163|4395626|assists|over": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "over",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.1293
+  },
+  "nba|401910166|5037871|assists|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0045
+  },
+  "nba|401910159|4431678|pa|under": {
+   "day": "2026-12-21",
+   "rating": "Strong",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0047
+  },
+  "nba|401910164|4431671|ra|over": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "over",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.1022
+  },
+  "nba|401910166|4395725|ra|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0191
+  },
+  "nba|401910166|5104157|totalRebounds|over": {
+   "day": "2026-12-21",
+   "rating": "Strong",
+   "side": "over",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0895
+  },
+  "nba|401910161|4397140|pr|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.013
+  },
+  "nba|401910161|4397140|pa|under": {
+   "day": "2026-12-21",
+   "rating": "Strong",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0101
+  },
+  "nba|401910161|4397140|pra|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0101
+  },
+  "nba|401910162|4432194|pr|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0046
+  },
+  "nba|401910166|4397475|points|under": {
+   "day": "2026-12-21",
+   "rating": "Strong",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0064
+  },
+  "nba|401910166|4997526|pr|under": {
+   "day": "2026-12-21",
+   "rating": "Strong",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0019
+  },
+  "nba|401910166|4997526|pa|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0019
+  },
+  "nba|401910166|4997526|pra|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.0169
+  },
+  "nba|401910166|4997526|totalRebounds|under": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "under",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.013
+  },
+  "nba|401910162|3995|pr|over": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "over",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.1274
+  },
+  "nba|401910162|3995|pra|over": {
+   "day": "2026-12-21",
+   "rating": "Good",
+   "side": "over",
+   "agrees": false,
+   "bestBet": false,
+   "ev": -0.1222
+  }
+ }
 }
