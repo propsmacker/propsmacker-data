@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-22T17:22:28Z",
+ "updated": "2026-12-22T21:11:48Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 6,
+  "today": 14,
   "yesterday": 13,
-  "last7": 65,
-  "last30": 400,
-  "allTime": 404
+  "last7": 73,
+  "last30": 408,
+  "allTime": 410
  },
  "daily": [
   {
@@ -132,14 +132,19 @@
   },
   {
    "day": "2026-12-22",
-   "visitors": 3
+   "visitors": 11
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 375
+   "count": 382
+  },
+  {
+   "path": "/?token_hash=ba48623a5ad0ec05e166f633da7b12ad5c377e457b3300519d139385&type=email",
+   "title": "Prop$macker",
+   "count": 1
   },
   {
    "path": "/?token_hash=ef72b944e0fdbcdd2a9b3de9ca9e70b52649971841816fc166f59f89&type=email",
@@ -155,17 +160,12 @@
    "path": "/?token_hash=3a8d989d69ad0e64baacfeb81fda12d5ef369f7e3fe2da85ef40e395&type=email",
    "title": "Prop$macker",
    "count": 1
-  },
-  {
-   "path": "/?usagePreview=1",
-   "title": "Prop$macker",
-   "count": 1
   }
  ],
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 306
+   "count": 312
   },
   {
    "name": "instagram.com",
@@ -173,7 +173,7 @@
   },
   {
    "name": "snapchat",
-   "count": 24
+   "count": 25
   },
   {
    "name": "l.instagram.com",
@@ -185,19 +185,19 @@
   }
  ],
  "devices": {
-  "phone": 329,
+  "phone": 331,
   "tablet": 17,
-  "computer": 58,
+  "computer": 62,
   "unknown": 0
  },
  "browsers": [
   {
    "name": "Safari",
-   "count": 320
+   "count": 322
   },
   {
    "name": "Chrome",
-   "count": 82
+   "count": 86
   },
   {
    "name": "Firefox",
@@ -207,7 +207,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 389
+   "count": 395
   },
   {
    "name": "Canada",
