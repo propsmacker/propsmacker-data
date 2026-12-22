@@ -1,0 +1,54 @@
+name: Quiet tracking (new NFL model)
+
+# Shadow only: never shown on the site or used for picks. Runs after each pick snapshot so sides are frozen
+# before kickoff, and after the grader. Free: public NFL stats, no OddsPapi calls.
+on:
+  workflow_run:
+    workflows: ["Snapshot picks (brain log)"]
+    types: [completed]
+  schedule:
+    - cron: "50 10 * * *"
+    - cron: "50 15 * * *"
+    - cron: "10 22 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfl-model-shadow
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install model tools
+        run: pip install -q "pandas>=2.2,<4" "scikit-learn>=1.6,<2"
+      - name: Test the NFL model tracker
+        run: python tests/nfl_model_shadow_test.py
+      - name: Freeze new picks and grade finished games
+        run: python scripts/nfl-model-shadow.py
+      - name: Save
+        run: |
+          git config user.name "propsmacker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          [ -f brain/nfl-model-shadow.json ] || { echo "Nothing captured yet."; exit 0; }
+          git add brain/nfl-model-shadow.json
+          if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
+          git commit -m "Quiet tracking: new NFL model"
+          for attempt in 1 2 3 4; do
+            if git push; then exit 0; fi
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          echo "::error::Could not save the NFL model tracker"
+          exit 1
