@@ -1,0 +1,231 @@
+{
+ "version": 1,
+ "policy": "nfl-key-out-v1",
+ "generatedAt": "2026-12-22T23:03:49.782Z",
+ "season": 2026,
+ "week": 16,
+ "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
+ "teams": {
+  "LAR": [
+   {
+    "n": "Puka Nacua",
+    "pos": "WR",
+    "status": "Injured Reserve",
+    "lastWeek": 9,
+    "isNew": false
+   },
+   {
+    "n": "Davante Adams",
+    "pos": "WR",
+    "status": "Injured Reserve",
+    "lastWeek": 6,
+    "isNew": false
+   }
+  ],
+  "ARI": [
+   {
+    "n": "Gardner Minshew",
+    "pos": "QB",
+    "status": "Injured reserve",
+    "lastWeek": 9,
+    "isNew": false
+   },
+   {
+    "n": "Jeremiyah Love",
+    "pos": "RB",
+    "status": "Injured Reserve",
+    "lastWeek": 8,
+    "isNew": false
+   },
+   {
+    "n": "Michael Wilson",
+    "pos": "WR",
+    "status": "Injured reserve",
+    "lastWeek": 9,
+    "isNew": false
+   },
+   {
+    "n": "Kendrick Bourne",
+    "pos": "WR",
+    "status": "Injured reserve",
+    "lastWeek": 8,
+    "isNew": false
+   }
+  ],
+  "CLE": [
+   {
+    "n": "Deshaun Watson",
+    "pos": "QB",
+    "status": "Injured reserve",
+    "lastWeek": 12,
+    "isNew": false
+   }
+  ],
+  "BAL": [
+   {
+    "n": "Tyler Huntley",
+    "pos": "QB",
+    "status": "Injured reserve",
+    "lastWeek": 8,
+    "isNew": false
+   },
+   {
+    "n": "Lamar Jackson",
+    "pos": "QB",
+    "status": "Injured reserve",
+    "lastWeek": 8,
+    "isNew": false
+   }
+  ],
+  "WSH": [
+   {
+    "n": "Terry McLaurin",
+    "pos": "WR",
+    "status": "Injured reserve",
+    "lastWeek": 6,
+    "isNew": false
+   }
+  ],
+  "NE": [
+   {
+    "n": "Drake Maye",
+    "pos": "QB",
+    "status": "Out",
+    "lastWeek": 10,
+    "isNew": false
+   },
+   {
+    "n": "TreVeyon Henderson",
+    "pos": "RB",
+    "status": "Injured Reserve",
+    "lastWeek": 7,
+    "isNew": false
+   },
+   {
+    "n": "A.J. Brown",
+    "pos": "WR",
+    "status": "Injured Reserve",
+    "lastWeek": 10,
+    "isNew": false
+   }
+  ],
+  "HOU": [
+   {
+    "n": "David Montgomery",
+    "pos": "RB",
+    "status": "Injured reserve",
+    "lastWeek": 13,
+    "isNew": true
+   }
+  ],
+  "SEA": [
+   {
+    "n": "Drew Lock",
+    "pos": "QB",
+    "status": "Injured reserve",
+    "lastWeek": 10,
+    "isNew": false
+   },
+   {
+    "n": "Jadarian Price",
+    "pos": "RB",
+    "status": "Injured reserve",
+    "lastWeek": 12,
+    "isNew": false
+   }
+  ],
+  "PHI": [
+   {
+    "n": "Joe Milton III",
+    "pos": "QB",
+    "status": "Doubtful",
+    "lastWeek": 15,
+    "isNew": true
+   },
+   {
+    "n": "Jalen Hurts",
+    "pos": "QB",
+    "status": "Injured reserve",
+    "lastWeek": 5,
+    "isNew": false
+   },
+   {
+    "n": "Dontayvion Wicks",
+    "pos": "WR",
+    "status": "Injured reserve",
+    "lastWeek": 6,
+    "isNew": false
+   }
+  ],
+  "TEN": [
+   {
+    "n": "Wan'Dale Robinson",
+    "pos": "WR",
+    "status": "Injured reserve",
+    "lastWeek": 10,
+    "isNew": false
+   }
+  ],
+  "MIA": [
+   {
+    "n": "De'Von Achane",
+    "pos": "RB",
+    "status": "Injured reserve",
+    "lastWeek": 3,
+    "isNew": false
+   },
+   {
+    "n": "Malik Washington",
+    "pos": "WR",
+    "status": "Injured reserve",
+    "lastWeek": 12,
+    "isNew": false
+   }
+  ],
+  "NYG": [
+   {
+    "n": "Jaxson Dart",
+    "pos": "QB",
+    "status": "Injured reserve",
+    "lastWeek": 2,
+    "isNew": false
+   }
+  ],
+  "NO": [
+   {
+    "n": "Tyler Shough",
+    "pos": "QB",
+    "status": "Out",
+    "lastWeek": 12,
+    "isNew": false
+   }
+  ],
+  "PIT": [
+   {
+    "n": "Mason Rudolph",
+    "pos": "QB",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   }
+  ],
+  "ATL": [
+   {
+    "n": "Michael Penix Jr.",
+    "pos": "QB",
+    "status": "Injured reserve",
+    "lastWeek": 13,
+    "isNew": true
+   }
+  ],
+  "IND": [
+   {
+    "n": "Will Mallory",
+    "pos": "TE",
+    "status": "Injured Reserve",
+    "lastWeek": 7,
+    "isNew": false
+   }
+  ]
+ }
+}
