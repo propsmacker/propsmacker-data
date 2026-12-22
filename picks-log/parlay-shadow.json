@@ -6530,5 +6530,248 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-22|nba": {
+    "version": 1,
+    "day": "2026-12-22",
+    "league": "nba",
+    "capturedAt": "2026-12-22T10:15:03.965Z",
+    "sourceAt": "2026-12-22T10:15:03.965Z",
+    "reliabilityAt": "2026-12-21T16:17:19.026Z",
+    "pool": 25,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910171",
+            "pid": "4873153",
+            "name": "Morez Johnson Jr.",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 6.5,
+            "price": -140,
+            "prob": 0.5892501685393259,
+            "ai": 80,
+            "time": "2026-12-23T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910170",
+            "pid": "5107199",
+            "name": "Daniss Jenkins",
+            "k": "points",
+            "dir": "over",
+            "line": 14.5,
+            "price": -130,
+            "prob": 0.5739029591836735,
+            "ai": 79,
+            "time": "2026-12-23T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910171",
+            "pid": "3138160",
+            "name": "Caleb Martin",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -140,
+            "prob": 0.5857851685393258,
+            "ai": 80,
+            "time": "2026-12-23T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910170",
+            "pid": "4278562",
+            "name": "Paul Reed",
+            "k": "pr",
+            "dir": "over",
+            "line": 12.5,
+            "price": -120,
+            "prob": 0.5618439473684211,
+            "ai": 80,
+            "time": "2026-12-23T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910171",
+            "pid": "3138160",
+            "name": "Caleb Martin",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -140,
+            "prob": 0.5857851685393258,
+            "ai": 80,
+            "time": "2026-12-23T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910169",
+            "pid": "6583",
+            "name": "Anthony Davis",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 10.5,
+            "price": -130,
+            "prob": 0.5696679591836735,
+            "ai": 80,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910170",
+            "pid": "4683778",
+            "name": "Jared McCain",
+            "k": "points",
+            "dir": "over",
+            "line": 15.5,
+            "price": -125,
+            "prob": 0.5649279695431473,
+            "ai": 80,
+            "time": "2026-12-23T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910171",
+            "pid": "3138160",
+            "name": "Caleb Martin",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -140,
+            "prob": 0.5857851685393258,
+            "ai": 80,
+            "time": "2026-12-23T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910170",
+            "pid": "4278562",
+            "name": "Paul Reed",
+            "k": "pr",
+            "dir": "over",
+            "line": 12.5,
+            "price": -120,
+            "prob": 0.5618439473684211,
+            "ai": 80,
+            "time": "2026-12-23T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910169",
+            "pid": "4431893",
+            "name": "Jamison Battle",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -110,
+            "prob": 0.550156052631579,
+            "ai": 80,
+            "time": "2026-12-23T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910171",
+            "pid": "4278594",
+            "name": "Naji Marshall",
+            "k": "pa",
+            "dir": "under",
+            "line": 14.5,
+            "price": -125,
+            "prob": 0.5989829695431472,
+            "ai": 64,
+            "time": "2026-12-23T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910169",
+            "pid": "5149115",
+            "name": "Allen Graves",
+            "k": "pr",
+            "dir": "under",
+            "line": 14.5,
+            "price": -105,
+            "prob": 0.5455320304568527,
+            "ai": 64,
+            "time": "2026-12-23T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910170",
+            "pid": "4278562",
+            "name": "Paul Reed",
+            "k": "pr",
+            "dir": "over",
+            "line": 12.5,
+            "price": -120,
+            "prob": 0.5618439473684211,
+            "ai": 80,
+            "time": "2026-12-23T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910171",
+            "pid": "3138160",
+            "name": "Caleb Martin",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -140,
+            "prob": 0.5857851685393258,
+            "ai": 80,
+            "time": "2026-12-23T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910170",
+            "pid": "4278562",
+            "name": "Paul Reed",
+            "k": "pr",
+            "dir": "over",
+            "line": 12.5,
+            "price": -120,
+            "prob": 0.5618439473684211,
+            "ai": 80,
+            "time": "2026-12-23T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910169",
+            "pid": "4431893",
+            "name": "Jamison Battle",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -110,
+            "prob": 0.550156052631579,
+            "ai": 80,
+            "time": "2026-12-23T00:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
   }
 }
