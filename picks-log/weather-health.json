@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-23T01:00:46.053Z",
-  "candidates": 54,
-  "events": 3,
+  "updated": "2026-12-23T02:38:10.399Z",
+  "candidates": 63,
+  "events": 4,
   "classes": {
-    "other_outdoor": 1,
+    "other_outdoor": 2,
     "severe_forecast": 1,
     "wind_forecast": 1
   },
