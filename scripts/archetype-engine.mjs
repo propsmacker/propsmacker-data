@@ -1,0 +1,37 @@
+// Shared rules for the NFL and NHL archetypes. A sport hands over several looks at the season, each missing one recent stretch;
+// a name or badge only counts when it shows up in LOOKS_NEEDED of them. No agreement means no name.
+import {tierFor} from "./archetypes.mjs";
+export const LOOKS = 6, LOOKS_NEEDED = 5;
+
+export function steady(names, cousins = []) {
+  const n = x => names.filter(y => y === x).length, sure = [...new Set(names.filter(Boolean))].find(x => n(x) >= LOOKS_NEEDED);
+  if (sure) return sure;
+  for (const c of cousins) if (names.filter(x => c.includes(x)).length >= LOOKS_NEEDED) return c.filter(n).sort((a, b) => n(b) - n(a) || (names[0] === b) - (names[0] === a))[0];
+  return null;
+}
+// spec per position: ok(x) who counts, star(x) + stars = who may hold a Legend badge, rate = five [label, key, lowIsGood], name(x, p), badges = [[key, value, test]], backs = {name: [badge keys]}
+export function look(pool, specs) {
+  const out = {};
+  for (const [pos, s] of Object.entries(specs)) {
+    const rows = pool.filter(x => x.pos === pos && s.ok(x)), n = rows.length; if (n < 2) continue;
+    const pct = (f, x) => rows.filter(y => f(y) < f(x)).length / (n - 1), best = new Set([...rows].sort((a, b) => s.star(b) - s.star(a)).slice(0, s.stars).map(x => x.id));
+    for (const x of rows) out[x.id] = {k: pos, a: s.name(x, k => pct(y => y[k], x)), r: s.rate.map(([, k, low]) => Math.round(55 + 44 * pct(y => low ? -y[k] : y[k], x))), b: []};
+    for (const [key, k, test] of s.badges) for (const x of rows) {
+      const rank = 1 + rows.filter(y => y[k] > x[k]).length; let t = tierFor(rank, n); if (t === "legend" && !best.has(x.id)) t = "hof";
+      if (t && test(x)) out[x.id].b.push([key, t, Math.round(x[k] * 100) / 100, rank]);
+    }
+    for (const x of rows) { const o = out[x.id], own = s.backs[o.a] || []; o.b.sort((a, b) => own.includes(b[0]) - own.includes(a[0]) || a[3] - b[3]); }
+  }
+  return out;
+}
+export function build(looks, specs, cousins) {
+  const out = {};
+  for (const [id, cur] of Object.entries(looks[0])) {
+    const seen = looks.map(l => l[id]), a = steady(seen.map(x => x?.a || null), cousins), own = specs[cur.k].backs[a] || [];
+    const b = cur.b.filter(k => seen.filter(x => x?.b.some(y => y[0] === k[0])).length >= LOOKS_NEEDED).sort((x, y) => own.includes(y[0]) - own.includes(x[0]) || x[3] - y[3]);
+    // The badge beside a name has to match it. Badges about something else wait inside the drop-down. A badge alone is not a name.
+    if (a) out[id] = {k: cur.k, a, r: cur.r, b, ...(b[0] && !own.includes(b[0][0]) ? {x: 1} : {})};
+  }
+  return out;
+}
+export const labels = specs => Object.fromEntries(Object.entries(specs).map(([k, s]) => [k, s.rate.map(r => r[0])]));

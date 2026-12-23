@@ -37,12 +37,18 @@ jobs:
       - name: Update NBA player archetypes
         continue-on-error: true
         run: node --test tests/archetypes.test.mjs && node scripts/archetypes.mjs
+      - name: Update NFL and NHL player archetypes
+        continue-on-error: true
+        run: |
+          node --test tests/archetypes-more.test.mjs || exit 1
+          node scripts/archetypes-nhl.mjs || echo "::warning::NHL archetypes kept from yesterday"
+          node scripts/archetypes-nfl.mjs || echo "::warning::NFL archetypes kept from yesterday"
       - name: Save
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
           git add shot-profiles/nba.json shot-profiles/nhl.json
-          if [ -f brain/archetypes.json ]; then git add brain/archetypes.json; fi
+          for f in brain/archetypes.json brain/archetypes-nfl.json brain/archetypes-nhl.json; do if [ -f $f ]; then git add $f; fi; done
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
           git commit -m "Shot profiles NBA + NHL (research)"
           for attempt in 1 2 3 4; do
