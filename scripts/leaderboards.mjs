@@ -33,9 +33,10 @@ export function lineStreak(p) {
   return {streak: s, hits10: l10.filter(x => gradeValue(x, p.line, p.dir) === "W").length, n10: l10.length, recent: l10};
 }
 
-export function buildStreaks(todayLog, nowMs) {
+// later: NFL picks for games later this week. They're already up on the site, so a hot one counts now, not just on game day.
+export function buildStreaks(todayLog, nowMs, later = []) {
   const best = new Map();
-  for (const p of Object.values(todayLog?.picks || {})) {
+  for (const p of [...Object.values(todayLog?.picks || {}), ...later]) {
     if (!shown(p) || !Number.isFinite(p.line) || !p.n) continue;
     if (p.time && Date.parse(p.time) < nowMs - 4 * 36e5) continue; // game long started
     const s = lineStreak(p);
@@ -103,7 +104,9 @@ export function buildLeaderboards(repo, nowMs = Date.now()) {
   const slate = logs.length ? logs[logs.length - 1].slice(0, 10) : null;
   const todayLog = slate === today ? read(path.join(repo, "picks-log", slate + ".json")) : null;
   const {calls, players} = buildCalls(pairs);
-  const streaks = buildStreaks(todayLog, nowMs), nums = jerseyNumbers(repo);
+  const later = fs.readdirSync(path.join(repo, "picks-log")).filter(f => DAY.test(f) && f.slice(0, 10) > today && f.slice(0, 10) <= minus(today, -6))
+    .flatMap(f => Object.values(read(path.join(repo, "picks-log", f)).picks || {})).filter(p => p.lg === "nfl");
+  const streaks = buildStreaks(todayLog, nowMs, later), nums = jerseyNumbers(repo);
   for (const r of [...streaks, ...calls, ...players]) { const j = nums.get(r.lg + "|" + r.n); if (j) r.j = j; }
   return {version: 1, generatedAt: new Date(nowMs).toISOString(), slate: todayLog ? today : null, from, through: minus(today, 1),
     rules: {windowDays: WINDOW_DAYS, minStreak: MIN_STREAK, min: {nba: MIN("nba"), nhl: MIN("nhl"), nfl: MIN("nfl")}},
