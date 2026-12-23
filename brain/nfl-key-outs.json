@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-23T16:42:35.185Z",
+ "generatedAt": "2026-12-23T19:14:01.817Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -161,7 +161,7 @@
    {
     "n": "Wan'Dale Robinson",
     "pos": "WR",
-    "status": "Injured reserve",
+    "status": "Injured Reserve",
     "lastWeek": 10,
     "isNew": false
    }
@@ -180,6 +180,15 @@
     "status": "Injured reserve",
     "lastWeek": 12,
     "isNew": false
+   }
+  ],
+  "TB": [
+   {
+    "n": "Bucky Irving",
+    "pos": "RB",
+    "status": "Doubtful",
+    "lastWeek": 14,
+    "isNew": true
    }
   ],
   "NYG": [
