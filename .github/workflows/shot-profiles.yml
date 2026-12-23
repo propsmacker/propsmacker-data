@@ -32,11 +32,17 @@ jobs:
         run: node scripts/shot-profiles.mjs
       - name: Add finished NHL games
         run: node scripts/nhl-shots.mjs
+      # Player archetypes on the NBA cards: how each player plays, from these shots plus the last 20 box scores.
+      # Tests run first; if anything fails the site keeps yesterday's file.
+      - name: Update NBA player archetypes
+        continue-on-error: true
+        run: node --test tests/archetypes.test.mjs && node scripts/archetypes.mjs
       - name: Save
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
           git add shot-profiles/nba.json shot-profiles/nhl.json
+          if [ -f brain/archetypes.json ]; then git add brain/archetypes.json; fi
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
           git commit -m "Shot profiles NBA + NHL (research)"
           for attempt in 1 2 3 4; do
