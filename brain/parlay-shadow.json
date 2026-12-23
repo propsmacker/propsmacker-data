@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23T10:17:52.850Z",
+  "updated": "2026-12-23T16:18:32.148Z",
   "mode": "shadow_only",
   "promotion": "manual_only",
   "groups": {
@@ -223,8 +223,8 @@
       "baselineOnly": {
         "W": 0,
         "L": 4,
-        "pending": 2,
-        "reduced": 0
+        "pending": 1,
+        "reduced": 1
       },
       "days": [],
       "baselineHitRate": null,
