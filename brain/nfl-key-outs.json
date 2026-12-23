@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-23T20:34:06.506Z",
+ "generatedAt": "2026-12-23T21:56:23.600Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -77,6 +77,43 @@
     "isNew": false
    }
   ],
+  "PHI": [
+   {
+    "n": "Joe Milton III",
+    "pos": "QB",
+    "status": "Injured Reserve",
+    "lastWeek": 15,
+    "isNew": true
+   },
+   {
+    "n": "Saquon Barkley",
+    "pos": "RB",
+    "status": "Injured Reserve",
+    "lastWeek": 15,
+    "isNew": true
+   },
+   {
+    "n": "Darius Cooper",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 14,
+    "isNew": true
+   },
+   {
+    "n": "Jalen Hurts",
+    "pos": "QB",
+    "status": "Injured reserve",
+    "lastWeek": 5,
+    "isNew": false
+   },
+   {
+    "n": "Dontayvion Wicks",
+    "pos": "WR",
+    "status": "Injured reserve",
+    "lastWeek": 6,
+    "isNew": false
+   }
+  ],
   "WSH": [
    {
     "n": "Terry McLaurin",
@@ -134,29 +171,6 @@
     "isNew": false
    }
   ],
-  "PHI": [
-   {
-    "n": "Joe Milton III",
-    "pos": "QB",
-    "status": "Doubtful",
-    "lastWeek": 15,
-    "isNew": true
-   },
-   {
-    "n": "Jalen Hurts",
-    "pos": "QB",
-    "status": "Injured reserve",
-    "lastWeek": 5,
-    "isNew": false
-   },
-   {
-    "n": "Dontayvion Wicks",
-    "pos": "WR",
-    "status": "Injured reserve",
-    "lastWeek": 6,
-    "isNew": false
-   }
-  ],
   "TEN": [
    {
     "n": "Wan'Dale Robinson",
@@ -195,7 +209,7 @@
    {
     "n": "Jaxson Dart",
     "pos": "QB",
-    "status": "Injured reserve",
+    "status": "Injured Reserve",
     "lastWeek": 2,
     "isNew": false
    }
