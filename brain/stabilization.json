@@ -1,42 +1,42 @@
 {
  "version": 1,
- "updated": "2026-12-22T16:19:40.909Z",
+ "updated": "2026-12-23T10:17:52.320Z",
  "target": 0.65,
  "start": "2026-12-15",
  "end": "2027-01-13",
- "day": 8,
+ "day": 9,
  "note": "Top Picks are measured against the 65% target. Verified W/L at the first line/price users saw; card labels; research-held markets excluded. Status needs 100+ Top Pick decisions; tier order needs 100+ in each tier.",
  "status": "below_target",
  "sinceStart": {
   "top": {
-   "W": 60,
-   "L": 45,
-   "n": 105,
-   "hitRate": 0.571
+   "W": 66,
+   "L": 50,
+   "n": 116,
+   "hitRate": 0.569
   },
   "strong": {
-   "W": 63,
-   "L": 61,
-   "n": 124,
-   "hitRate": 0.508
+   "W": 69,
+   "L": 65,
+   "n": 134,
+   "hitRate": 0.515
   },
   "good": {
-   "W": 227,
-   "L": 233,
-   "n": 460,
-   "hitRate": 0.493
+   "W": 237,
+   "L": 241,
+   "n": 478,
+   "hitRate": 0.496
   },
   "lean": {
-   "W": 839,
-   "L": 815,
-   "n": 1654,
-   "hitRate": 0.507
+   "W": 900,
+   "L": 860,
+   "n": 1760,
+   "hitRate": 0.511
   },
   "all": {
-   "W": 1129,
-   "L": 1109,
-   "n": 2238,
-   "hitRate": 0.504
+   "W": 1206,
+   "L": 1166,
+   "n": 2372,
+   "hitRate": 0.508
   },
   "order": {
    "strongOverGood": "holds",
@@ -46,34 +46,34 @@
  },
  "last7": {
   "top": {
-   "W": 56,
-   "L": 40,
-   "n": 96,
-   "hitRate": 0.583
+   "W": 50,
+   "L": 43,
+   "n": 93,
+   "hitRate": 0.538
   },
   "strong": {
-   "W": 60,
-   "L": 55,
-   "n": 115,
-   "hitRate": 0.522
+   "W": 43,
+   "L": 49,
+   "n": 92,
+   "hitRate": 0.467
   },
   "good": {
-   "W": 207,
-   "L": 226,
-   "n": 433,
-   "hitRate": 0.478
+   "W": 154,
+   "L": 179,
+   "n": 333,
+   "hitRate": 0.462
   },
   "lean": {
-   "W": 800,
-   "L": 775,
-   "n": 1575,
-   "hitRate": 0.508
+   "W": 649,
+   "L": 640,
+   "n": 1289,
+   "hitRate": 0.503
   },
   "all": {
-   "W": 1067,
-   "L": 1056,
-   "n": 2123,
-   "hitRate": 0.503
+   "W": 846,
+   "L": 868,
+   "n": 1714,
+   "hitRate": 0.494
   }
  },
  "days": [
@@ -307,6 +307,39 @@
     "n": 367,
     "hitRate": 0.51
    }
+  },
+  {
+   "date": "2026-12-22",
+   "top": {
+    "W": 6,
+    "L": 5,
+    "n": 11,
+    "hitRate": 0.545
+   },
+   "strong": {
+    "W": 6,
+    "L": 4,
+    "n": 10,
+    "hitRate": 0.6
+   },
+   "good": {
+    "W": 10,
+    "L": 8,
+    "n": 18,
+    "hitRate": 0.556
+   },
+   "lean": {
+    "W": 61,
+    "L": 45,
+    "n": 106,
+    "hitRate": 0.575
+   },
+   "all": {
+    "W": 77,
+    "L": 57,
+    "n": 134,
+    "hitRate": 0.575
+   }
   }
  ],
  "byPolicy": {
@@ -349,16 +382,16 @@
   },
   "agree-v1": {
    "top": {
-    "W": 106,
-    "L": 64,
-    "n": 170,
-    "hitRate": 0.624
+    "W": 109,
+    "L": 66,
+    "n": 175,
+    "hitRate": 0.623
    },
    "strong": {
-    "W": 123,
+    "W": 125,
     "L": 95,
-    "n": 218,
-    "hitRate": 0.564
+    "n": 220,
+    "hitRate": 0.568
    },
    "good": {
     "W": 445,
@@ -367,15 +400,15 @@
     "hitRate": 0.524
    },
    "lean": {
-    "W": 1485,
-    "L": 1457,
-    "n": 2942,
+    "W": 1492,
+    "L": 1465,
+    "n": 2957,
     "hitRate": 0.505
    },
    "all": {
-    "W": 2053,
-    "L": 1956,
-    "n": 4009,
+    "W": 2062,
+    "L": 1964,
+    "n": 4026,
     "hitRate": 0.512
    },
    "order": {
@@ -423,34 +456,34 @@
   },
   "agree-v2": {
    "top": {
-    "W": 0,
-    "L": 0,
-    "n": 0,
-    "hitRate": null
+    "W": 3,
+    "L": 3,
+    "n": 6,
+    "hitRate": 0.5
    },
    "strong": {
-    "W": 0,
-    "L": 2,
-    "n": 2,
-    "hitRate": 0
+    "W": 4,
+    "L": 6,
+    "n": 10,
+    "hitRate": 0.4
    },
    "good": {
-    "W": 3,
-    "L": 6,
-    "n": 9,
-    "hitRate": 0.333
+    "W": 13,
+    "L": 14,
+    "n": 27,
+    "hitRate": 0.481
    },
    "lean": {
-    "W": 32,
-    "L": 37,
-    "n": 69,
-    "hitRate": 0.464
+    "W": 86,
+    "L": 74,
+    "n": 160,
+    "hitRate": 0.538
    },
    "all": {
-    "W": 35,
-    "L": 45,
-    "n": 80,
-    "hitRate": 0.438
+    "W": 103,
+    "L": 94,
+    "n": 197,
+    "hitRate": 0.523
    },
    "order": {
     "strongOverGood": "collecting",

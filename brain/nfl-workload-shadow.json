@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T16:19:42.668Z",
+  "updated": "2026-12-23T10:17:54.185Z",
   "version": 1,
   "mode": "shadow_only",
   "rule": "Fixed +/- 3 percentage point adjustment when workload changes at least 20%; direction-aware.",
@@ -87,7 +87,7 @@
   },
   "excluded": {
     "missingSnapshot": 45,
-    "ungraded": 37,
+    "ungraded": 91,
     "invalid": 0
   },
   "status": "manual_review_required",

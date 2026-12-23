@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-22T16:19:43.521Z",
+  "updated": "2026-12-23T10:17:55.110Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
-    "n": 2861,
-    "events": 249,
-    "days": 18,
-    "baselineBrier": 0.244361,
-    "challengerBrier": 0.247963,
-    "improvement": -0.003602,
+    "n": 2946,
+    "events": 259,
+    "days": 19,
+    "baselineBrier": 0.244478,
+    "challengerBrier": 0.248067,
+    "improvement": -0.003588,
     "status": "manual_review_required"
   },
   "byLeague": {
     "nba": {
-      "n": 2160,
-      "events": 110,
-      "days": 17,
-      "baselineBrier": 0.247722,
-      "challengerBrier": 0.251356,
-      "improvement": -0.003634,
+      "n": 2228,
+      "events": 113,
+      "days": 18,
+      "baselineBrier": 0.247848,
+      "challengerBrier": 0.251233,
+      "improvement": -0.003385,
       "status": "manual_review_required"
     },
     "nfl": {
@@ -31,50 +31,50 @@
       "status": "collecting_data"
     },
     "nhl": {
-      "n": 261,
-      "events": 100,
-      "days": 18,
-      "baselineBrier": 0.227059,
-      "challengerBrier": 0.231823,
-      "improvement": -0.004764,
+      "n": 278,
+      "events": 107,
+      "days": 19,
+      "baselineBrier": 0.22752,
+      "challengerBrier": 0.234056,
+      "improvement": -0.006536,
       "status": "manual_review_required"
     }
   },
   "byMarket": {
     "nba:assists": {
-      "n": 411,
-      "events": 110,
-      "days": 17,
-      "baselineBrier": 0.248974,
-      "challengerBrier": 0.253767,
-      "improvement": -0.004794,
+      "n": 423,
+      "events": 113,
+      "days": 18,
+      "baselineBrier": 0.249256,
+      "challengerBrier": 0.254259,
+      "improvement": -0.005003,
       "status": "manual_review_required"
     },
     "nba:points": {
-      "n": 849,
-      "events": 109,
-      "days": 17,
-      "baselineBrier": 0.249802,
-      "challengerBrier": 0.25412,
-      "improvement": -0.004318,
+      "n": 876,
+      "events": 112,
+      "days": 18,
+      "baselineBrier": 0.24976,
+      "challengerBrier": 0.253511,
+      "improvement": -0.003752,
       "status": "manual_review_required"
     },
     "nba:threes": {
-      "n": 366,
-      "events": 107,
-      "days": 16,
-      "baselineBrier": 0.242962,
-      "challengerBrier": 0.244953,
-      "improvement": -0.00199,
+      "n": 375,
+      "events": 110,
+      "days": 17,
+      "baselineBrier": 0.243753,
+      "challengerBrier": 0.245538,
+      "improvement": -0.001785,
       "status": "manual_review_required"
     },
     "nba:totalRebounds": {
-      "n": 534,
-      "events": 110,
-      "days": 17,
-      "baselineBrier": 0.246713,
-      "challengerBrier": 0.249493,
-      "improvement": -0.00278,
+      "n": 554,
+      "events": 113,
+      "days": 18,
+      "baselineBrier": 0.246524,
+      "challengerBrier": 0.249176,
+      "improvement": -0.002652,
       "status": "manual_review_required"
     },
     "nfl:completions": {
@@ -123,12 +123,12 @@
       "status": "collecting_data"
     },
     "nhl:assists": {
-      "n": 36,
-      "events": 32,
-      "days": 15,
-      "baselineBrier": 0.212248,
-      "challengerBrier": 0.214145,
-      "improvement": -0.001897,
+      "n": 37,
+      "events": 33,
+      "days": 16,
+      "baselineBrier": 0.210038,
+      "challengerBrier": 0.21067,
+      "improvement": -0.000632,
       "status": "collecting_data"
     },
     "nhl:goals": {
@@ -141,18 +141,18 @@
       "status": "collecting_data"
     },
     "nhl:points": {
-      "n": 224,
-      "events": 100,
-      "days": 18,
-      "baselineBrier": 0.229081,
-      "challengerBrier": 0.234529,
-      "improvement": -0.005449,
+      "n": 240,
+      "events": 107,
+      "days": 19,
+      "baselineBrier": 0.229882,
+      "challengerBrier": 0.237545,
+      "improvement": -0.007663,
       "status": "manual_review_required"
     }
   },
   "excluded": {
-    "missing": 345,
-    "pending": 204,
+    "missing": 347,
+    "pending": 269,
     "invalid": 0
   },
   "limitations": [
@@ -164,33 +164,33 @@
   "workloadValidation": {
     "version": 1,
     "mode": "shadow_only",
-    "n": 2296,
+    "n": 2354,
     "byMetric": {
       "nba:minutes": {
-        "n": 793,
-        "events": 110,
-        "days": 17,
-        "baselineMAE": 4.152262,
-        "projectedMAE": 4.058693,
-        "bias": 0.062912,
+        "n": 817,
+        "events": 113,
+        "days": 18,
+        "baselineMAE": 4.121066,
+        "projectedMAE": 4.029497,
+        "bias": 0.015368,
         "status": "manual_review_required"
       },
       "nba:shot_opportunities": {
-        "n": 830,
-        "events": 109,
-        "days": 17,
-        "baselineMAE": 3.398843,
-        "projectedMAE": 3.418402,
-        "bias": -0.014076,
+        "n": 855,
+        "events": 112,
+        "days": 18,
+        "baselineMAE": 3.401247,
+        "projectedMAE": 3.421168,
+        "bias": -0.039049,
         "status": "manual_review_required"
       },
       "nba:three_point_attempts": {
-        "n": 365,
-        "events": 107,
-        "days": 16,
-        "baselineMAE": 2.191574,
-        "projectedMAE": 2.188678,
-        "bias": 0.051857,
+        "n": 374,
+        "events": 110,
+        "days": 17,
+        "baselineMAE": 2.190306,
+        "projectedMAE": 2.181761,
+        "bias": 0.047163,
         "status": "manual_review_required"
       },
       "nfl:receiving_targets": {
@@ -231,10 +231,10 @@
       }
     },
     "excluded": {
-      "missing": 464,
+      "missing": 546,
       "unverified": 0,
       "invalid": 0,
-      "duplicates": 305,
+      "duplicates": 315,
       "conflicts": 0
     },
     "limitations": [
@@ -257,64 +257,64 @@
           "minDays": 14,
           "minWeeks": 0
         },
-        "decisions": 2102,
+        "decisions": 2162,
         "pushes": 0,
-        "events": 110,
-        "days": 17,
+        "events": 113,
+        "days": 18,
         "weeks": 4,
-        "baselineBrier": 0.247883,
-        "challengerBrier": 0.251497,
-        "eventWeightedImprovement": -0.003623,
+        "baselineBrier": 0.247936,
+        "challengerBrier": 0.251351,
+        "eventWeightedImprovement": -0.003433,
         "status": "no_improvement",
         "excluded": {
-          "missing_forecast": 4499,
+          "missing_forecast": 4662,
           "unverified_final": 110,
-          "pending": 50,
-          "duplicate_market": 58
+          "pending": 94,
+          "duplicate_market": 66
         },
         "byMarket": {
           "assists": {
-            "decisions": 399,
+            "decisions": 411,
             "pushes": 0,
-            "events": 110,
-            "days": 17,
+            "events": 113,
+            "days": 18,
             "weeks": 4,
-            "baselineBrier": 0.249457,
-            "challengerBrier": 0.254675,
-            "eventWeightedImprovement": -0.004604,
+            "baselineBrier": 0.249733,
+            "challengerBrier": 0.255155,
+            "eventWeightedImprovement": -0.004805,
             "status": "no_improvement"
           },
           "points": {
-            "decisions": 811,
+            "decisions": 834,
             "pushes": 0,
-            "events": 109,
-            "days": 17,
+            "events": 112,
+            "days": 18,
             "weeks": 4,
-            "baselineBrier": 0.250145,
-            "challengerBrier": 0.254636,
-            "eventWeightedImprovement": -0.004305,
+            "baselineBrier": 0.249988,
+            "challengerBrier": 0.254065,
+            "eventWeightedImprovement": -0.003912,
             "status": "no_improvement"
           },
           "threes": {
-            "decisions": 364,
-            "pushes": 0,
-            "events": 107,
-            "days": 16,
-            "weeks": 4,
-            "baselineBrier": 0.242913,
-            "challengerBrier": 0.244531,
-            "eventWeightedImprovement": -0.000697,
-            "status": "no_improvement"
-          },
-          "totalRebounds": {
-            "decisions": 528,
+            "decisions": 373,
             "pushes": 0,
             "events": 110,
             "days": 17,
             "weeks": 4,
-            "baselineBrier": 0.246645,
-            "challengerBrier": 0.249076,
-            "eventWeightedImprovement": -0.003539,
+            "baselineBrier": 0.243709,
+            "challengerBrier": 0.24513,
+            "eventWeightedImprovement": -0.00042,
+            "status": "no_improvement"
+          },
+          "totalRebounds": {
+            "decisions": 544,
+            "pushes": 0,
+            "events": 113,
+            "days": 18,
+            "weeks": 4,
+            "baselineBrier": 0.246329,
+            "challengerBrier": 0.248584,
+            "eventWeightedImprovement": -0.003358,
             "status": "no_improvement"
           }
         }
@@ -338,9 +338,9 @@
         "eventWeightedImprovement": -0.00386,
         "status": "collecting_data",
         "excluded": {
-          "missing_forecast": 430,
+          "missing_forecast": 439,
           "unverified_final": 14,
-          "pending": 14,
+          "pending": 59,
           "duplicate_market": 8
         },
         "byMarket": {
@@ -432,30 +432,30 @@
           "minDays": 14,
           "minWeeks": 0
         },
-        "decisions": 247,
+        "decisions": 264,
         "pushes": 0,
-        "events": 100,
-        "days": 18,
+        "events": 107,
+        "days": 19,
         "weeks": 4,
-        "baselineBrier": 0.226303,
-        "challengerBrier": 0.231241,
-        "eventWeightedImprovement": -0.006956,
+        "baselineBrier": 0.226837,
+        "challengerBrier": 0.233631,
+        "eventWeightedImprovement": -0.008485,
         "status": "no_improvement",
         "excluded": {
           "missing_forecast": 41,
-          "pending": 17,
+          "pending": 1,
           "duplicate_market": 14
         },
         "byMarket": {
           "assists": {
-            "decisions": 34,
+            "decisions": 35,
             "pushes": 0,
-            "events": 31,
-            "days": 15,
+            "events": 32,
+            "days": 16,
             "weeks": 4,
-            "baselineBrier": 0.216111,
-            "challengerBrier": 0.222272,
-            "eventWeightedImprovement": -0.004604,
+            "baselineBrier": 0.213665,
+            "challengerBrier": 0.218366,
+            "eventWeightedImprovement": -0.003056,
             "status": "collecting_data"
           },
           "goals": {
@@ -470,14 +470,14 @@
             "status": "collecting_data"
           },
           "points": {
-            "decisions": 212,
+            "decisions": 228,
             "pushes": 0,
-            "events": 100,
-            "days": 18,
+            "events": 107,
+            "days": 19,
             "weeks": 4,
-            "baselineBrier": 0.227555,
-            "challengerBrier": 0.232535,
-            "eventWeightedImprovement": -0.006223,
+            "baselineBrier": 0.228506,
+            "challengerBrier": 0.235849,
+            "eventWeightedImprovement": -0.007782,
             "status": "no_improvement"
           }
         }
