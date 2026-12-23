@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import {signature} from "../scripts/archetypes.mjs";
 import {look, build, steady, labels} from "../scripts/archetype-engine.mjs";
 import {NFL, nflPool, buildNfl} from "../scripts/archetypes-nfl.mjs";
 import {NHL, nhlDiet, nhlPool} from "../scripts/archetypes-nhl.mjs";
@@ -43,5 +45,13 @@ test("every name's badges exist and every position has five ratings", () => {
 });
 test("Legend needs a star, not just the top number in one stat", () => {
   const S = {z: {ok: () => 1, star: x => x.s, stars: 1, rate: [], name: () => "N", badges: [["k", "v", () => 1]], backs: {}}}, pool = Array.from({length: 40}, (_, i) => ({id: i, pos: "z", v: i, s: -i}));
-  assert.equal(look(pool, S)[39].b[0][1], "hof"); assert.equal(build(Array(6).fill(look(pool, S)), S, [])[39].x, 1);
+  assert.equal(look(pool, S)[39].b[0][1], "hof"); assert.equal(build(Array(6).fill(look(pool, S)), S, [])[39].b[0][1], "hof");
+});
+test("every name in every sport has a badge that can back it up, and a player short of Silver gets it in Bronze", () => {
+  const src = f => fs.readFileSync(new URL("../scripts/" + f, import.meta.url), "utf8"), nba = src("archetypes.mjs");
+  for (const n of nba.slice(nba.indexOf("export function archetypeName"), nba.indexOf("const BACKS")).match(/"[A-Z0-9][^"=?:]{4,}"/g).map(x => x.slice(1, -1))) assert.ok(nba.slice(nba.indexOf("const BACKS")).includes('"' + n + '": ['), n);
+  for (const S of [NFL, NHL]) for (const s of Object.values(S)) for (const n of String(s.name).match(/"[A-Z0-9][^"=?:]{4,}"/g).map(x => x.slice(1, -1)).filter(x => /^[A-Z]/.test(x))) assert.ok(s.backs[n]?.length, n);
+  assert.deepEqual(signature(["zip", "money"], [["gps", "gold", 7, 9]], {zip: [2.6, 60, 200], money: [36, 90, 200]}), ["zip", "bronze", 2.6, 60]);
+  assert.equal(signature(["zip"], [], {zip: [1, 150, 200]}), false);
+  assert.equal(signature(["zip"], [["zip", "gold", 3, 9]], {zip: [3, 9, 200]}), null);
 });
