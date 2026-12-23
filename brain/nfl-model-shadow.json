@@ -2,7 +2,7 @@
  "version": 1,
  "policy": "nfl-seasons-v1",
  "mode": "shadow_only",
- "updated": "2026-12-23T11:28:09+00:00",
+ "updated": "2026-12-23T13:54:05+00:00",
  "startedOn": "2026-12-22",
  "note": "Not shown on the site. New model vs the live NFL rule (Strong + Good) on the same props at the same Hard Rock prices, frozen before kickoff. Replay Dec 3-21: new 170-135 (+11.1u), live rule 69-47 (+12.3u). Switch only if the new model wins on fresh games. Stats: nflverse (CC BY 4.0).",
  "record": {
@@ -48,7 +48,7 @@
    "hitRate": null,
    "units": 0.0
   },
-  "captured": 65,
+  "captured": 67,
   "graded": 0,
   "byWeek": {
    "16": {
@@ -94,7 +94,7 @@
      "hitRate": null,
      "units": 0.0
     },
-    "captured": 65,
+    "captured": 67,
     "graded": 0
    }
   },
@@ -1384,6 +1384,44 @@
    "z": 0.36,
    "side": "under",
    "at": "2026-12-23T11:28:09+00:00",
+   "actual": null
+  },
+  "nfl|401873142|4426338|completions": {
+   "time": "2026-12-25T21:30Z",
+   "n": "Bo Nix",
+   "team": "DEN",
+   "opp": "BUF",
+   "k": "completions",
+   "line": 22.5,
+   "over": -125,
+   "under": -105,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 16,
+   "m": 22.49,
+   "z": 0.4924,
+   "side": null,
+   "at": "2026-12-23T13:54:05+00:00",
+   "actual": null
+  },
+  "nfl|401873142|4600981|receivingYards": {
+   "time": "2026-12-25T21:30Z",
+   "n": "Pat Bryant",
+   "team": "DEN",
+   "opp": "BUF",
+   "k": "receivingYards",
+   "line": 60.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 16,
+   "m": 51.57,
+   "z": 0.332,
+   "side": "under",
+   "at": "2026-12-23T13:54:05+00:00",
    "actual": null
   }
  }
