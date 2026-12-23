@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-23T02:35:39.950Z",
+ "generatedAt": "2026-12-23T05:49:30.552Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -104,7 +104,7 @@
    {
     "n": "A.J. Brown",
     "pos": "WR",
-    "status": "Injured Reserve",
+    "status": "Injured reserve",
     "lastWeek": 10,
     "isNew": false
    }
