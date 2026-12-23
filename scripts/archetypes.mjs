@@ -93,8 +93,17 @@ const BACKS = {
   "Force of Nature": ["nofly", "rim"], "Playmaking Paint Beast": ["swiss", "gps"], "Pass-First Big": ["gps"], "2-Way Stretch Five": ["nofly"], "Stretch Glass Cleaner": ["vacuum"], "Paint Beast": ["vacuum"], "2-Way Interior Threat": ["nofly", "vacuum"],
   "Paint Protector": ["nofly"], "Glass Cleaner": ["vacuum"], "Mid-Range Assassin": ["mid"], "Slashing Playmaker": ["rim", "gps"], "Devastating Slasher": ["rim"], "Slasher": ["rim"],
   "Deep Range Shot Creator": ["zip"], "Three-Point Titan": ["zip"], "Sharpshooting Shot Creator": ["zip", "self"], "3PT Shot Hunter": ["zip", "money"], "3PT Playmaker": ["zip", "gps"], "Visionary": ["gps"], "2-Way Floor General": ["sticky", "gps"],
-  "Diming 3-Level Scorer": ["gps"], "Floor General": ["gps"], "Offense Initiator": ["gps"], "Glass Cleaning Dimer": ["vacuum", "gps"], "Spot-Up Threat": ["zip", "money"], "Sharpshooter": ["zip", "money"], "Ball Hawk": ["sticky"], "3 & D Wing": ["zip", "sticky"], "3 & D Guard": ["zip", "sticky"], "Shot Creator": ["self", "bucket"]
+  "Diming 3-Level Scorer": ["gps"], "Floor General": ["gps"], "Offense Initiator": ["gps"], "Glass Cleaning Dimer": ["vacuum", "gps"], "Spot-Up Threat": ["zip", "money"], "Sharpshooter": ["zip", "money"], "Ball Hawk": ["sticky"], "3 & D Wing": ["zip", "sticky"], "3 & D Guard": ["zip", "sticky"], "Shot Creator": ["self", "bucket"],
+  "All-Around Star": ["swiss", "bucket", "gps", "vacuum"], "3-Level Scorer": ["bucket", "mid", "zip"], "3-Level Threat": ["bucket", "zip", "self", "mid"], "Stretch Five": ["zip"], "Stretch Four": ["zip"], "Paint Bully": ["rim", "vacuum"], "Lob Threat": ["rim"], "Athletic Finisher": ["rim"], "Rebounding Wing": ["vacuum"]
 };
+// Every name comes with the badge that backs it up. If he hasn't earned Silver or better in it, he gets the one he ranks highest in as Bronze
+// Not even in the top half at it means the name was never his: false. (Silver when his rank is good enough but he misses the badge's own bar). ranks = {badge: [value, rank, how many players]}.
+export function signature(own, have, ranks) {
+  if (!own?.length || have.some(b => own.includes(b[0]))) return null;
+  const k = own.filter(k => ranks[k]).sort((a, b) => ranks[a][1] - ranks[b][1])[0];
+  if (k && ranks[k][1] > ranks[k][2] / 2) return false;
+  return k ? [k, tierFor(ranks[k][1], ranks[k][2]) ? "silver" : "bronze", ranks[k][0], ranks[k][1]] : null;
+}
 
 // One look at the league, ignoring each player's newest `skip` games.
 function look(playerLogs, pos, profiles, skip = 0) {
@@ -115,12 +124,12 @@ function look(playerLogs, pos, profiles, skip = 0) {
   const out = {}, rate = v => Math.round(55 + 44 * v);
   for (const x of pool) {
     const p = Object.fromEntries(keys.map(k => [k, pct(k, x[k])])); x.p = p;
-    out[x.id] = {a: archetypeName(x, p), r: [p.three, p.pts, p.ast, p.reb, x.big ? .7 * p.blk + .3 * p.stl : .35 * p.blk + .65 * p.stl].map(rate), b: []};
+    out[x.id] = {a: archetypeName(x, p), r: [p.three, p.pts, p.ast, p.reb, x.big ? .7 * p.blk + .3 * p.stl : .35 * p.blk + .65 * p.stl].map(rate), b: [], rk: {}};
   }
   for (const [key, f, ok, core] of BADGES) {
     const rows = pool.map(x => ({x, v: f(x)})).sort((a, b) => b.v - a.v), n = rows.length;
     let rank = 0; const held = key === "money" ? rows.filter(r => r.x.threeAtt >= 4.5) : rows;
-    held.forEach((r, i) => { rank = i && held[i - 1].v === r.v ? rank : i + 1; let t = tierFor(rank, n); if (t === "legend" && !best.has(r.x.id)) t = "hof"; if (t && ok(r.x)) out[r.x.id].b.push([key, t, key === "swiss" ? [r.x.pts, r.x.reb, r.x.ast].map(Math.round).join("/") : Math.round(r.v * 10) / 10, rank, core || (key === "sticky" && rank <= 2 ? 1 : 0)]); });
+    held.forEach((r, i) => { rank = i && held[i - 1].v === r.v ? rank : i + 1; const val = key === "swiss" ? [r.x.pts, r.x.reb, r.x.ast].map(Math.round).join("/") : Math.round(r.v * 10) / 10; out[r.x.id].rk[key] = [val, rank, n]; let t = tierFor(rank, n); if (t === "legend" && !best.has(r.x.id)) t = "hof"; if (t && ok(r.x)) out[r.x.id].b.push([key, t, val, rank, core || (key === "sticky" && rank <= 2 ? 1 : 0)]); });
   }
   for (const x of pool) {
     const o = out[x.id];
@@ -159,11 +168,12 @@ export function buildArchetypes(playerLogs, pos = {}, profiles = null) {
   for (const id of ids) {
     const cur = now.players[id]; if (!cur) continue;
     const seen = looks.map(l => l.players[id]), count = f => seen.filter(x => x && f(x)).length;
-    const a = steadyName(seen.map(x => x?.a || null));
+    let a = steadyName(seen.map(x => x?.a || null));
     const b = cur.b.filter(k => count(x => x.b.some(y => y[0] === k[0])) >= LOOKS_NEEDED);
     if (b.length && !b.some(k => CORE.has(k[0]) || k[1] !== "silver")) b.length = 0;
     const lead = (BACKS[a] || []).map(k => b.findIndex(x => x[0] === k)).find(i => i >= 0);
     if (lead > 0 && !(b[0][1] === "legend" && b[lead][1] !== "legend")) b.unshift(...b.splice(lead, 1));
+    const sig = signature(BACKS[a], b, cur.rk); if (sig) b.unshift(sig); if (sig === false) a = null;
     if (a || b.length) out[id] = {a, r: cur.r, b};
   }
   return {players: out, pool: now.pool};
