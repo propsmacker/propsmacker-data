@@ -6773,5 +6773,385 @@
         "reason": null
       }
     ]
+  },
+  "2026-12-23|nba": {
+    "version": 1,
+    "day": "2026-12-23",
+    "league": "nba",
+    "capturedAt": "2026-12-23T05:50:23.580Z",
+    "sourceAt": "2026-12-23T05:50:23.580Z",
+    "reliabilityAt": "2026-12-22T16:19:40.301Z",
+    "pool": 52,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910184",
+            "pid": "3936299",
+            "name": "Jamal Murray",
+            "k": "assists",
+            "dir": "under",
+            "line": 6.5,
+            "price": -150,
+            "prob": 0.6048922052401746,
+            "ai": 79,
+            "time": "2026-12-24T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910175",
+            "pid": "4066354",
+            "name": "Payton Pritchard",
+            "k": "assists",
+            "dir": "over",
+            "line": 3.5,
+            "price": -135,
+            "prob": 0.575759411333659,
+            "ai": 79,
+            "time": "2026-12-24T00:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910177",
+            "pid": "4395626",
+            "name": "Tre Jones",
+            "k": "pra",
+            "dir": "over",
+            "line": 18.5,
+            "price": -125,
+            "prob": 0.5828829695431472,
+            "ai": 79,
+            "time": "2026-12-24T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910184",
+            "pid": "4397014",
+            "name": "Quentin Grimes",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -125,
+            "prob": 0.5809229695431473,
+            "ai": 80,
+            "time": "2026-12-24T03:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910184",
+            "pid": "4066648",
+            "name": "Rui Hachimura",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 4.5,
+            "price": -140,
+            "prob": 0.5846651685393258,
+            "ai": 80,
+            "time": "2026-12-24T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910175",
+            "pid": "4683678",
+            "name": "Scoot Henderson",
+            "k": "pa",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5698629695431472,
+            "ai": 80,
+            "time": "2026-12-24T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910178",
+            "pid": "3934719",
+            "name": "OG Anunoby",
+            "k": "pra",
+            "dir": "under",
+            "line": 26.5,
+            "price": -120,
+            "prob": 0.5670939473684211,
+            "ai": 80,
+            "time": "2026-12-24T00:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910177",
+            "pid": "4395626",
+            "name": "Tre Jones",
+            "k": "pra",
+            "dir": "over",
+            "line": 18.5,
+            "price": -125,
+            "prob": 0.5828829695431472,
+            "ai": 79,
+            "time": "2026-12-24T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910184",
+            "pid": "4397014",
+            "name": "Quentin Grimes",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -125,
+            "prob": 0.5809229695431473,
+            "ai": 80,
+            "time": "2026-12-24T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910179",
+            "pid": "5105637",
+            "name": "Adem Bona",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 6.5,
+            "price": -110,
+            "prob": 0.551906052631579,
+            "ai": 64,
+            "time": "2026-12-24T00:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910184",
+            "pid": "3978",
+            "name": "DeMar DeRozan",
+            "k": "points",
+            "dir": "over",
+            "line": 6.5,
+            "price": -115,
+            "prob": 0.58771,
+            "ai": 64,
+            "time": "2026-12-24T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910178",
+            "pid": "3934672",
+            "name": "Jalen Brunson",
+            "k": "points",
+            "dir": "under",
+            "line": 27.5,
+            "price": -125,
+            "prob": 0.6004879695431473,
+            "ai": 64,
+            "time": "2026-12-24T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910173",
+            "pid": "4433287",
+            "name": "Brandon Miller",
+            "k": "points",
+            "dir": "under",
+            "line": 19.5,
+            "price": -110,
+            "prob": 0.557086052631579,
+            "ai": 80,
+            "time": "2026-12-24T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910177",
+            "pid": "4395626",
+            "name": "Tre Jones",
+            "k": "pra",
+            "dir": "over",
+            "line": 18.5,
+            "price": -125,
+            "prob": 0.5828829695431472,
+            "ai": 79,
+            "time": "2026-12-24T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910184",
+            "pid": "4397014",
+            "name": "Quentin Grimes",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -125,
+            "prob": 0.5809229695431473,
+            "ai": 80,
+            "time": "2026-12-24T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910179",
+            "pid": "5105637",
+            "name": "Adem Bona",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 6.5,
+            "price": -110,
+            "prob": 0.551906052631579,
+            "ai": 64,
+            "time": "2026-12-24T00:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910177",
+            "pid": "4278067",
+            "name": "Nic Claxton",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -115,
+            "prob": 0.59135,
+            "ai": 64,
+            "time": "2026-12-24T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910184",
+            "pid": "3978",
+            "name": "DeMar DeRozan",
+            "k": "points",
+            "dir": "over",
+            "line": 6.5,
+            "price": -115,
+            "prob": 0.58771,
+            "ai": 64,
+            "time": "2026-12-24T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910179",
+            "pid": "3917376",
+            "name": "Jaylen Brown",
+            "k": "points",
+            "dir": "under",
+            "line": 22.5,
+            "price": -115,
+            "prob": 0.58372,
+            "ai": 64,
+            "time": "2026-12-24T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910177",
+            "pid": "4871145",
+            "name": "Josh Giddey",
+            "k": "points",
+            "dir": "under",
+            "line": 11.5,
+            "price": 100,
+            "prob": 0.5396020408163266,
+            "ai": 64,
+            "time": "2026-12-24T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910179",
+            "pid": "4431678",
+            "name": "Tyrese Maxey",
+            "k": "pr",
+            "dir": "under",
+            "line": 29.5,
+            "price": -110,
+            "prob": 0.564331052631579,
+            "ai": 64,
+            "time": "2026-12-24T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910178",
+            "pid": "3934672",
+            "name": "Jalen Brunson",
+            "k": "points",
+            "dir": "under",
+            "line": 27.5,
+            "price": -125,
+            "prob": 0.6004879695431473,
+            "ai": 64,
+            "time": "2026-12-24T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910184",
+            "pid": "4433136",
+            "name": "Walker Kessler",
+            "k": "ra",
+            "dir": "over",
+            "line": 13.5,
+            "price": 105,
+            "prob": 0.5162177542799598,
+            "ai": 64,
+            "time": "2026-12-24T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910173",
+            "pid": "4433287",
+            "name": "Brandon Miller",
+            "k": "points",
+            "dir": "under",
+            "line": 19.5,
+            "price": -110,
+            "prob": 0.557086052631579,
+            "ai": 80,
+            "time": "2026-12-24T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910173",
+            "pid": "4712849",
+            "name": "Anthony Black",
+            "k": "pra",
+            "dir": "under",
+            "line": 21.5,
+            "price": -115,
+            "prob": 0.5644,
+            "ai": 79,
+            "time": "2026-12-24T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910175",
+            "pid": "4683021",
+            "name": "Deni Avdija",
+            "k": "points",
+            "dir": "under",
+            "line": 24.5,
+            "price": -115,
+            "prob": 0.563035,
+            "ai": 80,
+            "time": "2026-12-24T00:30Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
