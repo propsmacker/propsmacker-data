@@ -35,3 +35,9 @@ test("P$ call board ranks by hit rate, tracks the current streak and needs enoug
   const nfl = buildCalls(["W", "W", "W"].map(r => ({date: "2026-12-14", p: p("Gray", {lg: "nfl", label: "Receptions", dir: "over"}), r: {r}}))).calls;
   assert.equal(nfl.length, 1); // NFL needs only 3 picks
 });
+
+test("football picks for later this week count as hot now, and still obey the streak rule", () => {
+  const p = (n, v) => ({lg: "nfl", n, team: "HOU", label: "Receptions", dir: "over", line: 2.5, rating: "Lean", time: "2026-12-25T01:15Z", features: {trendValues: v}});
+  const rows = buildStreaks(null, Date.parse("2026-12-23T13:00:00Z"), [p("Hot", [3, 4, 5, 3, 6, 3]), p("Cold", [3, 1, 5])]);
+  assert.deepEqual(rows.map(r => r.n), ["Hot"]);
+});
