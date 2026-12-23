@@ -1,84 +1,52 @@
 {
-  "updated": "2026-12-23T00:50:38.904Z",
+  "updated": "2026-12-23T01:00:46.272Z",
   "leagues": {
     "nba": {
       "status": "ok",
       "added": 0,
-      "updated": 4,
+      "updated": 2,
       "rejected": 0,
-      "returned": 4,
+      "returned": 2,
       "diagnostics": {
-        "fixtures": 6,
-        "unmatchedTeams": 4,
+        "fixtures": 7,
+        "unmatchedTeams": 6,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 2,
+        "simulated": 1,
         "excludedNhlRegulationSpreads": 0,
         "historySources": {
           "6": {
             "available": 25,
             "used": 25
           },
-          "8": {
-            "available": 25,
-            "used": 25
-          },
           "9": {
-            "available": 25,
-            "used": 25
-          },
-          "25": {
             "available": 25,
             "used": 25
           }
         },
-        "generated": 4,
+        "generated": 2,
         "filtered": 0
       }
     },
     "nhl": {
       "status": "ok",
       "added": 0,
-      "updated": 5,
+      "updated": 2,
       "rejected": 0,
-      "returned": 5,
+      "returned": 2,
       "diagnostics": {
-        "fixtures": 5,
+        "fixtures": 2,
         "unmatchedTeams": 0,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 5,
-        "excludedNhlRegulationSpreads": 5,
+        "simulated": 2,
+        "excludedNhlRegulationSpreads": 2,
         "historySources": {
-          "3": {
-            "available": 25,
-            "used": 25
-          },
-          "8": {
-            "available": 25,
-            "used": 25
-          },
-          "9": {
-            "available": 25,
-            "used": 25
-          },
           "18": {
             "available": 25,
             "used": 25
           },
           "25": {
-            "available": 25,
-            "used": 25
-          },
-          "27": {
-            "available": 25,
-            "used": 25
-          },
-          "28": {
-            "available": 25,
-            "used": 25
-          },
-          "30": {
             "available": 25,
             "used": 25
           },
@@ -91,7 +59,7 @@
             "used": 25
           }
         },
-        "generated": 5,
+        "generated": 2,
         "filtered": 0
       }
     },
@@ -149,23 +117,23 @@
   },
   "sourceReads": {
     "lines.json": {
-      "at": "2026-12-22T23:21:21.157Z",
+      "at": "2026-12-23T00:57:09.442Z",
       "teamHistories": 0
     },
     "player-data/nfl.json": {
-      "at": "2026-12-23T00:48:01.263Z",
+      "at": "2026-12-23T00:57:48.781Z",
       "teamHistories": 32
     },
     "player-data/nba.json": {
-      "at": "2026-12-23T00:48:01.263Z",
+      "at": "2026-12-23T00:57:48.781Z",
       "teamHistories": 6
     },
     "player-data/nhl.json": {
-      "at": "2026-12-23T00:48:01.263Z",
+      "at": "2026-12-23T00:57:48.781Z",
       "teamHistories": 22
     },
     "player-data/mlb.json": {
-      "at": "2026-12-23T00:48:01.263Z",
+      "at": "2026-12-23T00:57:48.781Z",
       "teamHistories": 0
     }
   }
