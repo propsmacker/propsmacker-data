@@ -27,12 +27,17 @@ export function zoneOf(p){
   if(ft==null)return "short";
   return ft<14?"short":"mid";
 }
+// Feet from the rim for a three, from ESPN's own text ("26-foot"). Buzzer heaves (over 40 feet) don't count.
+export const DEEP=28,VERSION=2;
+export function threeFeet(p){const m=/(\d+)-foot/.exec(p.text||""),ft=m?+m[1]:null;return ft!=null&&ft>=20&&ft<=40?ft:null}
 export function profileGame(summary){
   const players={};
   for(const p of summary?.plays||[]){
     if(!p.shootingPlay)continue;
     const id=String(p.participants?.[0]?.athlete?.id||"");if(!id)continue;
     const z=zoneOf(p),made=p.scoringPlay===true,s=players[id]||={rim:[0,0],short:[0,0],mid:[0,0],three:[0,0],ft:[0,0],ast:0};
+    // Threes with a known distance: [made, tried, total feet], and the same for deep ones (28+ feet, over 4 feet behind the line up top).
+    if(z==="three"){const ft=threeFeet(p);if(ft!=null){const k=s.far||=[0,0,0];k[1]++;k[2]+=ft;if(made)k[0]++;if(ft>=DEEP){const q=s.deep||=[0,0];q[1]++;if(made)q[0]++}}}
     s[z][1]++;if(made){s[z][0]++;if(z!=="ft"&&(p.participants||[]).length>1)s.ast++}
   }
   return players;
@@ -45,10 +50,10 @@ export async function run({file=FILE,today=new Date()}={}){
     const sb=await getJSON(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${ymd(d)}`);await sleep(250);
     for(const ev of sb?.events||[]){
       const id=String(ev.id),st=ev.competitions?.[0]?.status?.type;
-      if(out.events[id]||st?.completed!==true)continue;
+      if(out.events[id]?.v>=VERSION||st?.completed!==true)continue;
       const s=await getJSON(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${id}`);await sleep(300);checked++;
       if(!s?.plays?.length)continue;
-      out.events[id]={date:ev.date,players:profileGame(s)};added++;
+      out.events[id]={date:ev.date,v:VERSION,players:profileGame(s)};added++;
     }
   }
   out.updated=new Date().toISOString();

@@ -14,7 +14,7 @@ function league(stars) {
 }
 test("names match how he scores: shooter, slasher, mid-range scorer, shot blocker", () => {
   const p = league({
-    1: {pos: "G", box: {points: 28, assists: 6, [T3]: 4.8, threePointFieldGoalsAttempted: 10}, shots: {three: [4.8, 10], ast: 4}},
+    1: {pos: "G", box: {points: 28, assists: 6, [T3]: 4.8, threePointFieldGoalsAttempted: 10}, shots: {three: [4.8, 10], far: [4, 9, 245], deep: [1, 3], ast: 4}},
     2: {pos: "F", box: {points: 24, totalRebounds: 7, [T3]: .2, threePointFieldGoalsAttempted: 1}, shots: {rim: [7, 10], three: [.2, 1]}},
     3: {pos: "F", box: {points: 24}, shots: {mid: [3, 6], short: [1, 2]}},
     4: {pos: "C", box: {points: 9, totalRebounds: 8, blocks: 2.4, [T3]: 0}, shots: {rim: [3, 4], three: [0, 0]}}

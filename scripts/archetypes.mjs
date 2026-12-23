@@ -14,23 +14,27 @@ const mean = (g, k) => { const v = g.map(x => x[k]).filter(Number.isFinite); ret
 export function shotDiet(profiles) {
   const t = {};
   for (const e of Object.values(profiles?.events || {})) for (const [id, s] of Object.entries(e.players || {})) {
-    const o = t[id] ||= {g: 0, rim: [0, 0], short: [0, 0], mid: [0, 0], three: [0, 0], ast: 0};
-    o.g++; for (const z of ["rim", "short", "mid", "three"]) { o[z][0] += s[z]?.[0] || 0; o[z][1] += s[z]?.[1] || 0; } o.ast += s.ast || 0;
+    const o = t[id] ||= {g: 0, rim: [0, 0], short: [0, 0], mid: [0, 0], three: [0, 0], deep: [0, 0], known: 0, ast: 0};
+    o.g++; for (const z of ["rim", "short", "mid", "three"]) { o[z][0] += s[z]?.[0] || 0; o[z][1] += s[z]?.[1] || 0; } o.ast += s.ast || 0; o.known += s.far?.[1] || 0; for (const i of [0, 1]) o.deep[i] += s.deep?.[i] || 0;
   }
   const out = {};
   for (const [id, o] of Object.entries(t)) {
     const made = o.rim[0] + o.short[0] + o.mid[0] + o.three[0], att = o.rim[1] + o.short[1] + o.mid[1] + o.three[1];
     if (o.g < MIN_SHOT_GAMES || !att) continue;
     out[id] = {rim: o.rim[0] / o.g, rimPct: o.rim[0] / (o.rim[1] || 1), mid: o.mid[0] / o.g, midPct: o.mid[0] / (o.mid[1] || 1), short: o.short[0] / o.g,
-      threePct: o.three[0] / (o.three[1] || 1), shareRim: o.rim[1] / att, shareMid: o.mid[1] / att, shareShort: o.short[1] / att, shareThree: o.three[1] / att, self: (made - o.ast) / o.g, selfShare: made ? (made - o.ast) / made : 0};
+      threePct: o.three[0] / (o.three[1] || 1), known: o.known, deep: o.deep[0] / o.g, deepTry: o.deep[1], deepPct: o.deep[0] / (o.deep[1] || 1), shareRim: o.rim[1] / att, shareMid: o.mid[1] / att, shareShort: o.short[1] / att, shareThree: o.three[1] / att, self: (made - o.ast) / o.g, selfShare: made ? (made - o.ast) / made : 0};
   }
   return out;
 }
 
+// Zip Code is only for players who really shoot from deep: a 28-foot three about every other game, on enough tries, at a decent clip.
+// Until this season's shot distances are saved, it's limited to the two everybody agrees on.
+const DEEP_KNOWN = new Set(["3975", "4432816"]); // Stephen Curry, LaMelo Ball
+export const zipCode = x => x.known >= 40 ? x.deep >= .5 && x.deepTry >= 20 && x.deepPct >= .3 : DEEP_KNOWN.has(x.id);
 // key, value, who can hold it. "core" badges can be his signature; the rest only ever show as extras.
 const BADGES = [
   ["bucket", x => x.pts, x => x.pts >= 23, 1],
-  ["zip", x => x.three, x => x.three >= 2.5 && x.threePct >= .35, 1],
+  ["zip", x => zipCode(x) ? 1 + x.deep : 0, zipCode, 1],
   ["mid", x => x.mid, x => x.mid >= 1.3 && x.midPct >= .4 && x.shareMid >= .15 && x.big < 2, 1],
   ["rim", x => x.rim, x => x.rim >= 4 && x.rimPct >= .6 && x.shareRim >= .4, 1],
   ["self", x => x.self, x => x.self >= 4.5 && x.selfShare >= .6, 1],
@@ -97,9 +101,9 @@ export function archetypeName(x, p) {
 const BACKS = {
   "Force of Nature": ["nofly", "rim"], "Playmaking Paint Beast": ["swiss", "gps"], "Pass-First Big": ["gps"], "2-Way Stretch Five": ["nofly"], "Stretch Glass Cleaner": ["vacuum"], "Paint Beast": ["vacuum"], "2-Way Interior Threat": ["nofly", "vacuum"],
   "Paint Protector": ["nofly"], "Glass Cleaner": ["vacuum"], "Mid-Range Assassin": ["mid"], "Slashing Playmaker": ["rim", "gps"], "Devastating Slasher": ["rim"], "Slasher": ["rim"],
-  "Deep Range Shot Creator": ["zip"], "Three-Point Titan": ["zip"], "Sharpshooting Shot Creator": ["zip", "self"], "3PT Shot Hunter": ["zip", "money"], "3PT Playmaker": ["zip", "gps"], "Visionary": ["gps"], "2-Way Floor General": ["sticky", "gps"],
-  "Diming 3-Level Scorer": ["gps"], "Floor General": ["gps"], "Offense Initiator": ["gps"], "Glass Cleaning Dimer": ["vacuum", "gps"], "Spot-Up Threat": ["zip", "money"], "Sharpshooter": ["zip", "money"], "Ball Hawk": ["sticky"], "3 & D Wing": ["zip", "sticky"], "3 & D Guard": ["zip", "sticky"], "Shot Creator": ["self", "bucket"],
-  "All-Around Star": ["swiss", "bucket", "gps", "vacuum"], "3-Level Scorer": ["bucket", "mid", "zip"], "3-Level Threat": ["bucket", "zip", "self", "mid"], "Stretch Five": ["zip"], "Stretch Four": ["zip"], "Paint Bully": ["rim", "vacuum"], "Lob Threat": ["rim"], "Athletic Finisher": ["rim"], "Rebounding Wing": ["vacuum"], "Volume Shooter": ["green"]
+  "Deep Range Shot Creator": ["zip", "money", "green"], "Three-Point Titan": ["zip", "money", "green"], "Sharpshooting Shot Creator": ["zip", "money", "green", "self"], "3PT Shot Hunter": ["zip", "money", "green"], "3PT Playmaker": ["zip", "money", "green", "gps"], "Visionary": ["gps"], "2-Way Floor General": ["sticky", "gps"],
+  "Diming 3-Level Scorer": ["gps"], "Floor General": ["gps"], "Offense Initiator": ["gps"], "Glass Cleaning Dimer": ["vacuum", "gps"], "Spot-Up Threat": ["zip", "money", "green"], "Sharpshooter": ["zip", "money", "green"], "Ball Hawk": ["sticky"], "3 & D Wing": ["zip", "money", "green", "sticky"], "3 & D Guard": ["zip", "money", "green", "sticky"], "Shot Creator": ["self", "bucket"],
+  "All-Around Star": ["swiss", "bucket", "gps", "vacuum"], "3-Level Scorer": ["bucket", "mid", "zip", "money", "green"], "3-Level Threat": ["bucket", "zip", "money", "green", "self", "mid"], "Stretch Five": ["zip", "money", "green"], "Stretch Four": ["zip", "money", "green"], "Paint Bully": ["rim", "vacuum"], "Lob Threat": ["rim"], "Athletic Finisher": ["rim"], "Rebounding Wing": ["vacuum"], "Volume Shooter": ["green"]
 };
 // Every name comes with the badge that backs it up. If he hasn't earned Silver or better in it, he gets the one he ranks highest in as Bronze
 // Not even in the top half at it means the name was never his: false. (Silver when his rank is good enough but he misses the badge's own bar). ranks = {badge: [value, rank, how many players]}.
@@ -160,7 +164,7 @@ function look(playerLogs, pos, profiles, skip = 0) {
   for (const [key, f, ok, core] of BADGES) {
     const rows = pool.map(x => ({x, v: f(x)})).sort((a, b) => b.v - a.v), n = rows.length;
     let rank = 0; const held = key === "money" ? rows.filter(r => r.x.threeAtt >= 4.5) : rows;
-    held.forEach((r, i) => { rank = i && held[i - 1].v === r.v ? rank : i + 1; const val = key === "swiss" ? [r.x.pts, r.x.reb, r.x.ast].map(Math.round).join("/") : Math.round(r.v * 10) / 10; out[r.x.id].rk[key] = [val, rank, n]; let t = tierFor(rank, n); if (t === "legend" && !best.has(r.x.id)) t = "hof"; if (t && ok(r.x)) out[r.x.id].b.push([key, t, val, rank, core || (key === "sticky" && rank <= 2 ? 1 : 0)]); });
+    held.forEach((r, i) => { rank = i && held[i - 1].v === r.v ? rank : i + 1; const val = key === "swiss" ? [r.x.pts, r.x.reb, r.x.ast].map(Math.round).join("/") : Math.round(r.v * 10) / 10; if (key === "zip" ? ok(r.x) : key !== "green" || r.x.threePct < .355 || r.x.threeAtt < 4.5) out[r.x.id].rk[key] = [val, rank, n]; let t = tierFor(rank, n); if (t === "legend" && !best.has(r.x.id)) t = "hof"; if (t && ok(r.x)) out[r.x.id].b.push([key, t, val, rank, core || (key === "sticky" && rank <= 2 ? 1 : 0)]); });
   }
   for (const x of pool) {
     const o = out[x.id];
@@ -202,7 +206,7 @@ export function buildArchetypes(playerLogs, pos = {}, profiles = null) {
     const seen = looks.map(l => l.players[id]), count = f => seen.filter(x => x && f(x)).length;
     let a = steadyName(seen.map(x => x?.a || null));
     const b = cur.b.filter(k => count(x => x.b.some(y => y[0] === k[0])) >= LOOKS_NEEDED);
-    if (b.length && !b.some(k => CORE.has(k[0]) || k[1] !== "silver")) b.length = 0;
+    if (b.length && !b.some(k => CORE.has(k[0]) || k[1] !== "silver" || BACKS[a]?.includes(k[0]))) b.length = 0;
     const lead = (BACKS[a] || []).map(k => b.findIndex(x => x[0] === k)).find(i => i >= 0);
     if (lead > 0 && !(b[0][1] === "legend" && b[lead][1] !== "legend")) b.unshift(...b.splice(lead, 1));
     const sig = signature(BACKS[a], b, cur.rk); if (sig) b.unshift(sig); if (sig === false) a = null;

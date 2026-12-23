@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {signature, archetypeName, proof} from "../scripts/archetypes.mjs";
+import {signature, archetypeName, proof, zipCode} from "../scripts/archetypes.mjs";
 import {look, build, steady, labels} from "../scripts/archetype-engine.mjs";
 import {NFL, nflPool, buildNfl} from "../scripts/archetypes-nfl.mjs";
 import {NHL, nhlDiet, nhlPool} from "../scripts/archetypes-nhl.mjs";
@@ -66,4 +66,10 @@ test("proof: his main number always shows, extras only from the better half, and
   const nba = fs.readFileSync(new URL("../scripts/archetypes.mjs", import.meta.url), "utf8"), P = nba.slice(nba.indexOf("const PROOF")), names = nba.slice(nba.indexOf("const BACKS"), nba.indexOf("// Every name comes")).match(/"[A-Z0-9][^"]{4,}"(?=: \[)/g);
   for (const n of names) assert.ok(P.includes(n + ": ["), n);
   for (const S of [NFL, NHL]) for (const s of Object.values(S)) for (const n of Object.keys(s.backs)) { assert.ok(s.proof[n]?.length, n); for (const q of s.proof[n]) assert.ok(s.say[q.replace("%", "")], n + " " + q); }
+});
+test("Zip Code is only for players who really shoot from deep", () => {
+  const x = o => ({id: "1", known: 120, deep: .8, deepTry: 60, deepPct: .37, three: 3, threePct: .38, ...o});
+  assert.equal(zipCode(x({})), true); assert.equal(zipCode(x({deep: .2})), false); assert.equal(zipCode(x({deepTry: 6})), false); assert.equal(zipCode(x({deepPct: .2})), false);
+  assert.equal(zipCode(x({three: 4.6, threePct: .45, deep: .1})), false); // elite shooter, normal range
+  assert.equal(zipCode({id: "3975", known: 0}), true); assert.equal(zipCode({id: "1", known: 0, three: 5, threePct: .5}), false); // before distances are saved
 });
