@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-23T12:52:13.270Z",
+  "updated": "2026-12-23T13:53:07.903Z",
   "leagues": {
     "nba": {
       "status": "ok",
-      "added": 11,
-      "updated": 18,
+      "added": 0,
+      "updated": 29,
       "rejected": 0,
       "returned": 29,
       "diagnostics": {
