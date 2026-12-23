@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {signature} from "../scripts/archetypes.mjs";
+import {signature, archetypeName, proof} from "../scripts/archetypes.mjs";
 import {look, build, steady, labels} from "../scripts/archetype-engine.mjs";
 import {NFL, nflPool, buildNfl} from "../scripts/archetypes-nfl.mjs";
 import {NHL, nhlDiet, nhlPool} from "../scripts/archetypes-nhl.mjs";
@@ -41,7 +41,7 @@ test("a name has to hold in five of six looks; close cousins count together", ()
 });
 test("every name's badges exist and every position has five ratings", () => {
   for (const S of [NFL, NHL]) for (const s of Object.values(S)) { assert.equal(s.rate.length, 5); const keys = s.badges.map(b => b[0]); for (const b of Object.values(s.backs).flat()) assert.ok(keys.includes(b), b); }
-  assert.equal(labels(NHL).g[0], "SV%");
+  assert.equal(labels(NHL).g[0], "Save rate");
 });
 test("Legend needs a star, not just the top number in one stat", () => {
   const S = {z: {ok: () => 1, star: x => x.s, stars: 1, rate: [], name: () => "N", badges: [["k", "v", () => 1]], backs: {}}}, pool = Array.from({length: 40}, (_, i) => ({id: i, pos: "z", v: i, s: -i}));
@@ -54,4 +54,16 @@ test("every name in every sport has a badge that can back it up, and a player sh
   assert.deepEqual(signature(["zip", "money"], [["gps", "gold", 7, 9]], {zip: [2.6, 60, 200], money: [36, 90, 200]}), ["zip", "bronze", 2.6, 60]);
   assert.equal(signature(["zip"], [], {zip: [1, 150, 200]}), false);
   assert.equal(signature(["zip"], [["zip", "gold", 3, 9]], {zip: [3, 9, 200]}), null);
+});
+test("a shooting name needs the percentage, not just makes: 28% from three is a Volume Shooter, 38% is a Sharpshooter", () => {
+  const p = new Proxy({}, {get: (_, k) => k === "three" ? .8 : .5}), x = t => ({pos: "F", big: 0, pts: 17, ast: 3, shareThree: .55, shareRim: .2, shareMid: .1, selfShare: .4, three: 2.5, threePct: t, rimPct: .6, midPct: .3, blk: .3});
+  assert.equal(archetypeName(x(.278), p), "Volume Shooter"); assert.equal(archetypeName(x(.38), p), "Sharpshooter"); assert.equal(archetypeName(x(.342), p), "Spot-Up Threat");
+});
+test("proof: his main number always shows, extras only from the better half, and every name has some", () => {
+  const pool = Array.from({length: 10}, (_, i) => ({a: i / 10, b: i, c: 9 - i})), say = {a: "Of shots", b: "Blocks", c: "Steals"};
+  assert.deepEqual(proof(["%a", "b", "c"], pool[1], pool, say), [["10%", "of shots"], ["Top 20%", "in steals"]]);
+  assert.deepEqual(proof(["b", "%a"], pool[9], pool, say), [["Top 10%", "in blocks"], ["90%", "of shots"]]);
+  const nba = fs.readFileSync(new URL("../scripts/archetypes.mjs", import.meta.url), "utf8"), P = nba.slice(nba.indexOf("const PROOF")), names = nba.slice(nba.indexOf("const BACKS"), nba.indexOf("// Every name comes")).match(/"[A-Z0-9][^"]{4,}"(?=: \[)/g);
+  for (const n of names) assert.ok(P.includes(n + ": ["), n);
+  for (const S of [NFL, NHL]) for (const s of Object.values(S)) for (const n of Object.keys(s.backs)) { assert.ok(s.proof[n]?.length, n); for (const q of s.proof[n]) assert.ok(s.say[q.replace("%", "")], n + " " + q); }
 });
