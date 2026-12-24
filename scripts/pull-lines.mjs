@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import { benchmarkBudget, compareBooks, matchProps, pinnacleProps, pinnacleGameLines } from "./pinnacle-benchmark.mjs";
 import { saveRows } from "./pinnacle-ledger.mjs";
+import { upcomingFixtures } from "./upcoming-fixtures.mjs";
 
 const KEY = process.env.ODDSPAPI_KEY?.trim();
 const BOOK = process.env.BOOKMAKER || "hardrockbet";
@@ -133,9 +134,7 @@ try {
   });
 
   const cutoff = Date.now() + DAYS_AHEAD * 864e5;
-  const live = fixtures.filter(f =>
-    f.bookmakerOdds?.[BOOK] && [0, 1].includes(f.statusId ?? 0) &&
-    new Date(f.startTime).getTime() < cutoff);
+  const live = upcomingFixtures(fixtures, BOOK, cutoff); // games that have started are left out
 
   // Look up names only when we see something new (keeps calls low).
   const sportIds = [...new Set(live.map(f => f.sportId))];
