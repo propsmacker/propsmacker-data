@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "updated": "2026-12-23T16:18:32.148Z",
+  "updated": "2026-12-24T10:16:13.743Z",
   "mode": "shadow_only",
   "promotion": "manual_only",
   "groups": {
     "nba:Safest 2-leg": {
       "captured": 15,
       "abstained": 0,
-      "paired": 14,
+      "paired": 15,
       "baselineWins": 7,
       "challengerWins": 8,
-      "baselineLosses": 7,
-      "challengerLosses": 6,
-      "pending": 1,
+      "baselineLosses": 8,
+      "challengerLosses": 7,
+      "pending": 0,
       "reduced": 0,
       "baselineOnly": {
         "W": 0,
@@ -34,21 +34,22 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
-      "baselineHitRate": 0.5,
-      "challengerHitRate": 0.571429,
+      "baselineHitRate": 0.466667,
+      "challengerHitRate": 0.533333,
       "status": "collecting_data"
     },
     "nba:Best 3-leg": {
       "captured": 11,
       "abstained": 1,
-      "paired": 8,
-      "baselineWins": 2,
+      "paired": 9,
+      "baselineWins": 3,
       "challengerWins": 2,
       "baselineLosses": 6,
-      "challengerLosses": 6,
-      "pending": 1,
+      "challengerLosses": 7,
+      "pending": 0,
       "reduced": 1,
       "baselineOnly": {
         "W": 0,
@@ -64,21 +65,22 @@
         "2026-12-18",
         "2026-12-19",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
-      "baselineHitRate": 0.25,
-      "challengerHitRate": 0.25,
+      "baselineHitRate": 0.333333,
+      "challengerHitRate": 0.222222,
       "status": "collecting_data"
     },
     "nba:Best value": {
       "captured": 15,
       "abstained": 1,
-      "paired": 11,
+      "paired": 12,
       "baselineWins": 4,
       "challengerWins": 3,
-      "baselineLosses": 7,
-      "challengerLosses": 8,
-      "pending": 1,
+      "baselineLosses": 8,
+      "challengerLosses": 9,
+      "pending": 0,
       "reduced": 2,
       "baselineOnly": {
         "W": 0,
@@ -97,10 +99,11 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
-      "baselineHitRate": 0.363636,
-      "challengerHitRate": 0.272727,
+      "baselineHitRate": 0.333333,
+      "challengerHitRate": 0.25,
       "status": "collecting_data"
     },
     "nba:Hail Mary": {
@@ -115,8 +118,8 @@
       "reduced": 0,
       "baselineOnly": {
         "W": 0,
-        "L": 5,
-        "pending": 1,
+        "L": 6,
+        "pending": 0,
         "reduced": 1
       },
       "days": [],
