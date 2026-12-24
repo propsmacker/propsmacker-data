@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-23T23:08:05Z",
+ "updated": "2026-12-24T01:41:07Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 12,
+  "today": 13,
   "yesterday": 28,
-  "last7": 90,
-  "last30": 431,
-  "allTime": 433
+  "last7": 91,
+  "last30": 432,
+  "allTime": 434
  },
  "daily": [
   {
@@ -132,14 +132,14 @@
   },
   {
    "day": "2026-12-23",
-   "visitors": 6
+   "visitors": 7
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 404
+   "count": 405
   },
   {
    "path": "/?token_hash=274eca48d0f09849a341824c9b73288a2b19c1fda19a02f8e202e02f&type=email",
@@ -165,7 +165,7 @@
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 331
+   "count": 332
   },
   {
    "name": "instagram.com",
