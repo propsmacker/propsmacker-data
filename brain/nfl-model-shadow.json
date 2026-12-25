@@ -2,7 +2,7 @@
  "version": 1,
  "policy": "nfl-seasons-v1",
  "mode": "shadow_only",
- "updated": "2026-12-25T11:26:06+00:00",
+ "updated": "2026-12-25T16:27:50+00:00",
  "startedOn": "2026-12-22",
  "note": "Not shown on the site. New model vs the live NFL rule (Strong + Good) on the same props at the same Hard Rock prices, frozen before kickoff. Replay Dec 3-21: new 170-135 (+11.1u), live rule 69-47 (+12.3u). Switch only if the new model wins on fresh games. Stats: nflverse (CC BY 4.0).",
  "record": {
@@ -48,7 +48,7 @@
    "hitRate": null,
    "units": 0.0
   },
-  "captured": 223,
+  "captured": 229,
   "graded": 15,
   "byWeek": {
    "16": {
@@ -94,7 +94,7 @@
      "hitRate": null,
      "units": 0.0
     },
-    "captured": 223,
+    "captured": 229,
     "graded": 15
    }
   },
@@ -225,7 +225,7 @@
    "z": 0.4808,
    "side": null,
    "at": "2026-12-22T18:05:56+00:00",
-   "actual": null
+   "actual": "void"
   },
   "nfl|401873140|4686422|receivingYards": {
    "time": "2026-12-25T01:15Z",
@@ -339,7 +339,7 @@
    "z": 0.5469,
    "side": null,
    "at": "2026-12-22T18:05:56+00:00",
-   "actual": null
+   "actual": "void"
   },
   "nfl|401873140|4241478|receptions": {
    "time": "2026-12-25T01:15Z",
@@ -4386,6 +4386,120 @@
    "z": 0.4404,
    "side": null,
    "at": "2026-12-25T11:26:06+00:00",
+   "actual": null
+  },
+  "nfl|401873154|5083754|receivingYards": {
+   "time": "2026-12-28T01:20Z",
+   "n": "Ryan Flournoy",
+   "team": "DAL",
+   "opp": "JAX",
+   "k": "receivingYards",
+   "line": 28.5,
+   "over": -120,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 16,
+   "m": 40.3,
+   "z": 0.558,
+   "side": null,
+   "at": "2026-12-25T16:27:50+00:00",
+   "actual": null
+  },
+  "nfl|401873154|4432620|receivingYards": {
+   "time": "2026-12-28T01:20Z",
+   "n": "Parker Washington",
+   "team": "JAX",
+   "opp": "DAL",
+   "k": "receivingYards",
+   "line": 74.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 16,
+   "m": 78.24,
+   "z": 0.4695,
+   "side": null,
+   "at": "2026-12-25T16:27:50+00:00",
+   "actual": null
+  },
+  "nfl|401873151|4427095|receptions": {
+   "time": "2026-12-27T18:00Z",
+   "n": "DeMario Douglas",
+   "team": "NE",
+   "opp": "NYJ",
+   "k": "receptions",
+   "line": 1.5,
+   "over": -300,
+   "under": 210,
+   "weather": "moderate",
+   "live": null,
+   "liveRating": null,
+   "week": 16,
+   "m": 3.27,
+   "z": 0.7651,
+   "side": null,
+   "at": "2026-12-25T16:27:50+00:00",
+   "actual": null
+  },
+  "nfl|401873145|4362238|rushingAttempts": {
+   "time": "2026-12-26T21:30Z",
+   "n": "Chase Brown",
+   "team": "CIN",
+   "opp": "IND",
+   "k": "rushingAttempts",
+   "line": 12.5,
+   "over": -125,
+   "under": -105,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 16,
+   "m": 13.77,
+   "z": 0.5956,
+   "side": null,
+   "at": "2026-12-25T16:27:50+00:00",
+   "actual": null
+  },
+  "nfl|401873154|4882093|rushingAttempts": {
+   "time": "2026-12-28T01:20Z",
+   "n": "Bhayshul Tuten",
+   "team": "JAX",
+   "opp": "DAL",
+   "k": "rushingAttempts",
+   "line": 15.5,
+   "over": -110,
+   "under": -120,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 16,
+   "m": 15.89,
+   "z": 0.4963,
+   "side": null,
+   "at": "2026-12-25T16:27:50+00:00",
+   "actual": null
+  },
+  "nfl|401873144|4241416|rushingAttempts": {
+   "time": "2026-12-27T18:00Z",
+   "n": "Chuba Hubbard",
+   "team": "CAR",
+   "opp": "PIT",
+   "k": "rushingAttempts",
+   "line": 19.5,
+   "over": -110,
+   "under": -120,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 16,
+   "m": 19.44,
+   "z": 0.4353,
+   "side": null,
+   "at": "2026-12-25T16:27:50+00:00",
    "actual": null
   }
  }
