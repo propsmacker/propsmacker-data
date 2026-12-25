@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-24T23:31:19.752Z",
-  "candidates": 187,
+  "updated": "2026-12-25T00:52:13.234Z",
+  "candidates": 185,
   "events": 14,
   "classes": {
-    "other_outdoor": 5,
+    "other_outdoor": 4,
     "indoor_reported": 5,
     "snow_forecast": 1,
-    "severe_forecast": 1,
-    "wind_forecast": 2
+    "wind_forecast": 3,
+    "rain_forecast": 1
   },
   "scope": "captured pregame NFL candidate events only"
 }
