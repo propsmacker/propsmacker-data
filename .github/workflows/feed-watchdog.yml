@@ -132,6 +132,8 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/watchdog-integrity.mjs /tmp/integrity.txt
+          # Did picks reach people's phones? Counts only, from Supabase.
+          node scripts/check-delivery.mjs /tmp/integrity.txt
           # FORTRESS freshness: the private member copy must keep up with the public Hard Rock lines.
           LAST_SYNC=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow fortress-sync.yml --status success --limit 1 --json createdAt --jq '.[0].createdAt // ""' || echo "")
           LINES_AT=$(node -e 'try{console.log(require("./lines.json").updated||"")}catch{console.log("")}')
