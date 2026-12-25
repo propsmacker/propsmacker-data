@@ -1,7 +1,7 @@
 {
  "version": 1,
  "mode": "shadow_only",
- "updated": "2026-12-25T11:01:43.054Z",
+ "updated": "2026-12-25T16:57:03.833Z",
  "startedOn": "2026-12-14",
  "note": "NBA only. psAgree = P$ Strong/Good picks where Pinnacle's no-vig chance likes the pick's side more than Hard Rock's does. valueVsPinnacle = any logged prop whose Hard Rock price beats Pinnacle's fair chance by 2%+. closingLineValue = expected return of the price P$ first posted, judged by Pinnacle's near-tip fair chance (positive = beat the sharp close). Lines up to 1.5 apart are converted. Totals only; no prices.",
  "status": "ok",
