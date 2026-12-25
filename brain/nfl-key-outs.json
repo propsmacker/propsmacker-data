@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-25T16:39:02.404Z",
+ "generatedAt": "2026-12-25T18:58:20.293Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -28,13 +28,6 @@
     "pos": "QB",
     "status": "Injured reserve",
     "lastWeek": 9,
-    "isNew": false
-   },
-   {
-    "n": "Jeremiyah Love",
-    "pos": "RB",
-    "status": "Injured reserve",
-    "lastWeek": 8,
     "isNew": false
    },
    {
@@ -237,6 +230,15 @@
     "status": "Out",
     "lastWeek": 15,
     "isNew": true
+   }
+  ],
+  "CHI": [
+   {
+    "n": "Case Keenum",
+    "pos": "QB",
+    "status": "Out",
+    "lastWeek": 5,
+    "isNew": false
    }
   ],
   "ATL": [
