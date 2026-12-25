@@ -10,6 +10,7 @@ on:
     - cron: "23 9 * * *"  # lands ~5:00 a.m. EST: refresh before the morning picks window
     - cron: "7 16 * * 0,6" # lands ~11:45 a.m. weekends (NFL inactives before 1 p.m. kickoffs)
     - cron: "23 18 * * 1-5" # lands ~2:00 p.m. weekdays: catches afternoon injury news sooner (Dec 21, 2026)
+    - cron: "5 15 25 12 *" # Christmas Day only: replaces today's 2:00 p.m. pull, before the noon, 1:00 and 2:30 games
     - cron: "3 20 * * 0"  # lands ~3:40 p.m. Sundays only (late NFL games); other days that call goes to Pinnacle
     - cron: "21 21 * * *" # lands ~5:00 p.m.
     - cron: "51 22 * * *" # lands ~6:30 p.m. (+ one Pinnacle request: pregame research ledger)
@@ -31,7 +32,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  christmas:
+    # Dec 25, 2026: the 2:00 p.m. pull moved to late morning. This skips the 2:00 p.m. one that day, so no extra call is used.
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.day.outputs.run }}
+    steps:
+      - id: day
+        run: |
+          if [ "${{ github.event.schedule }}" = "23 18 * * 1-5" ] && [ "$(date -u +%F)" = "2026-12-25" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; echo "Skipped: moved to late morning today."; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
   pull:
+    needs: christmas
+    if: needs.christmas.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
