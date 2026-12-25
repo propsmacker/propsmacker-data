@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-25T10:13:34.493Z",
+  "updated": "2026-12-25T16:09:48.625Z",
   "status": "warning",
   "checks": [
     {
@@ -61,12 +61,12 @@
     {
       "name": "stat_coverage",
       "status": "warning",
-      "detail": "4 candidate checks lacked participation or complete stats"
+      "detail": "2 candidate checks lacked participation or complete stats"
     },
     {
       "name": "grading_pending_evidence",
       "status": "warning",
-      "detail": "4 unresolved grades; 1 originally featured; exact reasons in sentinel-grading.json"
+      "detail": "2 unresolved grades; 0 originally featured; exact reasons in sentinel-grading.json"
     },
     {
       "name": "grading_older_backlog",
@@ -81,37 +81,37 @@
     {
       "name": "unify_availability_nba",
       "status": "warning",
-      "detail": "204/217 injury contexts captured; not confirmed lineups"
+      "detail": "208/224 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_availability_nfl",
       "status": "ok",
-      "detail": "177/177 injury contexts captured; not confirmed lineups"
+      "detail": "178/178 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_lineup_verification",
       "status": "warning",
-      "detail": "394 candidates lack confirmed lineup evidence"
+      "detail": "402 candidates lack confirmed lineup evidence"
     },
     {
       "name": "unify_minutes_verification",
       "status": "warning",
-      "detail": "217 candidates lack verified minutes restriction evidence"
+      "detail": "224 candidates lack verified minutes restriction evidence"
     },
     {
       "name": "unify_nfl_context",
       "status": "warning",
-      "detail": "177 candidates without matched fresh secondary NFL role/injury context; primary workload does not verify snaps"
+      "detail": "178 candidates without matched fresh secondary NFL role/injury context; primary workload does not verify snaps"
     },
     {
       "name": "unify_nfl_workload",
       "status": "warning",
-      "detail": "176/177 fresh ESPN historical workload captures; 176 primary-only; 1 without either evidence lane"
+      "detail": "177/178 fresh ESPN historical workload captures; 177 primary-only; 1 without either evidence lane"
     },
     {
       "name": "unify_environment",
       "status": "ok",
-      "detail": "211 scenario eligible + 6 context only / 217 NBA candidates; context-only markets have no scenario forecast"
+      "detail": "209 scenario eligible + 15 context only / 224 NBA candidates; context-only markets have no scenario forecast"
     },
     {
       "name": "unify_correlation",
@@ -131,12 +131,12 @@
     {
       "name": "hard_rock_freshness",
       "status": "ok",
-      "detail": "Last successful published pull 0.1h ago; threshold 4h; not a live bookmaker timestamp"
+      "detail": "Last successful published pull 0.4h ago; threshold 1.5h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "0.0h since player dataset build"
+      "detail": "0.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -146,12 +146,12 @@
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "0.0h since player dataset build"
+      "detail": "0.4h since player dataset build"
     },
     {
       "name": "nfl_player_fixture_integrity",
       "status": "ok",
-      "detail": "4 imminent teams checked for exact event and kickoff"
+      "detail": "6 imminent teams checked for exact event and kickoff"
     },
     {
       "name": "slate_alignment_nfl",
@@ -161,7 +161,7 @@
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "0.0h since player dataset build"
+      "detail": "0.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -171,7 +171,7 @@
     {
       "name": "odds_budget",
       "status": "ok",
-      "detail": "195/240 internal monthly cap"
+      "detail": "196/240 internal monthly cap"
     },
     {
       "name": "watchdog_market_nba:pa_good",
@@ -251,12 +251,7 @@
     {
       "name": "watchdog_confidence_conflict_nfl:receivingYards",
       "status": "warning",
-      "detail": "14 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
-    },
-    {
-      "name": "watchdog_confidence_conflict_nba:pa",
-      "status": "warning",
-      "detail": "3 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
+      "detail": "16 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
     },
     {
       "name": "watchdog_confidence_conflict_nba:points",
@@ -264,14 +259,19 @@
       "detail": "3 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
     },
     {
+      "name": "watchdog_confidence_conflict_nba:pa",
+      "status": "warning",
+      "detail": "1 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
+    },
+    {
       "name": "watchdog_confidence_conflict_nba:ra",
       "status": "warning",
-      "detail": "3 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
+      "detail": "4 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
     },
     {
       "name": "watchdog_confidence_conflict_nba:totalRebounds",
       "status": "warning",
-      "detail": "2 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
+      "detail": "4 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
     },
     {
       "name": "watchdog_confidence_conflict_nfl:receptions",
@@ -286,7 +286,7 @@
     {
       "name": "unified_forecast_integrity",
       "status": "ok",
-      "detail": "452 first observations inspected; 281 eligible, 171 excluded; not accuracy validation"
+      "detail": "483 first observations inspected; 296 eligible, 187 excluded; not accuracy validation"
     },
     {
       "name": "project65_report",
