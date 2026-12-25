@@ -7153,5 +7153,273 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-25|nba": {
+    "version": 1,
+    "day": "2026-12-25",
+    "league": "nba",
+    "capturedAt": "2026-12-25T05:54:03.573Z",
+    "sourceAt": "2026-12-25T05:54:03.573Z",
+    "reliabilityAt": "2026-12-24T16:17:20.974Z",
+    "pool": 41,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401909101",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "points",
+            "dir": "under",
+            "line": 24.5,
+            "price": -120,
+            "prob": 0.5765439473684211,
+            "ai": 80,
+            "time": "2026-12-26T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909098",
+            "pid": "4593841",
+            "name": "Baylor Scheierman",
+            "k": "points",
+            "dir": "over",
+            "line": 5.5,
+            "price": -130,
+            "prob": 0.5753379591836735,
+            "ai": 80,
+            "time": "2026-12-25T19:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401909101",
+            "pid": "5175737",
+            "name": "Yaxel Lendeborg",
+            "k": "assists",
+            "dir": "over",
+            "line": 3.5,
+            "price": -155,
+            "prob": 0.6357259731543624,
+            "ai": 79,
+            "time": "2026-12-26T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909098",
+            "pid": "4278053",
+            "name": "Davion Mitchell",
+            "k": "assists",
+            "dir": "over",
+            "line": 7.5,
+            "price": -130,
+            "prob": 0.5660979591836734,
+            "ai": 80,
+            "time": "2026-12-25T19:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401909098",
+            "pid": "4066354",
+            "name": "Payton Pritchard",
+            "k": "points",
+            "dir": "under",
+            "line": 15.5,
+            "price": -125,
+            "prob": 0.5705279695431472,
+            "ai": 79,
+            "time": "2026-12-25T19:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909101",
+            "pid": "4431767",
+            "name": "Christian Braun",
+            "k": "points",
+            "dir": "under",
+            "line": 10.5,
+            "price": -110,
+            "prob": 0.5183060526315789,
+            "ai": 59,
+            "time": "2026-12-26T03:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401909101",
+            "pid": "5175737",
+            "name": "Yaxel Lendeborg",
+            "k": "assists",
+            "dir": "over",
+            "line": 3.5,
+            "price": -155,
+            "prob": 0.6357259731543624,
+            "ai": 79,
+            "time": "2026-12-26T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909098",
+            "pid": "4278053",
+            "name": "Davion Mitchell",
+            "k": "assists",
+            "dir": "over",
+            "line": 7.5,
+            "price": -130,
+            "prob": 0.5660979591836734,
+            "ai": 80,
+            "time": "2026-12-25T19:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401909101",
+            "pid": "4709138",
+            "name": "Brandin Podziemski",
+            "k": "points",
+            "dir": "over",
+            "line": 15.5,
+            "price": -110,
+            "prob": 0.580746052631579,
+            "ai": 64,
+            "time": "2026-12-26T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909099",
+            "pid": "4431678",
+            "name": "Tyrese Maxey",
+            "k": "points",
+            "dir": "under",
+            "line": 25.5,
+            "price": -120,
+            "prob": 0.6046839473684211,
+            "ai": 64,
+            "time": "2026-12-25T22:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909097",
+            "pid": "4845367",
+            "name": "Stephon Castle",
+            "k": "points",
+            "dir": "over",
+            "line": 15.5,
+            "price": -115,
+            "prob": 0.577315,
+            "ai": 64,
+            "time": "2026-12-25T17:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909099",
+            "pid": "3917376",
+            "name": "Jaylen Brown",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 5.5,
+            "price": -105,
+            "prob": 0.5492770304568528,
+            "ai": 64,
+            "time": "2026-12-25T22:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909101",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "points",
+            "dir": "under",
+            "line": 24.5,
+            "price": -120,
+            "prob": 0.5765439473684211,
+            "ai": 80,
+            "time": "2026-12-26T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909100",
+            "pid": "4278073",
+            "name": "Shai Gilgeous-Alexander",
+            "k": "points",
+            "dir": "under",
+            "line": 32.5,
+            "price": -120,
+            "prob": 0.5761589473684211,
+            "ai": 79,
+            "time": "2026-12-26T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909100",
+            "pid": "4683778",
+            "name": "Jared McCain",
+            "k": "points",
+            "dir": "over",
+            "line": 15.5,
+            "price": -115,
+            "prob": 0.563525,
+            "ai": 79,
+            "time": "2026-12-26T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909098",
+            "pid": "4251",
+            "name": "Paul George",
+            "k": "assists",
+            "dir": "under",
+            "line": 3.5,
+            "price": 115,
+            "prob": 0.4827477947598253,
+            "ai": 64,
+            "time": "2026-12-25T19:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909097",
+            "pid": "3147657",
+            "name": "Mikal Bridges",
+            "k": "points",
+            "dir": "over",
+            "line": 13.5,
+            "price": -105,
+            "prob": 0.5299570304568528,
+            "ai": 62,
+            "time": "2026-12-25T17:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401909098",
+            "pid": "4066261",
+            "name": "Bam Adebayo",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 8.5,
+            "price": 110,
+            "prob": 0.48760983146067416,
+            "ai": 61,
+            "time": "2026-12-25T19:30Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
