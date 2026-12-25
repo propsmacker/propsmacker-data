@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-25T20:31:59.976Z",
+ "generatedAt": "2026-12-25T23:53:03.088Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -20,6 +20,22 @@
     "status": "Injured Reserve",
     "lastWeek": 6,
     "isNew": false
+   }
+  ],
+  "SF": [
+   {
+    "n": "Mike Evans",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   },
+   {
+    "n": "Deebo Samuel Sr.",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
    }
   ],
   "ARI": [
@@ -178,6 +194,29 @@
     "isNew": false
    }
   ],
+  "ATL": [
+   {
+    "n": "Michael Penix Jr.",
+    "pos": "QB",
+    "status": "Injured reserve",
+    "lastWeek": 13,
+    "isNew": true
+   },
+   {
+    "n": "Bijan Robinson",
+    "pos": "RB",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   },
+   {
+    "n": "Drake London",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   }
+  ],
   "TEN": [
    {
     "n": "Carnell Tate",
@@ -210,11 +249,20 @@
     "isNew": false
    }
   ],
+  "LV": [
+   {
+    "n": "Michael Mayer",
+    "pos": "TE",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   }
+  ],
   "TB": [
    {
     "n": "Bucky Irving",
     "pos": "RB",
-    "status": "Doubtful",
+    "status": "Out",
     "lastWeek": 14,
     "isNew": true
    }
@@ -226,6 +274,15 @@
     "status": "Injured Reserve",
     "lastWeek": 2,
     "isNew": false
+   }
+  ],
+  "LAC": [
+   {
+    "n": "Tre Harris",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 13,
+    "isNew": true
    }
   ],
   "NO": [
@@ -243,24 +300,6 @@
     "pos": "QB",
     "status": "Out",
     "lastWeek": 15,
-    "isNew": true
-   }
-  ],
-  "CHI": [
-   {
-    "n": "Case Keenum",
-    "pos": "QB",
-    "status": "Out",
-    "lastWeek": 5,
-    "isNew": false
-   }
-  ],
-  "ATL": [
-   {
-    "n": "Michael Penix Jr.",
-    "pos": "QB",
-    "status": "Injured reserve",
-    "lastWeek": 13,
     "isNew": true
    }
   ],
