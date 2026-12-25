@@ -1,37 +1,37 @@
 {
   "version": 1,
-  "updated": "2026-12-24T16:17:23.275Z",
-  "logged": 8352,
+  "updated": "2026-12-25T10:13:29.011Z",
+  "logged": 8701,
   "excluded": {
     "void": 340,
-    "pending": 105
+    "pending": 435
   },
   "all": {
-    "n": 7907,
-    "days": 21,
-    "events": 294,
-    "wins": 4071,
-    "actual": 0.5149,
+    "n": 7926,
+    "days": 22,
+    "events": 295,
+    "wins": 4082,
+    "actual": 0.515,
     "predicted": 0.5452,
     "brier": 0.2464,
     "trendComparison": {
-      "n": 7907,
+      "n": 7926,
       "modelBrier": 0.2464,
       "trendOnlyBrier": 0.2638
     }
   },
   "firstSnapshotTop": {
-    "n": 305,
-    "days": 21,
-    "events": 162,
-    "wins": 178,
-    "actual": 0.5836,
-    "predicted": 0.5859,
-    "brier": 0.2412,
+    "n": 310,
+    "days": 22,
+    "events": 163,
+    "wins": 180,
+    "actual": 0.5806,
+    "predicted": 0.585,
+    "brier": 0.2414,
     "trendComparison": {
-      "n": 305,
-      "modelBrier": 0.2412,
-      "trendOnlyBrier": 0.2612
+      "n": 310,
+      "modelBrier": 0.2414,
+      "trendOnlyBrier": 0.2614
     }
   },
   "byLeague": {
@@ -50,17 +50,17 @@
       }
     },
     "nfl": {
-      "n": 876,
-      "days": 10,
-      "events": 45,
-      "wins": 462,
-      "actual": 0.5274,
-      "predicted": 0.5634,
-      "brier": 0.2428,
+      "n": 895,
+      "days": 11,
+      "events": 46,
+      "wins": 473,
+      "actual": 0.5285,
+      "predicted": 0.5631,
+      "brier": 0.2426,
       "trendComparison": {
-        "n": 876,
-        "modelBrier": 0.2428,
-        "trendOnlyBrier": 0.2551
+        "n": 895,
+        "modelBrier": 0.2426,
+        "trendOnlyBrier": 0.2547
       }
     },
     "nhl": {
@@ -234,73 +234,73 @@
       }
     },
     "nfl:completions": {
-      "n": 54,
-      "days": 10,
-      "events": 39,
-      "wins": 31,
-      "actual": 0.5741,
-      "predicted": 0.5486,
-      "brier": 0.2486,
+      "n": 56,
+      "days": 11,
+      "events": 40,
+      "wins": 32,
+      "actual": 0.5714,
+      "predicted": 0.5494,
+      "brier": 0.2481,
       "trendComparison": {
-        "n": 54,
-        "modelBrier": 0.2486,
-        "trendOnlyBrier": 0.2613
+        "n": 56,
+        "modelBrier": 0.2481,
+        "trendOnlyBrier": 0.2639
       }
     },
     "nfl:passingTouchdowns": {
-      "n": 22,
-      "days": 7,
-      "events": 20,
-      "wins": 6,
-      "actual": 0.2727,
-      "predicted": 0.5154,
-      "brier": 0.2284,
+      "n": 23,
+      "days": 8,
+      "events": 21,
+      "wins": 7,
+      "actual": 0.3043,
+      "predicted": 0.5142,
+      "brier": 0.2297,
       "trendComparison": {
-        "n": 22,
-        "modelBrier": 0.2284,
-        "trendOnlyBrier": 0.298
+        "n": 23,
+        "modelBrier": 0.2297,
+        "trendOnlyBrier": 0.2926
       }
     },
     "nfl:passingYards": {
-      "n": 54,
-      "days": 10,
-      "events": 38,
+      "n": 55,
+      "days": 11,
+      "events": 39,
       "wins": 30,
-      "actual": 0.5556,
-      "predicted": 0.558,
-      "brier": 0.242,
+      "actual": 0.5455,
+      "predicted": 0.5582,
+      "brier": 0.2435,
       "trendComparison": {
-        "n": 54,
-        "modelBrier": 0.242,
-        "trendOnlyBrier": 0.271
+        "n": 55,
+        "modelBrier": 0.2435,
+        "trendOnlyBrier": 0.2741
       }
     },
     "nfl:receivingYards": {
-      "n": 257,
-      "days": 10,
-      "events": 45,
-      "wins": 137,
-      "actual": 0.5331,
-      "predicted": 0.5663,
+      "n": 265,
+      "days": 11,
+      "events": 46,
+      "wins": 141,
+      "actual": 0.5321,
+      "predicted": 0.5651,
       "brier": 0.2434,
       "trendComparison": {
-        "n": 257,
+        "n": 265,
         "modelBrier": 0.2434,
-        "trendOnlyBrier": 0.2496
+        "trendOnlyBrier": 0.2492
       }
     },
     "nfl:receptions": {
-      "n": 224,
-      "days": 10,
-      "events": 45,
-      "wins": 123,
-      "actual": 0.5491,
-      "predicted": 0.5654,
-      "brier": 0.2306,
+      "n": 231,
+      "days": 11,
+      "events": 46,
+      "wins": 128,
+      "actual": 0.5541,
+      "predicted": 0.5659,
+      "brier": 0.2297,
       "trendComparison": {
-        "n": 224,
-        "modelBrier": 0.2306,
-        "trendOnlyBrier": 0.2366
+        "n": 231,
+        "modelBrier": 0.2297,
+        "trendOnlyBrier": 0.2351
       }
     },
     "nfl:rry": {
@@ -446,45 +446,45 @@
       }
     },
     "40-50%": {
-      "n": 837,
-      "days": 21,
-      "events": 201,
-      "wins": 379,
-      "actual": 0.4528,
+      "n": 842,
+      "days": 22,
+      "events": 202,
+      "wins": 383,
+      "actual": 0.4549,
       "predicted": 0.4685,
-      "brier": 0.2443,
+      "brier": 0.2444,
       "trendComparison": {
-        "n": 837,
-        "modelBrier": 0.2443,
-        "trendOnlyBrier": 0.2703
+        "n": 842,
+        "modelBrier": 0.2444,
+        "trendOnlyBrier": 0.2702
       }
     },
     "50-60%": {
-      "n": 6106,
-      "days": 21,
-      "events": 242,
-      "wins": 3138,
-      "actual": 0.5139,
+      "n": 6118,
+      "days": 22,
+      "events": 243,
+      "wins": 3143,
+      "actual": 0.5137,
       "predicted": 0.5448,
       "brier": 0.2498,
       "trendComparison": {
-        "n": 6106,
+        "n": 6118,
         "modelBrier": 0.2498,
         "trendOnlyBrier": 0.2651
       }
     },
     "60-70%": {
-      "n": 788,
-      "days": 21,
-      "events": 258,
-      "wins": 468,
-      "actual": 0.5939,
+      "n": 789,
+      "days": 22,
+      "events": 259,
+      "wins": 469,
+      "actual": 0.5944,
       "predicted": 0.6331,
-      "brier": 0.2421,
+      "brier": 0.242,
       "trendComparison": {
-        "n": 788,
-        "modelBrier": 0.2421,
-        "trendOnlyBrier": 0.2642
+        "n": 789,
+        "modelBrier": 0.242,
+        "trendOnlyBrier": 0.264
       }
     },
     "70-80%": {
@@ -502,17 +502,17 @@
       }
     },
     "80-90%": {
-      "n": 19,
-      "days": 7,
-      "events": 15,
-      "wins": 16,
-      "actual": 0.8421,
-      "predicted": 0.8536,
-      "brier": 0.1356,
+      "n": 20,
+      "days": 8,
+      "events": 16,
+      "wins": 17,
+      "actual": 0.85,
+      "predicted": 0.8555,
+      "brier": 0.1294,
       "trendComparison": {
-        "n": 19,
-        "modelBrier": 0.1356,
-        "trendOnlyBrier": 0.1311
+        "n": 20,
+        "modelBrier": 0.1294,
+        "trendOnlyBrier": 0.1283
       }
     },
     "90-100%": {
@@ -533,16 +533,16 @@
   "shadowByLeague": {
     "nfl": {
       "train": 612,
-      "test": 264,
+      "test": 283,
       "trainDays": 7,
-      "testDays": 3,
+      "testDays": 4,
       "trainEvents": 30,
-      "testEvents": 15,
+      "testEvents": 16,
       "status": "shadow_only",
       "offset": -0.0264,
-      "baselineBrier": 0.2451,
-      "challengerBrier": 0.243,
-      "improvement": 0.0021,
+      "baselineBrier": 0.2442,
+      "challengerBrier": 0.2424,
+      "improvement": 0.0018,
       "holdoutStart": "2026-12-19",
       "promotion": "manual_review_required"
     },

@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-24T16:17:24.858Z",
+  "updated": "2026-12-25T10:13:30.318Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
-    "n": 3249,
-    "events": 274,
-    "days": 20,
-    "baselineBrier": 0.244791,
+    "n": 3266,
+    "events": 275,
+    "days": 21,
+    "baselineBrier": 0.244734,
     "challengerBrier": 0.248228,
-    "improvement": -0.003438,
+    "improvement": -0.003494,
     "status": "manual_review_required"
   },
   "byLeague": {
@@ -22,12 +22,12 @@
       "status": "manual_review_required"
     },
     "nfl": {
-      "n": 440,
-      "events": 39,
-      "days": 9,
-      "baselineBrier": 0.238127,
-      "challengerBrier": 0.240884,
-      "improvement": -0.002757,
+      "n": 457,
+      "events": 40,
+      "days": 10,
+      "baselineBrier": 0.237973,
+      "challengerBrier": 0.241155,
+      "improvement": -0.003181,
       "status": "collecting_data"
     },
     "nhl": {
@@ -78,39 +78,39 @@
       "status": "manual_review_required"
     },
     "nfl:completions": {
-      "n": 35,
-      "events": 28,
-      "days": 8,
-      "baselineBrier": 0.238931,
-      "challengerBrier": 0.252655,
-      "improvement": -0.013724,
+      "n": 36,
+      "events": 29,
+      "days": 9,
+      "baselineBrier": 0.240694,
+      "challengerBrier": 0.255727,
+      "improvement": -0.015033,
       "status": "collecting_data"
     },
     "nfl:passingYards": {
-      "n": 35,
-      "events": 28,
-      "days": 8,
-      "baselineBrier": 0.244586,
-      "challengerBrier": 0.274621,
-      "improvement": -0.030035,
+      "n": 36,
+      "events": 29,
+      "days": 9,
+      "baselineBrier": 0.246728,
+      "challengerBrier": 0.277084,
+      "improvement": -0.030356,
       "status": "collecting_data"
     },
     "nfl:receivingYards": {
-      "n": 165,
-      "events": 38,
-      "days": 9,
-      "baselineBrier": 0.243587,
-      "challengerBrier": 0.243118,
-      "improvement": 0.000469,
+      "n": 173,
+      "events": 39,
+      "days": 10,
+      "baselineBrier": 0.243627,
+      "challengerBrier": 0.243687,
+      "improvement": -0.00006,
       "status": "collecting_data"
     },
     "nfl:receptions": {
-      "n": 145,
-      "events": 35,
-      "days": 9,
-      "baselineBrier": 0.236395,
-      "challengerBrier": 0.236116,
-      "improvement": 0.000279,
+      "n": 152,
+      "events": 36,
+      "days": 10,
+      "baselineBrier": 0.234706,
+      "challengerBrier": 0.234775,
+      "improvement": -0.000069,
       "status": "collecting_data"
     },
     "nfl:rushingYards": {
@@ -151,8 +151,8 @@
     }
   },
   "excluded": {
-    "missing": 347,
-    "pending": 218,
+    "missing": 353,
+    "pending": 391,
     "invalid": 0
   },
   "limitations": [
@@ -164,7 +164,7 @@
   "workloadValidation": {
     "version": 1,
     "mode": "shadow_only",
-    "n": 2636,
+    "n": 2644,
     "byMetric": {
       "nba:minutes": {
         "n": 924,
@@ -194,12 +194,12 @@
         "status": "manual_review_required"
       },
       "nfl:receiving_targets": {
-        "n": 208,
-        "events": 38,
-        "days": 9,
-        "baselineMAE": 2.387172,
-        "projectedMAE": 2.349585,
-        "bias": -0.099518,
+        "n": 215,
+        "events": 39,
+        "days": 10,
+        "baselineMAE": 2.380921,
+        "projectedMAE": 2.3381,
+        "bias": -0.072402,
         "status": "collecting_data"
       },
       "nfl:carries": {
@@ -212,12 +212,12 @@
         "status": "collecting_data"
       },
       "nfl:passing_attempts": {
-        "n": 40,
-        "events": 29,
-        "days": 8,
-        "baselineMAE": 6.62428,
-        "projectedMAE": 6.13925,
-        "bias": -0.133123,
+        "n": 41,
+        "events": 30,
+        "days": 9,
+        "baselineMAE": 6.653769,
+        "projectedMAE": 6.281111,
+        "bias": 0.161723,
         "status": "collecting_data"
       },
       "nhl:shots_on_goal": {
@@ -231,10 +231,10 @@
       }
     },
     "excluded": {
-      "missing": 495,
+      "missing": 668,
       "unverified": 0,
       "invalid": 0,
-      "duplicates": 336,
+      "duplicates": 345,
       "conflicts": 0
     },
     "limitations": [
@@ -267,8 +267,9 @@
         "eventWeightedImprovement": -0.003424,
         "status": "no_improvement",
         "excluded": {
-          "missing_forecast": 5024,
+          "missing_forecast": 5150,
           "unverified_final": 124,
+          "pending": 91,
           "duplicate_market": 74
         },
         "byMarket": {
@@ -327,75 +328,75 @@
           "minDays": 0,
           "minWeeks": 6
         },
-        "decisions": 448,
+        "decisions": 462,
         "pushes": 0,
-        "events": 32,
-        "days": 8,
+        "events": 33,
+        "days": 9,
         "weeks": 3,
-        "baselineBrier": 0.243949,
-        "challengerBrier": 0.247595,
-        "eventWeightedImprovement": -0.00386,
+        "baselineBrier": 0.243973,
+        "challengerBrier": 0.247221,
+        "eventWeightedImprovement": -0.003455,
         "status": "collecting_data",
         "excluded": {
-          "missing_forecast": 442,
+          "missing_forecast": 464,
           "unverified_final": 14,
-          "pending": 90,
-          "duplicate_market": 8
+          "pending": 182,
+          "duplicate_market": 12
         },
         "byMarket": {
           "completions": {
-            "decisions": 32,
+            "decisions": 33,
             "pushes": 0,
-            "events": 26,
-            "days": 6,
+            "events": 27,
+            "days": 7,
             "weeks": 3,
-            "baselineBrier": 0.238512,
-            "challengerBrier": 0.25901,
-            "eventWeightedImprovement": -0.020723,
+            "baselineBrier": 0.240448,
+            "challengerBrier": 0.261063,
+            "eventWeightedImprovement": -0.020857,
             "status": "collecting_data"
           },
           "passingTouchdowns": {
-            "decisions": 16,
+            "decisions": 17,
             "pushes": 0,
-            "events": 14,
-            "days": 5,
-            "weeks": 2,
-            "baselineBrier": 0.222358,
-            "challengerBrier": 0.233985,
-            "eventWeightedImprovement": -0.011618,
+            "events": 15,
+            "days": 6,
+            "weeks": 3,
+            "baselineBrier": 0.224601,
+            "challengerBrier": 0.232941,
+            "eventWeightedImprovement": -0.007895,
             "status": "collecting_data"
           },
           "passingYards": {
-            "decisions": 31,
+            "decisions": 32,
             "pushes": 0,
-            "events": 26,
-            "days": 6,
+            "events": 27,
+            "days": 7,
             "weeks": 3,
-            "baselineBrier": 0.252476,
-            "challengerBrier": 0.270049,
-            "eventWeightedImprovement": -0.015936,
+            "baselineBrier": 0.25464,
+            "challengerBrier": 0.270819,
+            "eventWeightedImprovement": -0.014344,
             "status": "collecting_data"
           },
           "receivingYards": {
-            "decisions": 144,
-            "pushes": 0,
-            "events": 31,
-            "days": 7,
-            "weeks": 3,
-            "baselineBrier": 0.247716,
-            "challengerBrier": 0.25,
-            "eventWeightedImprovement": -0.001187,
-            "status": "collecting_data"
-          },
-          "receptions": {
-            "decisions": 131,
+            "decisions": 150,
             "pushes": 0,
             "events": 32,
             "days": 8,
             "weeks": 3,
-            "baselineBrier": 0.241446,
-            "challengerBrier": 0.241082,
-            "eventWeightedImprovement": 0.000574,
+            "baselineBrier": 0.247479,
+            "challengerBrier": 0.249383,
+            "eventWeightedImprovement": -0.000925,
+            "status": "collecting_data"
+          },
+          "receptions": {
+            "decisions": 136,
+            "pushes": 0,
+            "events": 33,
+            "days": 9,
+            "weeks": 3,
+            "baselineBrier": 0.240593,
+            "challengerBrier": 0.239928,
+            "eventWeightedImprovement": 0.000815,
             "status": "collecting_data"
           },
           "rushingAttempts": {

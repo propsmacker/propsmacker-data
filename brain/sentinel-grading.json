@@ -1,31 +1,76 @@
 {
-  "updated": "2026-12-24T16:17:20.832Z",
+  "updated": "2026-12-25T10:13:27.309Z",
   "version": 1,
   "daysBack": 5,
   "retryDays": 14,
-  "eventsQueried": 30,
+  "eventsQueried": 16,
   "counts": {
     "unverifiedRemoved": 0,
     "nonFinal": 0,
     "unavailableEvent": 0,
-    "missingStats": 2,
+    "missingStats": 4,
     "corrections": 0,
-    "verified": 998,
+    "verified": 817,
     "explicitDnp": 4,
     "reviewedInactive": 0,
-    "absentFinal": 27
+    "absentFinal": 13
   },
   "unresolved": [
+    {
+      "key": "nfl|401873140|4366031|receivingYards|over",
+      "league": "nfl",
+      "event": "401873140",
+      "player": "4366031",
+      "market": "receivingYards",
+      "side": "over",
+      "time": "2026-12-25T01:15Z",
+      "featured": true,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nfl|401873140|4366031|receptions|over",
+      "league": "nfl",
+      "event": "401873140",
+      "player": "4366031",
+      "market": "receptions",
+      "side": "over",
+      "time": "2026-12-25T01:15Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nfl|401873140|4429022|receptions|over",
+      "league": "nfl",
+      "event": "401873140",
+      "player": "4429022",
+      "market": "receptions",
+      "side": "over",
+      "time": "2026-12-25T01:15Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nfl|401873140|4429022|receivingYards|over",
+      "league": "nfl",
+      "event": "401873140",
+      "player": "4429022",
+      "market": "receivingYards",
+      "side": "over",
+      "time": "2026-12-25T01:15Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    }
+  ],
+  "outsideRecheckWindow": [
     {
       "key": "nfl|401873109|4831959|receivingYards|over",
       "league": "nfl",
       "event": "401873109",
       "player": "4831959",
       "market": "receivingYards",
-      "side": "over",
       "time": "2026-12-11T01:15Z",
       "featured": false,
-      "reason": "participation_unverified"
+      "reason": "outside_routine_recheck_window"
     },
     {
       "key": "nfl|401873109|4831959|receptions|under",
@@ -33,11 +78,9 @@
       "event": "401873109",
       "player": "4831959",
       "market": "receptions",
-      "side": "under",
       "time": "2026-12-11T01:15Z",
       "featured": false,
-      "reason": "participation_unverified"
+      "reason": "outside_routine_recheck_window"
     }
-  ],
-  "outsideRecheckWindow": []
+  ]
 }
