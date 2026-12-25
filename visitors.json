@@ -1,19 +1,15 @@
 {
- "updated": "2026-12-25T04:28:32Z",
+ "updated": "2026-12-25T11:09:12Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 0,
-  "yesterday": 10,
-  "last7": 85,
+  "today": 1,
+  "yesterday": 8,
+  "last7": 77,
   "last30": 443,
-  "allTime": 443
+  "allTime": 445
  },
  "daily": [
-  {
-   "day": "2026-11-24",
-   "visitors": 0
-  },
   {
    "day": "2026-11-25",
    "visitors": 0
@@ -133,6 +129,10 @@
   {
    "day": "2026-12-24",
    "visitors": 8
+  },
+  {
+   "day": "2026-12-25",
+   "visitors": 0
   }
  ],
  "topPages": [
@@ -185,7 +185,7 @@
   }
  ],
  "devices": {
-  "phone": 361,
+  "phone": 363,
   "tablet": 20,
   "computer": 62,
   "unknown": 0
@@ -202,12 +202,16 @@
   {
    "name": "Firefox",
    "count": 2
+  },
+  {
+   "name": "Direct / unknown",
+   "count": 2
   }
  ],
  "countries": [
   {
    "name": "United States",
-   "count": 428
+   "count": 430
   },
   {
    "name": "Canada",
