@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-24T16:56:47.791Z",
-  "newCaptures": 3,
+  "updated": "2026-12-25T16:51:57.348Z",
+  "newCaptures": 12,
   "version": 1,
   "mode": "shadow_only",
-  "captured": 80,
+  "captured": 92,
   "all": {
-    "n": 77,
-    "events": 18,
+    "n": 80,
+    "events": 19,
     "weeks": 4,
-    "baseBrier": 0.232388,
-    "workBrier": 0.234388,
-    "snapBrier": 0.235487,
-    "combinedBrier": 0.235479
+    "baseBrier": 0.23394,
+    "workBrier": 0.235895,
+    "snapBrier": 0.236953,
+    "combinedBrier": 0.236946
   },
   "byStat": {
     "completions": {
@@ -24,13 +24,13 @@
       "combinedBrier": 0.253398
     },
     "passingTouchdowns": {
-      "n": 3,
-      "events": 3,
-      "weeks": 2,
-      "baseBrier": 0.22345,
-      "workBrier": 0.22345,
-      "snapBrier": 0.22345,
-      "combinedBrier": 0.22345
+      "n": 4,
+      "events": 4,
+      "weeks": 3,
+      "baseBrier": 0.236472,
+      "workBrier": 0.228823,
+      "snapBrier": 0.228823,
+      "combinedBrier": 0.228823
     },
     "passingYards": {
       "n": 3,
@@ -51,13 +51,13 @@
       "combinedBrier": 0.241064
     },
     "receptions": {
-      "n": 25,
-      "events": 14,
+      "n": 27,
+      "events": 15,
       "weeks": 4,
-      "baseBrier": 0.230295,
-      "workBrier": 0.22735,
-      "snapBrier": 0.230076,
-      "combinedBrier": 0.229785
+      "baseBrier": 0.233451,
+      "workBrier": 0.231946,
+      "snapBrier": 0.234471,
+      "combinedBrier": 0.234201
     },
     "rry": {
       "n": 2,
