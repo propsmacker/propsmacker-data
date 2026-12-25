@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-25T18:58:20.293Z",
+ "generatedAt": "2026-12-25T20:16:43.144Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -23,6 +23,13 @@
    }
   ],
   "ARI": [
+   {
+    "n": "Kedon Slovis",
+    "pos": "QB",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   },
    {
     "n": "Gardner Minshew",
     "pos": "QB",
@@ -172,6 +179,13 @@
    }
   ],
   "TEN": [
+   {
+    "n": "Carnell Tate",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   },
    {
     "n": "Wan'Dale Robinson",
     "pos": "WR",
