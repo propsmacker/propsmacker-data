@@ -1,25 +1,18 @@
 name: Pull Hard Rock lines
 
-# Times are UTC. GitHub starts scheduled runs late: measured Dec 2026, 36-59 min late on median (up to ~100).
-# So each cron starts ~40 min before the Eastern (EST) time the lines should land, at off-peak minutes
-# (Dec 21, 2026). Targets: 5:00a, 11:45a (weekends) or 2:00p (weekdays), 3:40p (Sun), 5:00p, 6:30p, 7:45p, 9:30p.
-# 7 runs/day ≈ 217 in a 31-day month, leaving ~23 calls under the 240 safety cap (free plan = 250) for
-# watchdog recoveries and manual runs. Adding an 8th daily run would hit the cap before month end.
+# Game-time pulls (Dec 25, 2026): pull-planner.yml checks every 15 minutes and starts this job about 75 minutes before each
+# group of games, inside the monthly budget. Only the early-morning pull is on a fixed clock here (GitHub runs it ~40 min late).
 on:
   schedule:
     - cron: "23 9 * * *"  # lands ~5:00 a.m. EST: refresh before the morning picks window
-    - cron: "7 16 * * 0,6" # lands ~11:45 a.m. weekends (NFL inactives before 1 p.m. kickoffs)
-    - cron: "23 18 * * 1-5" # lands ~2:00 p.m. weekdays: catches afternoon injury news sooner (Dec 21, 2026)
-    - cron: "5 15 25 12 *" # Christmas Day only: replaces today's 2:00 p.m. pull, before the noon, 1:00 and 2:30 games
-    - cron: "3 20 * * 0"  # lands ~3:40 p.m. Sundays only (late NFL games); other days that call goes to Pinnacle
-    - cron: "21 21 * * *" # lands ~5:00 p.m.
-    - cron: "51 22 * * *" # lands ~6:30 p.m. (+ one Pinnacle request: pregame research ledger)
-    - cron: "7 0 * * *"   # lands ~7:45 p.m.
-    - cron: "53 1 * * *"  # lands ~9:30 p.m.
   workflow_dispatch:
     inputs:
       pinnacle_check:
         description: 'Optional Pinnacle coverage check (one extra request if budget permits)'
+        type: boolean
+        default: false
+      pinnacle_ledger:
+        description: 'Save the once-a-day Pinnacle research reading (set by the planner)'
         type: boolean
         default: false
 
@@ -32,18 +25,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  christmas:
-    # Dec 25, 2026: the 2:00 p.m. pull moved to late morning. This skips the 2:00 p.m. one that day, so no extra call is used.
-    runs-on: ubuntu-latest
-    outputs:
-      run: ${{ steps.day.outputs.run }}
-    steps:
-      - id: day
-        run: |
-          if [ "${{ github.event.schedule }}" = "23 18 * * 1-5" ] && [ "$(date -u +%F)" = "2026-12-25" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; echo "Skipped: moved to late morning today."; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
   pull:
-    needs: christmas
-    if: needs.christmas.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -59,10 +41,10 @@ jobs:
       - name: Pull lines
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
-          # The ~6:30 p.m. ET pull also fetches Pinnacle once, closest to most tip-offs, if the month's
+          # The pull before the biggest evening group of games also fetches Pinnacle once, if the month's
           # Hard Rock schedule stays fully covered. Saved encrypted; never shown or used for picks yet.
-          PINNACLE_CHECK: ${{ inputs.pinnacle_check == true || github.event.schedule == '51 22 * * *' }}
-          PINNACLE_LEDGER: ${{ github.event.schedule == '51 22 * * *' }}
+          PINNACLE_CHECK: ${{ inputs.pinnacle_check == true || inputs.pinnacle_ledger == true }}
+          PINNACLE_LEDGER: ${{ inputs.pinnacle_ledger == true }}
           NFL_SHADOW_KEY: ${{ secrets.NFL_SHADOW_KEY }}
         run: node scripts/pull-lines.mjs
       - name: Save lines.json
@@ -70,7 +52,7 @@ jobs:
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in lines.json usage.json tournaments.json lookups.json brain/pinnacle-pregame.enc.json; do [ ! -f "$f" ] || git add "$f"; done
+          for f in lines.json pull-plan.json usage.json tournaments.json lookups.json brain/pinnacle-pregame.enc.json; do [ ! -f "$f" ] || git add "$f"; done
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
           git commit -m "Update Hard Rock lines"
           # The player-data job saves to the same repo; if it saved first, catch up and retry.

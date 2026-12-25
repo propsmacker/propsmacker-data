@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { benchmarkBudget, compareBooks, matchProps, pinnacleProps, pinnacleGameLines } from "./pinnacle-benchmark.mjs";
 import { saveRows } from "./pinnacle-ledger.mjs";
 import { upcomingFixtures } from "./upcoming-fixtures.mjs";
+import { etDay, startsFor, readEspn, planDay, dayBudget } from "./pull-planner.mjs";
 
 const KEY = process.env.ODDSPAPI_KEY?.trim();
 const BOOK = process.env.BOOKMAKER || "hardrockbet";
@@ -38,6 +39,8 @@ export function buildOpens(games, prevOpens, nowIso) {
 const month = new Date().toISOString().slice(0, 7);
 let usage = readJson("usage.json", { month, calls: 0 });
 if (usage.month !== month) usage = { month, calls: 0 };
+// Where the count stood when today began, so the planner can share out the month (pull-planner.mjs).
+if (usage.day !== etDay(Date.now())) { usage.day = etDay(Date.now()); usage.dayStart = usage.calls; }
 
 async function api(path, params = {}) {
   if (usage.calls >= MONTHLY_CAP) throw new Error(`Monthly cap of ${MONTHLY_CAP} calls reached`);
@@ -213,6 +216,11 @@ try {
   const opens = buildOpens(games, prevOpens, updatedAt);
   const out = { updated: updatedAt, bookmaker: BOOK, games, opens };
   fs.writeFileSync("lines.json", JSON.stringify(out));
+  // Save today's start times and pull plan. Games leave the feed once they start, so the planner needs these.
+  try {
+    const day = etDay(Date.now()), starts = startsFor(day, out, readJson("pull-plan.json", null), readEspn());
+    fs.writeFileSync("pull-plan.json", JSON.stringify({ day, starts, pulls: planDay(day, starts, dayBudget(usage, Date.now(), MONTHLY_CAP).total).map(p => ({ at: new Date(p.at).toISOString(), why: p.why })) }, null, 1) + "\n");
+  } catch (e) { console.log("Pull plan not saved: " + e.message); }
   const mb = (fs.statSync("lines.json").size / 1e6).toFixed(2);
   console.log(`Saved ${games.length} games (${mb} MB). Calls this month: ${usage.calls}/${MONTHLY_CAP}`);
   // Opt-in only. Hard Rock always publishes first, and its future schedule keeps priority.
