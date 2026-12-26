@@ -1,67 +1,132 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "starts": [
   [
-   "2026-12-25T17:00:00.000Z",
+   "2026-12-26T18:00:00.000Z",
    "NBA",
-   "New York Knicks"
+   "Washington Wizards"
   ],
   [
-   "2026-12-25T18:00:00.000Z",
+   "2026-12-26T20:30:00.000Z",
+   "NBA",
+   "Atlanta Hawks"
+  ],
+  [
+   "2026-12-26T21:30:00.000Z",
    "NFL",
-   "Chicago Bears"
+   "Indianapolis Colts"
   ],
   [
-   "2026-12-25T19:30:00.000Z",
+   "2026-12-26T22:00:00.000Z",
    "NBA",
-   "Boston Celtics"
+   "Utah Jazz"
   ],
   [
-   "2026-12-25T21:30:00.000Z",
+   "2026-12-26T23:00:00.000Z",
+   "NBA",
+   "Brooklyn Nets"
+  ],
+  [
+   "2026-12-26T23:00:00.000Z",
+   "NHL",
+   "Florida Panthers"
+  ],
+  [
+   "2026-12-27T00:00:00.000Z",
+   "NBA",
+   "Orlando Magic"
+  ],
+  [
+   "2026-12-27T00:00:00.000Z",
+   "NHL",
+   "Boston Bruins"
+  ],
+  [
+   "2026-12-27T00:00:00.000Z",
+   "NHL",
+   "Buffalo Sabres"
+  ],
+  [
+   "2026-12-27T00:00:00.000Z",
+   "NHL",
+   "Montreal Canadiens"
+  ],
+  [
+   "2026-12-27T00:00:00.000Z",
+   "NHL",
+   "Carolina Hurricanes"
+  ],
+  [
+   "2026-12-27T00:00:00.000Z",
+   "NHL",
+   "Nashville Predators"
+  ],
+  [
+   "2026-12-27T00:00:00.000Z",
+   "NHL",
+   "Minnesota Wild"
+  ],
+  [
+   "2026-12-27T01:00:00.000Z",
+   "NBA",
+   "Chicago Bulls"
+  ],
+  [
+   "2026-12-27T01:00:00.000Z",
+   "NBA",
+   "Dallas Mavericks"
+  ],
+  [
+   "2026-12-27T01:00:00.000Z",
    "NFL",
-   "Denver Broncos"
+   "Minnesota Vikings"
   ],
   [
-   "2026-12-25T22:00:00.000Z",
+   "2026-12-27T01:00:00.000Z",
+   "NHL",
+   "Washington Capitals"
+  ],
+  [
+   "2026-12-27T03:00:00.000Z",
+   "NHL",
+   "Calgary Flames"
+  ],
+  [
+   "2026-12-27T03:00:00.000Z",
+   "NHL",
+   "Los Angeles Kings"
+  ],
+  [
+   "2026-12-27T03:00:00.000Z",
+   "NHL",
+   "San Jose Sharks"
+  ],
+  [
+   "2026-12-27T03:30:00.000Z",
    "NBA",
-   "Los Angeles Lakers"
-  ],
-  [
-   "2026-12-26T01:00:00.000Z",
-   "NBA",
-   "Minnesota Timberwolves"
-  ],
-  [
-   "2026-12-26T01:15:00.000Z",
-   "NFL",
-   "Seattle Seahawks"
-  ],
-  [
-   "2026-12-26T03:30:00.000Z",
-   "NBA",
-   "Golden State Warriors"
+   "LA Clippers"
   ]
  ],
  "pulls": [
   {
-   "at": "2026-12-25T10:00:00.000Z",
+   "at": "2026-12-26T10:00:00.000Z",
    "why": "Morning picks"
   },
   {
-   "at": "2026-12-25T15:45:00.000Z",
-   "why": "Before 2 games (NBA, NFL)"
-  },
-  {
-   "at": "2026-12-25T20:15:00.000Z",
-   "why": "Before 2 games (NFL, NBA)"
-  },
-  {
-   "at": "2026-12-25T23:45:00.000Z",
-   "why": "Before 2 games (NBA, NFL)"
-  },
-  {
-   "at": "2026-12-26T02:15:00.000Z",
+   "at": "2026-12-26T16:45:00.000Z",
    "why": "Before 1 game (NBA)"
+  },
+  {
+   "at": "2026-12-26T19:15:00.000Z",
+   "why": "Before 2 games (NBA, NFL)"
+  },
+  {
+   "at": "2026-12-26T22:45:00.000Z",
+   "why": "Before 11 games (NBA, NHL, NFL)"
+  },
+  {
+   "at": "2026-12-27T02:15:00.000Z",
+   "why": "Before 4 games (NHL, NBA)"
   }
  ]
 }
