@@ -7421,5 +7421,385 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-26|nhl": {
+    "version": 1,
+    "day": "2026-12-26",
+    "league": "nhl",
+    "capturedAt": "2026-12-26T05:41:40.102Z",
+    "sourceAt": "2026-12-26T05:41:40.102Z",
+    "reliabilityAt": "2026-12-25T16:09:39.451Z",
+    "pool": 15,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893003",
+            "pid": "3891952",
+            "name": "Artemi Panarin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -220,
+            "prob": 0.6884861434977579,
+            "ai": 80,
+            "time": "2026-12-27T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892996",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6236215605095542,
+            "ai": 80,
+            "time": "2026-12-27T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892996",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6236215605095542,
+            "ai": 80,
+            "time": "2026-12-27T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893003",
+            "pid": "3114802",
+            "name": "Adrian Kempe",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6167830844793714,
+            "ai": 60,
+            "time": "2026-12-27T03:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893004",
+            "pid": "5149155",
+            "name": "Will Smith",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5818479591836735,
+            "ai": 80,
+            "time": "2026-12-27T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892996",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": 100,
+            "prob": 0.5367670408163265,
+            "ai": 70,
+            "time": "2026-12-27T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893003",
+            "pid": "3114802",
+            "name": "Adrian Kempe",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6167830844793714,
+            "ai": 60,
+            "time": "2026-12-27T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892996",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6236215605095542,
+            "ai": 80,
+            "time": "2026-12-27T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893003",
+            "pid": "3114802",
+            "name": "Adrian Kempe",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6167830844793714,
+            "ai": 60,
+            "time": "2026-12-27T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893004",
+            "pid": "5149155",
+            "name": "Will Smith",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5818479591836735,
+            "ai": 80,
+            "time": "2026-12-27T03:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892996",
+            "pid": "3899978",
+            "name": "Timo Meier",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5983122052401747,
+            "ai": 60,
+            "time": "2026-12-27T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893004",
+            "pid": "3899937",
+            "name": "Mitch Marner",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -260,
+            "prob": 0.6970911400359067,
+            "ai": 56,
+            "time": "2026-12-27T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892994",
+            "pid": "2563060",
+            "name": "Nikita Kucherov",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -220,
+            "prob": 0.6523311434977579,
+            "ai": 53,
+            "time": "2026-12-26T23:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401892996",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6236215605095542,
+            "ai": 80,
+            "time": "2026-12-27T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893003",
+            "pid": "3114802",
+            "name": "Adrian Kempe",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6167830844793714,
+            "ai": 60,
+            "time": "2026-12-27T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893004",
+            "pid": "5149155",
+            "name": "Will Smith",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5818479591836735,
+            "ai": 80,
+            "time": "2026-12-27T03:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401892996",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": 100,
+            "prob": 0.5367670408163265,
+            "ai": 70,
+            "time": "2026-12-27T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893004",
+            "pid": "5206628",
+            "name": "Macklin Celebrini",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.591629094488189,
+            "ai": 62,
+            "time": "2026-12-27T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893004",
+            "pid": "5149155",
+            "name": "Will Smith",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5818479591836735,
+            "ai": 80,
+            "time": "2026-12-27T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892994",
+            "pid": "3041992",
+            "name": "Seth Jones",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -105,
+            "prob": 0.5122820304568527,
+            "ai": 52,
+            "time": "2026-12-26T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892996",
+            "pid": "4294163",
+            "name": "Rasmus Dahlin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6305030844793713,
+            "ai": 57,
+            "time": "2026-12-27T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893003",
+            "pid": "3891952",
+            "name": "Artemi Panarin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -220,
+            "prob": 0.6884861434977579,
+            "ai": 80,
+            "time": "2026-12-27T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893003",
+            "pid": "3114802",
+            "name": "Adrian Kempe",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -165,
+            "prob": 0.6167830844793714,
+            "ai": 60,
+            "time": "2026-12-27T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892994",
+            "pid": "3041970",
+            "name": "Aleksander Barkov",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": 110,
+            "prob": 0.4536089171974522,
+            "ai": 52,
+            "time": "2026-12-26T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892997",
+            "pid": "5080230",
+            "name": "Lane Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -185,
+            "prob": 0.6152647736625515,
+            "ai": 52,
+            "time": "2026-12-27T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401892998",
+            "pid": "5216918",
+            "name": "Cole Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -210,
+            "prob": 0.6394594795978711,
+            "ai": 52,
+            "time": "2026-12-27T01:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
