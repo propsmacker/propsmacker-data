@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-26T02:50:35.757Z",
+ "generatedAt": "2026-12-26T05:40:47.786Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -10,14 +10,14 @@
    {
     "n": "Puka Nacua",
     "pos": "WR",
-    "status": "Injured Reserve",
+    "status": "Injured reserve",
     "lastWeek": 9,
     "isNew": false
    },
    {
     "n": "Davante Adams",
     "pos": "WR",
-    "status": "Injured Reserve",
+    "status": "Out",
     "lastWeek": 6,
     "isNew": false
    }
