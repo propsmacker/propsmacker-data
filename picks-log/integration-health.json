@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updated": "2026-12-26T00:50:42.499Z",
+  "updated": "2026-12-26T02:54:56.122Z",
   "leagues": {
     "nba": {
       "attempt": "captured",
-      "expectedFixtures": 2,
+      "expectedFixtures": 1,
       "unmatchedFixtures": 0,
-      "matchedEvents": 2,
-      "capturedEvents": 2,
+      "matchedEvents": 1,
+      "capturedEvents": 1,
       "missingCandidateEvents": 0,
       "missingPricedEvents": 0,
       "weatherMissingEvents": 0,
