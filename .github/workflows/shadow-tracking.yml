@@ -33,11 +33,16 @@ jobs:
         env:
           NFL_SHADOW_KEY: ${{ secrets.NFL_SHADOW_KEY }}
         run: node scripts/shadow-tracking.mjs
+      - name: Update the 7-of-10 trial for NBA Good unders
+        continue-on-error: true # never blocks the reports above
+        run: |
+          node --test tests/good-under-shadow.test.mjs
+          node scripts/good-under-shadow.mjs
       - name: Save
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add brain/best-bet-shadow.json brain/pinnacle-shadow.json
+          git add brain/best-bet-shadow.json brain/pinnacle-shadow.json brain/good-under-shadow.json
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
           git commit -m "Quiet tracking: Best Bet + Pinnacle check"
           for attempt in 1 2 3 4; do

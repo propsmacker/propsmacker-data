@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "policy": "good-under-7of10-shadow-v1",
+ "mode": "shadow_only",
+ "updated": "2026-12-26T16:28:43.528Z",
+ "startedOn": "2026-12-26",
+ "note": "Trial rule: NBA Good unders need 7 of the last 10, or they drop to Lean. Not live. goodUndersDropped losing units means the rule would have helped; background is the December record the idea came from, so judge the rule on tracked only.",
+ "tracked": {
+  "goodUndersKept": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "goodUndersDropped": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "goodTierNow": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "goodTierWithRule": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  }
+ },
+ "byDay": {},
+ "background": {
+  "Dec 3-14": {
+   "goodUndersKept": {
+    "won": 60,
+    "lost": 57,
+    "hitRate": 51.3,
+    "units": -5.1
+   },
+   "goodUndersDropped": {
+    "won": 156,
+    "lost": 121,
+    "hitRate": 56.3,
+    "units": 12.5
+   },
+   "goodTierNow": {
+    "won": 375,
+    "lost": 350,
+    "hitRate": 51.7,
+    "units": -29.4
+   },
+   "goodTierWithRule": {
+    "won": 219,
+    "lost": 229,
+    "hitRate": 48.9,
+    "units": -41.8
+   }
+  },
+  "Dec 15-25": {
+   "goodUndersKept": {
+    "won": 80,
+    "lost": 56,
+    "hitRate": 58.8,
+    "units": 11.9
+   },
+   "goodUndersDropped": {
+    "won": 119,
+    "lost": 136,
+    "hitRate": 46.7,
+    "units": -34.3
+   },
+   "goodTierNow": {
+    "won": 301,
+    "lost": 288,
+    "hitRate": 51.1,
+    "units": -31.7
+   },
+   "goodTierWithRule": {
+    "won": 182,
+    "lost": 152,
+    "hitRate": 54.5,
+    "units": 2.5
+   }
+  }
+ }
+}
