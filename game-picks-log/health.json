@@ -1,24 +1,20 @@
 {
-  "updated": "2026-12-26T19:19:53.851Z",
+  "updated": "2026-12-26T20:30:10.074Z",
   "leagues": {
     "nba": {
       "status": "ok",
       "added": 0,
-      "updated": 14,
+      "updated": 12,
       "rejected": 0,
-      "returned": 14,
+      "returned": 12,
       "diagnostics": {
-        "fixtures": 7,
+        "fixtures": 6,
         "unmatchedTeams": 0,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 7,
+        "simulated": 6,
         "excludedNhlRegulationSpreads": 0,
         "historySources": {
-          "1": {
-            "available": 25,
-            "used": 25
-          },
           "3": {
             "available": 25,
             "used": 25
@@ -66,13 +62,9 @@
           "29": {
             "available": 25,
             "used": 25
-          },
-          "30": {
-            "available": 25,
-            "used": 25
           }
         },
-        "generated": 14,
+        "generated": 12,
         "filtered": 0
       }
     },
@@ -313,19 +305,19 @@
       "teamHistories": 0
     },
     "player-data/nfl.json": {
-      "at": "2026-12-26T19:17:03.371Z",
+      "at": "2026-12-26T20:27:30.696Z",
       "teamHistories": 24
     },
     "player-data/nba.json": {
-      "at": "2026-12-26T19:17:03.371Z",
+      "at": "2026-12-26T20:27:30.696Z",
       "teamHistories": 16
     },
     "player-data/nhl.json": {
-      "at": "2026-12-26T19:17:03.371Z",
+      "at": "2026-12-26T20:27:30.696Z",
       "teamHistories": 22
     },
     "player-data/mlb.json": {
-      "at": "2026-12-26T19:17:03.371Z",
+      "at": "2026-12-26T20:27:30.696Z",
       "teamHistories": 0
     }
   }
