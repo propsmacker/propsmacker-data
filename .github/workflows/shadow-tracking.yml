@@ -38,11 +38,17 @@ jobs:
         run: |
           node --test tests/good-under-shadow.test.mjs
           node scripts/good-under-shadow.mjs
+      - name: Update the toned-down sims and traded-player trials
+        continue-on-error: true # never blocks the reports above
+        run: |
+          node --test tests/rating-trials-shadow.test.mjs
+          git fetch --quiet --depth=250 origin main # player data as it was when each pick was posted
+          node scripts/rating-trials-shadow.mjs
       - name: Save
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add brain/best-bet-shadow.json brain/pinnacle-shadow.json brain/good-under-shadow.json
+          git add brain/best-bet-shadow.json brain/pinnacle-shadow.json brain/good-under-shadow.json brain/rating-trials-shadow.json
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
           git commit -m "Quiet tracking: Best Bet + Pinnacle check"
           for attempt in 1 2 3 4; do

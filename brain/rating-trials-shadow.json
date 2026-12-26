@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "policy": "rating-trials-shadow-v1",
+ "mode": "shadow_only",
+ "updated": "2026-12-26T19:39:20.228Z",
+ "startedOn": "2026-12-26",
+ "note": "Two NBA rating changes on trial, not live. Judge them on tracked, not background. tonedSims: best pick per player per day; Now = today's rules, Trial = simulator trusted 25% instead of 35%. trades: every graded prop of a player with 4+ games since a trade; withFix ignores his old-team games and may take the other side.",
+ "tonedSims": {
+  "tracked": {
+   "strongNow": {
+    "won": 0,
+    "lost": 0,
+    "hitRate": null,
+    "units": 0
+   },
+   "strongTrial": {
+    "won": 0,
+    "lost": 0,
+    "hitRate": null,
+    "units": 0
+   },
+   "goodNow": {
+    "won": 0,
+    "lost": 0,
+    "hitRate": null,
+    "units": 0
+   },
+   "goodTrial": {
+    "won": 0,
+    "lost": 0,
+    "hitRate": null,
+    "units": 0
+   },
+   "strongGoodNow": {
+    "won": 0,
+    "lost": 0,
+    "hitRate": null,
+    "units": 0
+   },
+   "strongGoodTrial": {
+    "won": 0,
+    "lost": 0,
+    "hitRate": null,
+    "units": 0
+   }
+  },
+  "background": {
+   "Dec 17-25": {
+    "strongNow": {
+     "won": 47,
+     "lost": 47,
+     "hitRate": 50,
+     "units": -9.9
+    },
+    "strongTrial": {
+     "won": 15,
+     "lost": 13,
+     "hitRate": 53.6,
+     "units": -1.2
+    },
+    "goodNow": {
+     "won": 93,
+     "lost": 80,
+     "hitRate": 53.8,
+     "units": -2.7
+    },
+    "goodTrial": {
+     "won": 63,
+     "lost": 58,
+     "hitRate": 52.1,
+     "units": -5.6
+    },
+    "strongGoodNow": {
+     "won": 140,
+     "lost": 127,
+     "hitRate": 52.4,
+     "units": -12.6
+    },
+    "strongGoodTrial": {
+     "won": 78,
+     "lost": 71,
+     "hitRate": 52.3,
+     "units": -6.8
+    }
+   }
+  }
+ },
+ "trades": {
+  "status": "ok",
+  "noPlayerData": 0,
+  "tracked": {
+   "asPosted": {
+    "won": 0,
+    "lost": 0,
+    "hitRate": null,
+    "units": 0
+   },
+   "withFix": {
+    "won": 0,
+    "lost": 0,
+    "hitRate": null,
+    "units": 0
+   },
+   "players": 0,
+   "sideChanged": 0
+  },
+  "checkedThrough": "2026-12-26",
+  "flags": {}
+ }
+}
