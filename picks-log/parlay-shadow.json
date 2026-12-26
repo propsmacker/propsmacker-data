@@ -7801,5 +7801,385 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-26|nba": {
+    "version": 1,
+    "day": "2026-12-26",
+    "league": "nba",
+    "capturedAt": "2026-12-26T09:59:50.862Z",
+    "sourceAt": "2026-12-26T09:59:50.862Z",
+    "reliabilityAt": "2026-12-25T16:09:39.451Z",
+    "pool": 58,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910190",
+            "pid": "4437244",
+            "name": "Jalen Green",
+            "k": "assists",
+            "dir": "under",
+            "line": 4.5,
+            "price": -155,
+            "prob": 0.6246659731543623,
+            "ai": 80,
+            "time": "2026-12-26T23:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910192",
+            "pid": "4066372",
+            "name": "Kevin Huerter",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -160,
+            "prob": 0.6242462091503268,
+            "ai": 80,
+            "time": "2026-12-27T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910192",
+            "pid": "4066372",
+            "name": "Kevin Huerter",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -160,
+            "prob": 0.6242462091503268,
+            "ai": 80,
+            "time": "2026-12-27T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910194",
+            "pid": "4903027",
+            "name": "Cedric Coward",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -170,
+            "prob": 0.6349531921331316,
+            "ai": 79,
+            "time": "2026-12-27T03:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910190",
+            "pid": "4869780",
+            "name": "Derik Queen",
+            "k": "pa",
+            "dir": "under",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.5840029695431472,
+            "ai": 80,
+            "time": "2026-12-26T23:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910192",
+            "pid": "5107199",
+            "name": "Daniss Jenkins",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -130,
+            "prob": 0.5794329591836734,
+            "ai": 80,
+            "time": "2026-12-27T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910187",
+            "pid": "4431736",
+            "name": "Toumani Camara",
+            "k": "pr",
+            "dir": "over",
+            "line": 17.5,
+            "price": -130,
+            "prob": 0.5772279591836734,
+            "ai": 80,
+            "time": "2026-12-26T18:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910192",
+            "pid": "4066372",
+            "name": "Kevin Huerter",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -160,
+            "prob": 0.6242462091503268,
+            "ai": 80,
+            "time": "2026-12-27T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910194",
+            "pid": "4903027",
+            "name": "Cedric Coward",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -170,
+            "prob": 0.6349531921331316,
+            "ai": 79,
+            "time": "2026-12-27T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910193",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "points",
+            "dir": "under",
+            "line": 14.5,
+            "price": -105,
+            "prob": 0.6034570304568528,
+            "ai": 64,
+            "time": "2026-12-27T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910194",
+            "pid": "3064290",
+            "name": "Aaron Gordon",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -105,
+            "prob": 0.5710120304568528,
+            "ai": 64,
+            "time": "2026-12-27T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910187",
+            "pid": "6583",
+            "name": "Anthony Davis",
+            "k": "points",
+            "dir": "under",
+            "line": 23.5,
+            "price": -110,
+            "prob": 0.5500510526315789,
+            "ai": 68,
+            "time": "2026-12-26T18:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910190",
+            "pid": "5144091",
+            "name": "Jeremiah Fears",
+            "k": "ra",
+            "dir": "under",
+            "line": 10.5,
+            "price": -120,
+            "prob": 0.5681089473684211,
+            "ai": 80,
+            "time": "2026-12-26T23:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910192",
+            "pid": "4066372",
+            "name": "Kevin Huerter",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -160,
+            "prob": 0.6242462091503268,
+            "ai": 80,
+            "time": "2026-12-27T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910194",
+            "pid": "4903027",
+            "name": "Cedric Coward",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -170,
+            "prob": 0.6349531921331316,
+            "ai": 79,
+            "time": "2026-12-27T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910193",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "points",
+            "dir": "under",
+            "line": 14.5,
+            "price": -105,
+            "prob": 0.6034570304568528,
+            "ai": 64,
+            "time": "2026-12-27T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910193",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "points",
+            "dir": "under",
+            "line": 14.5,
+            "price": -105,
+            "prob": 0.6034570304568528,
+            "ai": 64,
+            "time": "2026-12-27T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910194",
+            "pid": "3064290",
+            "name": "Aaron Gordon",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -105,
+            "prob": 0.5710120304568528,
+            "ai": 64,
+            "time": "2026-12-27T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910194",
+            "pid": "3913176",
+            "name": "Brandon Ingram",
+            "k": "points",
+            "dir": "under",
+            "line": 18.5,
+            "price": -115,
+            "prob": 0.58596,
+            "ai": 64,
+            "time": "2026-12-27T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910189",
+            "pid": "4395712",
+            "name": "Andrew Nembhard",
+            "k": "points",
+            "dir": "under",
+            "line": 14.5,
+            "price": -115,
+            "prob": 0.5832999999999999,
+            "ai": 56,
+            "time": "2026-12-26T22:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910188",
+            "pid": "4433287",
+            "name": "Brandon Miller",
+            "k": "points",
+            "dir": "under",
+            "line": 21.5,
+            "price": -105,
+            "prob": 0.5552620304568527,
+            "ai": 64,
+            "time": "2026-12-26T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910188",
+            "pid": "3135045",
+            "name": "Grayson Allen",
+            "k": "ra",
+            "dir": "under",
+            "line": 6.5,
+            "price": -105,
+            "prob": 0.5423820304568528,
+            "ai": 66,
+            "time": "2026-12-26T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910189",
+            "pid": "4873138",
+            "name": "Ace Bailey",
+            "k": "points",
+            "dir": "over",
+            "line": 14.5,
+            "price": -105,
+            "prob": 0.5374120304568528,
+            "ai": 67,
+            "time": "2026-12-26T22:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910187",
+            "pid": "6583",
+            "name": "Anthony Davis",
+            "k": "points",
+            "dir": "under",
+            "line": 23.5,
+            "price": -110,
+            "prob": 0.5500510526315789,
+            "ai": 68,
+            "time": "2026-12-26T18:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910190",
+            "pid": "4869780",
+            "name": "Derik Queen",
+            "k": "pa",
+            "dir": "under",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.5840029695431472,
+            "ai": 80,
+            "time": "2026-12-26T23:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910190",
+            "pid": "5144091",
+            "name": "Jeremiah Fears",
+            "k": "ra",
+            "dir": "under",
+            "line": 10.5,
+            "price": -120,
+            "prob": 0.5681089473684211,
+            "ai": 80,
+            "time": "2026-12-26T23:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
