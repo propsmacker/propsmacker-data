@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-26T10:02:07.526Z",
+  "updated": "2026-12-26T15:59:32.485Z",
   "status": "warning",
   "checks": [
     {
@@ -61,12 +61,12 @@
     {
       "name": "stat_coverage",
       "status": "warning",
-      "detail": "4 candidate checks lacked participation or complete stats"
+      "detail": "2 candidate checks lacked participation or complete stats"
     },
     {
       "name": "grading_pending_evidence",
       "status": "warning",
-      "detail": "4 unresolved grades; 0 originally featured; exact reasons in sentinel-grading.json"
+      "detail": "2 unresolved grades; 0 originally featured; exact reasons in sentinel-grading.json"
     },
     {
       "name": "grading_older_backlog",
@@ -81,7 +81,7 @@
     {
       "name": "unify_availability_nba",
       "status": "ok",
-      "detail": "236/236 injury contexts captured; not confirmed lineups"
+      "detail": "235/235 injury contexts captured; not confirmed lineups"
     },
     {
       "name": "unify_availability_nhl",
@@ -96,12 +96,12 @@
     {
       "name": "unify_lineup_verification",
       "status": "warning",
-      "detail": "400 candidates lack confirmed lineup evidence"
+      "detail": "399 candidates lack confirmed lineup evidence"
     },
     {
       "name": "unify_minutes_verification",
       "status": "warning",
-      "detail": "236 candidates lack verified minutes restriction evidence"
+      "detail": "235 candidates lack verified minutes restriction evidence"
     },
     {
       "name": "unify_nfl_context",
@@ -116,7 +116,7 @@
     {
       "name": "unify_environment",
       "status": "ok",
-      "detail": "223 scenario eligible + 13 context only / 236 NBA candidates; context-only markets have no scenario forecast"
+      "detail": "222 scenario eligible + 13 context only / 235 NBA candidates; context-only markets have no scenario forecast"
     },
     {
       "name": "unify_correlation",
@@ -140,13 +140,13 @@
     },
     {
       "name": "hard_rock_freshness",
-      "status": "ok",
-      "detail": "Last successful published pull 0.1h ago; threshold 4h; not a live bookmaker timestamp"
+      "status": "warning",
+      "detail": "Last successful published pull 6.0h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "0.1h since player dataset build"
+      "detail": "3.3h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -156,12 +156,12 @@
     {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "0.1h since player dataset build"
+      "detail": "3.3h since player dataset build"
     },
     {
       "name": "nfl_player_fixture_integrity",
       "status": "ok",
-      "detail": "2 imminent teams checked for exact event and kickoff"
+      "detail": "4 imminent teams checked for exact event and kickoff"
     },
     {
       "name": "slate_alignment_nfl",
@@ -171,7 +171,7 @@
     {
       "name": "player_freshness_nhl",
       "status": "ok",
-      "detail": "0.1h since player dataset build"
+      "detail": "3.3h since player dataset build"
     },
     {
       "name": "slate_alignment_nhl",
@@ -256,7 +256,7 @@
     {
       "name": "watchdog_confidence_conflict_nba:points",
       "status": "warning",
-      "detail": "11 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
+      "detail": "10 recent pregame snapshots matched flagged tier or recommended cohort; historical observations only, verify current eligibility and deployment before declaring live defect"
     },
     {
       "name": "watchdog_confidence_conflict_nba:pa",
@@ -291,7 +291,7 @@
     {
       "name": "project65_report",
       "status": "ok",
-      "detail": "2757 verified paired unified results; research only, no automatic promotion"
+      "detail": "2758 verified paired unified results; research only, no automatic promotion"
     },
     {
       "name": "project65_nba",

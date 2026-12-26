@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T10:02:03.827Z",
+  "updated": "2026-12-26T15:59:28.788Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -8,7 +8,7 @@
     "lastCaptured": 8445,
     "missingFirst": 782,
     "lateStatusChanges": 290,
-    "lateTeammateCountChanges": 3642,
+    "lateTeammateCountChanges": 3645,
     "rotationAbsenceFlags": 3207,
     "longGapFlags": 102,
     "ownRiskFlags": 799
@@ -19,22 +19,22 @@
     "available": 711
   },
   "all": {
-    "n": 515,
+    "n": 516,
     "days": 19,
-    "events": 96,
-    "baselineBrier": 0.242514,
-    "challengerBrier": 0.244013,
-    "improvement": -0.001499,
+    "events": 97,
+    "baselineBrier": 0.242337,
+    "challengerBrier": 0.243873,
+    "improvement": -0.001536,
     "status": "manual_review_required"
   },
   "byLeague": {
     "nba": {
-      "n": 418,
+      "n": 419,
       "days": 18,
-      "events": 69,
-      "baselineBrier": 0.243914,
-      "challengerBrier": 0.245244,
-      "improvement": -0.00133,
+      "events": 70,
+      "baselineBrier": 0.243692,
+      "challengerBrier": 0.245068,
+      "improvement": -0.001376,
       "status": "manual_review_required"
     },
     "nfl": {
@@ -57,7 +57,7 @@
     }
   },
   "excluded": {
-    "pending": 779,
+    "pending": 778,
     "invalid": 0,
     "notRiskOrUnpriced": 6859
   },

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T10:02:06.146Z",
+  "updated": "2026-12-26T15:59:31.096Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -13,7 +13,7 @@
     "snow_forecast": 18
   },
   "latestSnapshot": {
-    "updated": "2026-12-26T10:01:25.330Z",
+    "updated": "2026-12-26T12:41:51.819Z",
     "candidates": 149,
     "events": 12,
     "classes": {

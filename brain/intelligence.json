@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "updated": "2026-12-26T10:02:00.641Z",
+  "updated": "2026-12-26T15:59:25.542Z",
   "logged": 9061,
   "excluded": {
-    "void": 348,
-    "pending": 448
+    "void": 349,
+    "pending": 446
   },
   "all": {
-    "n": 8265,
+    "n": 8266,
     "days": 23,
     "events": 303,
-    "wins": 4254,
-    "actual": 0.5147,
+    "wins": 4255,
+    "actual": 0.5148,
     "predicted": 0.5453,
     "brier": 0.2466,
     "trendComparison": {
-      "n": 8265,
+      "n": 8266,
       "modelBrier": 0.2466,
       "trendOnlyBrier": 0.2639
     }
@@ -36,17 +36,17 @@
   },
   "byLeague": {
     "nba": {
-      "n": 6999,
+      "n": 7000,
       "days": 21,
       "events": 136,
-      "wins": 3573,
-      "actual": 0.5105,
+      "wins": 3574,
+      "actual": 0.5106,
       "predicted": 0.5421,
       "brier": 0.2481,
       "trendComparison": {
-        "n": 6999,
+        "n": 7000,
         "modelBrier": 0.2481,
-        "trendOnlyBrier": 0.2655
+        "trendOnlyBrier": 0.2654
       }
     },
     "nfl": {
@@ -206,17 +206,17 @@
       }
     },
     "nba:threes": {
-      "n": 472,
+      "n": 473,
       "days": 21,
       "events": 135,
-      "wins": 229,
-      "actual": 0.4852,
-      "predicted": 0.5318,
-      "brier": 0.2421,
+      "wins": 230,
+      "actual": 0.4863,
+      "predicted": 0.5319,
+      "brier": 0.2419,
       "trendComparison": {
-        "n": 472,
-        "modelBrier": 0.2421,
-        "trendOnlyBrier": 0.2589
+        "n": 473,
+        "modelBrier": 0.2419,
+        "trendOnlyBrier": 0.2585
       }
     },
     "nba:totalRebounds": {
@@ -474,17 +474,17 @@
       }
     },
     "60-70%": {
-      "n": 823,
+      "n": 824,
       "days": 23,
       "events": 267,
-      "wins": 485,
-      "actual": 0.5893,
-      "predicted": 0.6331,
-      "brier": 0.2432,
+      "wins": 486,
+      "actual": 0.5898,
+      "predicted": 0.633,
+      "brier": 0.243,
       "trendComparison": {
-        "n": 823,
-        "modelBrier": 0.2432,
-        "trendOnlyBrier": 0.2651
+        "n": 824,
+        "modelBrier": 0.243,
+        "trendOnlyBrier": 0.2648
       }
     },
     "70-80%": {
@@ -557,7 +557,7 @@
     },
     "nba": {
       "train": 4094,
-      "test": 2905,
+      "test": 2906,
       "trainDays": 14,
       "testDays": 7,
       "trainEvents": 77,

@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-26T10:02:04.392Z",
+  "updated": "2026-12-26T15:59:29.337Z",
   "version": 1,
   "mode": "shadow_only",
-  "eligible": 8139,
+  "eligible": 8140,
   "byLeague": {
     "nba": {
-      "eligible": 6911,
+      "eligible": 6912,
       "observedDays": 21,
       "holdout": {
-        "n": 2354,
+        "n": 2355,
         "days": 6,
         "events": 47,
-        "eventWeightedBaselineBrier": 0.249742,
-        "eventWeightedChallengerBrier": 0.248311,
-        "eventWeightedBrierImprovement": 0.001431,
-        "eventWeightedLogLossImprovement": 0.002843,
-        "eventWeightedImprovementVsMarket": 0.000237,
+        "eventWeightedBaselineBrier": 0.249692,
+        "eventWeightedChallengerBrier": 0.248276,
+        "eventWeightedBrierImprovement": 0.001416,
+        "eventWeightedLogLossImprovement": 0.002813,
+        "eventWeightedImprovementVsMarket": 0.000248,
         "dayBlockBootstrap95": null,
         "top": {
           "n": 43,
@@ -123,12 +123,12 @@
       "brier": 0.248286
     },
     "nba:threes": {
-      "n": 464,
+      "n": 465,
       "events": 135,
-      "meanProbability": 0.530986,
-      "actual": 0.482759,
-      "bias": 0.048227,
-      "brier": 0.242797
+      "meanProbability": 0.531159,
+      "actual": 0.483871,
+      "bias": 0.047288,
+      "brier": 0.2426
     },
     "nba:steals": {
       "n": 185,
@@ -245,11 +245,11 @@
   },
   "confidenceDiagnostics": {
     "nba:60-70%": {
-      "n": 531,
+      "n": 532,
       "events": 133,
-      "meanProbability": 0.62975,
-      "actual": 0.580038,
-      "brier": 0.244389
+      "meanProbability": 0.629716,
+      "actual": 0.580827,
+      "brier": 0.244214
     },
     "nba:50-60%": {
       "n": 5561,
@@ -405,10 +405,10 @@
       "brier": 0.247314
     },
     "longGap": {
-      "n": 94,
-      "events": 25,
-      "bias": -0.051267,
-      "brier": 0.236227
+      "n": 95,
+      "events": 26,
+      "bias": -0.054817,
+      "brier": 0.23533
     }
   },
   "promotion": "manual_review_only",
@@ -420,8 +420,8 @@
     "No automatic production promotion or extra paid API requests."
   ],
   "excluded": {
-    "pending": 448,
-    "invalidOrUnsupported": 348,
+    "pending": 446,
+    "invalidOrUnsupported": 349,
     "push": 0
   }
 }

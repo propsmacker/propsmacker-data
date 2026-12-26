@@ -1,7 +1,7 @@
 {
  "modelStart": "2026-12-03",
  "version": 2,
- "updated": "2026-12-26T10:01:58.131Z",
+ "updated": "2026-12-26T15:59:23.140Z",
  "integrity": {
   "missingFirst": 0,
   "invalidGrade": 0,
@@ -62,20 +62,20 @@
   "priced": 564
  },
  "research": {
-  "W": 733,
+  "W": 734,
   "L": 772,
   "P": 0,
-  "V": 48,
+  "V": 49,
   "hitRate": 0.487,
   "expected": 0.542,
-  "probabilityCount": 1505,
+  "probabilityCount": 1506,
   "beatClose": 0.528,
-  "comparablePriceMoves": 616,
+  "comparablePriceMoves": 617,
   "changedLine": 340,
-  "n": 1505,
-  "units": -151.06,
+  "n": 1506,
+  "units": -150.37,
   "roi": -0.1,
-  "priced": 1505
+  "priced": 1506
  },
  "league": {
   "nba": {

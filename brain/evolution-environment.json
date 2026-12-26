@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T10:02:05.539Z",
+  "updated": "2026-12-26T15:59:30.480Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -7,13 +7,13 @@
     "eligible": 6783
   },
   "all": {
-    "n": 6243,
+    "n": 6244,
     "events": 133,
     "days": 20,
-    "baselineBrier": 0.249737,
-    "neutralBrier": 0.25311,
-    "challengerBrier": 0.252639,
-    "marketBrier": 0.249086,
+    "baselineBrier": 0.249719,
+    "neutralBrier": 0.253089,
+    "challengerBrier": 0.252618,
+    "marketBrier": 0.249077,
     "status": "manual_review_required"
   },
   "byMarket": {
@@ -78,13 +78,13 @@
       "status": "manual_review_required"
     },
     "threes": {
-      "n": 444,
+      "n": 445,
       "events": 130,
       "days": 19,
-      "baselineBrier": 0.242962,
-      "neutralBrier": 0.242404,
-      "challengerBrier": 0.242461,
-      "marketBrier": 0.242998,
+      "baselineBrier": 0.242768,
+      "neutralBrier": 0.242156,
+      "challengerBrier": 0.242213,
+      "marketBrier": 0.242853,
       "status": "manual_review_required"
     },
     "totalRebounds": {

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T10:02:06.691Z",
+  "updated": "2026-12-26T15:59:31.647Z",
   "version": 1,
   "mode": "shadow_only",
   "policy": {
@@ -136,16 +136,16 @@
     "duplicateExcluded": 84,
     "byLeague": {
       "nba": {
-        "n": 2263,
+        "n": 2264,
         "events": 121,
         "days": 17,
         "weeks": 3,
-        "baselineBrier": 0.247627,
-        "challengerBrier": 0.249999,
-        "marketBrier": 0.247439,
-        "baselineLogLoss": 0.688368,
-        "challengerLogLoss": 0.693362,
-        "eventWeightedImprovement": -0.002937,
+        "baselineBrier": 0.247585,
+        "challengerBrier": 0.249951,
+        "marketBrier": 0.247415,
+        "baselineLogLoss": 0.688282,
+        "challengerLogLoss": 0.693264,
+        "eventWeightedImprovement": -0.002933,
         "status": "manual_review_required"
       },
       "nfl": {
@@ -190,16 +190,16 @@
         "status": "manual_review_required"
       },
       "nba:threes": {
-        "n": 388,
+        "n": 389,
         "events": 119,
         "days": 17,
         "weeks": 3,
-        "baselineBrier": 0.24117,
-        "challengerBrier": 0.241143,
-        "marketBrier": 0.240695,
-        "baselineLogLoss": 0.675354,
-        "challengerLogLoss": 0.675423,
-        "eventWeightedImprovement": 0.001012,
+        "baselineBrier": 0.240938,
+        "challengerBrier": 0.240887,
+        "marketBrier": 0.240574,
+        "baselineLogLoss": 0.674882,
+        "challengerLogLoss": 0.674899,
+        "eventWeightedImprovement": 0.001037,
         "status": "manual_review_required"
       },
       "nba:totalRebounds": {

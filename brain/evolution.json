@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T10:02:01.682Z",
+  "updated": "2026-12-26T15:59:26.641Z",
   "version": 1,
   "mode": "shadow_only",
   "model": "sim10k-v2",
@@ -13,18 +13,18 @@
     "invalidPregame": 0
   },
   "excluded": {
-    "void": 348,
-    "pending": 448
+    "void": 349,
+    "pending": 446
   },
   "all": {
-    "settled": 8139,
+    "settled": 8140,
     "market": {
-      "n": 8139,
+      "n": 8140,
       "days": 23,
       "events": 295,
-      "baselineBrier": 0.246818,
-      "comparisonBrier": 0.246202,
-      "improvement": 0.000616
+      "baselineBrier": 0.246806,
+      "comparisonBrier": 0.246195,
+      "improvement": 0.00061
     },
     "opportunity": {
       "n": 977,
@@ -56,14 +56,14 @@
   },
   "byLeague": {
     "nba": {
-      "settled": 6911,
+      "settled": 6912,
       "market": {
-        "n": 6911,
+        "n": 6912,
         "days": 21,
         "events": 136,
-        "baselineBrier": 0.248261,
-        "comparisonBrier": 0.247804,
-        "improvement": 0.000457
+        "baselineBrier": 0.248247,
+        "comparisonBrier": 0.247796,
+        "improvement": 0.000451
       },
       "opportunity": {
         "n": 972,

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "asOf": "2026-12-26T10:01:58.135Z",
+  "asOf": "2026-12-26T15:59:23.143Z",
   "policy": {
     "version": 1,
     "windowDays": 42,
@@ -1385,8 +1385,8 @@
   },
   "excluded": {
     "invalid_market_or_grade": 92,
-    "outside_price_band": 1359,
-    "unverified_final": 348,
+    "outside_price_band": 1360,
+    "unverified_final": 349,
     "research_only_not_recommendation": 1049,
     "duplicate_market": 202
   },
