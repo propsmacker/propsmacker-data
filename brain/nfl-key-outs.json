@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-26T19:17:08.562Z",
+ "generatedAt": "2026-12-26T20:27:35.129Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -233,6 +233,15 @@
     "isNew": false
    }
   ],
+  "CIN": [
+   {
+    "n": "Chase Brown",
+    "pos": "RB",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   }
+  ],
   "MIA": [
    {
     "n": "De'Von Achane",
@@ -307,7 +316,7 @@
    {
     "n": "Will Mallory",
     "pos": "TE",
-    "status": "Injured Reserve",
+    "status": "Injured reserve",
     "lastWeek": 7,
     "isNew": false
    }
