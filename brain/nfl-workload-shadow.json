@@ -1,80 +1,80 @@
 {
-  "updated": "2026-12-25T16:09:42.290Z",
+  "updated": "2026-12-26T10:02:01.178Z",
   "version": 1,
   "mode": "shadow_only",
   "rule": "Fixed +/- 3 percentage point adjustment when workload changes at least 20%; direction-aware.",
   "all": {
-    "n": 850,
-    "events": 46,
+    "n": 918,
+    "events": 49,
     "weeks": 4,
-    "baselineBrier": 0.241,
-    "challengerBrier": 0.2429,
-    "improvement": -0.0019
+    "baselineBrier": 0.2415,
+    "challengerBrier": 0.2431,
+    "improvement": -0.0017
   },
   "active": {
-    "n": 455,
-    "events": 46,
+    "n": 499,
+    "events": 49,
     "weeks": 4,
-    "baselineBrier": 0.2407,
-    "challengerBrier": 0.2442,
-    "improvement": -0.0035
+    "baselineBrier": 0.2415,
+    "challengerBrier": 0.2446,
+    "improvement": -0.0031
   },
   "byStat": {
     "rry": {
-      "n": 42,
-      "events": 25,
+      "n": 47,
+      "events": 28,
       "weeks": 4,
-      "baselineBrier": 0.2469,
-      "challengerBrier": 0.2487,
-      "improvement": -0.0018
+      "baselineBrier": 0.2486,
+      "challengerBrier": 0.2507,
+      "improvement": -0.0021
     },
     "receivingYards": {
-      "n": 151,
-      "events": 44,
+      "n": 161,
+      "events": 47,
       "weeks": 4,
-      "baselineBrier": 0.242,
-      "challengerBrier": 0.2456,
-      "improvement": -0.0037
+      "baselineBrier": 0.2413,
+      "challengerBrier": 0.2443,
+      "improvement": -0.003
     },
     "rushingYards": {
-      "n": 53,
-      "events": 35,
+      "n": 60,
+      "events": 38,
       "weeks": 4,
-      "baselineBrier": 0.2394,
-      "challengerBrier": 0.2436,
-      "improvement": -0.0042
+      "baselineBrier": 0.2424,
+      "challengerBrier": 0.2474,
+      "improvement": -0.005
     },
     "rushingAttempts": {
-      "n": 38,
-      "events": 26,
+      "n": 43,
+      "events": 29,
       "weeks": 4,
-      "baselineBrier": 0.2493,
-      "challengerBrier": 0.2546,
-      "improvement": -0.0053
+      "baselineBrier": 0.2555,
+      "challengerBrier": 0.2595,
+      "improvement": -0.004
     },
     "receptions": {
-      "n": 129,
-      "events": 43,
+      "n": 144,
+      "events": 46,
       "weeks": 4,
-      "baselineBrier": 0.2374,
-      "challengerBrier": 0.2397,
-      "improvement": -0.0023
+      "baselineBrier": 0.2373,
+      "challengerBrier": 0.239,
+      "improvement": -0.0017
     },
     "passingYards": {
+      "n": 20,
+      "events": 19,
+      "weeks": 4,
+      "baselineBrier": 0.2477,
+      "challengerBrier": 0.258,
+      "improvement": -0.0103
+    },
+    "completions": {
       "n": 19,
       "events": 18,
       "weeks": 4,
-      "baselineBrier": 0.2502,
-      "challengerBrier": 0.2624,
-      "improvement": -0.0122
-    },
-    "completions": {
-      "n": 18,
-      "events": 17,
-      "weeks": 4,
-      "baselineBrier": 0.2511,
-      "challengerBrier": 0.2524,
-      "improvement": -0.0013
+      "baselineBrier": 0.2532,
+      "challengerBrier": 0.2562,
+      "improvement": -0.003
     },
     "passingTouchdowns": {
       "n": 5,
@@ -86,8 +86,8 @@
     }
   },
   "excluded": {
-    "missingSnapshot": 46,
-    "ungraded": 245,
+    "missingSnapshot": 48,
+    "ungraded": 206,
     "invalid": 0
   },
   "status": "manual_review_required",

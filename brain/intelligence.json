@@ -1,65 +1,65 @@
 {
   "version": 1,
-  "updated": "2026-12-25T16:09:41.733Z",
-  "logged": 8732,
+  "updated": "2026-12-26T10:02:00.641Z",
+  "logged": 9061,
   "excluded": {
-    "void": 342,
-    "pending": 464
+    "void": 348,
+    "pending": 448
   },
   "all": {
-    "n": 7926,
-    "days": 22,
-    "events": 295,
-    "wins": 4082,
-    "actual": 0.515,
-    "predicted": 0.5452,
-    "brier": 0.2464,
+    "n": 8265,
+    "days": 23,
+    "events": 303,
+    "wins": 4254,
+    "actual": 0.5147,
+    "predicted": 0.5453,
+    "brier": 0.2466,
     "trendComparison": {
-      "n": 7926,
-      "modelBrier": 0.2464,
-      "trendOnlyBrier": 0.2638
+      "n": 8265,
+      "modelBrier": 0.2466,
+      "trendOnlyBrier": 0.2639
     }
   },
   "firstSnapshotTop": {
-    "n": 310,
-    "days": 22,
-    "events": 163,
-    "wins": 180,
-    "actual": 0.5806,
-    "predicted": 0.585,
-    "brier": 0.2414,
+    "n": 324,
+    "days": 23,
+    "events": 167,
+    "wins": 189,
+    "actual": 0.5833,
+    "predicted": 0.5839,
+    "brier": 0.2407,
     "trendComparison": {
-      "n": 310,
-      "modelBrier": 0.2414,
-      "trendOnlyBrier": 0.2614
+      "n": 324,
+      "modelBrier": 0.2407,
+      "trendOnlyBrier": 0.2598
     }
   },
   "byLeague": {
     "nba": {
-      "n": 6728,
-      "days": 20,
-      "events": 131,
-      "wins": 3437,
-      "actual": 0.5109,
-      "predicted": 0.5419,
-      "brier": 0.2479,
+      "n": 6999,
+      "days": 21,
+      "events": 136,
+      "wins": 3573,
+      "actual": 0.5105,
+      "predicted": 0.5421,
+      "brier": 0.2481,
       "trendComparison": {
-        "n": 6728,
-        "modelBrier": 0.2479,
-        "trendOnlyBrier": 0.2652
+        "n": 6999,
+        "modelBrier": 0.2481,
+        "trendOnlyBrier": 0.2655
       }
     },
     "nfl": {
-      "n": 895,
-      "days": 11,
-      "events": 46,
-      "wins": 473,
-      "actual": 0.5285,
-      "predicted": 0.5631,
-      "brier": 0.2426,
+      "n": 963,
+      "days": 12,
+      "events": 49,
+      "wins": 509,
+      "actual": 0.5286,
+      "predicted": 0.5622,
+      "brier": 0.2429,
       "trendComparison": {
-        "n": 895,
-        "modelBrier": 0.2426,
+        "n": 963,
+        "modelBrier": 0.2429,
         "trendOnlyBrier": 0.2547
       }
     },
@@ -80,269 +80,269 @@
   },
   "byStat": {
     "nba:assists": {
-      "n": 497,
-      "days": 20,
-      "events": 131,
-      "wins": 264,
-      "actual": 0.5312,
-      "predicted": 0.5399,
-      "brier": 0.2505,
+      "n": 522,
+      "days": 21,
+      "events": 136,
+      "wins": 276,
+      "actual": 0.5287,
+      "predicted": 0.5393,
+      "brier": 0.2507,
       "trendComparison": {
-        "n": 497,
-        "modelBrier": 0.2505,
-        "trendOnlyBrier": 0.2701
+        "n": 522,
+        "modelBrier": 0.2507,
+        "trendOnlyBrier": 0.2691
       }
     },
     "nba:blocks": {
-      "n": 73,
-      "days": 18,
-      "events": 55,
-      "wins": 42,
-      "actual": 0.5753,
-      "predicted": 0.5851,
-      "brier": 0.2227,
+      "n": 76,
+      "days": 19,
+      "events": 58,
+      "wins": 45,
+      "actual": 0.5921,
+      "predicted": 0.5844,
+      "brier": 0.2218,
       "trendComparison": {
-        "n": 73,
-        "modelBrier": 0.2227,
-        "trendOnlyBrier": 0.2517
+        "n": 76,
+        "modelBrier": 0.2218,
+        "trendOnlyBrier": 0.2475
       }
     },
     "nba:pa": {
-      "n": 950,
-      "days": 20,
-      "events": 131,
-      "wins": 460,
-      "actual": 0.4842,
-      "predicted": 0.5435,
-      "brier": 0.2507,
+      "n": 988,
+      "days": 21,
+      "events": 136,
+      "wins": 478,
+      "actual": 0.4838,
+      "predicted": 0.5438,
+      "brier": 0.2512,
       "trendComparison": {
-        "n": 950,
-        "modelBrier": 0.2507,
-        "trendOnlyBrier": 0.2703
+        "n": 988,
+        "modelBrier": 0.2512,
+        "trendOnlyBrier": 0.2714
       }
     },
     "nba:points": {
-      "n": 1056,
-      "days": 20,
-      "events": 131,
-      "wins": 538,
-      "actual": 0.5095,
-      "predicted": 0.5446,
-      "brier": 0.2497,
+      "n": 1098,
+      "days": 21,
+      "events": 136,
+      "wins": 561,
+      "actual": 0.5109,
+      "predicted": 0.5448,
+      "brier": 0.2496,
       "trendComparison": {
-        "n": 1056,
-        "modelBrier": 0.2497,
-        "trendOnlyBrier": 0.2647
+        "n": 1098,
+        "modelBrier": 0.2496,
+        "trendOnlyBrier": 0.2648
       }
     },
     "nba:pr": {
-      "n": 1056,
-      "days": 20,
-      "events": 131,
-      "wins": 552,
-      "actual": 0.5227,
-      "predicted": 0.543,
+      "n": 1098,
+      "days": 21,
+      "events": 136,
+      "wins": 573,
+      "actual": 0.5219,
+      "predicted": 0.5432,
       "brier": 0.2491,
       "trendComparison": {
-        "n": 1056,
+        "n": 1098,
         "modelBrier": 0.2491,
-        "trendOnlyBrier": 0.2603
+        "trendOnlyBrier": 0.2607
       }
     },
     "nba:pra": {
-      "n": 882,
-      "days": 20,
-      "events": 131,
-      "wins": 454,
-      "actual": 0.5147,
-      "predicted": 0.5443,
-      "brier": 0.2497,
+      "n": 916,
+      "days": 21,
+      "events": 136,
+      "wins": 468,
+      "actual": 0.5109,
+      "predicted": 0.5444,
+      "brier": 0.2501,
       "trendComparison": {
-        "n": 882,
-        "modelBrier": 0.2497,
-        "trendOnlyBrier": 0.2675
+        "n": 916,
+        "modelBrier": 0.2501,
+        "trendOnlyBrier": 0.268
       }
     },
     "nba:ra": {
-      "n": 758,
-      "days": 20,
-      "events": 130,
-      "wins": 400,
-      "actual": 0.5277,
-      "predicted": 0.5399,
-      "brier": 0.248,
+      "n": 784,
+      "days": 21,
+      "events": 135,
+      "wins": 412,
+      "actual": 0.5255,
+      "predicted": 0.5398,
+      "brier": 0.2483,
       "trendComparison": {
-        "n": 758,
-        "modelBrier": 0.248,
-        "trendOnlyBrier": 0.2685
+        "n": 784,
+        "modelBrier": 0.2483,
+        "trendOnlyBrier": 0.2686
       }
     },
     "nba:steals": {
-      "n": 183,
-      "days": 20,
-      "events": 100,
-      "wins": 82,
-      "actual": 0.4481,
-      "predicted": 0.5412,
-      "brier": 0.2315,
+      "n": 190,
+      "days": 21,
+      "events": 104,
+      "wins": 87,
+      "actual": 0.4579,
+      "predicted": 0.5443,
+      "brier": 0.2318,
       "trendComparison": {
-        "n": 183,
-        "modelBrier": 0.2315,
-        "trendOnlyBrier": 0.2583
+        "n": 190,
+        "modelBrier": 0.2318,
+        "trendOnlyBrier": 0.2586
       }
     },
     "nba:stocks": {
-      "n": 160,
-      "days": 20,
-      "events": 92,
-      "wins": 67,
-      "actual": 0.4188,
-      "predicted": 0.5341,
-      "brier": 0.2497,
+      "n": 168,
+      "days": 21,
+      "events": 97,
+      "wins": 72,
+      "actual": 0.4286,
+      "predicted": 0.5342,
+      "brier": 0.2489,
       "trendComparison": {
-        "n": 160,
-        "modelBrier": 0.2497,
-        "trendOnlyBrier": 0.27
+        "n": 168,
+        "modelBrier": 0.2489,
+        "trendOnlyBrier": 0.2674
       }
     },
     "nba:threes": {
-      "n": 453,
-      "days": 20,
-      "events": 130,
-      "wins": 218,
-      "actual": 0.4812,
-      "predicted": 0.531,
-      "brier": 0.2412,
+      "n": 472,
+      "days": 21,
+      "events": 135,
+      "wins": 229,
+      "actual": 0.4852,
+      "predicted": 0.5318,
+      "brier": 0.2421,
       "trendComparison": {
-        "n": 453,
-        "modelBrier": 0.2412,
-        "trendOnlyBrier": 0.2582
+        "n": 472,
+        "modelBrier": 0.2421,
+        "trendOnlyBrier": 0.2589
       }
     },
     "nba:totalRebounds": {
-      "n": 660,
-      "days": 20,
-      "events": 131,
-      "wins": 360,
-      "actual": 0.5455,
-      "predicted": 0.5385,
-      "brier": 0.2461,
+      "n": 687,
+      "days": 21,
+      "events": 136,
+      "wins": 372,
+      "actual": 0.5415,
+      "predicted": 0.5388,
+      "brier": 0.2463,
       "trendComparison": {
-        "n": 660,
-        "modelBrier": 0.2461,
-        "trendOnlyBrier": 0.2633
-      }
-    },
-    "nfl:completions": {
-      "n": 56,
-      "days": 11,
-      "events": 40,
-      "wins": 32,
-      "actual": 0.5714,
-      "predicted": 0.5494,
-      "brier": 0.2481,
-      "trendComparison": {
-        "n": 56,
-        "modelBrier": 0.2481,
+        "n": 687,
+        "modelBrier": 0.2463,
         "trendOnlyBrier": 0.2639
       }
     },
-    "nfl:passingTouchdowns": {
-      "n": 23,
-      "days": 8,
-      "events": 21,
-      "wins": 7,
-      "actual": 0.3043,
-      "predicted": 0.5142,
-      "brier": 0.2297,
+    "nfl:completions": {
+      "n": 62,
+      "days": 12,
+      "events": 43,
+      "wins": 35,
+      "actual": 0.5645,
+      "predicted": 0.5469,
+      "brier": 0.2488,
       "trendComparison": {
-        "n": 23,
-        "modelBrier": 0.2297,
-        "trendOnlyBrier": 0.2926
+        "n": 62,
+        "modelBrier": 0.2488,
+        "trendOnlyBrier": 0.2657
+      }
+    },
+    "nfl:passingTouchdowns": {
+      "n": 25,
+      "days": 9,
+      "events": 23,
+      "wins": 9,
+      "actual": 0.36,
+      "predicted": 0.5147,
+      "brier": 0.2299,
+      "trendComparison": {
+        "n": 25,
+        "modelBrier": 0.2299,
+        "trendOnlyBrier": 0.2806
       }
     },
     "nfl:passingYards": {
-      "n": 55,
-      "days": 11,
-      "events": 39,
-      "wins": 30,
-      "actual": 0.5455,
-      "predicted": 0.5582,
+      "n": 59,
+      "days": 12,
+      "events": 42,
+      "wins": 32,
+      "actual": 0.5424,
+      "predicted": 0.5563,
       "brier": 0.2435,
       "trendComparison": {
-        "n": 55,
+        "n": 59,
         "modelBrier": 0.2435,
-        "trendOnlyBrier": 0.2741
+        "trendOnlyBrier": 0.2727
       }
     },
     "nfl:receivingYards": {
-      "n": 265,
-      "days": 11,
-      "events": 46,
-      "wins": 141,
-      "actual": 0.5321,
-      "predicted": 0.5651,
-      "brier": 0.2434,
+      "n": 278,
+      "days": 12,
+      "events": 49,
+      "wins": 148,
+      "actual": 0.5324,
+      "predicted": 0.5643,
+      "brier": 0.2432,
       "trendComparison": {
-        "n": 265,
-        "modelBrier": 0.2434,
-        "trendOnlyBrier": 0.2492
+        "n": 278,
+        "modelBrier": 0.2432,
+        "trendOnlyBrier": 0.2483
       }
     },
     "nfl:receptions": {
-      "n": 231,
-      "days": 11,
-      "events": 46,
-      "wins": 128,
-      "actual": 0.5541,
-      "predicted": 0.5659,
-      "brier": 0.2297,
+      "n": 247,
+      "days": 12,
+      "events": 49,
+      "wins": 136,
+      "actual": 0.5506,
+      "predicted": 0.5658,
+      "brier": 0.2302,
       "trendComparison": {
-        "n": 231,
-        "modelBrier": 0.2297,
-        "trendOnlyBrier": 0.2351
+        "n": 247,
+        "modelBrier": 0.2302,
+        "trendOnlyBrier": 0.2358
       }
     },
     "nfl:rry": {
-      "n": 87,
-      "days": 10,
-      "events": 41,
-      "wins": 47,
-      "actual": 0.5402,
-      "predicted": 0.559,
-      "brier": 0.2511,
+      "n": 95,
+      "days": 11,
+      "events": 44,
+      "wins": 51,
+      "actual": 0.5368,
+      "predicted": 0.5583,
+      "brier": 0.2512,
       "trendComparison": {
-        "n": 87,
-        "modelBrier": 0.2511,
-        "trendOnlyBrier": 0.2597
+        "n": 95,
+        "modelBrier": 0.2512,
+        "trendOnlyBrier": 0.2609
       }
     },
     "nfl:rushingAttempts": {
-      "n": 80,
-      "days": 10,
-      "events": 43,
-      "wins": 38,
-      "actual": 0.475,
-      "predicted": 0.5712,
-      "brier": 0.2601,
+      "n": 88,
+      "days": 11,
+      "events": 46,
+      "wins": 42,
+      "actual": 0.4773,
+      "predicted": 0.5708,
+      "brier": 0.2603,
       "trendComparison": {
-        "n": 80,
-        "modelBrier": 0.2601,
-        "trendOnlyBrier": 0.2872
+        "n": 88,
+        "modelBrier": 0.2603,
+        "trendOnlyBrier": 0.2853
       }
     },
     "nfl:rushingYards": {
-      "n": 98,
-      "days": 10,
-      "events": 42,
-      "wins": 50,
-      "actual": 0.5102,
-      "predicted": 0.5706,
-      "brier": 0.2484,
+      "n": 109,
+      "days": 11,
+      "events": 45,
+      "wins": 56,
+      "actual": 0.5138,
+      "predicted": 0.5682,
+      "brier": 0.2493,
       "trendComparison": {
-        "n": 98,
-        "modelBrier": 0.2484,
-        "trendOnlyBrier": 0.2601
+        "n": 109,
+        "modelBrier": 0.2493,
+        "trendOnlyBrier": 0.2621
       }
     },
     "nhl:assists": {
@@ -432,87 +432,87 @@
       }
     },
     "30-40%": {
-      "n": 87,
-      "days": 21,
-      "events": 71,
+      "n": 88,
+      "days": 22,
+      "events": 72,
       "wins": 21,
-      "actual": 0.2414,
-      "predicted": 0.3736,
-      "brier": 0.201,
+      "actual": 0.2386,
+      "predicted": 0.3729,
+      "brier": 0.1998,
       "trendComparison": {
-        "n": 87,
-        "modelBrier": 0.201,
-        "trendOnlyBrier": 0.2447
+        "n": 88,
+        "modelBrier": 0.1998,
+        "trendOnlyBrier": 0.2432
       }
     },
     "40-50%": {
-      "n": 842,
-      "days": 22,
-      "events": 202,
-      "wins": 383,
-      "actual": 0.4549,
-      "predicted": 0.4685,
-      "brier": 0.2444,
+      "n": 878,
+      "days": 23,
+      "events": 210,
+      "wins": 402,
+      "actual": 0.4579,
+      "predicted": 0.4686,
+      "brier": 0.2451,
       "trendComparison": {
-        "n": 842,
-        "modelBrier": 0.2444,
-        "trendOnlyBrier": 0.2702
+        "n": 878,
+        "modelBrier": 0.2451,
+        "trendOnlyBrier": 0.2692
       }
     },
     "50-60%": {
-      "n": 6118,
-      "days": 22,
-      "events": 243,
-      "wins": 3143,
-      "actual": 0.5137,
-      "predicted": 0.5448,
+      "n": 6384,
+      "days": 23,
+      "events": 251,
+      "wins": 3279,
+      "actual": 0.5136,
+      "predicted": 0.5449,
       "brier": 0.2498,
       "trendComparison": {
-        "n": 6118,
+        "n": 6384,
         "modelBrier": 0.2498,
-        "trendOnlyBrier": 0.2651
+        "trendOnlyBrier": 0.2652
       }
     },
     "60-70%": {
-      "n": 789,
-      "days": 22,
-      "events": 259,
-      "wins": 469,
-      "actual": 0.5944,
+      "n": 823,
+      "days": 23,
+      "events": 267,
+      "wins": 485,
+      "actual": 0.5893,
       "predicted": 0.6331,
-      "brier": 0.242,
+      "brier": 0.2432,
       "trendComparison": {
-        "n": 789,
-        "modelBrier": 0.242,
-        "trendOnlyBrier": 0.264
+        "n": 823,
+        "modelBrier": 0.2432,
+        "trendOnlyBrier": 0.2651
       }
     },
     "70-80%": {
-      "n": 49,
-      "days": 13,
-      "events": 40,
+      "n": 50,
+      "days": 14,
+      "events": 41,
       "wins": 42,
-      "actual": 0.8571,
-      "predicted": 0.7335,
-      "brier": 0.1327,
+      "actual": 0.84,
+      "predicted": 0.7339,
+      "brier": 0.1415,
       "trendComparison": {
-        "n": 49,
-        "modelBrier": 0.1327,
-        "trendOnlyBrier": 0.1502
+        "n": 50,
+        "modelBrier": 0.1415,
+        "trendOnlyBrier": 0.1585
       }
     },
     "80-90%": {
-      "n": 20,
-      "days": 8,
-      "events": 16,
-      "wins": 17,
-      "actual": 0.85,
-      "predicted": 0.8555,
-      "brier": 0.1294,
+      "n": 21,
+      "days": 9,
+      "events": 17,
+      "wins": 18,
+      "actual": 0.8571,
+      "predicted": 0.8572,
+      "brier": 0.1238,
       "trendComparison": {
-        "n": 20,
-        "modelBrier": 0.1294,
-        "trendOnlyBrier": 0.1283
+        "n": 21,
+        "modelBrier": 0.1238,
+        "trendOnlyBrier": 0.1235
       }
     },
     "90-100%": {
@@ -532,18 +532,18 @@
   },
   "shadowByLeague": {
     "nfl": {
-      "train": 612,
-      "test": 283,
-      "trainDays": 7,
+      "train": 654,
+      "test": 309,
+      "trainDays": 8,
       "testDays": 4,
-      "trainEvents": 30,
-      "testEvents": 16,
+      "trainEvents": 32,
+      "testEvents": 17,
       "status": "shadow_only",
-      "offset": -0.0264,
-      "baselineBrier": 0.2442,
-      "challengerBrier": 0.2424,
+      "offset": -0.0245,
+      "baselineBrier": 0.2428,
+      "challengerBrier": 0.241,
       "improvement": 0.0018,
-      "holdoutStart": "2026-12-19",
+      "holdoutStart": "2026-12-20",
       "promotion": "manual_review_required"
     },
     "nhl": {
@@ -557,15 +557,15 @@
     },
     "nba": {
       "train": 4094,
-      "test": 2634,
+      "test": 2905,
       "trainDays": 14,
-      "testDays": 6,
+      "testDays": 7,
       "trainEvents": 77,
-      "testEvents": 54,
+      "testEvents": 59,
       "status": "shadow_only",
       "offset": -0.0219,
-      "baselineBrier": 0.25,
-      "challengerBrier": 0.2486,
+      "baselineBrier": 0.2504,
+      "challengerBrier": 0.2489,
       "improvement": 0.0015,
       "holdoutStart": "2026-12-18",
       "promotion": "manual_review_required"

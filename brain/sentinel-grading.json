@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-25T16:09:39.317Z",
+  "updated": "2026-12-26T10:01:57.954Z",
   "version": 1,
   "daysBack": 5,
   "retryDays": 14,
-  "eventsQueried": 16,
+  "eventsQueried": 9,
   "counts": {
     "unverifiedRemoved": 0,
     "nonFinal": 0,
     "unavailableEvent": 0,
-    "missingStats": 2,
+    "missingStats": 4,
     "corrections": 0,
-    "verified": 819,
-    "explicitDnp": 4,
+    "verified": 366,
+    "explicitDnp": 6,
     "reviewedInactive": 0,
-    "absentFinal": 15
+    "absentFinal": 2
   },
   "unresolved": [
     {
@@ -37,6 +37,28 @@
       "time": "2026-12-25T01:15Z",
       "featured": false,
       "reason": "participation_unverified"
+    },
+    {
+      "key": "nba|401909101|4066648|threes|over",
+      "league": "nba",
+      "event": "401909101",
+      "player": "4066648",
+      "market": "threes",
+      "side": "over",
+      "time": "2026-12-26T03:30Z",
+      "featured": false,
+      "reason": "participation_unverified"
+    },
+    {
+      "key": "nba|401909100|3934673|threes|over",
+      "league": "nba",
+      "event": "401909100",
+      "player": "3934673",
+      "market": "threes",
+      "side": "over",
+      "time": "2026-12-26T01:00Z",
+      "featured": false,
+      "reason": "event_missing_from_gamelog"
     }
   ],
   "outsideRecheckWindow": [
