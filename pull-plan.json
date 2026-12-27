@@ -1,132 +1,167 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "starts": [
   [
-   "2026-12-26T18:00:00.000Z",
-   "NBA",
-   "Washington Wizards"
-  ],
-  [
-   "2026-12-26T20:30:00.000Z",
-   "NBA",
-   "Atlanta Hawks"
-  ],
-  [
-   "2026-12-26T21:30:00.000Z",
+   "2026-12-27T18:00:00.000Z",
    "NFL",
-   "Indianapolis Colts"
+   "Atlanta Falcons"
   ],
   [
-   "2026-12-26T22:00:00.000Z",
-   "NBA",
-   "Utah Jazz"
+   "2026-12-27T18:00:00.000Z",
+   "NFL",
+   "Miami Dolphins"
   ],
   [
-   "2026-12-26T23:00:00.000Z",
-   "NBA",
-   "Brooklyn Nets"
+   "2026-12-27T18:00:00.000Z",
+   "NFL",
+   "New Orleans Saints"
   ],
   [
-   "2026-12-26T23:00:00.000Z",
+   "2026-12-27T18:00:00.000Z",
+   "NFL",
+   "New York Jets"
+  ],
+  [
+   "2026-12-27T18:00:00.000Z",
+   "NFL",
+   "Pittsburgh Steelers"
+  ],
+  [
+   "2026-12-27T18:00:00.000Z",
+   "NFL",
+   "Baltimore Ravens"
+  ],
+  [
+   "2026-12-27T20:00:00.000Z",
    "NHL",
-   "Florida Panthers"
+   "Chicago Blackhawks"
   ],
   [
-   "2026-12-27T00:00:00.000Z",
+   "2026-12-27T20:30:00.000Z",
+   "NBA",
+   "Houston Rockets"
+  ],
+  [
+   "2026-12-27T21:05:00.000Z",
+   "NFL",
+   "Las Vegas Raiders"
+  ],
+  [
+   "2026-12-27T21:25:00.000Z",
+   "NFL",
+   "Kansas City Chiefs"
+  ],
+  [
+   "2026-12-27T22:00:00.000Z",
+   "NHL",
+   "St. Louis Blues"
+  ],
+  [
+   "2026-12-27T23:00:00.000Z",
+   "NBA",
+   "Cleveland Cavaliers"
+  ],
+  [
+   "2026-12-27T23:00:00.000Z",
+   "NBA",
+   "Miami Heat"
+  ],
+  [
+   "2026-12-27T23:00:00.000Z",
+   "NBA",
+   "New York Knicks"
+  ],
+  [
+   "2026-12-27T23:00:00.000Z",
    "NBA",
    "Orlando Magic"
   ],
   [
-   "2026-12-27T00:00:00.000Z",
-   "NHL",
-   "Boston Bruins"
+   "2026-12-27T23:00:00.000Z",
+   "NBA",
+   "Sacramento Kings"
   ],
   [
-   "2026-12-27T00:00:00.000Z",
+   "2026-12-27T23:00:00.000Z",
    "NHL",
-   "Buffalo Sabres"
+   "Columbus Blue Jackets"
   ],
   [
-   "2026-12-27T00:00:00.000Z",
+   "2026-12-28T00:00:00.000Z",
+   "NBA",
+   "Detroit Pistons"
+  ],
+  [
+   "2026-12-28T00:00:00.000Z",
+   "NBA",
+   "San Antonio Spurs"
+  ],
+  [
+   "2026-12-28T00:00:00.000Z",
    "NHL",
    "Montreal Canadiens"
   ],
   [
-   "2026-12-27T00:00:00.000Z",
+   "2026-12-28T00:00:00.000Z",
    "NHL",
-   "Carolina Hurricanes"
+   "New Jersey Devils"
   ],
   [
-   "2026-12-27T00:00:00.000Z",
+   "2026-12-28T00:00:00.000Z",
    "NHL",
-   "Nashville Predators"
+   "New York Islanders"
   ],
   [
-   "2026-12-27T00:00:00.000Z",
-   "NHL",
-   "Minnesota Wild"
-  ],
-  [
-   "2026-12-27T01:00:00.000Z",
+   "2026-12-28T01:00:00.000Z",
    "NBA",
-   "Chicago Bulls"
+   "Denver Nuggets"
   ],
   [
-   "2026-12-27T01:00:00.000Z",
-   "NBA",
-   "Dallas Mavericks"
+   "2026-12-28T01:00:00.000Z",
+   "NHL",
+   "Anaheim Ducks"
   ],
   [
-   "2026-12-27T01:00:00.000Z",
+   "2026-12-28T01:20:00.000Z",
    "NFL",
-   "Minnesota Vikings"
+   "Dallas Cowboys"
   ],
   [
-   "2026-12-27T01:00:00.000Z",
-   "NHL",
-   "Washington Capitals"
+   "2026-12-28T01:30:00.000Z",
+   "NBA",
+   "Golden State Warriors"
   ],
   [
-   "2026-12-27T03:00:00.000Z",
-   "NHL",
-   "Calgary Flames"
-  ],
-  [
-   "2026-12-27T03:00:00.000Z",
-   "NHL",
-   "Los Angeles Kings"
-  ],
-  [
-   "2026-12-27T03:00:00.000Z",
-   "NHL",
-   "San Jose Sharks"
-  ],
-  [
-   "2026-12-27T03:30:00.000Z",
+   "2026-12-28T02:00:00.000Z",
    "NBA",
    "LA Clippers"
+  ],
+  [
+   "2026-12-28T02:00:00.000Z",
+   "NBA",
+   "Los Angeles Lakers"
   ]
  ],
  "pulls": [
   {
-   "at": "2026-12-26T10:00:00.000Z",
+   "at": "2026-12-27T10:00:00.000Z",
    "why": "Morning picks"
   },
   {
-   "at": "2026-12-26T16:45:00.000Z",
-   "why": "Before 1 game (NBA)"
+   "at": "2026-12-27T16:45:00.000Z",
+   "why": "Before 6 games (NFL)"
   },
   {
-   "at": "2026-12-26T19:15:00.000Z",
-   "why": "Before 2 games (NBA, NFL)"
+   "at": "2026-12-27T21:45:00.000Z",
+   "why": "Before 11 games (NBA, NHL)"
   },
   {
-   "at": "2026-12-26T22:45:00.000Z",
-   "why": "Before 11 games (NBA, NHL, NFL)"
+   "at": "2026-12-27T23:45:00.000Z",
+   "why": "Before 6 games (NBA, NHL, NFL)"
   },
   {
-   "at": "2026-12-27T02:15:00.000Z",
-   "why": "Before 4 games (NHL, NBA)"
+   "at": "2026-12-28T02:15:00.000Z",
+   "why": "Keeps lines fresh"
   }
  ]
 }
