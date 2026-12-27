@@ -1,6 +1,6 @@
 name: Pull Hard Rock lines
 
-# Game-time pulls (Dec 25, 2026): pull-planner.yml checks every 15 minutes and starts this job about 75 minutes before each
+# Game-time pulls (Dec 25, 2026): pull-planner.yml checks every 15 minutes and starts this job about 30 minutes before each
 # group of games, inside the monthly budget. Only the early-morning pull is on a fixed clock here (GitHub runs it ~40 min late).
 on:
   schedule:

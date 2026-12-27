@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";
-import {planDay,dayBudget,decide,etDay,etTime,startsFor,show} from "../scripts/pull-planner.mjs";
+import {planDay,dayBudget,decide,etDay,etTime,startsFor,show,waitFor} from "../scripts/pull-planner.mjs";
 const H=36e5,M=6e4,et=(d,h,m=0)=>new Date(etTime(d,h,m)).toISOString();
 const xmas=[[12,0,"NBA"],[13,0,"NFL"],[14,30,"NBA"],[16,30,"NFL"],[17,0,"NBA"],[20,0,"NBA"],[20,15,"NFL"],[22,30,"NBA"]];
 const S=(d,l)=>l.map(([h,m,lg])=>[et(d,h,m),lg,h+":"+m]);
@@ -8,7 +8,7 @@ test("Eastern times survive daylight saving, and late games stay on their own ni
  assert.equal(etDay(Date.parse("2026-12-26T06:30:00Z")),"2026-12-25");
 });
 test("Christmas: fresh lines land before the noon games, not after",()=>{
- const p=planDay("2026-12-25",S("2026-12-25",xmas),6);assert.equal(p.length,6);assert.equal(p[1].at,etTime("2026-12-25",10,45));
+ const p=planDay("2026-12-25",S("2026-12-25",xmas),6);assert.equal(p.length,6);assert.equal(p[1].at,etTime("2026-12-25",11,30));
  assert.equal(p.filter(x=>x.pinnacle).length,1);
 });
 test("no gap is ever long enough to blank the board, whatever the day or budget",()=>{
@@ -21,11 +21,11 @@ test("budget: an even share of what's left, and quiet days pass calls on",()=>{
  assert.equal(dayBudget({month:"2026-12",calls:180,day:"2026-12-25",dayStart:175},n).total,9);assert.equal(dayBudget({month:"2026-11",calls:240},etTime("2027-01-01",6)).calls,0);
 });
 test("deciding: pulls once when due, never twice, never after tip, never on a spent budget",()=>{
- const d="2026-12-25",now=etTime(d,10,50),games=S(d,xmas).map(([start,league,home])=>({start,league,home})),f=u=>({updated:u,games}),u={month:"2026-12",calls:196,day:d,dayStart:195},go=(t,up,us=u,r=[])=>decide(t,f(up),us,null,r);
- assert.ok(go(now,et(d,5,10)).due);assert.equal(go(now,et(d,10,48)).due,null);assert.equal(go(etTime(d,11,58),et(d,5,10)).due,null);
- assert.equal(go(now,et(d,5,10),{...u,calls:238}).due,null);assert.equal(go(now,et(d,5,10),u,[{status:"in_progress",createdAt:et(d,10,49)}]).due,null);
+ const d="2026-12-25",now=etTime(d,11,35),games=S(d,xmas).map(([start,league,home])=>({start,league,home})),f=u=>({updated:u,games}),u={month:"2026-12",calls:196,day:d,dayStart:195},go=(t,up,us=u,r=[])=>decide(t,f(up),us,null,r);
+ assert.ok(go(now,et(d,5,10)).due);assert.equal(go(now,et(d,11,33)).due,null);assert.equal(go(etTime(d,11,58),et(d,5,10)).due,null);
+ assert.equal(go(now,et(d,5,10),{...u,calls:238}).due,null);assert.equal(go(now,et(d,5,10),u,[{status:"in_progress",createdAt:et(d,11,34)}]).due,null);
  assert.ok(go(etTime(d,22,40),et(d,19,54)).due); // the last pull still runs after a late start: it keeps the board up overnight
- const failed=[1,2].map(i=>({status:"completed",createdAt:et(d,10,45+i)}));assert.equal(go(now,et(d,5,10),u,failed).due,null);
+ const failed=[1,2].map(i=>({status:"completed",createdAt:et(d,11,30+i)}));assert.equal(go(now,et(d,5,10),u,failed).due,null);
  assert.equal(go(etTime(d,5,20),et("2026-12-24",21,35)).due,null);assert.ok(go(etTime(d,5,55),et("2026-12-24",21,35)).due);
 });
 test("games that already started keep the plan steady",()=>{
@@ -36,4 +36,10 @@ test("games that already started keep the plan steady",()=>{
 test("the workflows are wired to the planner",()=>{
  const a=fs.readFileSync(".github/workflows/pull-lines.yml","utf8"),b=fs.readFileSync(".github/workflows/pull-planner.yml","utf8");
  assert.equal([...a.matchAll(/- cron:/g)].length,1);assert.match(a,/PINNACLE_LEDGER: \$\{\{ inputs\.pinnacle_ledger == true \}\}/);assert.match(a,/pull-plan\.json/);assert.match(b,/pinnacle_ledger=/);
+});
+test("a check waits for a pull that's coming up, so a late GitHub timer can't miss it",()=>{
+ const d="2026-12-25",p=planDay(d,S(d,xmas),6);
+ assert.equal(waitFor(etTime(d,10,45),p),45*M);assert.equal(waitFor(etTime(d,9,0),p),0); // over 90 minutes away: a later check gets it
+ assert.equal(waitFor(etTime(d,4,30),p),0); // the morning pull has its own clock
+ const y=fs.readFileSync(".github/workflows/pull-planner.yml","utf8");assert.match(y,/timeout-minutes: 100/);assert.match(y,/steps\.waited\.outputs\.pull == 'true'/);
 });
