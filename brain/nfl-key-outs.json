@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-26T23:16:52.017Z",
+ "generatedAt": "2026-12-27T00:43:43.033Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -36,6 +36,15 @@
     "status": "Out",
     "lastWeek": 15,
     "isNew": true
+   }
+  ],
+  "MIN": [
+   {
+    "n": "Carson Wentz",
+    "pos": "QB",
+    "status": "Out",
+    "lastWeek": 11,
+    "isNew": false
    }
   ],
   "ARI": [
