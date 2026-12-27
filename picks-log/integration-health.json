@@ -1,45 +1,45 @@
 {
   "version": 1,
-  "updated": "2026-12-27T08:47:07.624Z",
+  "updated": "2026-12-27T10:03:44.478Z",
   "leagues": {
     "nba": {
-      "attempt": "not_ready",
-      "expectedFixtures": 1,
+      "attempt": "captured",
+      "expectedFixtures": 12,
       "unmatchedFixtures": 0,
-      "matchedEvents": 1,
-      "capturedEvents": 0,
-      "missingCandidateEvents": 1,
-      "missingPricedEvents": 1,
+      "matchedEvents": 12,
+      "capturedEvents": 9,
+      "missingCandidateEvents": 3,
+      "missingPricedEvents": 3,
       "weatherMissingEvents": 0,
       "weatherGradeConflictEvents": 0,
       "sourcePinned": true,
-      "linesPinned": false
+      "linesPinned": true
     },
     "nfl": {
-      "attempt": "not_ready",
+      "attempt": "captured",
       "expectedFixtures": 10,
       "unmatchedFixtures": 0,
       "matchedEvents": 10,
-      "capturedEvents": 0,
-      "missingCandidateEvents": 10,
-      "missingPricedEvents": 10,
+      "capturedEvents": 10,
+      "missingCandidateEvents": 0,
+      "missingPricedEvents": 0,
       "weatherMissingEvents": 0,
       "weatherGradeConflictEvents": 0,
       "sourcePinned": true,
-      "linesPinned": false
+      "linesPinned": true
     },
     "nhl": {
-      "attempt": "not_ready",
+      "attempt": "captured",
       "expectedFixtures": 7,
       "unmatchedFixtures": 0,
       "matchedEvents": 7,
-      "capturedEvents": 0,
-      "missingCandidateEvents": 7,
-      "missingPricedEvents": 7,
+      "capturedEvents": 4,
+      "missingCandidateEvents": 3,
+      "missingPricedEvents": 3,
       "weatherMissingEvents": 0,
       "weatherGradeConflictEvents": 0,
       "sourcePinned": true,
-      "linesPinned": false
+      "linesPinned": true
     },
     "mlb": {
       "attempt": "not_ready",
@@ -52,7 +52,7 @@
       "weatherMissingEvents": 0,
       "weatherGradeConflictEvents": 0,
       "sourcePinned": true,
-      "linesPinned": false
+      "linesPinned": true
     }
   },
   "scope": "Pregame current Eastern slate (NFL all upcoming feed fixtures); captured candidate events, not exhaustive player/market coverage."

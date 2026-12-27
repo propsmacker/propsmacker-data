@@ -8561,5 +8561,602 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-27|nba": {
+    "version": 1,
+    "day": "2026-12-27",
+    "league": "nba",
+    "capturedAt": "2026-12-27T10:02:10.082Z",
+    "sourceAt": "2026-12-27T10:02:10.082Z",
+    "reliabilityAt": "2026-12-26T15:59:23.143Z",
+    "pool": 59,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910196",
+            "pid": "5160992",
+            "name": "Alex Sarr",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 7.5,
+            "price": -165,
+            "prob": 0.6475830844793713,
+            "ai": 80,
+            "time": "2026-12-27T23:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910195",
+            "pid": "2991230",
+            "name": "Fred VanVleet",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -145,
+            "prob": 0.5981149753030984,
+            "ai": 80,
+            "time": "2026-12-27T20:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910195",
+            "pid": "5241364",
+            "name": "Bennett Stirtz",
+            "k": "pa",
+            "dir": "under",
+            "line": 16.5,
+            "price": -120,
+            "prob": 0.642763947368421,
+            "ai": 64,
+            "time": "2026-12-27T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910196",
+            "pid": "5160992",
+            "name": "Alex Sarr",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 7.5,
+            "price": -165,
+            "prob": 0.6475830844793713,
+            "ai": 80,
+            "time": "2026-12-27T23:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910206",
+            "pid": "4397014",
+            "name": "Quentin Grimes",
+            "k": "points",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5854729695431472,
+            "ai": 80,
+            "time": "2026-12-28T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910203",
+            "pid": "3936299",
+            "name": "Jamal Murray",
+            "k": "assists",
+            "dir": "under",
+            "line": 6.5,
+            "price": -135,
+            "prob": 0.579364411333659,
+            "ai": 80,
+            "time": "2026-12-28T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910196",
+            "pid": "5174563",
+            "name": "Kyshawn George",
+            "k": "assists",
+            "dir": "under",
+            "line": 4.5,
+            "price": -145,
+            "prob": 0.6188410828025478,
+            "ai": 69,
+            "time": "2026-12-27T23:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910195",
+            "pid": "5241364",
+            "name": "Bennett Stirtz",
+            "k": "pa",
+            "dir": "under",
+            "line": 16.5,
+            "price": -120,
+            "prob": 0.642763947368421,
+            "ai": 64,
+            "time": "2026-12-27T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910196",
+            "pid": "5160992",
+            "name": "Alex Sarr",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 7.5,
+            "price": -165,
+            "prob": 0.6475830844793713,
+            "ai": 80,
+            "time": "2026-12-27T23:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910206",
+            "pid": "4433136",
+            "name": "Walker Kessler",
+            "k": "pr",
+            "dir": "under",
+            "line": 24.5,
+            "price": -125,
+            "prob": 0.5789279695431472,
+            "ai": 80,
+            "time": "2026-12-28T02:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910206",
+            "pid": "4277811",
+            "name": "Collin Sexton",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": 100,
+            "prob": 0.5706470408163266,
+            "ai": 64,
+            "time": "2026-12-28T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910203",
+            "pid": "3138196",
+            "name": "Cameron Johnson",
+            "k": "pa",
+            "dir": "under",
+            "line": 16.5,
+            "price": -115,
+            "prob": 0.56881,
+            "ai": 80,
+            "time": "2026-12-28T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910196",
+            "pid": "4277905",
+            "name": "Trae Young",
+            "k": "points",
+            "dir": "under",
+            "line": 17.5,
+            "price": -105,
+            "prob": 0.5255470304568528,
+            "ai": 65,
+            "time": "2026-12-27T23:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910195",
+            "pid": "5241364",
+            "name": "Bennett Stirtz",
+            "k": "pa",
+            "dir": "under",
+            "line": 16.5,
+            "price": -120,
+            "prob": 0.642763947368421,
+            "ai": 64,
+            "time": "2026-12-27T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910196",
+            "pid": "5160992",
+            "name": "Alex Sarr",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 7.5,
+            "price": -165,
+            "prob": 0.6475830844793713,
+            "ai": 80,
+            "time": "2026-12-27T23:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910206",
+            "pid": "4433136",
+            "name": "Walker Kessler",
+            "k": "pr",
+            "dir": "under",
+            "line": 24.5,
+            "price": -125,
+            "prob": 0.5789279695431472,
+            "ai": 80,
+            "time": "2026-12-28T02:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910195",
+            "pid": "5241364",
+            "name": "Bennett Stirtz",
+            "k": "pa",
+            "dir": "under",
+            "line": 16.5,
+            "price": -120,
+            "prob": 0.642763947368421,
+            "ai": 64,
+            "time": "2026-12-27T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910206",
+            "pid": "4277811",
+            "name": "Collin Sexton",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": 100,
+            "prob": 0.5706470408163266,
+            "ai": 64,
+            "time": "2026-12-28T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910203",
+            "pid": "4395712",
+            "name": "Andrew Nembhard",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -105,
+            "prob": 0.5774170304568528,
+            "ai": 56,
+            "time": "2026-12-28T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910195",
+            "pid": "5174983",
+            "name": "Aday Mara",
+            "k": "points",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.6086429695431472,
+            "ai": 64,
+            "time": "2026-12-27T20:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910206",
+            "pid": "4066457",
+            "name": "Austin Reaves",
+            "k": "points",
+            "dir": "under",
+            "line": 27.5,
+            "price": -105,
+            "prob": 0.5562070304568527,
+            "ai": 64,
+            "time": "2026-12-28T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910205",
+            "pid": "1966",
+            "name": "LeBron James",
+            "k": "points",
+            "dir": "over",
+            "line": 18.5,
+            "price": 100,
+            "prob": 0.5379570408163266,
+            "ai": 64,
+            "time": "2026-12-28T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910198",
+            "pid": "3934719",
+            "name": "OG Anunoby",
+            "k": "pr",
+            "dir": "under",
+            "line": 21.5,
+            "price": -115,
+            "prob": 0.56958,
+            "ai": 79,
+            "time": "2026-12-27T23:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910203",
+            "pid": "3138196",
+            "name": "Cameron Johnson",
+            "k": "pa",
+            "dir": "under",
+            "line": 16.5,
+            "price": -115,
+            "prob": 0.56881,
+            "ai": 80,
+            "time": "2026-12-28T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910202",
+            "pid": "4278039",
+            "name": "Nickeil Alexander-Walker",
+            "k": "pra",
+            "dir": "under",
+            "line": 28.5,
+            "price": -110,
+            "prob": 0.552431052631579,
+            "ai": 79,
+            "time": "2026-12-28T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910202",
+            "pid": "4592479",
+            "name": "Julian Champagnie",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -110,
+            "prob": 0.550541052631579,
+            "ai": 79,
+            "time": "2026-12-28T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
+  },
+  "2026-12-27|nhl": {
+    "version": 1,
+    "day": "2026-12-27",
+    "league": "nhl",
+    "capturedAt": "2026-12-27T10:02:12.687Z",
+    "sourceAt": "2026-12-27T10:02:12.687Z",
+    "reliabilityAt": "2026-12-26T15:59:23.143Z",
+    "pool": 9,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893008",
+            "pid": "4874740",
+            "name": "Wyatt Johnston",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -250,
+            "prob": 0.6920883333333334,
+            "ai": 58,
+            "time": "2026-12-28T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893006",
+            "pid": "4352722",
+            "name": "Evan Bouchard",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -250,
+            "prob": 0.6853623529411765,
+            "ai": 54,
+            "time": "2026-12-27T23:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893006",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5916972052401747,
+            "ai": 59,
+            "time": "2026-12-27T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893009",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -125,
+            "prob": 0.5692329695431473,
+            "ai": 80,
+            "time": "2026-12-28T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893009",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -125,
+            "prob": 0.5692329695431473,
+            "ai": 80,
+            "time": "2026-12-28T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893006",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5916972052401747,
+            "ai": 59,
+            "time": "2026-12-27T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893008",
+            "pid": "5080230",
+            "name": "Lane Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.564049094488189,
+            "ai": 62,
+            "time": "2026-12-28T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893006",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5916972052401747,
+            "ai": 59,
+            "time": "2026-12-27T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893009",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -125,
+            "prob": 0.5692329695431473,
+            "ai": 80,
+            "time": "2026-12-28T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893008",
+            "pid": "5080230",
+            "name": "Lane Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.564049094488189,
+            "ai": 62,
+            "time": "2026-12-28T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893008",
+            "pid": "4233594",
+            "name": "Nick Suzuki",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": 110,
+            "prob": 0.46571891719745223,
+            "ai": 56,
+            "time": "2026-12-28T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893006",
+            "pid": "3895074",
+            "name": "Connor McDavid",
+            "k": "points",
+            "dir": "over",
+            "line": 1.5,
+            "price": -120,
+            "prob": 0.521103947368421,
+            "ai": 53,
+            "time": "2026-12-27T23:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893006",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5916972052401747,
+            "ai": 59,
+            "time": "2026-12-27T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893009",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -125,
+            "prob": 0.5692329695431473,
+            "ai": 80,
+            "time": "2026-12-28T00:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
   }
 }
