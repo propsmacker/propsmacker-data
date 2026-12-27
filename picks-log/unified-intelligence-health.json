@@ -1,14 +1,12 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "updated": "2026-12-27T20:30:39.732Z",
+  "updated": "2026-12-27T22:33:51.303Z",
   "coverage": {
-    "nba:eligible": 139,
-    "nba:unsupported_market": 220,
-    "nba:watchdog_quarantine": 46,
-    "nfl:eligible": 41,
-    "nfl:invalid_history": 2,
-    "nfl:unsupported_market": 6,
-    "nfl:missing_game_environment": 3
+    "nba:eligible": 159,
+    "nba:unsupported_market": 245,
+    "nfl:eligible": 21,
+    "nfl:missing_game_environment": 1,
+    "nfl:unsupported_market": 3
   }
 }

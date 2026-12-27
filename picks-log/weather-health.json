@@ -1,10 +1,9 @@
 {
-  "updated": "2026-12-27T20:30:39.732Z",
-  "candidates": 52,
-  "events": 4,
+  "updated": "2026-12-27T22:33:51.303Z",
+  "candidates": 25,
+  "events": 2,
   "classes": {
-    "indoor_reported": 3,
-    "other_outdoor": 1
+    "indoor_reported": 2
   },
   "scope": "captured pregame NFL candidate events only"
 }
