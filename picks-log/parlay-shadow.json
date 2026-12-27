@@ -8181,5 +8181,385 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-27|nfl": {
+    "version": 1,
+    "day": "2026-12-27",
+    "league": "nfl",
+    "capturedAt": "2026-12-27T05:44:22.341Z",
+    "sourceAt": "2026-12-27T05:44:22.341Z",
+    "reliabilityAt": "2026-12-26T15:59:23.143Z",
+    "pool": 28,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nfl",
+            "eid": "401873149",
+            "pid": "4685702",
+            "name": "Quinshon Judkins",
+            "k": "receptions",
+            "dir": "over",
+            "line": 0.5,
+            "price": -325,
+            "prob": 0.7720584470989761,
+            "ai": 80,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873153",
+            "pid": "4240472",
+            "name": "Noah Gray",
+            "k": "receptions",
+            "dir": "over",
+            "line": 0.5,
+            "price": -752,
+            "prob": 0.8360319427580225,
+            "ai": 56,
+            "time": "2026-12-27T21:25Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nfl",
+            "eid": "401873144",
+            "pid": "4431492",
+            "name": "Roman Wilson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 4.5,
+            "price": -120,
+            "prob": 0.659563947368421,
+            "ai": 95,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873152",
+            "pid": "4890973",
+            "name": "Ashton Jeanty",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 35.5,
+            "price": -120,
+            "prob": 0.5988000391389432,
+            "ai": 80,
+            "time": "2026-12-27T21:05Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nfl",
+            "eid": "401873144",
+            "pid": "4431492",
+            "name": "Roman Wilson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 4.5,
+            "price": -120,
+            "prob": 0.659563947368421,
+            "ai": 95,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873146",
+            "pid": "3116165",
+            "name": "Chris Godwin Jr.",
+            "k": "receptions",
+            "dir": "over",
+            "line": 1.5,
+            "price": -125,
+            "prob": 0.6098679695431473,
+            "ai": 80,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873152",
+            "pid": "4890973",
+            "name": "Ashton Jeanty",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 35.5,
+            "price": -120,
+            "prob": 0.5988000391389432,
+            "ai": 80,
+            "time": "2026-12-27T21:05Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nfl",
+            "eid": "401873144",
+            "pid": "4431492",
+            "name": "Roman Wilson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 4.5,
+            "price": -120,
+            "prob": 0.659563947368421,
+            "ai": 95,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873152",
+            "pid": "4890973",
+            "name": "Ashton Jeanty",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 35.5,
+            "price": -120,
+            "prob": 0.5988000391389432,
+            "ai": 80,
+            "time": "2026-12-27T21:05Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873146",
+            "pid": "3116165",
+            "name": "Chris Godwin Jr.",
+            "k": "receptions",
+            "dir": "over",
+            "line": 1.5,
+            "price": -125,
+            "prob": 0.6098679695431473,
+            "ai": 80,
+            "time": "2026-12-27T18:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nfl",
+            "eid": "401873154",
+            "pid": "4879194",
+            "name": "Josh Cameron",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 16.5,
+            "price": -115,
+            "prob": 0.589005,
+            "ai": 77,
+            "time": "2026-12-28T01:20Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873149",
+            "pid": "5081397",
+            "name": "Dylan Sampson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 19.5,
+            "price": -115,
+            "prob": 0.584,
+            "ai": 80,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873151",
+            "pid": "4569618",
+            "name": "Garrett Wilson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 53.5,
+            "price": -115,
+            "prob": 0.571085,
+            "ai": 64,
+            "time": "2026-12-27T18:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nfl",
+            "eid": "401873144",
+            "pid": "4431492",
+            "name": "Roman Wilson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 4.5,
+            "price": -120,
+            "prob": 0.659563947368421,
+            "ai": 95,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873152",
+            "pid": "4890973",
+            "name": "Ashton Jeanty",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 35.5,
+            "price": -120,
+            "prob": 0.5988000391389432,
+            "ai": 80,
+            "time": "2026-12-27T21:05Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873146",
+            "pid": "3116165",
+            "name": "Chris Godwin Jr.",
+            "k": "receptions",
+            "dir": "over",
+            "line": 1.5,
+            "price": -125,
+            "prob": 0.6098679695431473,
+            "ai": 80,
+            "time": "2026-12-27T18:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nfl",
+            "eid": "401873144",
+            "pid": "4431492",
+            "name": "Roman Wilson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 4.5,
+            "price": -120,
+            "prob": 0.659563947368421,
+            "ai": 95,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873146",
+            "pid": "4608810",
+            "name": "Tez Johnson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 5.5,
+            "price": -115,
+            "prob": 0.6092,
+            "ai": 64,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873144",
+            "pid": "4685720",
+            "name": "Bryce Young",
+            "k": "passingYards",
+            "dir": "over",
+            "line": 229.5,
+            "price": -115,
+            "prob": 0.5989099999999999,
+            "ai": 64,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873154",
+            "pid": "4879194",
+            "name": "Josh Cameron",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 16.5,
+            "price": -115,
+            "prob": 0.589005,
+            "ai": 77,
+            "time": "2026-12-28T01:20Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873152",
+            "pid": "4890973",
+            "name": "Ashton Jeanty",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 35.5,
+            "price": -120,
+            "prob": 0.5988000391389432,
+            "ai": 80,
+            "time": "2026-12-27T21:05Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873146",
+            "pid": "3116165",
+            "name": "Chris Godwin Jr.",
+            "k": "receptions",
+            "dir": "over",
+            "line": 1.5,
+            "price": -125,
+            "prob": 0.6098679695431473,
+            "ai": 80,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873149",
+            "pid": "5081397",
+            "name": "Dylan Sampson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 19.5,
+            "price": -115,
+            "prob": 0.584,
+            "ai": 80,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873151",
+            "pid": "4569618",
+            "name": "Garrett Wilson",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 53.5,
+            "price": -115,
+            "prob": 0.571085,
+            "ai": 64,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873151",
+            "pid": "4427095",
+            "name": "DeMario Douglas",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 26.5,
+            "price": -115,
+            "prob": 0.5629649999999999,
+            "ai": 69,
+            "time": "2026-12-27T18:00Z"
+          },
+          {
+            "lg": "nfl",
+            "eid": "401873148",
+            "pid": "4569559",
+            "name": "Devaughn Vele",
+            "k": "receivingYards",
+            "dir": "over",
+            "line": 26.5,
+            "price": -110,
+            "prob": 0.537731052631579,
+            "ai": 64,
+            "time": "2026-12-27T18:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
