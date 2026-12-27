@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-27T20:28:19.600Z",
+ "generatedAt": "2026-12-27T22:31:15.858Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -150,7 +150,7 @@
    {
     "n": "TreVeyon Henderson",
     "pos": "RB",
-    "status": "Injured Reserve",
+    "status": "Out",
     "lastWeek": 7,
     "isNew": false
    },
