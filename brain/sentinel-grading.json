@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-26T15:59:22.986Z",
+  "updated": "2026-12-27T10:05:46.591Z",
   "version": 1,
   "daysBack": 5,
   "retryDays": 14,
-  "eventsQueried": 9,
+  "eventsQueried": 30,
   "counts": {
     "unverifiedRemoved": 0,
     "nonFinal": 0,
     "unavailableEvent": 0,
-    "missingStats": 2,
+    "missingStats": 5,
     "corrections": 0,
-    "verified": 368,
+    "verified": 742,
     "explicitDnp": 6,
     "reviewedInactive": 0,
-    "absentFinal": 3
+    "absentFinal": 16
   },
   "unresolved": [
     {
@@ -37,6 +37,39 @@
       "time": "2026-12-25T01:15Z",
       "featured": false,
       "reason": "participation_unverified"
+    },
+    {
+      "key": "nfl|401873145|4362238|rushingYards|under",
+      "league": "nfl",
+      "event": "401873145",
+      "player": "4362238",
+      "market": "rushingYards",
+      "side": "under",
+      "time": "2026-12-26T21:30Z",
+      "featured": false,
+      "reason": "awaiting_nfl_snap_counts"
+    },
+    {
+      "key": "nfl|401873145|4362238|rry|under",
+      "league": "nfl",
+      "event": "401873145",
+      "player": "4362238",
+      "market": "rry",
+      "side": "under",
+      "time": "2026-12-26T21:30Z",
+      "featured": false,
+      "reason": "awaiting_nfl_snap_counts"
+    },
+    {
+      "key": "nfl|401873145|4362238|rushingAttempts|under",
+      "league": "nfl",
+      "event": "401873145",
+      "player": "4362238",
+      "market": "rushingAttempts",
+      "side": "under",
+      "time": "2026-12-26T21:30Z",
+      "featured": false,
+      "reason": "awaiting_nfl_snap_counts"
     }
   ],
   "outsideRecheckWindow": [
