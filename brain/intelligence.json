@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updated": "2026-12-27T10:05:48.761Z",
+  "updated": "2026-12-27T16:00:28.952Z",
   "logged": 9485,
   "excluded": {
-    "void": 364,
-    "pending": 475
+    "void": 367,
+    "pending": 472
   },
   "all": {
     "n": 8646,

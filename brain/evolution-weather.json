@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T10:05:54.668Z",
+  "updated": "2026-12-27T16:00:34.682Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -13,7 +13,7 @@
     "snow_forecast": 18
   },
   "latestSnapshot": {
-    "updated": "2026-12-27T10:03:44.478Z",
+    "updated": "2026-12-27T12:43:29.882Z",
     "candidates": 127,
     "events": 10,
     "classes": {
@@ -25,8 +25,8 @@
   "excluded": {
     "not_captured": 298,
     "unknown": 24,
-    "invalid_or_push": 18,
-    "unverified_or_pending": 169
+    "invalid_or_push": 21,
+    "unverified_or_pending": 166
   },
   "all": {
     "n": 663,

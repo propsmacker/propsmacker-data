@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T10:05:52.272Z",
+  "updated": "2026-12-27T16:00:32.239Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -8,7 +8,7 @@
     "lastCaptured": 8842,
     "missingFirst": 789,
     "lateStatusChanges": 293,
-    "lateTeammateCountChanges": 3769,
+    "lateTeammateCountChanges": 3770,
     "rotationAbsenceFlags": 3473,
     "longGapFlags": 108,
     "ownRiskFlags": 837
