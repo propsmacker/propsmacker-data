@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-28T10:23:50.817Z",
+ "generatedAt": "2026-12-28T18:44:27.438Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -292,13 +292,6 @@
     "status": "Doubtful",
     "lastWeek": 15,
     "isNew": true
-   },
-   {
-    "n": "Case Keenum",
-    "pos": "QB",
-    "status": "Out",
-    "lastWeek": 5,
-    "isNew": false
    }
   ],
   "NYG": [
