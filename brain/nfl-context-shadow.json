@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-27T16:46:19.398Z",
-  "newCaptures": 5,
+  "updated": "2026-12-28T17:00:40.480Z",
+  "newCaptures": 0,
   "version": 1,
   "mode": "shadow_only",
   "captured": 104,
   "all": {
-    "n": 95,
-    "events": 22,
+    "n": 101,
+    "events": 24,
     "weeks": 4,
-    "baseBrier": 0.234525,
-    "workBrier": 0.234697,
-    "snapBrier": 0.235921,
-    "combinedBrier": 0.235915
+    "baseBrier": 0.235648,
+    "workBrier": 0.236565,
+    "snapBrier": 0.237503,
+    "combinedBrier": 0.237498
   },
   "byStat": {
     "completions": {
@@ -42,22 +42,22 @@
       "combinedBrier": 0.177735
     },
     "receivingYards": {
-      "n": 20,
-      "events": 12,
+      "n": 22,
+      "events": 13,
       "weeks": 4,
-      "baseBrier": 0.239168,
-      "workBrier": 0.238342,
-      "snapBrier": 0.242096,
-      "combinedBrier": 0.242432
+      "baseBrier": 0.236914,
+      "workBrier": 0.238771,
+      "snapBrier": 0.240864,
+      "combinedBrier": 0.241169
     },
     "receptions": {
-      "n": 30,
-      "events": 17,
+      "n": 33,
+      "events": 18,
       "weeks": 4,
-      "baseBrier": 0.231682,
-      "workBrier": 0.22769,
-      "snapBrier": 0.229962,
-      "combinedBrier": 0.229719
+      "baseBrier": 0.233632,
+      "workBrier": 0.230575,
+      "snapBrier": 0.23287,
+      "combinedBrier": 0.232649
     },
     "rry": {
       "n": 2,
@@ -69,13 +69,13 @@
       "combinedBrier": 0.274177
     },
     "rushingAttempts": {
-      "n": 15,
-      "events": 14,
+      "n": 16,
+      "events": 15,
       "weeks": 4,
-      "baseBrier": 0.238357,
-      "workBrier": 0.239128,
-      "snapBrier": 0.241694,
-      "combinedBrier": 0.241694
+      "baseBrier": 0.244236,
+      "workBrier": 0.244959,
+      "snapBrier": 0.247365,
+      "combinedBrier": 0.247365
     },
     "rushingYards": {
       "n": 10,
@@ -87,7 +87,7 @@
       "combinedBrier": 0.224086
     }
   },
-  "status": "collecting_data",
+  "status": "manual_review_required",
   "notes": [
     "Matched cohorts, fixed experimental weights, lower Brier is better.",
     "No provider raw records retained; no live scoring changes.",
