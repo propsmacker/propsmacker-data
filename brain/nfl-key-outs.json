@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-27T22:31:15.858Z",
+ "generatedAt": "2026-12-28T00:31:16.272Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -228,7 +228,7 @@
    {
     "n": "Wan'Dale Robinson",
     "pos": "WR",
-    "status": "Injured Reserve",
+    "status": "Injured reserve",
     "lastWeek": 10,
     "isNew": false
    }
