@@ -1,167 +1,87 @@
 {
- "day": "2026-12-27",
+ "day": "2026-12-28",
  "starts": [
   [
-   "2026-12-27T18:00:00.000Z",
-   "NFL",
-   "Atlanta Falcons"
-  ],
-  [
-   "2026-12-27T18:00:00.000Z",
-   "NFL",
-   "Miami Dolphins"
-  ],
-  [
-   "2026-12-27T18:00:00.000Z",
-   "NFL",
-   "New Orleans Saints"
-  ],
-  [
-   "2026-12-27T18:00:00.000Z",
-   "NFL",
-   "New York Jets"
-  ],
-  [
-   "2026-12-27T18:00:00.000Z",
-   "NFL",
-   "Pittsburgh Steelers"
-  ],
-  [
-   "2026-12-27T18:00:00.000Z",
-   "NFL",
-   "Baltimore Ravens"
-  ],
-  [
-   "2026-12-27T20:00:00.000Z",
+   "2026-12-28T19:00:00.000Z",
    "NHL",
-   "Chicago Blackhawks"
+   "Minnesota Wild"
   ],
   [
-   "2026-12-27T20:30:00.000Z",
+   "2026-12-29T00:00:00.000Z",
+   "NHL",
+   "Buffalo Sabres"
+  ],
+  [
+   "2026-12-29T00:00:00.000Z",
+   "NHL",
+   "Florida Panthers"
+  ],
+  [
+   "2026-12-29T00:00:00.000Z",
+   "NHL",
+   "Washington Capitals"
+  ],
+  [
+   "2026-12-29T00:00:00.000Z",
+   "NHL",
+   "Carolina Hurricanes"
+  ],
+  [
+   "2026-12-29T00:00:00.000Z",
+   "NHL",
+   "Winnipeg Jets"
+  ],
+  [
+   "2026-12-29T00:30:00.000Z",
    "NBA",
-   "Houston Rockets"
+   "Toronto Raptors"
   ],
   [
-   "2026-12-27T21:05:00.000Z",
+   "2026-12-29T01:00:00.000Z",
+   "NBA",
+   "Boston Celtics"
+  ],
+  [
+   "2026-12-29T01:15:00.000Z",
    "NFL",
-   "Las Vegas Raiders"
+   "Detroit Lions"
   ],
   [
-   "2026-12-27T21:25:00.000Z",
-   "NFL",
-   "Kansas City Chiefs"
+   "2026-12-29T02:00:00.000Z",
+   "NBA",
+   "Phoenix Suns"
   ],
   [
-   "2026-12-27T22:00:00.000Z",
+   "2026-12-29T02:30:00.000Z",
    "NHL",
-   "St. Louis Blues"
+   "Vancouver Canucks"
   ],
   [
-   "2026-12-27T23:00:00.000Z",
-   "NBA",
-   "Cleveland Cavaliers"
-  ],
-  [
-   "2026-12-27T23:00:00.000Z",
-   "NBA",
-   "Miami Heat"
-  ],
-  [
-   "2026-12-27T23:00:00.000Z",
-   "NBA",
-   "New York Knicks"
-  ],
-  [
-   "2026-12-27T23:00:00.000Z",
-   "NBA",
-   "Orlando Magic"
-  ],
-  [
-   "2026-12-27T23:00:00.000Z",
-   "NBA",
-   "Sacramento Kings"
-  ],
-  [
-   "2026-12-27T23:00:00.000Z",
-   "NHL",
-   "Columbus Blue Jackets"
-  ],
-  [
-   "2026-12-28T00:00:00.000Z",
-   "NBA",
-   "Detroit Pistons"
-  ],
-  [
-   "2026-12-28T00:00:00.000Z",
-   "NBA",
-   "San Antonio Spurs"
-  ],
-  [
-   "2026-12-28T00:00:00.000Z",
-   "NHL",
-   "Montreal Canadiens"
-  ],
-  [
-   "2026-12-28T00:00:00.000Z",
-   "NHL",
-   "New Jersey Devils"
-  ],
-  [
-   "2026-12-28T00:00:00.000Z",
-   "NHL",
-   "New York Islanders"
-  ],
-  [
-   "2026-12-28T01:00:00.000Z",
+   "2026-12-29T03:30:00.000Z",
    "NBA",
    "Denver Nuggets"
-  ],
-  [
-   "2026-12-28T01:00:00.000Z",
-   "NHL",
-   "Anaheim Ducks"
-  ],
-  [
-   "2026-12-28T01:20:00.000Z",
-   "NFL",
-   "Dallas Cowboys"
-  ],
-  [
-   "2026-12-28T01:30:00.000Z",
-   "NBA",
-   "Golden State Warriors"
-  ],
-  [
-   "2026-12-28T02:00:00.000Z",
-   "NBA",
-   "LA Clippers"
-  ],
-  [
-   "2026-12-28T02:00:00.000Z",
-   "NBA",
-   "Los Angeles Lakers"
   ]
  ],
  "pulls": [
   {
-   "at": "2026-12-27T10:00:00.000Z",
+   "at": "2026-12-28T10:00:00.000Z",
    "why": "Morning picks"
   },
   {
-   "at": "2026-12-27T17:30:00.000Z",
-   "why": "Before 6 games (NFL)"
-  },
-  {
-   "at": "2026-12-27T22:30:00.000Z",
-   "why": "Before 11 games (NBA, NHL)"
-  },
-  {
-   "at": "2026-12-28T00:30:00.000Z",
-   "why": "Before 6 games (NBA, NHL, NFL)"
-  },
-  {
-   "at": "2026-12-28T02:15:00.000Z",
+   "at": "2026-12-28T16:45:00.000Z",
    "why": "Keeps lines fresh"
+  },
+  {
+   "at": "2026-12-28T23:30:00.000Z",
+   "why": "Before 8 games (NHL, NBA, NFL)"
+  },
+  {
+   "at": "2026-12-29T01:30:00.000Z",
+   "why": "Before 2 games (NBA, NHL)"
+  },
+  {
+   "at": "2026-12-29T03:00:00.000Z",
+   "why": "Before 1 game (NBA)"
   }
  ]
 }
