@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-28T02:15:52.126Z",
+ "generatedAt": "2026-12-28T05:58:55.888Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -10,14 +10,14 @@
    {
     "n": "Puka Nacua",
     "pos": "WR",
-    "status": "Injured reserve",
+    "status": "Injured Reserve",
     "lastWeek": 9,
     "isNew": false
    },
    {
     "n": "Davante Adams",
     "pos": "WR",
-    "status": "Out",
+    "status": "Injured Reserve",
     "lastWeek": 6,
     "isNew": false
    }
@@ -36,6 +36,15 @@
     "status": "Out",
     "lastWeek": 15,
     "isNew": true
+   }
+  ],
+  "MIN": [
+   {
+    "n": "Carson Wentz",
+    "pos": "QB",
+    "status": "Out",
+    "lastWeek": 11,
+    "isNew": false
    }
   ],
   "ARI": [
@@ -150,7 +159,7 @@
    {
     "n": "TreVeyon Henderson",
     "pos": "RB",
-    "status": "Out",
+    "status": "Injured Reserve",
     "lastWeek": 7,
     "isNew": false
    },
@@ -198,7 +207,7 @@
    {
     "n": "Michael Penix Jr.",
     "pos": "QB",
-    "status": "Injured reserve",
+    "status": "Injured Reserve",
     "lastWeek": 13,
     "isNew": true
    },
@@ -228,7 +237,7 @@
    {
     "n": "Wan'Dale Robinson",
     "pos": "WR",
-    "status": "Injured reserve",
+    "status": "Injured Reserve",
     "lastWeek": 10,
     "isNew": false
    }
@@ -274,6 +283,22 @@
     "status": "Out",
     "lastWeek": 14,
     "isNew": true
+   }
+  ],
+  "CHI": [
+   {
+    "n": "Kyle Monangai",
+    "pos": "RB",
+    "status": "Doubtful",
+    "lastWeek": 15,
+    "isNew": true
+   },
+   {
+    "n": "Case Keenum",
+    "pos": "QB",
+    "status": "Out",
+    "lastWeek": 5,
+    "isNew": false
    }
   ],
   "NYG": [
