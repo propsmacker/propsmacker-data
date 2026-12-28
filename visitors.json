@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:23:39Z",
+ "updated": "2026-12-28T18:55:22Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
@@ -7,7 +7,7 @@
   "yesterday": 17,
   "last7": 87,
   "last30": 470,
-  "allTime": 481
+  "allTime": 486
  },
  "daily": [
   {
@@ -139,7 +139,7 @@
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 450
+   "count": 470
   }
  ],
  "referrers": [
@@ -165,19 +165,19 @@
   }
  ],
  "devices": {
-  "phone": 392,
+  "phone": 395,
   "tablet": 20,
-  "computer": 58,
+  "computer": 60,
   "unknown": 0
  },
  "browsers": [
   {
    "name": "Safari",
-   "count": 379
+   "count": 382
   },
   {
    "name": "Chrome",
-   "count": 85
+   "count": 87
   },
   {
    "name": "Direct / unknown",
@@ -191,7 +191,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 455
+   "count": 460
   },
   {
    "name": "Canada",
