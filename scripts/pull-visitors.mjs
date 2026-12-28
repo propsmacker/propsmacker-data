@@ -32,6 +32,19 @@ export function topList(stats, n = 5) {
     .map((s) => ({ name: (!s.name || s.name === "(unknown)" ? "Direct / unknown" : String(s.name)).slice(0, 80), count: s.count }));
 }
 
+// Page names only. Everything after "?" or "#" is dropped before saving (email links carry one-time codes there, and
+// visitors.json is public), and the same page is added up into one row.
+export function pageList(hits, n = 5) {
+  const by = new Map();
+  for (const h of hits || []) {
+    if (!h || h.event) continue;
+    const path = String(h.path || "/").split(/[?#]/)[0].slice(0, 120) || "/", row = by.get(path);
+    if (row) row.count += h.count || 0;
+    else by.set(path, { path, title: String(h.title || "").slice(0, 80), count: h.count || 0 });
+  }
+  return [...by.values()].sort((a, b) => b.count - a.count).slice(0, n);
+}
+
 // Plain-English device groups from GoatCounter's screen-size buckets.
 export function deviceSplit(sizes) {
   const out = { phone: 0, tablet: 0, computer: 0, unknown: 0 };
@@ -68,7 +81,7 @@ async function main() {
   const weekT = await get("stats/total", { start: d7.iso, end });
   const monthT = await get("stats/total", r30);
   const allT = await get("stats/total", { start: "2025-01-01T00:00:00Z", end });
-  const pages = await get("stats/hits", { ...r30, limit: 5 });
+  const pages = await get("stats/hits", { ...r30, limit: 50 });
   const refs = await get("stats/toprefs", { ...r30, limit: 5 });
   const sizes = await get("stats/sizes", r30);
   const browsers = await get("stats/browsers", { ...r30, limit: 4 });
@@ -88,8 +101,7 @@ async function main() {
       allTime: allT.total || 0,
     },
     daily, // last 30 days, oldest first
-    topPages: (pages.hits || []).filter((h) => !h.event).slice(0, 5)
-      .map((h) => ({ path: h.path, title: String(h.title || "").slice(0, 80), count: h.count })),
+    topPages: pageList(pages.hits),
     referrers: topList(refs.stats),
     devices: deviceSplit(sizes.stats),
     browsers: topList(browsers.stats, 4),

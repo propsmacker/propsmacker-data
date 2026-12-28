@@ -139,27 +139,7 @@
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 446
-  },
-  {
-   "path": "/?token_hash=9ef7b8897f45c3631242e341ffba52082ee17abdb28ec6d1c2a93330&type=email",
-   "title": "Prop$macker",
-   "count": 1
-  },
-  {
-   "path": "/?token_hash=274eca48d0f09849a341824c9b73288a2b19c1fda19a02f8e202e02f&type=email",
-   "title": "Prop$macker",
-   "count": 1
-  },
-  {
-   "path": "/?token_hash=ba48623a5ad0ec05e166f633da7b12ad5c377e457b3300519d139385&type=email",
-   "title": "Prop$macker",
-   "count": 1
-  },
-  {
-   "path": "/?token_hash=ef72b944e0fdbcdd2a9b3de9ca9e70b52649971841816fc166f59f89&type=email",
-   "title": "Prop$macker",
-   "count": 1
+   "count": 450
   }
  ],
  "referrers": [
