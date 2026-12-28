@@ -9275,5 +9275,359 @@
         "reason": "insufficient_eligible_legs"
       }
     ]
+  },
+  "2026-12-28|nba": {
+    "version": 1,
+    "day": "2026-12-28",
+    "league": "nba",
+    "capturedAt": "2026-12-28T18:45:42.975Z",
+    "sourceAt": "2026-12-28T18:45:42.975Z",
+    "reliabilityAt": "2026-12-28T16:18:56.547Z",
+    "pool": 39,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910208",
+            "pid": "4251",
+            "name": "Paul George",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -140,
+            "prob": 0.5887601685393258,
+            "ai": 80,
+            "time": "2026-12-29T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910210",
+            "pid": "3138196",
+            "name": "Cameron Johnson",
+            "k": "pra",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5678329695431472,
+            "ai": 80,
+            "time": "2026-12-29T03:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910209",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.6069629695431472,
+            "ai": 64,
+            "time": "2026-12-29T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910208",
+            "pid": "4251",
+            "name": "Paul George",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -140,
+            "prob": 0.5887601685393258,
+            "ai": 80,
+            "time": "2026-12-29T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910208",
+            "pid": "4351852",
+            "name": "Mitchell Robinson",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 6.5,
+            "price": -135,
+            "prob": 0.576739411333659,
+            "ai": 80,
+            "time": "2026-12-29T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910210",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "ra",
+            "dir": "under",
+            "line": 19.5,
+            "price": -115,
+            "prob": 0.55824,
+            "ai": 80,
+            "time": "2026-12-29T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910207",
+            "pid": "4395628",
+            "name": "Zion Williamson",
+            "k": "points",
+            "dir": "over",
+            "line": 21.5,
+            "price": -110,
+            "prob": 0.5366810526315791,
+            "ai": 65,
+            "time": "2026-12-29T00:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910209",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.6069629695431472,
+            "ai": 64,
+            "time": "2026-12-29T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910208",
+            "pid": "4251",
+            "name": "Paul George",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -140,
+            "prob": 0.5887601685393258,
+            "ai": 80,
+            "time": "2026-12-29T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910210",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "ra",
+            "dir": "under",
+            "line": 19.5,
+            "price": -115,
+            "prob": 0.55824,
+            "ai": 80,
+            "time": "2026-12-29T03:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910208",
+            "pid": "4593841",
+            "name": "Baylor Scheierman",
+            "k": "pr",
+            "dir": "over",
+            "line": 10.5,
+            "price": -115,
+            "prob": 0.56391,
+            "ai": 80,
+            "time": "2026-12-29T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910207",
+            "pid": "4397136",
+            "name": "Saddiq Bey",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 3.5,
+            "price": 110,
+            "prob": 0.5091348314606742,
+            "ai": 64,
+            "time": "2026-12-29T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910209",
+            "pid": "4278585",
+            "name": "Collin Gillespie",
+            "k": "assists",
+            "dir": "over",
+            "line": 3.5,
+            "price": -120,
+            "prob": 0.5423489473684211,
+            "ai": 60,
+            "time": "2026-12-29T02:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910209",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.6069629695431472,
+            "ai": 64,
+            "time": "2026-12-29T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910208",
+            "pid": "4251",
+            "name": "Paul George",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -140,
+            "prob": 0.5887601685393258,
+            "ai": 80,
+            "time": "2026-12-29T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910210",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "ra",
+            "dir": "under",
+            "line": 19.5,
+            "price": -115,
+            "prob": 0.55824,
+            "ai": 80,
+            "time": "2026-12-29T03:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910209",
+            "pid": "4997536",
+            "name": "Gui Santos",
+            "k": "assists",
+            "dir": "under",
+            "line": 2.5,
+            "price": 130,
+            "prob": 0.4805818078668683,
+            "ai": 64,
+            "time": "2026-12-29T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910209",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.6069629695431472,
+            "ai": 64,
+            "time": "2026-12-29T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910207",
+            "pid": "4397136",
+            "name": "Saddiq Bey",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 3.5,
+            "price": 110,
+            "prob": 0.5091348314606742,
+            "ai": 64,
+            "time": "2026-12-29T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910208",
+            "pid": "4593841",
+            "name": "Baylor Scheierman",
+            "k": "pr",
+            "dir": "over",
+            "line": 10.5,
+            "price": -115,
+            "prob": 0.56391,
+            "ai": 80,
+            "time": "2026-12-29T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910210",
+            "pid": "3112335",
+            "name": "Nikola Jokic",
+            "k": "ra",
+            "dir": "under",
+            "line": 19.5,
+            "price": -115,
+            "prob": 0.55824,
+            "ai": 80,
+            "time": "2026-12-29T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910207",
+            "pid": "4684272",
+            "name": "Ja'Kobe Walter",
+            "k": "points",
+            "dir": "under",
+            "line": 11.5,
+            "price": -115,
+            "prob": 0.55628,
+            "ai": 79,
+            "time": "2026-12-29T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910210",
+            "pid": "4397002",
+            "name": "Ayo Dosunmu",
+            "k": "points",
+            "dir": "under",
+            "line": 18.5,
+            "price": -120,
+            "prob": 0.5653089473684211,
+            "ai": 79,
+            "time": "2026-12-29T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910208",
+            "pid": "4065648",
+            "name": "Jayson Tatum",
+            "k": "pr",
+            "dir": "over",
+            "line": 35.5,
+            "price": -105,
+            "prob": 0.5188620304568528,
+            "ai": 62,
+            "time": "2026-12-29T01:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
