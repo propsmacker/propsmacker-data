@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T10:24:53.742Z",
+  "updated": "2026-12-28T16:18:59.415Z",
   "version": 1,
   "mode": "shadow_only",
   "all": {
@@ -268,8 +268,7 @@
         "status": "no_improvement",
         "excluded": {
           "missing_forecast": 5736,
-          "unverified_final": 135,
-          "pending": 11,
+          "unverified_final": 146,
           "duplicate_market": 78
         },
         "byMarket": {
@@ -339,8 +338,8 @@
         "status": "collecting_data",
         "excluded": {
           "missing_forecast": 476,
-          "unverified_final": 18,
-          "pending": 24,
+          "unverified_final": 22,
+          "pending": 20,
           "duplicate_market": 24
         },
         "byMarket": {
@@ -443,8 +442,8 @@
         "status": "no_improvement",
         "excluded": {
           "missing_forecast": 41,
-          "unverified_final": 1,
-          "pending": 13,
+          "unverified_final": 2,
+          "pending": 12,
           "duplicate_market": 14
         },
         "byMarket": {

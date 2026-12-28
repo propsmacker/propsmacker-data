@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T10:24:58.162Z",
+  "updated": "2026-12-28T16:19:02.394Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -24,8 +24,8 @@
   "excluded": {
     "not_captured": 298,
     "unknown": 25,
-    "invalid_or_push": 21,
-    "unverified_or_pending": 26
+    "invalid_or_push": 25,
+    "unverified_or_pending": 22
   },
   "all": {
     "n": 816,

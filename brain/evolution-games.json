@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T10:24:49.593Z",
+  "updated": "2026-12-28T16:18:56.420Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
@@ -173,7 +173,7 @@
     "No automatic promotion or additional paid provider requests."
   ],
   "grading": {
-    "changed": 49,
+    "changed": 0,
     "pending": 10,
     "corrections": 0
   },

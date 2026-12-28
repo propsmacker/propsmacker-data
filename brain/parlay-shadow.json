@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-28T10:24:50.813Z",
+  "updated": "2026-12-28T16:18:57.139Z",
   "mode": "shadow_only",
   "promotion": "manual_only",
   "groups": {
@@ -52,8 +52,8 @@
       "challengerWins": 3,
       "baselineLosses": 7,
       "challengerLosses": 7,
-      "pending": 1,
-      "reduced": 1,
+      "pending": 0,
+      "reduced": 2,
       "baselineOnly": {
         "W": 0,
         "L": 1,
@@ -125,8 +125,8 @@
       "baselineOnly": {
         "W": 0,
         "L": 7,
-        "pending": 1,
-        "reduced": 2
+        "pending": 0,
+        "reduced": 3
       },
       "days": [],
       "baselineHitRate": null,
