@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {asOf,inputsFor,summarize} from "../scripts/sim-replay.mjs";
+import {asOf,inputsFor,summarize,liveChecks,oneStrong} from "../scripts/sim-replay.mjs";
 
 test("uses the last player-data snapshot at or before the pick was first logged",()=>{
  const list=[{h:"a",t:100},{h:"b",t:200},{h:"c",t:300}];
@@ -26,4 +26,23 @@ test("scores probability accuracy, raw calibration and tier hit rates",()=>{
  assert.equal(s.n,3);assert.equal(s.tiers.Strong.hitRate,1);assert.equal(s.tiers.Lean.hitRate,.5);assert.equal(s.tiers.Good.hitRate,null);
  assert.ok(Math.abs(s.marketLogLoss-Math.log(2))<1e-9);
  assert.equal(s.calibration["0.55"].n,2);assert.equal(s.calibration["0.55"].hit,.5);
+});
+
+test("applies the live site's checks in order after the simulator",()=>{
+ const g={ai:85,rating:"Strong",edge:.06,prob:.58},p=(first={},trap=[])=>({first,features:{trap}});
+ const ai=(...a)=>liveChecks(...a).ai;
+ assert.equal(ai(p(),g),85);assert.equal(ai(p({},["easy"]),g),77);assert.equal(ai(p({},["easy","move"]),g),70);
+ assert.equal(ai(p({marketMove:{dir:"against"}}),g),79);assert.equal(ai(p({marketMove:{dir:"against"},positionDefense:{fav:-.1}}),g),64);
+ assert.equal(liveChecks(p({blowoutHold:{spread:-14}}),g).rating,"Lean");
+ assert.equal(liveChecks(p({teammateGuard:{pull:true}}),g).pulled,true);
+ // Teammate out: both grades have to agree, and nothing reaches Strong.
+ const settle=(a,n)=>({ai:a>=65&&n.ai>=65?Math.min(a,n.ai,79):Math.min(n.ai,64)});
+ assert.equal(ai(p(),g,{...g,ai:90},settle),79);assert.equal(ai(p(),g,{...g,ai:50},settle),50);
+ assert.equal(ai(p({blowoutHold:{spread:-14}}),{...g,ai:40},{...g,ai:90},settle),40); // a hold can't be lifted by the regrade
+});
+
+test("one Strong per player per game",()=>{
+ const x=(group,ai)=>({group,final:{ai,rating:"Strong"}});
+ const rows=oneStrong([x("a",82),x("a",90),x("b",81)]);
+ assert.deepEqual(rows.map(r=>r.final.rating),["Good","Strong","Strong"]);
 });

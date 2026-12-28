@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "policy": "nfl-8of10-shadow-v1",
+ "mode": "shadow_only",
+ "updated": "2026-12-28T18:17:09.584Z",
+ "startedOn": "2026-12-28",
+ "note": "Trial rule: NFL Strong/Good overs need about 8 of the last 10, or they drop to Lean. Not live. dropped losing units while kept wins means the rule would have helped. background is where the idea came from, so judge the rule on tracked only.",
+ "review": {
+  "afterPicks": 30,
+  "picksSoFar": 0,
+  "ready": false
+ },
+ "tracked": {
+  "currentRule": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "kept": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "dropped": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "strongNow": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "strongKept": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  }
+ },
+ "trackedOnePerPlayer": {
+  "currentRule": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "kept": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "dropped": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "strongNow": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "strongKept": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  }
+ },
+ "byDay": {},
+ "background": {
+  "Dec 15-27": {
+   "currentRule": {
+    "won": 23,
+    "lost": 26,
+    "hitRate": 46.9,
+    "units": -6.4
+   },
+   "kept": {
+    "won": 10,
+    "lost": 3,
+    "hitRate": 76.9,
+    "units": 5.1
+   },
+   "dropped": {
+    "won": 13,
+    "lost": 23,
+    "hitRate": 36.1,
+    "units": -11.5
+   },
+   "strongNow": {
+    "won": 12,
+    "lost": 12,
+    "hitRate": 50,
+    "units": -1.9
+   },
+   "strongKept": {
+    "won": 6,
+    "lost": 2,
+    "hitRate": 75,
+    "units": 2.9
+   }
+  }
+ }
+}

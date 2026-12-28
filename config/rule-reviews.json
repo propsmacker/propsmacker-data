@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "note": "Every live rule that holds or lowers picks, or sets a league's ratings, with the day it must be looked at again. After a review, move reviewBy forward or change the rule. kind hold = picks the rule keeps off the board or lowers (they should be losing); kind rating = picks the rule promotes (they should be winning).",
+ "rules": [
+  {"id": "nfl-unders-hold", "name": "NFL unders held out of the picks", "kind": "hold", "since": "2026-12-15", "reviewBy": "2027-01-12"},
+  {"id": "nfl-trend-v1", "name": "NFL Strong/Good overs (7 and 6 of 10)", "kind": "rating", "since": "2026-12-15", "reviewBy": "2027-01-12"},
+  {"id": "nfl-market-hold", "name": "NFL rushing, completions and passing-TD overs held", "kind": "hold", "since": "2026-12-15", "reviewBy": "2027-01-12"},
+  {"id": "nba-market-hold", "name": "NBA threes, steals and blocks held", "kind": "hold", "since": "2026-12-15", "reviewBy": "2027-01-14"},
+  {"id": "nba-pts-ast-over-hold", "name": "NBA Pts+Ast overs held", "kind": "hold", "since": "2026-12-16", "reviewBy": "2027-01-14"},
+  {"id": "market-recheck-v1", "name": "Line moved against: drop a tier", "kind": "hold", "since": "2026-12-16", "reviewBy": "2027-01-14"},
+  {"id": "dvp-tough-v1", "name": "NBA tough position matchup: drop a tier", "kind": "hold", "since": "2026-12-16", "reviewBy": "2027-01-14"},
+  {"id": "teammate-out-v1", "name": "NBA picks pulled when a key teammate is out", "kind": "hold", "since": "2026-12-18", "reviewBy": "2027-01-14"},
+  {"id": "blowout-hold-v1", "name": "NBA overs with High blowout risk held at Lean", "kind": "hold", "since": "2026-12-21", "reviewBy": "2027-01-14"},
+  {"id": "nba-agree-v2", "name": "NBA Strong without needing 7 of 10", "kind": "rating", "since": "2026-12-21", "reviewBy": "2027-01-14"},
+  {"id": "teammate-regrade-v1", "name": "NBA picks lowered by the teammate-out regrade", "kind": "hold", "since": "2026-12-22", "reviewBy": "2027-01-14"}
+ ]
+}

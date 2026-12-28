@@ -10,6 +10,11 @@
 // --baseline / --candidate: copies of the site's sim-engine.js (the site repo is private, so pass a path).
 // The last --holdout-days game days are reported separately: judge a change there, not on days it was tuned on.
 // Needs real git history (fetch with --depth=1000 or more); picks with no earlier player-data commit are skipped.
+//
+// Each pick is scored twice: as the simulator rated it, and after the checks the live site runs next (trap cut, line-move
+// drop, tough-matchup drop, blowout hold, teammate-out regrade and pull, one Strong per player). Those checks replay what
+// was logged when the pick was first posted, so a check only applies from the day it went live. The regrade is re-simulated
+// and needs the site's teammate-guard.js (--guard path; default: next to the engine). Judge a change on "after live checks".
 // Read-only: no network calls, nothing written unless --json is given.
 import fs from "node:fs";
 import path from "node:path";
@@ -38,6 +43,31 @@ export function inputsFor(p,player){
   };
 }
 
+// ---- the live checks after the simulator (index.html buildPicks) ----
+const label=ai=>ai>=80?"Strong":ai>=65?"Good":"Lean"; // same cuts as RT on the site
+const drop=ai=>ai>=80?79:ai>=65?64:ai;                // same as dropTier in sim-engine.js
+// grade: the simulator's grade. regraded: the same grade re-simulated without the missing teammate (or null).
+export function liveChecks(p,grade,regraded=null,settle=null){
+  const f=p.first||{},codes=Array.isArray(p.features?.trap)?p.features.trap:[];
+  let ai=codes.length?Math.max(1,grade.ai-(codes.length>=2?15:8)):grade.ai;
+  const moved=f.marketMove?.dir==="against",blowout=!!f.blowoutHold;
+  if(moved)ai=drop(ai);
+  if(f.positionDefense)ai=drop(ai);
+  if(blowout)ai=Math.min(ai,64);
+  if(regraded){const s=settle(ai,regraded,grade.edge).ai;ai=codes.length||moved||blowout?Math.min(s,Math.max(ai,1)):s;}
+  const g=regraded||grade;
+  return{...g,ai,rating:label(ai),pulled:f.teammateGuard?.pull===true};
+}
+// One Strong per player per game: his other markets posted at the same time top out at Good.
+export function oneStrong(rows){
+  const seen=new Set();
+  for(const x of [...rows].sort((a,b)=>(b.final?.ai??0)-(a.final?.ai??0))){
+    if(x.final?.rating!=="Strong")continue;
+    if(seen.has(x.group))x.final={...x.final,ai:79,rating:"Good"};else seen.add(x.group);
+  }
+  return rows;
+}
+
 const LL=(p,y)=>{p=Math.min(Math.max(p,1e-4),1-1e-4);return -(y*Math.log(p)+(1-y)*Math.log(1-p))};
 // Scores one engine's replays: probability accuracy, raw simulator calibration and tier hit rates.
 export function summarize(results){
@@ -57,13 +87,13 @@ export function summarize(results){
 function args(argv){
   const o={holdoutDays:4,runs:10000};
   for(let i=0;i<argv.length;i++){const a=argv[i],v=argv[i+1];
-    if(a==="--baseline")o.baseline=v,i++;else if(a==="--candidate")o.candidate=v,i++;else if(a==="--holdout-days")o.holdoutDays=+v,i++;
+    if(a==="--baseline")o.baseline=v,i++;else if(a==="--candidate")o.candidate=v,i++;else if(a==="--guard")o.guard=v,i++;else if(a==="--holdout-days")o.holdoutDays=+v,i++;
     else if(a==="--runs")o.runs=+v,i++;else if(a==="--json")o.json=v,i++;else if(a==="--root")o.root=v,i++;else throw Error("Unknown option "+a);}
   if(!o.baseline)throw Error("Pass --baseline path/to/sim-engine.js (and optionally --candidate)");
   return o;
 }
 
-export function replay({root=process.cwd(),engines,runs=10000}){
+export function replay({root=process.cwd(),engines,runs=10000,settle=null}){
   const git=a=>execFileSync("git",["-C",root,...a],{encoding:"utf8",maxBuffer:1<<28});
   const commits={};
   for(const lg of LEAGUES)commits[lg]=git(["log","--format=%H %cI","HEAD","--","player-data/"+lg+".json"]).trim().split("\n").filter(Boolean)
@@ -73,7 +103,7 @@ export function replay({root=process.cwd(),engines,runs=10000}){
     if(!cache.has(key)){if(cache.size>6)cache.delete(cache.keys().next().value);
       cache.set(key,new Map((JSON.parse(git(["show",c.h+":player-data/"+lg+".json"])).TP||[]).map(p=>[String(p.id),p])));}
     return cache.get(key);};
-  const out=Object.fromEntries(Object.keys(engines).map(k=>[k,[]]));let skipped=0,reproduced=0,checked=0;
+  const out=Object.fromEntries(Object.keys(engines).map(k=>[k,[]]));let skipped=0,reproduced=0,checked=0,noGuard=0;
   const days=fs.readdirSync(path.join(root,"picks-log")).filter(f=>/^\d{4}-\d{2}-\d{2}\.json$/.test(f)&&f.slice(0,10)>=MODEL_START).sort();
   for(const f of days){
     const rf=path.join(root,"picks-results",f);if(!fs.existsSync(rf))continue;
@@ -87,11 +117,23 @@ export function replay({root=process.cwd(),engines,runs=10000}){
         const sim=E.simulate({...inp.sim,runs});if(!sim){if(name==="baseline")skipped++;continue;}
         const grade=E.gradeSide({sim,...inp.grade});
         if(name==="baseline"&&Number.isFinite(p.simHits)&&runs===E.RUNS&&p.ratingPolicy){checked++;if(grade&&Math.abs(grade.hits/grade.runs-p.simHits/1e4)<=.015)reproduced++;}
-        out[name].push({day:f.slice(0,10),key:k,lg:p.lg,win:r.r==="W"?1:0,fair:p.fair,grade});
+        // The regrade scales his stats the way simFor does (mult), under the same seed.
+        const mult=p.first.teammateRegrade?.mult;let final=null;
+        if(grade){
+          let again=null;
+          if(Number.isFinite(mult)){
+            if(settle){const s2=E.simulate({...inp.sim,games:inp.sim.games.map(q=>({...q,v:q.v*mult})),runs});again=s2?E.gradeSide({sim:s2,...inp.grade}):null;}
+            else if(name==="baseline")noGuard++;
+          }
+          final=liveChecks(p,grade,again,settle);
+        }
+        out[name].push({day:f.slice(0,10),key:k,lg:p.lg,win:r.r==="W"?1:0,fair:p.fair,grade,final,group:[f,p.pid,p.eid,p.first.at].join("|"),logged:p.ratingPolicy?p.first.rating??null:null});
       }
     }
   }
-  return{results:out,skipped,reproduced,checked};
+  for(const rows of Object.values(out))oneStrong(rows);
+  const live=out.baseline.filter(x=>x.logged&&x.final),same=live.filter(x=>x.final.rating===x.logged).length;
+  return{results:out,skipped,reproduced,checked,ratingsMatched:same,ratingsChecked:live.length,noGuard};
 }
 
 function line(label,s){
@@ -102,19 +144,27 @@ function line(label,s){
 if(process.argv[1]&&path.resolve(process.argv[1])===path.resolve(new URL(import.meta.url).pathname)){
   const o=args(process.argv.slice(2)),root=path.resolve(o.root||process.cwd());
   const engines={baseline:require(path.resolve(o.baseline))};if(o.candidate)engines.candidate=require(path.resolve(o.candidate));
-  const {results,skipped,reproduced,checked}=replay({root,engines,runs:o.runs});
+  const guard=path.resolve(o.guard||path.join(path.dirname(path.resolve(o.baseline)),"teammate-guard.js"));
+  if(o.guard&&!fs.existsSync(guard))throw Error("No teammate-guard.js at "+guard);
+  const settle=fs.existsSync(guard)?require(guard).settle:null;
+  const {results,skipped,reproduced,checked,ratingsMatched,ratingsChecked,noGuard}=replay({root,engines,runs:o.runs,settle});
   const allDays=[...new Set(results.baseline.map(x=>x.day))].sort(),cut=allDays[Math.max(0,allDays.length-o.holdoutDays)];
-  const report={modelStart:MODEL_START,holdoutFrom:cut,skipped,baselineReproducesLog:checked?`${reproduced}/${checked}`:"not checked (use --runs 10000)",engines:{}};
+  const report={modelStart:MODEL_START,holdoutFrom:cut,skipped,baselineReproducesLog:checked?`${reproduced}/${checked}`:"not checked (use --runs 10000)",liveChecksReproduceLog:`${ratingsMatched}/${ratingsChecked}`,engines:{}};
   console.log(`Replayed ${results.baseline.length} graded picks since ${MODEL_START} (${skipped} skipped: no earlier player data).`);
   console.log(`Baseline reproduces the logged simulations: ${report.baselineReproducesLog} (within 1.5 pts; picks since the current rating policy).`);
+  console.log(`Baseline plus live checks reproduces the logged Strong/Good/Lean: ${report.liveChecksReproduceLog}.`);
+  if(noGuard)console.log(`WARNING: teammate-guard.js not found, so ${noGuard} teammate-out regrades were skipped. Pass --guard path/to/teammate-guard.js.`);
   for(const [name,res] of Object.entries(results)){
     const all=summarize(res),earlier=summarize(res.filter(x=>x.day<cut)),holdout=summarize(res.filter(x=>x.day>=cut));
-    report.engines[name]={all,earlier,holdout};
+    const after=q=>summarize(q.filter(x=>x.final&&!x.final.pulled).map(x=>({...x,grade:x.final})));
+    const live={all:after(res),earlier:after(res.filter(x=>x.day<cut)),holdout:after(res.filter(x=>x.day>=cut))};
+    report.engines[name]={all,earlier,holdout,afterLiveChecks:live};
     console.log(`\n== ${name}`);console.log(line("earlier days (tuning)",earlier));console.log(line(`last ${o.holdoutDays} days from ${cut}`,holdout));console.log(line("all days",all));
+    console.log("  after live checks:");console.log(line("earlier days (tuning)",live.earlier));console.log(line(`last ${o.holdoutDays} days from ${cut}`,live.holdout));console.log(line("all days",live.all));
     console.log("   raw sim said -> hit: "+Object.entries(all.calibration).sort().filter(([,c])=>c.n>=30).map(([,c])=>`${Math.round(100*c.said)}%->${Math.round(100*c.hit)}% (${c.n})`).join("  "));
   }
-  if(engines.candidate){const a=report.engines.baseline.holdout,b=report.engines.candidate.holdout;
-    console.log(`\nOn the held-out days the candidate's log loss is ${b.logLoss<a.logLoss?"BETTER":"NOT better"} (${(b.logLoss-a.logLoss).toFixed(4)}; lower is better).`);
+  if(engines.candidate){const a=report.engines.baseline.afterLiveChecks.holdout,b=report.engines.candidate.afterLiveChecks.holdout;
+    console.log(`\nOn the held-out days, after live checks, the candidate's log loss is ${b.logLoss<a.logLoss?"BETTER":"NOT better"} (${(b.logLoss-a.logLoss).toFixed(4)}; lower is better).`);
     console.log("Ship only if it is better on held-out days AND Strong/Good still beat Lean by more than normal ups and downs (about 5 pts per 100 picks).");}
   if(o.json)fs.writeFileSync(o.json,JSON.stringify(report,null,1));
 }

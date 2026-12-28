@@ -1,0 +1,243 @@
+{
+ "version": 1,
+ "mode": "report_only",
+ "updated": "2026-12-28T18:17:09.997Z",
+ "note": "Picks each rule touched since it went live, at the first posted price. evidence needs 50+ picks and is a pointer, not proof. recent = last 14 days. A due rule needs a person to look at it; nothing changes by itself.",
+ "due": [],
+ "against": [
+  "nfl-market-hold"
+ ],
+ "rules": [
+  {
+   "id": "nfl-unders-hold",
+   "name": "NFL unders held out of the picks",
+   "kind": "hold",
+   "since": "2026-12-15",
+   "reviewBy": "2027-01-12",
+   "due": false,
+   "evidence": "supports_rule",
+   "sinceLive": {
+    "won": 83,
+    "lost": 85,
+    "hitRate": 49.4,
+    "units": -20
+   },
+   "recent": {
+    "won": 83,
+    "lost": 85,
+    "hitRate": 49.4,
+    "units": -20
+   }
+  },
+  {
+   "id": "nfl-trend-v1",
+   "name": "NFL Strong/Good overs (7 and 6 of 10)",
+   "kind": "rating",
+   "since": "2026-12-15",
+   "reviewBy": "2027-01-12",
+   "due": false,
+   "evidence": "too_few_picks",
+   "sinceLive": {
+    "won": 23,
+    "lost": 26,
+    "hitRate": 46.9,
+    "units": -6.4
+   },
+   "recent": {
+    "won": 23,
+    "lost": 26,
+    "hitRate": 46.9,
+    "units": -6.4
+   }
+  },
+  {
+   "id": "nfl-market-hold",
+   "name": "NFL rushing, completions and passing-TD overs held",
+   "kind": "hold",
+   "since": "2026-12-15",
+   "reviewBy": "2027-01-12",
+   "due": false,
+   "evidence": "against_rule",
+   "sinceLive": {
+    "won": 70,
+    "lost": 57,
+    "hitRate": 55.1,
+    "units": 3.6
+   },
+   "recent": {
+    "won": 70,
+    "lost": 57,
+    "hitRate": 55.1,
+    "units": 3.6
+   }
+  },
+  {
+   "id": "nba-market-hold",
+   "name": "NBA threes, steals and blocks held",
+   "kind": "hold",
+   "since": "2026-12-15",
+   "reviewBy": "2027-01-14",
+   "due": false,
+   "evidence": "supports_rule",
+   "sinceLive": {
+    "won": 323,
+    "lost": 305,
+    "hitRate": 51.4,
+    "units": -37.9
+   },
+   "recent": {
+    "won": 323,
+    "lost": 305,
+    "hitRate": 51.4,
+    "units": -37.9
+   }
+  },
+  {
+   "id": "nba-pts-ast-over-hold",
+   "name": "NBA Pts+Ast overs held",
+   "kind": "hold",
+   "since": "2026-12-16",
+   "reviewBy": "2027-01-14",
+   "due": false,
+   "evidence": "supports_rule",
+   "sinceLive": {
+    "won": 105,
+    "lost": 129,
+    "hitRate": 44.9,
+    "units": -35.7
+   },
+   "recent": {
+    "won": 105,
+    "lost": 129,
+    "hitRate": 44.9,
+    "units": -35.7
+   }
+  },
+  {
+   "id": "market-recheck-v1",
+   "name": "Line moved against: drop a tier",
+   "kind": "hold",
+   "since": "2026-12-16",
+   "reviewBy": "2027-01-14",
+   "due": false,
+   "evidence": "too_few_picks",
+   "sinceLive": {
+    "won": 7,
+    "lost": 10,
+    "hitRate": 41.2,
+    "units": -4
+   },
+   "recent": {
+    "won": 7,
+    "lost": 10,
+    "hitRate": 41.2,
+    "units": -4
+   }
+  },
+  {
+   "id": "dvp-tough-v1",
+   "name": "NBA tough position matchup: drop a tier",
+   "kind": "hold",
+   "since": "2026-12-16",
+   "reviewBy": "2027-01-14",
+   "due": false,
+   "evidence": "supports_rule",
+   "sinceLive": {
+    "won": 97,
+    "lost": 116,
+    "hitRate": 45.5,
+    "units": -34.9
+   },
+   "recent": {
+    "won": 97,
+    "lost": 116,
+    "hitRate": 45.5,
+    "units": -34.9
+   }
+  },
+  {
+   "id": "teammate-out-v1",
+   "name": "NBA picks pulled when a key teammate is out",
+   "kind": "hold",
+   "since": "2026-12-18",
+   "reviewBy": "2027-01-14",
+   "due": false,
+   "evidence": "supports_rule",
+   "sinceLive": {
+    "won": 150,
+    "lost": 145,
+    "hitRate": 50.8,
+    "units": -12.6
+   },
+   "recent": {
+    "won": 150,
+    "lost": 145,
+    "hitRate": 50.8,
+    "units": -12.6
+   }
+  },
+  {
+   "id": "blowout-hold-v1",
+   "name": "NBA overs with High blowout risk held at Lean",
+   "kind": "hold",
+   "since": "2026-12-21",
+   "reviewBy": "2027-01-14",
+   "due": false,
+   "evidence": "too_few_picks",
+   "sinceLive": {
+    "won": 5,
+    "lost": 8,
+    "hitRate": 38.5,
+    "units": -3.6
+   },
+   "recent": {
+    "won": 5,
+    "lost": 8,
+    "hitRate": 38.5,
+    "units": -3.6
+   }
+  },
+  {
+   "id": "nba-agree-v2",
+   "name": "NBA Strong without needing 7 of 10",
+   "kind": "rating",
+   "since": "2026-12-21",
+   "reviewBy": "2027-01-14",
+   "due": false,
+   "evidence": "supports_rule",
+   "sinceLive": {
+    "won": 42,
+    "lost": 25,
+    "hitRate": 62.7,
+    "units": 7.5
+   },
+   "recent": {
+    "won": 42,
+    "lost": 25,
+    "hitRate": 62.7,
+    "units": 7.5
+   }
+  },
+  {
+   "id": "teammate-regrade-v1",
+   "name": "NBA picks lowered by the teammate-out regrade",
+   "kind": "hold",
+   "since": "2026-12-22",
+   "reviewBy": "2027-01-14",
+   "due": false,
+   "evidence": "too_few_picks",
+   "sinceLive": {
+    "won": 33,
+    "lost": 15,
+    "hitRate": 68.8,
+    "units": 12.8
+   },
+   "recent": {
+    "won": 33,
+    "lost": 15,
+    "hitRate": 68.8,
+    "units": 12.8
+   }
+  }
+ ]
+}
