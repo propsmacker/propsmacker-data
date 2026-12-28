@@ -9158,5 +9158,122 @@
         "reason": null
       }
     ]
+  },
+  "2026-12-28|nhl": {
+    "version": 1,
+    "day": "2026-12-28",
+    "league": "nhl",
+    "capturedAt": "2026-12-28T05:59:43.245Z",
+    "sourceAt": "2026-12-28T05:59:43.245Z",
+    "reliabilityAt": "2026-12-27T16:00:26.622Z",
+    "pool": 8,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893018",
+            "pid": "3114802",
+            "name": "Adrian Kempe",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -250,
+            "prob": 0.6916973529411765,
+            "ai": 56,
+            "time": "2026-12-29T02:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893013",
+            "pid": "4294163",
+            "name": "Rasmus Dahlin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -210,
+            "prob": 0.6696076347305389,
+            "ai": 62,
+            "time": "2026-12-29T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893018",
+            "pid": "3891952",
+            "name": "Artemi Panarin",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -135,
+            "prob": 0.609499411333659,
+            "ai": 80,
+            "time": "2026-12-29T02:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893015",
+            "pid": "5216918",
+            "name": "Cole Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6054894827586207,
+            "ai": 56,
+            "time": "2026-12-29T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893018",
+            "pid": "3891952",
+            "name": "Artemi Panarin",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -135,
+            "prob": 0.609499411333659,
+            "ai": 80,
+            "time": "2026-12-29T02:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893013",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -240,
+            "prob": 0.67806,
+            "ai": 55,
+            "time": "2026-12-29T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893015",
+            "pid": "5216918",
+            "name": "Cole Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6054894827586207,
+            "ai": 56,
+            "time": "2026-12-29T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      }
+    ]
   }
 }
