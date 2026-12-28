@@ -49,6 +49,11 @@ jobs:
         run: |
           node --test tests/nfl-8of10-shadow.test.mjs
           node scripts/nfl-8of10-shadow.mjs
+      - name: Update the teammate-out regrade trial
+        continue-on-error: true # never blocks the reports above
+        run: |
+          node --test tests/regrade-helps-shadow.test.mjs
+          node scripts/regrade-helps-shadow.mjs
       - name: Check which live rules are due for a review
         continue-on-error: true # never blocks the reports above
         run: |
@@ -58,7 +63,7 @@ jobs:
         run: |
           git config user.name "propsmacker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add brain/best-bet-shadow.json brain/pinnacle-shadow.json brain/good-under-shadow.json brain/rating-trials-shadow.json brain/nfl-8of10-shadow.json brain/rule-reviews.json
+          git add brain/best-bet-shadow.json brain/pinnacle-shadow.json brain/good-under-shadow.json brain/rating-trials-shadow.json brain/nfl-8of10-shadow.json brain/rule-reviews.json brain/regrade-helps-shadow.json
           if git diff --cached --quiet; then echo "No changes to save."; exit 0; fi
           git commit -m "Quiet tracking: Best Bet + Pinnacle check"
           for attempt in 1 2 3 4; do

@@ -1,0 +1,116 @@
+{
+ "version": 1,
+ "policy": "regrade-helps-shadow-v1",
+ "mode": "shadow_only",
+ "updated": "2026-12-28T18:31:31.697Z",
+ "startedOn": "2026-12-28",
+ "note": "Trial rule: the teammate-out regrade can't lower an NBA pick it likes more. Not live. restored = picks that would get their old rating back; if they win and make units, the rule would have helped. stillLowered = picks the regrade likes less, unchanged. Judge on tracked only.",
+ "review": {
+  "afterRestoredPicks": 30,
+  "soFar": 0,
+  "ready": false
+ },
+ "tracked": {
+  "restoredFromLean": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "restoredToStrong": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "stillLowered": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "strongNow": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "strongTrial": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "goodNow": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  },
+  "goodTrial": {
+   "won": 0,
+   "lost": 0,
+   "hitRate": null,
+   "units": 0
+  }
+ },
+ "trackedRestoredOnePerPlayer": {
+  "won": 0,
+  "lost": 0,
+  "hitRate": null,
+  "units": 0
+ },
+ "byDay": {},
+ "background": {
+  "Dec 22-27": {
+   "restoredFromLean": {
+    "won": 10,
+    "lost": 5,
+    "hitRate": 66.7,
+    "units": 3.4
+   },
+   "restoredToStrong": {
+    "won": 30,
+    "lost": 12,
+    "hitRate": 71.4,
+    "units": 11.4
+   },
+   "stillLowered": {
+    "won": 40,
+    "lost": 23,
+    "hitRate": 63.5,
+    "units": 10.5
+   },
+   "strongNow": {
+    "won": 0,
+    "lost": 0,
+    "hitRate": null,
+    "units": 0
+   },
+   "strongTrial": {
+    "won": 38,
+    "lost": 15,
+    "hitRate": 71.7,
+    "units": 15.1
+   },
+   "goodNow": {
+    "won": 100,
+    "lost": 64,
+    "hitRate": 61,
+    "units": 19.9
+   },
+   "goodTrial": {
+    "won": 72,
+    "lost": 54,
+    "hitRate": 57.1,
+    "units": 8.3
+   }
+  }
+ },
+ "backgroundRestoredOnePerPlayer": {
+  "won": 28,
+  "lost": 12,
+  "hitRate": 70,
+  "units": 9.6
+ }
+}
