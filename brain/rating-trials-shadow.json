@@ -2,46 +2,46 @@
  "version": 1,
  "policy": "rating-trials-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-27T16:53:07.801Z",
+ "updated": "2026-12-28T11:11:41.888Z",
  "startedOn": "2026-12-26",
  "note": "Two NBA rating changes on trial, not live. Judge them on tracked, not background. tonedSims: best pick per player per day; Now = today's rules, Trial = simulator trusted 25% instead of 35%. trades: every graded prop of a player with 4+ games since a trade; withFix ignores his old-team games and may take the other side.",
  "tonedSims": {
   "tracked": {
    "strongNow": {
-    "won": 7,
-    "lost": 4,
-    "hitRate": 63.6,
-    "units": 1.1
+    "won": 15,
+    "lost": 7,
+    "hitRate": 68.2,
+    "units": 4.2
    },
    "strongTrial": {
-    "won": 4,
-    "lost": 1,
-    "hitRate": 80,
-    "units": 2.1
+    "won": 6,
+    "lost": 2,
+    "hitRate": 75,
+    "units": 2.5
    },
    "goodNow": {
-    "won": 8,
-    "lost": 10,
-    "hitRate": 44.4,
-    "units": -3.8
+    "won": 32,
+    "lost": 25,
+    "hitRate": 56.1,
+    "units": 1.4
    },
    "goodTrial": {
-    "won": 3,
-    "lost": 6,
-    "hitRate": 33.3,
-    "units": -3.7
+    "won": 24,
+    "lost": 14,
+    "hitRate": 63.2,
+    "units": 6.1
    },
    "strongGoodNow": {
-    "won": 15,
-    "lost": 14,
-    "hitRate": 51.7,
-    "units": -2.6
+    "won": 47,
+    "lost": 32,
+    "hitRate": 59.5,
+    "units": 5.6
    },
    "strongGoodTrial": {
-    "won": 7,
-    "lost": 7,
-    "hitRate": 50,
-    "units": -1.6
+    "won": 30,
+    "lost": 16,
+    "hitRate": 65.2,
+    "units": 8.6
    }
   },
   "background": {
@@ -90,19 +90,19 @@
   "noPlayerData": 0,
   "tracked": {
    "asPosted": {
-    "won": 9,
-    "lost": 5,
-    "hitRate": 64.3,
-    "units": 2.4
+    "won": 12,
+    "lost": 10,
+    "hitRate": 54.5,
+    "units": 0.1
    },
    "withFix": {
-    "won": 9,
-    "lost": 5,
-    "hitRate": 64.3,
-    "units": 2.4
+    "won": 11,
+    "lost": 11,
+    "hitRate": 50,
+    "units": -1.8
    },
-   "players": 4,
-   "sideChanged": 0
+   "players": 5,
+   "sideChanged": 1
   },
   "checkedThrough": "2026-12-26",
   "flags": {
@@ -259,6 +259,94 @@
     "overNewTeam": 0.257,
     "newTeamGames": 7,
     "oldGamesDropped": 13
+   },
+   "nba|401910203|3936099|points|under": {
+    "n": "Derrick Jones Jr.",
+    "team": "DEN",
+    "k": "points",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.411,
+    "overNewTeam": 0.435,
+    "newTeamGames": 4,
+    "oldGamesDropped": 16
+   },
+   "nba|401910203|3936099|pr|under": {
+    "n": "Derrick Jones Jr.",
+    "team": "DEN",
+    "k": "pr",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.433,
+    "overNewTeam": 0.603,
+    "newTeamGames": 4,
+    "oldGamesDropped": 16
+   },
+   "nba|401910198|4397688|ra|under": {
+    "n": "Trey Murphy III",
+    "team": "BKN",
+    "k": "ra",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.405,
+    "overNewTeam": 0.342,
+    "newTeamGames": 6,
+    "oldGamesDropped": 14
+   },
+   "nba|401910198|4397688|totalRebounds|over": {
+    "n": "Trey Murphy III",
+    "team": "BKN",
+    "k": "totalRebounds",
+    "side": "over",
+    "newSide": "over",
+    "over": 0.659,
+    "overNewTeam": 0.591,
+    "newTeamGames": 6,
+    "oldGamesDropped": 14
+   },
+   "nba|401910198|4397688|points|over": {
+    "n": "Trey Murphy III",
+    "team": "BKN",
+    "k": "points",
+    "side": "over",
+    "newSide": "over",
+    "over": 0.7,
+    "overNewTeam": 0.69,
+    "newTeamGames": 6,
+    "oldGamesDropped": 14
+   },
+   "nba|401910198|4397688|pr|over": {
+    "n": "Trey Murphy III",
+    "team": "BKN",
+    "k": "pr",
+    "side": "over",
+    "newSide": "over",
+    "over": 0.706,
+    "overNewTeam": 0.705,
+    "newTeamGames": 6,
+    "oldGamesDropped": 14
+   },
+   "nba|401910198|4397688|pra|over": {
+    "n": "Trey Murphy III",
+    "team": "BKN",
+    "k": "pra",
+    "side": "over",
+    "newSide": "over",
+    "over": 0.728,
+    "overNewTeam": 0.707,
+    "newTeamGames": 6,
+    "oldGamesDropped": 14
+   },
+   "nba|401910198|4397688|ra|over": {
+    "n": "Trey Murphy III",
+    "team": "BKN",
+    "k": "ra",
+    "side": "over",
+    "newSide": "over",
+    "over": 0.55,
+    "overNewTeam": 0.482,
+    "newTeamGames": 6,
+    "oldGamesDropped": 14
    }
   }
  }

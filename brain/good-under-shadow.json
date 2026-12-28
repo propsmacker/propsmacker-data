@@ -2,33 +2,33 @@
  "version": 1,
  "policy": "good-under-7of10-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-27T16:52:59.558Z",
+ "updated": "2026-12-28T11:11:33.975Z",
  "startedOn": "2026-12-26",
  "note": "Trial rule: NBA Good unders need 7 of the last 10, or they drop to Lean. Not live. goodUndersDropped losing units means the rule would have helped; background is the December record the idea came from, so judge the rule on tracked only.",
  "tracked": {
   "goodUndersKept": {
-   "won": 6,
-   "lost": 6,
-   "hitRate": 50,
-   "units": -0.9
+   "won": 29,
+   "lost": 25,
+   "hitRate": 53.7,
+   "units": -0.2
   },
   "goodUndersDropped": {
-   "won": 7,
-   "lost": 13,
-   "hitRate": 35,
-   "units": -7.1
+   "won": 30,
+   "lost": 25,
+   "hitRate": 54.5,
+   "units": 0.4
   },
   "goodTierNow": {
-   "won": 20,
-   "lost": 22,
-   "hitRate": 47.6,
-   "units": -5.4
+   "won": 71,
+   "lost": 59,
+   "hitRate": 54.6,
+   "units": 1.1
   },
   "goodTierWithRule": {
-   "won": 13,
-   "lost": 9,
-   "hitRate": 59.1,
-   "units": 1.7
+   "won": 41,
+   "lost": 34,
+   "hitRate": 54.7,
+   "units": 0.7
   }
  },
  "byDay": {
@@ -40,22 +40,48 @@
     "units": -0.9
    },
    "goodUndersDropped": {
-    "won": 7,
-    "lost": 13,
-    "hitRate": 35,
-    "units": -7.1
+    "won": 8,
+    "lost": 12,
+    "hitRate": 40,
+    "units": -5.2
    },
    "goodTierNow": {
-    "won": 20,
-    "lost": 22,
-    "hitRate": 47.6,
-    "units": -5.4
+    "won": 21,
+    "lost": 21,
+    "hitRate": 50,
+    "units": -3.5
    },
    "goodTierWithRule": {
     "won": 13,
     "lost": 9,
     "hitRate": 59.1,
     "units": 1.7
+   }
+  },
+  "2026-12-27": {
+   "goodUndersKept": {
+    "won": 23,
+    "lost": 19,
+    "hitRate": 54.8,
+    "units": 0.7
+   },
+   "goodUndersDropped": {
+    "won": 22,
+    "lost": 13,
+    "hitRate": 62.9,
+    "units": 5.6
+   },
+   "goodTierNow": {
+    "won": 50,
+    "lost": 38,
+    "hitRate": 56.8,
+    "units": 4.5
+   },
+   "goodTierWithRule": {
+    "won": 28,
+    "lost": 25,
+    "hitRate": 52.8,
+    "units": -1.1
    }
   }
  },
