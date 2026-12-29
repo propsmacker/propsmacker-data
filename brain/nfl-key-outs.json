@@ -1,9 +1,9 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-29T03:01:13.442Z",
+ "generatedAt": "2026-12-29T10:42:21.542Z",
  "season": 2026,
- "week": 16,
+ "week": 17,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
  "teams": {
   "LAR": [
@@ -97,14 +97,14 @@
    {
     "n": "Joe Milton III",
     "pos": "QB",
-    "status": "Out",
+    "status": "Injured reserve",
     "lastWeek": 15,
     "isNew": true
    },
    {
     "n": "Saquon Barkley",
     "pos": "RB",
-    "status": "Out",
+    "status": "Injured reserve",
     "lastWeek": 15,
     "isNew": true
    },
@@ -168,7 +168,7 @@
     "pos": "RB",
     "status": "Injured reserve",
     "lastWeek": 13,
-    "isNew": true
+    "isNew": false
    }
   ],
   "SEA": [
@@ -196,13 +196,6 @@
   ],
   "ATL": [
    {
-    "n": "Michael Penix Jr.",
-    "pos": "QB",
-    "status": "Injured Reserve",
-    "lastWeek": 13,
-    "isNew": true
-   },
-   {
     "n": "Bijan Robinson",
     "pos": "RB",
     "status": "Out",
@@ -215,6 +208,13 @@
     "status": "Out",
     "lastWeek": 15,
     "isNew": true
+   },
+   {
+    "n": "Michael Penix Jr.",
+    "pos": "QB",
+    "status": "Injured Reserve",
+    "lastWeek": 13,
+    "isNew": false
    }
   ],
   "TEN": [
@@ -238,7 +238,7 @@
     "n": "Malik Willis",
     "pos": "QB",
     "status": "Out",
-    "lastWeek": 15,
+    "lastWeek": 16,
     "isNew": true
    },
    {
@@ -279,7 +279,7 @@
     "n": "Kyle Monangai",
     "pos": "RB",
     "status": "Doubtful",
-    "lastWeek": 15,
+    "lastWeek": 16,
     "isNew": true
    }
   ],
@@ -298,7 +298,7 @@
     "pos": "WR",
     "status": "Out",
     "lastWeek": 13,
-    "isNew": true
+    "isNew": false
    }
   ],
   "NO": [
