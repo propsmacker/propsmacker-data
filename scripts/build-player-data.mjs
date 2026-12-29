@@ -375,7 +375,7 @@ function lineContext(event,teamAb){
   return {ou:total,sp:spread,tt:implied};
 }
 // Hard Rock game for an ESPN event (same league, same two teams, start within 3 hours).
-export function hardRockGame(lg,homeName,awayName,time,games=hardRock.games||[]){
+export function hardRockGame(lg,homeName,awayName,time,games=[...(hardRock.games||[]),...(hardRock.recent||[])]){
   const t=Date.parse(time);
   return games.find(g=>g.league===lg.toUpperCase()&&
     new Set([g.home,g.away]).has(homeName)&&new Set([g.home,g.away]).has(awayName)&&

@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import { benchmarkBudget, compareBooks, matchProps, pinnacleProps, pinnacleGameLines } from "./pinnacle-benchmark.mjs";
 import { saveRows } from "./pinnacle-ledger.mjs";
-import { upcomingFixtures } from "./upcoming-fixtures.mjs";
+import { upcomingFixtures, justStarted } from "./upcoming-fixtures.mjs";
 import { etDay, startsFor, readEspn, planDay, dayBudget } from "./pull-planner.mjs";
 
 const KEY = process.env.ODDSPAPI_KEY?.trim();
@@ -212,9 +212,9 @@ try {
   // Opening lines: the first main line (closest Over/Under prices) we saw for each
   // player prop, kept until the game drops off. Lets P$ show "line moving against".
   const updatedAt = new Date().toISOString();
-  const prevOpens = readJson("lines.json", {}).opens || {};
+  const prev = readJson("lines.json", {}), prevOpens = prev.opens || {};
   const opens = buildOpens(games, prevOpens, updatedAt);
-  const out = { updated: updatedAt, bookmaker: BOOK, games, opens };
+  const out = { updated: updatedAt, bookmaker: BOOK, games, opens, recent: justStarted(prev, games) };
   fs.writeFileSync("lines.json", JSON.stringify(out));
   // Save today's start times and pull plan. Games leave the feed once they start, so the planner needs these.
   try {
