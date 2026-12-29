@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-29T16:18:21.318Z",
+ "generatedAt": "2026-12-29T16:45:59.975Z",
  "season": 2026,
  "week": 17,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -208,6 +208,13 @@
    }
   ],
   "NYG": [
+   {
+    "n": "J.J. McCarthy",
+    "pos": "QB",
+    "status": "Doubtful",
+    "lastWeek": 16,
+    "isNew": true
+   },
    {
     "n": "Jaxson Dart",
     "pos": "QB",
