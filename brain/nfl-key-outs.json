@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-29T10:42:21.542Z",
+ "generatedAt": "2026-12-29T13:27:02.834Z",
  "season": 2026,
  "week": 17,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -22,30 +22,7 @@
     "isNew": false
    }
   ],
-  "SF": [
-   {
-    "n": "Mike Evans",
-    "pos": "WR",
-    "status": "Out",
-    "lastWeek": 15,
-    "isNew": true
-   },
-   {
-    "n": "Deebo Samuel Sr.",
-    "pos": "WR",
-    "status": "Out",
-    "lastWeek": 15,
-    "isNew": true
-   }
-  ],
   "ARI": [
-   {
-    "n": "Kedon Slovis",
-    "pos": "QB",
-    "status": "Out",
-    "lastWeek": 15,
-    "isNew": true
-   },
    {
     "n": "Gardner Minshew",
     "pos": "QB",
@@ -109,13 +86,6 @@
     "isNew": true
    },
    {
-    "n": "Darius Cooper",
-    "pos": "WR",
-    "status": "Out",
-    "lastWeek": 14,
-    "isNew": true
-   },
-   {
     "n": "Jalen Hurts",
     "pos": "QB",
     "status": "Injured reserve",
@@ -173,13 +143,6 @@
   ],
   "SEA": [
    {
-    "n": "Zach Charbonnet",
-    "pos": "RB",
-    "status": "Out",
-    "lastWeek": 15,
-    "isNew": true
-   },
-   {
     "n": "Drew Lock",
     "pos": "QB",
     "status": "Injured reserve",
@@ -194,37 +157,7 @@
     "isNew": false
    }
   ],
-  "ATL": [
-   {
-    "n": "Bijan Robinson",
-    "pos": "RB",
-    "status": "Out",
-    "lastWeek": 15,
-    "isNew": true
-   },
-   {
-    "n": "Drake London",
-    "pos": "WR",
-    "status": "Out",
-    "lastWeek": 15,
-    "isNew": true
-   },
-   {
-    "n": "Michael Penix Jr.",
-    "pos": "QB",
-    "status": "Injured Reserve",
-    "lastWeek": 13,
-    "isNew": false
-   }
-  ],
   "TEN": [
-   {
-    "n": "Carnell Tate",
-    "pos": "WR",
-    "status": "Out",
-    "lastWeek": 15,
-    "isNew": true
-   },
    {
     "n": "Wan'Dale Robinson",
     "pos": "WR",
@@ -256,15 +189,6 @@
     "isNew": false
    }
   ],
-  "LV": [
-   {
-    "n": "Michael Mayer",
-    "pos": "TE",
-    "status": "Out",
-    "lastWeek": 15,
-    "isNew": true
-   }
-  ],
   "TB": [
    {
     "n": "Bucky Irving",
@@ -292,15 +216,6 @@
     "isNew": false
    }
   ],
-  "LAC": [
-   {
-    "n": "Tre Harris",
-    "pos": "WR",
-    "status": "Out",
-    "lastWeek": 13,
-    "isNew": false
-   }
-  ],
   "NO": [
    {
     "n": "Tyler Shough",
@@ -317,6 +232,15 @@
     "status": "Out",
     "lastWeek": 15,
     "isNew": true
+   }
+  ],
+  "ATL": [
+   {
+    "n": "Michael Penix Jr.",
+    "pos": "QB",
+    "status": "Injured Reserve",
+    "lastWeek": 13,
+    "isNew": false
    }
   ],
   "IND": [
