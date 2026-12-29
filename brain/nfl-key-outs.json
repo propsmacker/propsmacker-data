@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-28T21:37:32.613Z",
+ "generatedAt": "2026-12-29T02:32:37.006Z",
  "season": 2026,
  "week": 16,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -10,7 +10,7 @@
    {
     "n": "Puka Nacua",
     "pos": "WR",
-    "status": "Injured Reserve",
+    "status": "Injured reserve",
     "lastWeek": 9,
     "isNew": false
    },
@@ -233,16 +233,14 @@
     "isNew": false
    }
   ],
-  "CIN": [
+  "MIA": [
    {
-    "n": "Chase Brown",
-    "pos": "RB",
+    "n": "Malik Willis",
+    "pos": "QB",
     "status": "Out",
     "lastWeek": 15,
     "isNew": true
-   }
-  ],
-  "MIA": [
+   },
    {
     "n": "De'Von Achane",
     "pos": "RB",
