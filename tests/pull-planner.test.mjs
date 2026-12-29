@@ -39,7 +39,22 @@ test("the workflows are wired to the planner",()=>{
 });
 test("a check waits for a pull that's coming up, so a late GitHub timer can't miss it",()=>{
  const d="2026-12-25",p=planDay(d,S(d,xmas),6);
- assert.equal(waitFor(etTime(d,10,45),p),45*M);assert.equal(waitFor(etTime(d,9,0),p),0); // over 90 minutes away: a later check gets it
- assert.equal(waitFor(etTime(d,4,30),p),0); // the morning pull has its own clock
- const y=fs.readFileSync(".github/workflows/pull-planner.yml","utf8");assert.match(y,/timeout-minutes: 100/);assert.match(y,/steps\.waited\.outputs\.pull == 'true'/);
+ assert.equal(waitFor(etTime(d,10,45),p),45*M);assert.equal(waitFor(etTime(d,9,0),p),120*M); // further off: hand over to the next check
+ assert.equal(waitFor(etTime(d,4,30),p),71*M);assert.equal(waitFor(etTime(d,11,31),p,"A pull is already running"),10*M);
+});
+test("checks started one after another make every pull on time all day and night, with no help from GitHub's timer",()=>{
+ for(const l of [xmas,[],[[22,30,"NBA"]],[[19,0,"NHL"],[19,30,"NBA"],[20,0,"NBA"],[20,15,"NFL"],[21,0,"NBA"],[21,30,"NHL"],[22,30,"NBA"]]]){
+  const d="2026-12-25",games=S(d,l).map(([start,league,home])=>({start,league,home}));let now=etTime(d,5,1),up=now,checks=0;const pulls=[now],end=now+23*H;
+  const usage=()=>({month:"2026-12",calls:195+pulls.length,day:d,dayStart:195});
+  while(now<end){assert.ok(++checks<60,"spinning");const r=decide(now,{updated:new Date(up).toISOString(),games},usage(),null,[]);
+   if(r.due){assert.ok(now-r.due.at<2*M,"late: "+show([r.due]));pulls.push(now);up=now;now+=2*M;continue}
+   const w=waitFor(now,r.plan,r.reason);assert.ok(w>0&&w<=120*M);now+=w+5e3}
+  const plan=decide(end-H,{updated:new Date(up).toISOString(),games},usage(),null,[]).plan;
+  for(let i=1;i<pulls.length;i++)assert.ok(pulls[i]-pulls[i-1]<=8.1*H);assert.ok(pulls.length>=Math.min(plan.length,3)-1&&pulls.length<=10);
+ }
+});
+test("each check starts the next one, and a failure slows it down instead of looping",()=>{
+ const y=fs.readFileSync(".github/workflows/pull-planner.yml","utf8");
+ assert.match(y,/timeout-minutes: 140/);assert.match(y,/steps\.waited\.outputs\.pull == 'true'/);assert.match(y,/group: pull-planner\n  cancel-in-progress: false/);
+ assert.match(y,/!cancelled\(\) && github\.ref == 'refs\/heads\/main'/);assert.match(y,/gh workflow run pull-planner\.yml/);assert.match(y,/BROKEN" = "true" \]; then sleep 900/);
 });

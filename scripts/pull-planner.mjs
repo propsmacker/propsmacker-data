@@ -1,12 +1,13 @@
 // Plans Hard Rock line pulls around each day's real game times and stays inside the monthly OddsPapi budget.
-// Runs every 15 minutes (pull-planner.yml; GitHub often starts it 35-60 minutes apart, so it waits for a pull coming up soon), makes no OddsPapi calls itself, and starts pull-lines.yml when a pull is due.
+// Each check waits for the next pull and then starts the next check itself (pull-planner.yml); GitHub's own timer is only a backup. It makes no OddsPapi calls itself, and starts pull-lines.yml when a pull is due.
 import fs from "node:fs";
 import {pathToFileURL} from "node:url";
 const MIN = 6e4, HOUR = 36e5;
 export const CAP = 240, SPARE = 5;      // free plan = 250; SPARE is kept for name lookups and repairs
 const LEAD = 30, GROUP = 75, DEADLINE = 5; // minutes: pull this long before tip; games this close share a pull; too late after this
 const FRESH = 10;                         // minutes: lines this new when a pull comes due don't need another
-const WAIT = 90;                         // minutes: how long one check may wait for the next pull
+const WAIT = 120;                        // minutes: the longest one check waits before the next check takes over
+const RETRY = 10;                        // minutes: look again this soon while a pull is running, in case it fails
 const MAX = 9, MIN_DAY = 3;
 const MAX_GAP = 8;                       // hours: the site hides lines older than 9, so no gap may be longer than this. Overnight is tighter (the morning pull can run late)
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
@@ -92,17 +93,19 @@ export function decide(now, feed, usage, saved, runs = [], espn = {}) {
   if (runs.filter(r => Date.parse(r.createdAt) >= due.at - 20 * MIN).length >= 2) return {...res, reason: "Tried twice already"}; // never burns calls on a broken feed
   return {...res, due, reason: due.why};
 }
-// Milliseconds until the next planned pull if it's close enough to wait for, else 0. The morning pull has its own clock.
-export function waitFor(now, plan) {
-  const next = plan.find(p => p.at > now && !p.keep);
-  return next && next.at - now <= WAIT * MIN ? next.at - now : 0;
+// Milliseconds this check should wait before looking again: until the next planned pull, or WAIT if that's further off. Never 0,
+// so checks can hand over to each other all day and night without spinning. The morning pull has its own clock, so for that one it
+// looks at 5:41, just after decide() starts treating it as missed.
+export function waitFor(now, plan, reason = "") {
+  const morning = plan[0].at + 41 * MIN, next = Math.min(...[...plan.filter(p => !p.keep).map(p => p.at), morning, morning + 24 * HOUR].filter(t => t > now));
+  return Math.min(next - now, (reason === "A pull is already running" ? RETRY : WAIT) * MIN);
 }
 const clock = t => new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", hour: "numeric", minute: "2-digit"}).format(new Date(t));
 export const show = plan => plan.map(p => clock(p.at) + "  " + p.why + (p.pinnacle ? " + Pinnacle" : "")).join("\n");
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   const r = decide(Date.now(), read("lines.json", null), read("usage.json", null), read("pull-plan.json", null), JSON.parse(process.env.RUNS || "[]"), readEspn());
   console.log("Plan for " + r.day + " (" + r.budget.used + " of " + r.budget.total + " pulls used, " + r.budget.calls + "/" + CAP + " this month)\n" + show(r.plan) + "\n=> " + (r.due ? "PULL NOW: " : "") + r.reason);
-  const wait = r.due ? 0 : Math.ceil(waitFor(Date.now(), r.plan) / 1000);
-  if (wait) console.log("Next pull in " + Math.round(wait / 60) + " min: waiting for it.");
+  const wait = r.due ? 0 : Math.ceil(waitFor(Date.now(), r.plan, r.reason) / 1000);
+  if (wait) console.log("Looking again in " + Math.round(wait / 60) + " min.");
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "pull=" + !!r.due + "\npinnacle=" + !!r.due?.pinnacle + "\nwait=" + wait + "\n");
 }

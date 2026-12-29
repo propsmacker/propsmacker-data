@@ -1,7 +1,10 @@
 name: Plan line pulls around game times
 
-# Every 15 minutes: is a Hard Rock pull due for today's games? Uses no OddsPapi calls. See scripts/pull-planner.mjs.
-# GitHub often runs this 35-60 minutes apart, so when a pull is coming up the job waits and starts it on time (Dec 27, 2026).
+# Is a Hard Rock pull due for today's games? Uses no OddsPapi calls. See scripts/pull-planner.mjs.
+# GitHub's timer can't be trusted: on Dec 28, 2026 it ran this twice all day and three pulls were late or missed. So each check waits
+# (up to 2 hours) for the next pull, starts it on time, then starts the next check itself. The timer below is only a backup that
+# restarts the chain if it ever breaks. The concurrency group allows one check running and one waiting, so chains can't pile up.
+# To stop it: disable this workflow on the Actions page.
 on:
   schedule:
     - cron: "7,22,37,52 * * * *"
@@ -18,7 +21,7 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 140
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,3 +53,12 @@ jobs:
         run: |
           gh workflow run pull-lines.yml --repo "$GITHUB_REPOSITORY" --ref main -f pinnacle_ledger=${{ steps.plan.outputs.pinnacle == 'true' || steps.waited.outputs.pinnacle == 'true' }}
           sleep 30 # let it show up in the run list before the next check looks
+      - name: Start the next check
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BROKEN: ${{ job.status != 'success' }}
+        run: |
+          if [ "$BROKEN" = "true" ]; then sleep 900; fi # something failed: slow down instead of looping
+          for i in 1 2 3 4 5; do gh workflow run pull-planner.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0; sleep $((i * 30)); done
+          exit 1
