@@ -2,7 +2,7 @@
  "version": 1,
  "policy": "nfl-8of10-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-29T18:09:42.833Z",
+ "updated": "2026-12-29T22:15:29.366Z",
  "startedOn": "2026-12-28",
  "note": "Trial rule: NFL Strong/Good overs need about 8 of the last 10, or they drop to Lean. Not live. dropped losing units while kept wins means the rule would have helped. background is where the idea came from, so judge the rule on tracked only.",
  "review": {
