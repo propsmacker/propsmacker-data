@@ -9629,5 +9629,385 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-29|nba": {
+    "version": 1,
+    "day": "2026-12-29",
+    "league": "nba",
+    "capturedAt": "2026-12-29T10:43:17.554Z",
+    "sourceAt": "2026-12-29T10:43:17.554Z",
+    "reliabilityAt": "2026-12-28T16:18:56.547Z",
+    "pool": 54,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910219",
+            "pid": "4871144",
+            "name": "Alperen Sengun",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 8.5,
+            "price": -130,
+            "prob": 0.5653279591836735,
+            "ai": 80,
+            "time": "2026-12-30T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910217",
+            "pid": "4431736",
+            "name": "Toumani Camara",
+            "k": "points",
+            "dir": "over",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.5646129695431472,
+            "ai": 80,
+            "time": "2026-12-30T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910217",
+            "pid": "4431736",
+            "name": "Toumani Camara",
+            "k": "points",
+            "dir": "over",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.5646129695431472,
+            "ai": 80,
+            "time": "2026-12-30T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910213",
+            "pid": "3064290",
+            "name": "Aaron Gordon",
+            "k": "pr",
+            "dir": "under",
+            "line": 18.5,
+            "price": -115,
+            "prob": 0.588725,
+            "ai": 64,
+            "time": "2026-12-30T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910213",
+            "pid": "5075626",
+            "name": "Baba Miller",
+            "k": "points",
+            "dir": "under",
+            "line": 10.5,
+            "price": -120,
+            "prob": 0.578573947368421,
+            "ai": 71,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910217",
+            "pid": "5105565",
+            "name": "Donovan Clingan",
+            "k": "pr",
+            "dir": "under",
+            "line": 21.5,
+            "price": -125,
+            "prob": 0.5724179695431473,
+            "ai": 66,
+            "time": "2026-12-30T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910218",
+            "pid": "3059318",
+            "name": "Joel Embiid",
+            "k": "points",
+            "dir": "under",
+            "line": 22.5,
+            "price": -120,
+            "prob": 0.5799739473684211,
+            "ai": 64,
+            "time": "2026-12-30T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910217",
+            "pid": "4431736",
+            "name": "Toumani Camara",
+            "k": "points",
+            "dir": "over",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.5646129695431472,
+            "ai": 80,
+            "time": "2026-12-30T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910213",
+            "pid": "3064290",
+            "name": "Aaron Gordon",
+            "k": "pr",
+            "dir": "under",
+            "line": 18.5,
+            "price": -115,
+            "prob": 0.588725,
+            "ai": 64,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910216",
+            "pid": "4683778",
+            "name": "Jared McCain",
+            "k": "pr",
+            "dir": "over",
+            "line": 20.5,
+            "price": -120,
+            "prob": 0.5821089473684211,
+            "ai": 64,
+            "time": "2026-12-30T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910213",
+            "pid": "3064290",
+            "name": "Aaron Gordon",
+            "k": "pr",
+            "dir": "under",
+            "line": 18.5,
+            "price": -115,
+            "prob": 0.588725,
+            "ai": 64,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910219",
+            "pid": "3945274",
+            "name": "Luka Doncic",
+            "k": "pr",
+            "dir": "under",
+            "line": 38.5,
+            "price": -110,
+            "prob": 0.545431052631579,
+            "ai": 67,
+            "time": "2026-12-30T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910218",
+            "pid": "3917376",
+            "name": "Jaylen Brown",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 5.5,
+            "price": -115,
+            "prob": 0.54438,
+            "ai": 65,
+            "time": "2026-12-30T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910217",
+            "pid": "4431736",
+            "name": "Toumani Camara",
+            "k": "points",
+            "dir": "over",
+            "line": 13.5,
+            "price": -125,
+            "prob": 0.5646129695431472,
+            "ai": 80,
+            "time": "2026-12-30T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910213",
+            "pid": "3064290",
+            "name": "Aaron Gordon",
+            "k": "pr",
+            "dir": "under",
+            "line": 18.5,
+            "price": -115,
+            "prob": 0.588725,
+            "ai": 64,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910216",
+            "pid": "4683778",
+            "name": "Jared McCain",
+            "k": "pr",
+            "dir": "over",
+            "line": 20.5,
+            "price": -120,
+            "prob": 0.5821089473684211,
+            "ai": 64,
+            "time": "2026-12-30T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910213",
+            "pid": "3149673",
+            "name": "Pascal Siakam",
+            "k": "pr",
+            "dir": "under",
+            "line": 27.5,
+            "price": -105,
+            "prob": 0.5774870304568528,
+            "ai": 64,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910211",
+            "pid": "4278039",
+            "name": "Nickeil Alexander-Walker",
+            "k": "pr",
+            "dir": "under",
+            "line": 25.5,
+            "price": -105,
+            "prob": 0.5638370304568527,
+            "ai": 64,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910213",
+            "pid": "3064290",
+            "name": "Aaron Gordon",
+            "k": "pr",
+            "dir": "under",
+            "line": 18.5,
+            "price": -115,
+            "prob": 0.588725,
+            "ai": 64,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910212",
+            "pid": "4433287",
+            "name": "Brandon Miller",
+            "k": "assists",
+            "dir": "over",
+            "line": 3.5,
+            "price": 130,
+            "prob": 0.46696680786686834,
+            "ai": 64,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910216",
+            "pid": "4683778",
+            "name": "Jared McCain",
+            "k": "pr",
+            "dir": "over",
+            "line": 20.5,
+            "price": -120,
+            "prob": 0.5821089473684211,
+            "ai": 64,
+            "time": "2026-12-30T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910218",
+            "pid": "3059318",
+            "name": "Joel Embiid",
+            "k": "points",
+            "dir": "under",
+            "line": 22.5,
+            "price": -120,
+            "prob": 0.5799739473684211,
+            "ai": 64,
+            "time": "2026-12-30T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910216",
+            "pid": "5174983",
+            "name": "Aday Mara",
+            "k": "points",
+            "dir": "over",
+            "line": 12.5,
+            "price": -115,
+            "prob": 0.5639799999999999,
+            "ai": 64,
+            "time": "2026-12-30T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910217",
+            "pid": "4432194",
+            "name": "Day'Ron Sharpe",
+            "k": "assists",
+            "dir": "over",
+            "line": 3.5,
+            "price": 130,
+            "prob": 0.4483818078668683,
+            "ai": 62,
+            "time": "2026-12-30T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910219",
+            "pid": "3945274",
+            "name": "Luka Doncic",
+            "k": "pr",
+            "dir": "under",
+            "line": 38.5,
+            "price": -110,
+            "prob": 0.545431052631579,
+            "ai": 67,
+            "time": "2026-12-30T03:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910211",
+            "pid": "4871145",
+            "name": "Josh Giddey",
+            "k": "pr",
+            "dir": "under",
+            "line": 19.5,
+            "price": -125,
+            "prob": 0.5773529695431473,
+            "ai": 79,
+            "time": "2026-12-30T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
