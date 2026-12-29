@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-28T16:19:00.671Z",
+  "updated": "2026-12-29T17:28:55.965Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
-    "logged": 9666,
-    "firstCaptured": 8874,
-    "lastCaptured": 9146,
-    "missingFirst": 792,
-    "lateStatusChanges": 328,
-    "lateTeammateCountChanges": 4078,
-    "rotationAbsenceFlags": 3653,
+    "logged": 10260,
+    "firstCaptured": 9375,
+    "lastCaptured": 9647,
+    "missingFirst": 885,
+    "lateStatusChanges": 334,
+    "lateTeammateCountChanges": 4168,
+    "rotationAbsenceFlags": 3997,
     "longGapFlags": 116,
-    "ownRiskFlags": 855
+    "ownRiskFlags": 910
   },
   "ownStatusCounts": {
-    "not_listed": 7382,
-    "uncertain": 750,
-    "available": 742
+    "not_listed": 7810,
+    "uncertain": 805,
+    "available": 760
   },
   "all": {
-    "n": 596,
-    "days": 21,
-    "events": 114,
-    "baselineBrier": 0.240629,
-    "challengerBrier": 0.242347,
-    "improvement": -0.001718,
+    "n": 598,
+    "days": 22,
+    "events": 115,
+    "baselineBrier": 0.240674,
+    "challengerBrier": 0.242377,
+    "improvement": -0.001703,
     "status": "manual_review_required"
   },
   "byLeague": {
@@ -38,12 +38,12 @@
       "status": "manual_review_required"
     },
     "nfl": {
-      "n": 127,
-      "days": 13,
-      "events": 34,
-      "baselineBrier": 0.227285,
-      "challengerBrier": 0.231565,
-      "improvement": -0.00428,
+      "n": 129,
+      "days": 14,
+      "events": 35,
+      "baselineBrier": 0.227701,
+      "challengerBrier": 0.23187,
+      "improvement": -0.004169,
       "status": "collecting_data"
     },
     "nhl": {
@@ -57,9 +57,9 @@
     }
   },
   "excluded": {
-    "pending": 425,
+    "pending": 735,
     "invalid": 0,
-    "notRiskOrUnpriced": 7853
+    "notRiskOrUnpriced": 8042
   },
   "limitations": [
     "ESPN team injury listings are not confirmed starting lineups or official minutes restrictions.",
