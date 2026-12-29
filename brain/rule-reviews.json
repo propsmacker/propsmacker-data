@@ -1,11 +1,12 @@
 {
  "version": 1,
  "mode": "report_only",
- "updated": "2026-12-28T18:32:16.983Z",
+ "updated": "2026-12-29T18:09:44.546Z",
  "note": "Picks each rule touched since it went live, at the first posted price. evidence needs 50+ picks and is a pointer, not proof. recent = last 14 days. A due rule needs a person to look at it; nothing changes by itself.",
  "due": [],
  "against": [
-  "nfl-market-hold"
+  "nfl-market-hold",
+  "teammate-regrade-v1"
  ],
  "rules": [
   {
@@ -17,16 +18,16 @@
    "due": false,
    "evidence": "supports_rule",
    "sinceLive": {
-    "won": 83,
-    "lost": 85,
-    "hitRate": 49.4,
-    "units": -20
+    "won": 90,
+    "lost": 89,
+    "hitRate": 50.3,
+    "units": -18.7
    },
    "recent": {
-    "won": 83,
-    "lost": 85,
-    "hitRate": 49.4,
-    "units": -20
+    "won": 90,
+    "lost": 89,
+    "hitRate": 50.3,
+    "units": -18.7
    }
   },
   {
@@ -59,16 +60,16 @@
    "due": false,
    "evidence": "against_rule",
    "sinceLive": {
-    "won": 70,
-    "lost": 57,
-    "hitRate": 55.1,
-    "units": 3.6
+    "won": 71,
+    "lost": 61,
+    "hitRate": 53.8,
+    "units": 0.5
    },
    "recent": {
-    "won": 70,
-    "lost": 57,
-    "hitRate": 55.1,
-    "units": 3.6
+    "won": 71,
+    "lost": 61,
+    "hitRate": 53.8,
+    "units": 0.5
    }
   },
   {
@@ -80,16 +81,16 @@
    "due": false,
    "evidence": "supports_rule",
    "sinceLive": {
-    "won": 323,
-    "lost": 305,
-    "hitRate": 51.4,
-    "units": -37.9
+    "won": 336,
+    "lost": 315,
+    "hitRate": 51.6,
+    "units": -35.3
    },
    "recent": {
-    "won": 323,
-    "lost": 305,
-    "hitRate": 51.4,
-    "units": -37.9
+    "won": 336,
+    "lost": 315,
+    "hitRate": 51.6,
+    "units": -35.3
    }
   },
   {
@@ -101,16 +102,16 @@
    "due": false,
    "evidence": "supports_rule",
    "sinceLive": {
-    "won": 105,
-    "lost": 129,
-    "hitRate": 44.9,
-    "units": -35.7
+    "won": 111,
+    "lost": 134,
+    "hitRate": 45.3,
+    "units": -35.4
    },
    "recent": {
-    "won": 105,
-    "lost": 129,
-    "hitRate": 44.9,
-    "units": -35.7
+    "won": 111,
+    "lost": 134,
+    "hitRate": 45.3,
+    "units": -35.4
    }
   },
   {
@@ -143,16 +144,16 @@
    "due": false,
    "evidence": "supports_rule",
    "sinceLive": {
-    "won": 97,
-    "lost": 116,
-    "hitRate": 45.5,
-    "units": -34.9
+    "won": 111,
+    "lost": 123,
+    "hitRate": 47.4,
+    "units": -29.9
    },
    "recent": {
-    "won": 97,
-    "lost": 116,
-    "hitRate": 45.5,
-    "units": -34.9
+    "won": 111,
+    "lost": 123,
+    "hitRate": 47.4,
+    "units": -29.9
    }
   },
   {
@@ -164,16 +165,16 @@
    "due": false,
    "evidence": "supports_rule",
    "sinceLive": {
-    "won": 150,
-    "lost": 145,
+    "won": 156,
+    "lost": 151,
     "hitRate": 50.8,
-    "units": -12.6
+    "units": -13.3
    },
    "recent": {
-    "won": 150,
-    "lost": 145,
+    "won": 156,
+    "lost": 151,
     "hitRate": 50.8,
-    "units": -12.6
+    "units": -13.3
    }
   },
   {
@@ -206,16 +207,16 @@
    "due": false,
    "evidence": "supports_rule",
    "sinceLive": {
-    "won": 42,
-    "lost": 25,
-    "hitRate": 62.7,
-    "units": 7.5
+    "won": 46,
+    "lost": 27,
+    "hitRate": 63,
+    "units": 8.9
    },
    "recent": {
-    "won": 42,
-    "lost": 25,
-    "hitRate": 62.7,
-    "units": 7.5
+    "won": 46,
+    "lost": 27,
+    "hitRate": 63,
+    "units": 8.9
    }
   },
   {
@@ -225,18 +226,18 @@
    "since": "2026-12-22",
    "reviewBy": "2027-01-14",
    "due": false,
-   "evidence": "too_few_picks",
+   "evidence": "against_rule",
    "sinceLive": {
-    "won": 33,
-    "lost": 15,
-    "hitRate": 68.8,
-    "units": 12.8
+    "won": 37,
+    "lost": 18,
+    "hitRate": 67.3,
+    "units": 13.1
    },
    "recent": {
-    "won": 33,
-    "lost": 15,
-    "hitRate": 68.8,
-    "units": 12.8
+    "won": 37,
+    "lost": 18,
+    "hitRate": 67.3,
+    "units": 13.1
    }
   }
  ]
