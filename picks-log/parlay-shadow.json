@@ -10009,5 +10009,359 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-29|nhl": {
+    "version": 1,
+    "day": "2026-12-29",
+    "league": "nhl",
+    "capturedAt": "2026-12-29T16:46:58.188Z",
+    "sourceAt": "2026-12-29T16:46:58.188Z",
+    "reliabilityAt": "2026-12-28T16:18:56.547Z",
+    "pool": 11,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893020",
+            "pid": "4874740",
+            "name": "Wyatt Johnston",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6448123616236162,
+            "ai": 80,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893019",
+            "pid": "5080230",
+            "name": "Lane Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.6030493805309735,
+            "ai": 80,
+            "time": "2026-12-30T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893020",
+            "pid": "4874740",
+            "name": "Wyatt Johnston",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6448123616236162,
+            "ai": 80,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893019",
+            "pid": "5080230",
+            "name": "Lane Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.6030493805309735,
+            "ai": 80,
+            "time": "2026-12-30T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893022",
+            "pid": "4697382",
+            "name": "Alexis Lafreniere",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -145,
+            "prob": 0.5875510828025478,
+            "ai": 60,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893019",
+            "pid": "4233594",
+            "name": "Nick Suzuki",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -250,
+            "prob": 0.6669933333333333,
+            "ai": 50,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893023",
+            "pid": "5103645",
+            "name": "Jackson Blake",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6152023616236162,
+            "ai": 56,
+            "time": "2026-12-30T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893020",
+            "pid": "4874740",
+            "name": "Wyatt Johnston",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6448123616236162,
+            "ai": 80,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893019",
+            "pid": "5080230",
+            "name": "Lane Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.6030493805309735,
+            "ai": 80,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893023",
+            "pid": "5103645",
+            "name": "Jackson Blake",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6152023616236162,
+            "ai": 56,
+            "time": "2026-12-30T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893027",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": 105,
+            "prob": 0.531620588666341,
+            "ai": 64,
+            "time": "2026-12-30T02:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893022",
+            "pid": "2562637",
+            "name": "Mika Zibanejad",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -190,
+            "prob": 0.6263590348525468,
+            "ai": 55,
+            "time": "2026-12-30T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893020",
+            "pid": "4874740",
+            "name": "Wyatt Johnston",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6448123616236162,
+            "ai": 80,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893019",
+            "pid": "5080230",
+            "name": "Lane Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.6030493805309735,
+            "ai": 80,
+            "time": "2026-12-30T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893027",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": 105,
+            "prob": 0.531620588666341,
+            "ai": 64,
+            "time": "2026-12-30T02:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893025",
+            "pid": "5206628",
+            "name": "Macklin Celebrini",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -140,
+            "prob": 0.6040248197343453,
+            "ai": 60,
+            "time": "2026-12-30T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893025",
+            "pid": "5149155",
+            "name": "Will Smith",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -140,
+            "prob": 0.5932098197343453,
+            "ai": 57,
+            "time": "2026-12-30T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893020",
+            "pid": "4874740",
+            "name": "Wyatt Johnston",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6448123616236162,
+            "ai": 80,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893019",
+            "pid": "5080230",
+            "name": "Lane Hutson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.6030493805309735,
+            "ai": 80,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893022",
+            "pid": "4697382",
+            "name": "Alexis Lafreniere",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -145,
+            "prob": 0.5875510828025478,
+            "ai": 60,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893021",
+            "pid": "2563060",
+            "name": "Nikita Kucherov",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -175,
+            "prob": 0.6307423616236162,
+            "ai": 53,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893023",
+            "pid": "5103645",
+            "name": "Jackson Blake",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -175,
+            "prob": 0.6152023616236162,
+            "ai": 56,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893022",
+            "pid": "2562637",
+            "name": "Mika Zibanejad",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -190,
+            "prob": 0.6263590348525468,
+            "ai": 55,
+            "time": "2026-12-30T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893019",
+            "pid": "4233594",
+            "name": "Nick Suzuki",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -250,
+            "prob": 0.6669933333333333,
+            "ai": 50,
+            "time": "2026-12-30T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }

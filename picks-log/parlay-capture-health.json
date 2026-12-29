@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updated": "2026-12-29T16:20:46.992Z",
+  "updated": "2026-12-29T16:48:29.812Z",
   "mode": "shadow_only",
   "capturedLeagues": [
     "nba",
     "nhl",
     "nfl"
   ],
-  "newSportDays": 0,
-  "storedSportDays": 41
+  "newSportDays": 1,
+  "storedSportDays": 42
 }
