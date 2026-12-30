@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30T21:57:20.468Z",
+  "updated": "2026-12-30T23:33:57.207Z",
   "leagues": {
     "nba": {
       "attempt": "captured",
@@ -17,13 +17,13 @@
     },
     "nfl": {
       "attempt": "captured",
-      "expectedFixtures": 1,
+      "expectedFixtures": 2,
       "unmatchedFixtures": 0,
-      "matchedEvents": 1,
-      "capturedEvents": 1,
+      "matchedEvents": 2,
+      "capturedEvents": 2,
       "missingCandidateEvents": 0,
       "missingPricedEvents": 0,
-      "weatherMissingEvents": 1,
+      "weatherMissingEvents": 2,
       "weatherGradeConflictEvents": 0,
       "sourcePinned": true,
       "linesPinned": true
