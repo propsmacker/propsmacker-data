@@ -2,7 +2,7 @@
  "version": 1,
  "policy": "good-under-7of10-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-30T17:47:50.221Z",
+ "updated": "2026-12-30T22:12:45.615Z",
  "startedOn": "2026-12-26",
  "note": "Trial rule: NBA Good unders need 7 of the last 10, or they drop to Lean. Not live. goodUndersDropped losing units means the rule would have helped; background is the December record the idea came from, so judge the rule on tracked only.",
  "tracked": {

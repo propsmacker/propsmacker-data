@@ -2,7 +2,7 @@
  "version": 1,
  "policy": "regrade-helps-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-30T17:48:01.249Z",
+ "updated": "2026-12-30T22:12:56.209Z",
  "startedOn": "2026-12-28",
  "note": "Trial rule: the teammate-out regrade can't lower an NBA pick it likes more. Not live. restored = picks that would get their old rating back; if they win and make units, the rule would have helped. stillLowered = picks the regrade likes less, unchanged. Judge on tracked only.",
  "review": {
