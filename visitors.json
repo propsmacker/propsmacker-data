@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-30T17:53:26Z",
+ "updated": "2026-12-30T22:25:48Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 0,
+  "today": 10,
   "yesterday": 12,
-  "last7": 71,
-  "last30": 471,
-  "allTime": 506
+  "last7": 73,
+  "last30": 473,
+  "allTime": 509
  },
  "daily": [
   {
@@ -132,20 +132,20 @@
   },
   {
    "day": "2026-12-30",
-   "visitors": 2
+   "visitors": 4
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 471
+   "count": 473
   }
  ],
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 373
+   "count": 375
   },
   {
    "name": "snapchat",
@@ -165,7 +165,7 @@
   }
  ],
  "devices": {
-  "phone": 392,
+  "phone": 395,
   "tablet": 22,
   "computer": 59,
   "unknown": 0
@@ -173,7 +173,7 @@
  "browsers": [
   {
    "name": "Safari",
-   "count": 378
+   "count": 381
   },
   {
    "name": "Chrome",
@@ -191,7 +191,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 458
+   "count": 461
   },
   {
    "name": "Canada",
