@@ -2,46 +2,46 @@
  "version": 1,
  "policy": "rating-trials-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-29T22:15:27.586Z",
+ "updated": "2026-12-30T17:47:58.143Z",
  "startedOn": "2026-12-26",
  "note": "Two NBA rating changes on trial, not live. Judge them on tracked, not background. tonedSims: best pick per player per day; Now = today's rules, Trial = simulator trusted 25% instead of 35%. trades: every graded prop of a player with 4+ games since a trade; withFix ignores his old-team games and may take the other side.",
  "tonedSims": {
   "tracked": {
    "strongNow": {
-    "won": 18,
-    "lost": 9,
-    "hitRate": 66.7,
-    "units": 4.7
-   },
-   "strongTrial": {
-    "won": 6,
-    "lost": 2,
-    "hitRate": 75,
-    "units": 2.5
-   },
-   "goodNow": {
-    "won": 38,
-    "lost": 29,
-    "hitRate": 56.7,
+    "won": 20,
+    "lost": 13,
+    "hitRate": 60.6,
     "units": 2.4
    },
+   "strongTrial": {
+    "won": 7,
+    "lost": 2,
+    "hitRate": 77.8,
+    "units": 3.3
+   },
+   "goodNow": {
+    "won": 48,
+    "lost": 46,
+    "hitRate": 51.1,
+    "units": -6.1
+   },
    "goodTrial": {
-    "won": 28,
-    "lost": 15,
-    "hitRate": 65.1,
-    "units": 8.5
+    "won": 29,
+    "lost": 26,
+    "hitRate": 52.7,
+    "units": -1.7
    },
    "strongGoodNow": {
-    "won": 56,
-    "lost": 38,
-    "hitRate": 59.6,
-    "units": 7.1
+    "won": 68,
+    "lost": 59,
+    "hitRate": 53.5,
+    "units": -3.8
    },
    "strongGoodTrial": {
-    "won": 34,
-    "lost": 17,
-    "hitRate": 66.7,
-    "units": 11
+    "won": 36,
+    "lost": 28,
+    "hitRate": 56.3,
+    "units": 1.6
    }
   },
   "background": {
@@ -90,21 +90,21 @@
   "noPlayerData": 0,
   "tracked": {
    "asPosted": {
-    "won": 17,
-    "lost": 16,
-    "hitRate": 51.5,
-    "units": -1.9
+    "won": 18,
+    "lost": 25,
+    "hitRate": 41.9,
+    "units": -10
    },
    "withFix": {
-    "won": 15,
-    "lost": 18,
-    "hitRate": 45.5,
-    "units": -5.6
+    "won": 21,
+    "lost": 22,
+    "hitRate": 48.8,
+    "units": -4.4
    },
-   "players": 5,
-   "sideChanged": 2
+   "players": 6,
+   "sideChanged": 9
   },
-  "checkedThrough": "2026-12-27",
+  "checkedThrough": "2026-12-28",
   "flags": {
    "nba|401910190|4437244|assists|under": {
     "n": "Jalen Green",
@@ -468,6 +468,116 @@
     "overNewTeam": 0.5,
     "newTeamGames": 5,
     "oldGamesDropped": 15
+   },
+   "nba|401910213|3064290|pr|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "pr",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.247,
+    "overNewTeam": 0.561,
+    "newTeamGames": 4,
+    "oldGamesDropped": 16
+   },
+   "nba|401910213|3064290|pa|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "pa",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.263,
+    "overNewTeam": 0.623,
+    "newTeamGames": 4,
+    "oldGamesDropped": 16
+   },
+   "nba|401910217|4397688|pra|over": {
+    "n": "Trey Murphy III",
+    "team": "BKN",
+    "k": "pra",
+    "side": "over",
+    "newSide": "over",
+    "over": 0.545,
+    "overNewTeam": 0.482,
+    "newTeamGames": 7,
+    "oldGamesDropped": 13
+   },
+   "nba|401910213|3064290|points|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "points",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.258,
+    "overNewTeam": 0.554,
+    "newTeamGames": 4,
+    "oldGamesDropped": 16
+   },
+   "nba|401910213|3064290|pra|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "pra",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.25,
+    "overNewTeam": 0.628,
+    "newTeamGames": 4,
+    "oldGamesDropped": 16
+   },
+   "nba|401910217|4397688|points|over": {
+    "n": "Trey Murphy III",
+    "team": "BKN",
+    "k": "points",
+    "side": "over",
+    "newSide": "over",
+    "over": 0.58,
+    "overNewTeam": 0.54,
+    "newTeamGames": 7,
+    "oldGamesDropped": 13
+   },
+   "nba|401910217|4397688|pr|over": {
+    "n": "Trey Murphy III",
+    "team": "BKN",
+    "k": "pr",
+    "side": "over",
+    "newSide": "over",
+    "over": 0.59,
+    "overNewTeam": 0.543,
+    "newTeamGames": 7,
+    "oldGamesDropped": 13
+   },
+   "nba|401910213|3064290|totalRebounds|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "totalRebounds",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.402,
+    "overNewTeam": 0.546,
+    "newTeamGames": 4,
+    "oldGamesDropped": 16
+   },
+   "nba|401910213|3064290|ra|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "ra",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.422,
+    "overNewTeam": 0.644,
+    "newTeamGames": 4,
+    "oldGamesDropped": 16
+   },
+   "nba|401910213|3064290|assists|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "assists",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.347,
+    "overNewTeam": 0.514,
+    "newTeamGames": 4,
+    "oldGamesDropped": 16
    }
   }
  }
