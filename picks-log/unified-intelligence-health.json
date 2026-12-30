@@ -1,10 +1,10 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "updated": "2026-12-30T12:46:01.369Z",
+  "updated": "2026-12-30T15:55:42.991Z",
   "coverage": {
-    "nba:eligible": 80,
-    "nba:unsupported_market": 127,
+    "nba:eligible": 79,
+    "nba:unsupported_market": 126,
     "nfl:eligible": 11,
     "nfl:unsupported_market": 2,
     "nfl:missing_game_environment": 2
