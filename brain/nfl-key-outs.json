@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-29T23:31:18.954Z",
+ "generatedAt": "2026-12-30T01:15:09.370Z",
  "season": 2026,
  "week": 17,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -187,6 +187,15 @@
     "status": "Injured reserve",
     "lastWeek": 12,
     "isNew": false
+   }
+  ],
+  "LV": [
+   {
+    "n": "Michael Mayer",
+    "pos": "TE",
+    "status": "Injured Reserve",
+    "lastWeek": 15,
+    "isNew": true
    }
   ],
   "TB": [
