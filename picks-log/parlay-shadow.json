@@ -10363,5 +10363,462 @@
         "reason": "dependency_research_required"
       }
     ]
+  },
+  "2026-12-30|nba": {
+    "version": 1,
+    "day": "2026-12-30",
+    "league": "nba",
+    "capturedAt": "2026-12-30T10:42:57.935Z",
+    "sourceAt": "2026-12-30T10:42:57.935Z",
+    "reliabilityAt": "2026-12-29T21:54:33.704Z",
+    "pool": 49,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910224",
+            "pid": "3147657",
+            "name": "Mikal Bridges",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -165,
+            "prob": 0.6260935570209465,
+            "ai": 80,
+            "time": "2026-12-31T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910225",
+            "pid": "4684740",
+            "name": "Amen Thompson",
+            "k": "assists",
+            "dir": "under",
+            "line": 4.5,
+            "price": -155,
+            "prob": 0.6188559731543624,
+            "ai": 79,
+            "time": "2026-12-31T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910224",
+            "pid": "3147657",
+            "name": "Mikal Bridges",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -165,
+            "prob": 0.6260935570209465,
+            "ai": 80,
+            "time": "2026-12-31T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910225",
+            "pid": "2990992",
+            "name": "Marcus Smart",
+            "k": "pa",
+            "dir": "under",
+            "line": 14.5,
+            "price": -120,
+            "prob": 0.6232689473684211,
+            "ai": 64,
+            "time": "2026-12-31T03:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910221",
+            "pid": "5160992",
+            "name": "Alex Sarr",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -115,
+            "prob": 0.569475,
+            "ai": 80,
+            "time": "2026-12-31T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910224",
+            "pid": "3934719",
+            "name": "OG Anunoby",
+            "k": "points",
+            "dir": "under",
+            "line": 16.5,
+            "price": -125,
+            "prob": 0.5667129695431472,
+            "ai": 80,
+            "time": "2026-12-31T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910225",
+            "pid": "4432639",
+            "name": "Jabari Smith Jr.",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 6.5,
+            "price": -120,
+            "prob": 0.558063947368421,
+            "ai": 80,
+            "time": "2026-12-31T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910224",
+            "pid": "3147657",
+            "name": "Mikal Bridges",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -165,
+            "prob": 0.6260935570209465,
+            "ai": 80,
+            "time": "2026-12-31T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910225",
+            "pid": "2990992",
+            "name": "Marcus Smart",
+            "k": "pa",
+            "dir": "under",
+            "line": 14.5,
+            "price": -120,
+            "prob": 0.6232689473684211,
+            "ai": 64,
+            "time": "2026-12-31T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910223",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -135,
+            "prob": 0.6184601928640309,
+            "ai": 64,
+            "time": "2026-12-31T02:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910225",
+            "pid": "2990992",
+            "name": "Marcus Smart",
+            "k": "pa",
+            "dir": "under",
+            "line": 14.5,
+            "price": -120,
+            "prob": 0.6232689473684211,
+            "ai": 64,
+            "time": "2026-12-31T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910220",
+            "pid": "4278562",
+            "name": "Paul Reed",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -105,
+            "prob": 0.5850820304568528,
+            "ai": 64,
+            "time": "2026-12-31T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910221",
+            "pid": "5174563",
+            "name": "Kyshawn George",
+            "k": "pr",
+            "dir": "under",
+            "line": 22.5,
+            "price": -120,
+            "prob": 0.5743389473684211,
+            "ai": 69,
+            "time": "2026-12-31T00:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910224",
+            "pid": "3147657",
+            "name": "Mikal Bridges",
+            "k": "assists",
+            "dir": "over",
+            "line": 2.5,
+            "price": -165,
+            "prob": 0.6260935570209465,
+            "ai": 80,
+            "time": "2026-12-31T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910225",
+            "pid": "2990992",
+            "name": "Marcus Smart",
+            "k": "pa",
+            "dir": "under",
+            "line": 14.5,
+            "price": -120,
+            "prob": 0.6232689473684211,
+            "ai": 64,
+            "time": "2026-12-31T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910223",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -135,
+            "prob": 0.6184601928640309,
+            "ai": 64,
+            "time": "2026-12-31T02:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910220",
+            "pid": "4278562",
+            "name": "Paul Reed",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -105,
+            "prob": 0.5850820304568528,
+            "ai": 64,
+            "time": "2026-12-31T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910225",
+            "pid": "2990992",
+            "name": "Marcus Smart",
+            "k": "pa",
+            "dir": "under",
+            "line": 14.5,
+            "price": -120,
+            "prob": 0.6232689473684211,
+            "ai": 64,
+            "time": "2026-12-31T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910225",
+            "pid": "4709138",
+            "name": "Brandin Podziemski",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 4.5,
+            "price": -110,
+            "prob": 0.571716052631579,
+            "ai": 64,
+            "time": "2026-12-31T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910220",
+            "pid": "4869780",
+            "name": "Derik Queen",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 5.5,
+            "price": -105,
+            "prob": 0.5515870304568528,
+            "ai": 64,
+            "time": "2026-12-31T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910223",
+            "pid": "3907497",
+            "name": "Dejounte Murray",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -135,
+            "prob": 0.6184601928640309,
+            "ai": 64,
+            "time": "2026-12-31T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910223",
+            "pid": "5203685",
+            "name": "Khaman Maluach",
+            "k": "pr",
+            "dir": "under",
+            "line": 17.5,
+            "price": -125,
+            "prob": 0.5959029695431473,
+            "ai": 64,
+            "time": "2026-12-31T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910221",
+            "pid": "5160992",
+            "name": "Alex Sarr",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -115,
+            "prob": 0.569475,
+            "ai": 80,
+            "time": "2026-12-31T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910221",
+            "pid": "4684272",
+            "name": "Ja'Kobe Walter",
+            "k": "pr",
+            "dir": "under",
+            "line": 14.5,
+            "price": -105,
+            "prob": 0.5396870304568528,
+            "ai": 67,
+            "time": "2026-12-31T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910224",
+            "pid": "4873138",
+            "name": "Ace Bailey",
+            "k": "points",
+            "dir": "over",
+            "line": 13.5,
+            "price": -110,
+            "prob": 0.547146052631579,
+            "ai": 64,
+            "time": "2026-12-31T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910224",
+            "pid": "5105839",
+            "name": "Brice Sensabaugh",
+            "k": "points",
+            "dir": "over",
+            "line": 6.5,
+            "price": -125,
+            "prob": 0.5816929695431472,
+            "ai": 79,
+            "time": "2026-12-31T02:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
+  },
+  "2026-12-30|nhl": {
+    "version": 1,
+    "day": "2026-12-30",
+    "league": "nhl",
+    "capturedAt": "2026-12-30T10:43:00.532Z",
+    "sourceAt": "2026-12-30T10:43:00.532Z",
+    "reliabilityAt": "2026-12-29T21:54:33.704Z",
+    "pool": 6,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893031",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -160,
+            "prob": 0.6219362091503268,
+            "ai": 80,
+            "time": "2026-12-31T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893032",
+            "pid": "4352722",
+            "name": "Evan Bouchard",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -250,
+            "prob": 0.6889673529411765,
+            "ai": 56,
+            "time": "2026-12-31T00:30Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893032",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "points",
+            "dir": "over",
+            "line": 1.5,
+            "price": 105,
+            "prob": 0.4914901802656546,
+            "ai": 61,
+            "time": "2026-12-31T00:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893031",
+            "pid": "4294163",
+            "name": "Rasmus Dahlin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -170,
+            "prob": 0.6170044827586207,
+            "ai": 59,
+            "time": "2026-12-31T00:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      }
+    ]
   }
 }
