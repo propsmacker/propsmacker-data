@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-29T21:54:39.537Z",
+  "updated": "2026-12-30T17:13:53.315Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
     "not_captured": 298,
     "severe_forecast": 46,
     "wind_forecast": 103,
-    "other_outdoor": 397,
+    "other_outdoor": 399,
     "rain_forecast": 80,
     "unknown": 25,
     "indoor_reported": 241,
     "snow_forecast": 18
   },
   "latestSnapshot": {
-    "updated": "2026-12-29T16:48:29.812Z",
+    "updated": "2026-12-30T16:48:13.992Z",
     "candidates": 15,
     "events": 1,
     "classes": {
@@ -25,7 +25,7 @@
     "not_captured": 298,
     "unknown": 25,
     "invalid_or_push": 25,
-    "unverified_or_pending": 25
+    "unverified_or_pending": 27
   },
   "all": {
     "n": 835,
