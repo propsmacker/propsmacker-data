@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30T17:13:54.333Z",
+  "updated": "2026-12-30T21:36:12.816Z",
   "status": "warning",
   "checks": [
     {
@@ -140,23 +140,13 @@
     },
     {
       "name": "hard_rock_freshness",
-      "status": "ok",
-      "detail": "Last successful published pull 0.0h ago; threshold 4h; not a live bookmaker timestamp"
-    },
-    {
-      "name": "player_freshness_nhl",
-      "status": "ok",
-      "detail": "0.0h since player dataset build"
-    },
-    {
-      "name": "slate_alignment_nhl",
-      "status": "ok",
-      "detail": "Matched=5; future outside build window=0; missing in active window=0; invalid=0; exact event pair and start required"
+      "status": "warning",
+      "detail": "Last successful published pull 4.4h ago; threshold 4h; not a live bookmaker timestamp"
     },
     {
       "name": "player_freshness_nba",
       "status": "ok",
-      "detail": "0.0h since player dataset build"
+      "detail": "4.4h since player dataset build"
     },
     {
       "name": "slate_alignment_nba",
@@ -164,9 +154,19 @@
       "detail": "Matched=6; future outside build window=0; missing in active window=0; invalid=0; exact event pair and start required"
     },
     {
+      "name": "player_freshness_nhl",
+      "status": "ok",
+      "detail": "4.4h since player dataset build"
+    },
+    {
+      "name": "slate_alignment_nhl",
+      "status": "ok",
+      "detail": "Matched=4; future outside build window=0; missing in active window=0; invalid=0; exact event pair and start required"
+    },
+    {
       "name": "player_freshness_nfl",
       "status": "ok",
-      "detail": "0.0h since player dataset build"
+      "detail": "4.4h since player dataset build"
     },
     {
       "name": "nfl_player_fixture_integrity",
