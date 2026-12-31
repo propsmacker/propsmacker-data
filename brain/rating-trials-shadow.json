@@ -2,16 +2,16 @@
  "version": 1,
  "policy": "rating-trials-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-30T22:12:53.836Z",
+ "updated": "2026-12-31T17:58:16.641Z",
  "startedOn": "2026-12-26",
  "note": "Two NBA rating changes on trial, not live. Judge them on tracked, not background. tonedSims: best pick per player per day; Now = today's rules, Trial = simulator trusted 25% instead of 35%. trades: every graded prop of a player with 4+ games since a trade; withFix ignores his old-team games and may take the other side.",
  "tonedSims": {
   "tracked": {
    "strongNow": {
-    "won": 20,
-    "lost": 13,
-    "hitRate": 60.6,
-    "units": 2.4
+    "won": 22,
+    "lost": 16,
+    "hitRate": 57.9,
+    "units": 1.1
    },
    "strongTrial": {
     "won": 7,
@@ -20,28 +20,28 @@
     "units": 3.3
    },
    "goodNow": {
-    "won": 48,
-    "lost": 46,
-    "hitRate": 51.1,
-    "units": -6.1
+    "won": 52,
+    "lost": 52,
+    "hitRate": 50,
+    "units": -8.8
    },
    "goodTrial": {
-    "won": 29,
-    "lost": 26,
-    "hitRate": 52.7,
-    "units": -1.7
+    "won": 32,
+    "lost": 32,
+    "hitRate": 50,
+    "units": -5
    },
    "strongGoodNow": {
-    "won": 68,
-    "lost": 59,
-    "hitRate": 53.5,
-    "units": -3.8
+    "won": 74,
+    "lost": 68,
+    "hitRate": 52.1,
+    "units": -7.7
    },
    "strongGoodTrial": {
-    "won": 36,
-    "lost": 28,
-    "hitRate": 56.3,
-    "units": 1.6
+    "won": 39,
+    "lost": 34,
+    "hitRate": 53.4,
+    "units": -1.7
    }
   },
   "background": {
@@ -90,21 +90,21 @@
   "noPlayerData": 0,
   "tracked": {
    "asPosted": {
-    "won": 18,
-    "lost": 25,
-    "hitRate": 41.9,
-    "units": -10
+    "won": 23,
+    "lost": 28,
+    "hitRate": 45.1,
+    "units": -8.5
    },
    "withFix": {
-    "won": 21,
-    "lost": 22,
-    "hitRate": 48.8,
-    "units": -4.4
+    "won": 26,
+    "lost": 25,
+    "hitRate": 51,
+    "units": -2.9
    },
    "players": 6,
    "sideChanged": 9
   },
-  "checkedThrough": "2026-12-28",
+  "checkedThrough": "2026-12-29",
   "flags": {
    "nba|401910190|4437244|assists|under": {
     "n": "Jalen Green",
@@ -578,6 +578,160 @@
     "overNewTeam": 0.514,
     "newTeamGames": 4,
     "oldGamesDropped": 16
+   },
+   "nba|401910220|4278104|points|under": {
+    "n": "Michael Porter Jr.",
+    "team": "NO",
+    "k": "points",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.36,
+    "overNewTeam": 0.308,
+    "newTeamGames": 9,
+    "oldGamesDropped": 11
+   },
+   "nba|401910220|4278104|pa|under": {
+    "n": "Michael Porter Jr.",
+    "team": "NO",
+    "k": "pa",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.378,
+    "overNewTeam": 0.32,
+    "newTeamGames": 9,
+    "oldGamesDropped": 11
+   },
+   "nba|401910220|4278104|pr|under": {
+    "n": "Michael Porter Jr.",
+    "team": "NO",
+    "k": "pr",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.38,
+    "overNewTeam": 0.354,
+    "newTeamGames": 9,
+    "oldGamesDropped": 11
+   },
+   "nba|401910220|4278104|pra|under": {
+    "n": "Michael Porter Jr.",
+    "team": "NO",
+    "k": "pra",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.386,
+    "overNewTeam": 0.358,
+    "newTeamGames": 9,
+    "oldGamesDropped": 11
+   },
+   "nba|401910220|4437244|assists|under": {
+    "n": "Jalen Green",
+    "team": "NO",
+    "k": "assists",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.456,
+    "overNewTeam": 0.459,
+    "newTeamGames": 11,
+    "oldGamesDropped": 9
+   },
+   "nba|401910223|3907497|ra|under": {
+    "n": "Dejounte Murray",
+    "team": "PHX",
+    "k": "ra",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.256,
+    "overNewTeam": 0.226,
+    "newTeamGames": 10,
+    "oldGamesDropped": 9
+   },
+   "nba|401910223|3907497|pra|under": {
+    "n": "Dejounte Murray",
+    "team": "PHX",
+    "k": "pra",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.277,
+    "overNewTeam": 0.283,
+    "newTeamGames": 10,
+    "oldGamesDropped": 9
+   },
+   "nba|401910220|4278104|totalRebounds|under": {
+    "n": "Michael Porter Jr.",
+    "team": "NO",
+    "k": "totalRebounds",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.334,
+    "overNewTeam": 0.352,
+    "newTeamGames": 9,
+    "oldGamesDropped": 11
+   },
+   "nba|401910220|4278104|ra|under": {
+    "n": "Michael Porter Jr.",
+    "team": "NO",
+    "k": "ra",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.36,
+    "overNewTeam": 0.37,
+    "newTeamGames": 9,
+    "oldGamesDropped": 11
+   },
+   "nba|401910220|4437244|ra|under": {
+    "n": "Jalen Green",
+    "team": "NO",
+    "k": "ra",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.498,
+    "overNewTeam": 0.46,
+    "newTeamGames": 11,
+    "oldGamesDropped": 9
+   },
+   "nba|401910220|4437244|points|under": {
+    "n": "Jalen Green",
+    "team": "NO",
+    "k": "points",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.334,
+    "overNewTeam": 0.334,
+    "newTeamGames": 11,
+    "oldGamesDropped": 9
+   },
+   "nba|401910220|4437244|pra|under": {
+    "n": "Jalen Green",
+    "team": "NO",
+    "k": "pra",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.329,
+    "overNewTeam": 0.31,
+    "newTeamGames": 11,
+    "oldGamesDropped": 9
+   },
+   "nba|401910220|4437244|pr|under": {
+    "n": "Jalen Green",
+    "team": "NO",
+    "k": "pr",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.387,
+    "overNewTeam": 0.365,
+    "newTeamGames": 11,
+    "oldGamesDropped": 9
+   },
+   "nba|401910220|4437244|pa|under": {
+    "n": "Jalen Green",
+    "team": "NO",
+    "k": "pa",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.353,
+    "overNewTeam": 0.35,
+    "newTeamGames": 11,
+    "oldGamesDropped": 9
    }
   }
  }
