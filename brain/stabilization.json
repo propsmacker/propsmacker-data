@@ -1,42 +1,42 @@
 {
  "version": 1,
- "updated": "2026-12-30T21:36:02.703Z",
+ "updated": "2026-12-31T17:26:17.905Z",
  "target": 0.65,
  "start": "2026-12-15",
  "end": "2027-01-13",
- "day": 16,
+ "day": 17,
  "note": "Top Picks are measured against the 65% target. Verified W/L at the first line/price users saw; card labels; research-held markets excluded. Status needs 100+ Top Pick decisions; tier order needs 100+ in each tier.",
  "status": "below_target",
  "sinceStart": {
   "top": {
-   "W": 116,
-   "L": 89,
-   "n": 205,
-   "hitRate": 0.566
+   "W": 124,
+   "L": 93,
+   "n": 217,
+   "hitRate": 0.571
   },
   "strong": {
-   "W": 118,
-   "L": 94,
-   "n": 212,
-   "hitRate": 0.557
+   "W": 121,
+   "L": 97,
+   "n": 218,
+   "hitRate": 0.555
   },
   "good": {
-   "W": 415,
-   "L": 409,
-   "n": 824,
-   "hitRate": 0.504
+   "W": 424,
+   "L": 426,
+   "n": 850,
+   "hitRate": 0.499
   },
   "lean": {
-   "W": 1757,
-   "L": 1624,
-   "n": 3381,
-   "hitRate": 0.52
+   "W": 1856,
+   "L": 1731,
+   "n": 3587,
+   "hitRate": 0.517
   },
   "all": {
-   "W": 2290,
-   "L": 2127,
-   "n": 4417,
-   "hitRate": 0.518
+   "W": 2401,
+   "L": 2254,
+   "n": 4655,
+   "hitRate": 0.516
   },
   "order": {
    "strongOverGood": "holds",
@@ -46,34 +46,34 @@
  },
  "last7": {
   "top": {
-   "W": 47,
-   "L": 32,
-   "n": 79,
-   "hitRate": 0.595
+   "W": 53,
+   "L": 33,
+   "n": 86,
+   "hitRate": 0.616
   },
   "strong": {
-   "W": 36,
-   "L": 20,
-   "n": 56,
-   "hitRate": 0.643
+   "W": 39,
+   "L": 23,
+   "n": 62,
+   "hitRate": 0.629
   },
   "good": {
-   "W": 120,
-   "L": 123,
-   "n": 243,
-   "hitRate": 0.494
+   "W": 129,
+   "L": 139,
+   "n": 268,
+   "hitRate": 0.481
   },
   "lean": {
-   "W": 621,
-   "L": 556,
-   "n": 1177,
-   "hitRate": 0.528
+   "W": 715,
+   "L": 659,
+   "n": 1374,
+   "hitRate": 0.52
   },
   "all": {
-   "W": 777,
-   "L": 699,
-   "n": 1476,
-   "hitRate": 0.526
+   "W": 883,
+   "L": 821,
+   "n": 1704,
+   "hitRate": 0.518
   }
  },
  "days": [
@@ -571,6 +571,39 @@
     "n": 338,
     "hitRate": 0.533
    }
+  },
+  {
+   "date": "2026-12-30",
+   "top": {
+    "W": 8,
+    "L": 4,
+    "n": 12,
+    "hitRate": 0.667
+   },
+   "strong": {
+    "W": 3,
+    "L": 3,
+    "n": 6,
+    "hitRate": 0.5
+   },
+   "good": {
+    "W": 9,
+    "L": 17,
+    "n": 26,
+    "hitRate": 0.346
+   },
+   "lean": {
+    "W": 99,
+    "L": 107,
+    "n": 206,
+    "hitRate": 0.481
+   },
+   "all": {
+    "W": 111,
+    "L": 127,
+    "n": 238,
+    "hitRate": 0.466
+   }
   }
  ],
  "byPolicy": {
@@ -613,16 +646,16 @@
   },
   "agree-v1": {
    "top": {
-    "W": 126,
-    "L": 71,
-    "n": 197,
-    "hitRate": 0.64
+    "W": 130,
+    "L": 72,
+    "n": 202,
+    "hitRate": 0.644
    },
    "strong": {
-    "W": 131,
+    "W": 132,
     "L": 96,
-    "n": 227,
-    "hitRate": 0.577
+    "n": 228,
+    "hitRate": 0.579
    },
    "good": {
     "W": 446,
@@ -631,15 +664,15 @@
     "hitRate": 0.525
    },
    "lean": {
-    "W": 1538,
-    "L": 1481,
-    "n": 3019,
+    "W": 1544,
+    "L": 1489,
+    "n": 3033,
     "hitRate": 0.509
    },
    "all": {
-    "W": 2115,
-    "L": 1981,
-    "n": 4096,
+    "W": 2122,
+    "L": 1989,
+    "n": 4111,
     "hitRate": 0.516
    },
    "order": {
@@ -687,34 +720,34 @@
   },
   "agree-v2": {
    "top": {
-    "W": 30,
-    "L": 28,
-    "n": 58,
-    "hitRate": 0.517
+    "W": 34,
+    "L": 31,
+    "n": 65,
+    "hitRate": 0.523
    },
    "strong": {
-    "W": 41,
-    "L": 31,
-    "n": 72,
-    "hitRate": 0.569
+    "W": 43,
+    "L": 34,
+    "n": 77,
+    "hitRate": 0.558
    },
    "good": {
-    "W": 184,
-    "L": 174,
-    "n": 358,
-    "hitRate": 0.514
+    "W": 193,
+    "L": 191,
+    "n": 384,
+    "hitRate": 0.503
    },
    "lean": {
-    "W": 878,
-    "L": 796,
-    "n": 1674,
-    "hitRate": 0.524
+    "W": 971,
+    "L": 895,
+    "n": 1866,
+    "hitRate": 0.52
    },
    "all": {
-    "W": 1103,
-    "L": 1001,
-    "n": 2104,
-    "hitRate": 0.524
+    "W": 1207,
+    "L": 1120,
+    "n": 2327,
+    "hitRate": 0.519
    },
    "order": {
     "strongOverGood": "collecting",

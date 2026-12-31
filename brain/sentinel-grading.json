@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:36:01.763Z",
+  "updated": "2026-12-31T17:26:16.928Z",
   "version": 1,
   "daysBack": 5,
   "retryDays": 14,
@@ -10,10 +10,10 @@
     "unavailableEvent": 0,
     "missingStats": 7,
     "corrections": 0,
-    "verified": 721,
-    "explicitDnp": 3,
+    "verified": 814,
+    "explicitDnp": 18,
     "reviewedInactive": 0,
-    "absentFinal": 19
+    "absentFinal": 39
   },
   "unresolved": [
     {
