@@ -2,7 +2,7 @@
  "version": 1,
  "policy": "rating-trials-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-31T17:58:16.641Z",
+ "updated": "2026-12-31T21:55:15.011Z",
  "startedOn": "2026-12-26",
  "note": "Two NBA rating changes on trial, not live. Judge them on tracked, not background. tonedSims: best pick per player per day; Now = today's rules, Trial = simulator trusted 25% instead of 35%. trades: every graded prop of a player with 4+ games since a trade; withFix ignores his old-team games and may take the other side.",
  "tonedSims": {
@@ -732,6 +732,105 @@
     "overNewTeam": 0.35,
     "newTeamGames": 11,
     "oldGamesDropped": 9
+   },
+   "nba|401910230|2991139|assists|under": {
+    "n": "Kris Dunn",
+    "team": "DEN",
+    "k": "assists",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.434,
+    "overNewTeam": 0.536,
+    "newTeamGames": 6,
+    "oldGamesDropped": 14
+   },
+   "nba|401910228|3064290|ra|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "ra",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.334,
+    "overNewTeam": 0.552,
+    "newTeamGames": 5,
+    "oldGamesDropped": 15
+   },
+   "nba|401910228|3064290|assists|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "assists",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.328,
+    "overNewTeam": 0.409,
+    "newTeamGames": 5,
+    "oldGamesDropped": 15
+   },
+   "nba|401910228|3064290|points|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "points",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.272,
+    "overNewTeam": 0.616,
+    "newTeamGames": 5,
+    "oldGamesDropped": 15
+   },
+   "nba|401910228|3064290|pr|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "pr",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.278,
+    "overNewTeam": 0.645,
+    "newTeamGames": 5,
+    "oldGamesDropped": 15
+   },
+   "nba|401910228|3064290|pa|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "pa",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.225,
+    "overNewTeam": 0.554,
+    "newTeamGames": 5,
+    "oldGamesDropped": 15
+   },
+   "nba|401910230|2991139|ra|under": {
+    "n": "Kris Dunn",
+    "team": "DEN",
+    "k": "ra",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.399,
+    "overNewTeam": 0.45,
+    "newTeamGames": 6,
+    "oldGamesDropped": 14
+   },
+   "nba|401910228|3064290|pra|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "pra",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.244,
+    "overNewTeam": 0.613,
+    "newTeamGames": 5,
+    "oldGamesDropped": 15
+   },
+   "nba|401910228|3064290|totalRebounds|under": {
+    "n": "Aaron Gordon",
+    "team": "LAC",
+    "k": "totalRebounds",
+    "side": "under",
+    "newSide": "over",
+    "over": 0.469,
+    "overNewTeam": 0.654,
+    "newTeamGames": 5,
+    "oldGamesDropped": 15
    }
   }
  }
