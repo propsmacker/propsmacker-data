@@ -10820,5 +10820,317 @@
         "reason": "insufficient_eligible_legs"
       }
     ]
+  },
+  "2026-12-31|nba": {
+    "version": 1,
+    "day": "2026-12-31",
+    "league": "nba",
+    "capturedAt": "2026-12-31T05:35:16.949Z",
+    "sourceAt": "2026-12-31T05:35:16.949Z",
+    "reliabilityAt": "2026-12-30T21:36:01.911Z",
+    "pool": 38,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910233",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 26.5,
+            "price": -125,
+            "prob": 0.5662579695431472,
+            "ai": 80,
+            "time": "2027-01-01T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910226",
+            "pid": "6440",
+            "name": "Tobias Harris",
+            "k": "pr",
+            "dir": "over",
+            "line": 14.5,
+            "price": -120,
+            "prob": 0.5628939473684211,
+            "ai": 80,
+            "time": "2026-12-31T18:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910227",
+            "pid": "5082206",
+            "name": "Brayden Burries",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 6.5,
+            "price": -145,
+            "prob": 0.6081599753030984,
+            "ai": 64,
+            "time": "2026-12-31T20:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910226",
+            "pid": "6440",
+            "name": "Tobias Harris",
+            "k": "pr",
+            "dir": "over",
+            "line": 14.5,
+            "price": -120,
+            "prob": 0.5628939473684211,
+            "ai": 80,
+            "time": "2026-12-31T18:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910230",
+            "pid": "2991139",
+            "name": "Kris Dunn",
+            "k": "assists",
+            "dir": "under",
+            "line": 3.5,
+            "price": 120,
+            "prob": 0.4762390268456376,
+            "ai": 64,
+            "time": "2026-12-31T21:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910233",
+            "pid": "4066261",
+            "name": "Bam Adebayo",
+            "k": "ra",
+            "dir": "under",
+            "line": 12.5,
+            "price": -115,
+            "prob": 0.53794,
+            "ai": 64,
+            "time": "2027-01-01T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910227",
+            "pid": "5082206",
+            "name": "Brayden Burries",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 6.5,
+            "price": -145,
+            "prob": 0.6081599753030984,
+            "ai": 64,
+            "time": "2026-12-31T20:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910226",
+            "pid": "6440",
+            "name": "Tobias Harris",
+            "k": "pr",
+            "dir": "over",
+            "line": 14.5,
+            "price": -120,
+            "prob": 0.5628939473684211,
+            "ai": 80,
+            "time": "2026-12-31T18:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910227",
+            "pid": "4278039",
+            "name": "Nickeil Alexander-Walker",
+            "k": "points",
+            "dir": "under",
+            "line": 22.5,
+            "price": -110,
+            "prob": 0.559536052631579,
+            "ai": 79,
+            "time": "2026-12-31T20:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910230",
+            "pid": "3138196",
+            "name": "Cameron Johnson",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -115,
+            "prob": 0.567655,
+            "ai": 64,
+            "time": "2026-12-31T21:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910230",
+            "pid": "2991139",
+            "name": "Kris Dunn",
+            "k": "assists",
+            "dir": "under",
+            "line": 3.5,
+            "price": 120,
+            "prob": 0.4762390268456376,
+            "ai": 64,
+            "time": "2026-12-31T21:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910226",
+            "pid": "5061568",
+            "name": "Carter Bryant",
+            "k": "points",
+            "dir": "over",
+            "line": 5.5,
+            "price": -115,
+            "prob": 0.56706,
+            "ai": 64,
+            "time": "2026-12-31T18:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910233",
+            "pid": "4683778",
+            "name": "Jared McCain",
+            "k": "points",
+            "dir": "over",
+            "line": 17.5,
+            "price": -115,
+            "prob": 0.560165,
+            "ai": 79,
+            "time": "2027-01-01T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910227",
+            "pid": "4431680",
+            "name": "Onyeka Okongwu",
+            "k": "assists",
+            "dir": "under",
+            "line": 2.5,
+            "price": 110,
+            "prob": 0.4901298314606741,
+            "ai": 62,
+            "time": "2026-12-31T20:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910228",
+            "pid": "3908809",
+            "name": "Donovan Mitchell",
+            "k": "ra",
+            "dir": "under",
+            "line": 9.5,
+            "price": -115,
+            "prob": 0.55292,
+            "ai": 65,
+            "time": "2026-12-31T20:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910226",
+            "pid": "6440",
+            "name": "Tobias Harris",
+            "k": "pr",
+            "dir": "over",
+            "line": 14.5,
+            "price": -120,
+            "prob": 0.5628939473684211,
+            "ai": 80,
+            "time": "2026-12-31T18:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910233",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 26.5,
+            "price": -125,
+            "prob": 0.5662579695431472,
+            "ai": 80,
+            "time": "2027-01-01T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910228",
+            "pid": "3992",
+            "name": "James Harden",
+            "k": "pra",
+            "dir": "over",
+            "line": 31.5,
+            "price": -120,
+            "prob": 0.5405989473684211,
+            "ai": 59,
+            "time": "2026-12-31T20:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
+  },
+  "2026-12-31|nhl": {
+    "version": 1,
+    "day": "2026-12-31",
+    "league": "nhl",
+    "capturedAt": "2026-12-31T05:35:19.540Z",
+    "sourceAt": "2026-12-31T05:35:19.540Z",
+    "reliabilityAt": "2026-12-30T21:36:01.911Z",
+    "pool": 4,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401891812",
+            "pid": "4233563",
+            "name": "Cale Makar",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -200,
+            "prob": 0.6510400000000001,
+            "ai": 58,
+            "time": "2026-12-31T23:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893040",
+            "pid": "5216897",
+            "name": "Matvei Gridin",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -110,
+            "prob": 0.5299911764705882,
+            "ai": 65,
+            "time": "2027-01-01T01:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "insufficient_eligible_legs"
+      }
+    ]
   }
 }
