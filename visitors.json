@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T22:08:29Z",
+ "updated": "2027-01-01T01:31:42Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 14,
+  "today": 15,
   "yesterday": 12,
-  "last7": 82,
-  "last30": 474,
-  "allTime": 525
+  "last7": 83,
+  "last30": 475,
+  "allTime": 526
  },
  "daily": [
   {
@@ -132,14 +132,14 @@
   },
   {
    "day": "2026-12-31",
-   "visitors": 10
+   "visitors": 11
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 474
+   "count": 475
   }
  ],
  "referrers": [
