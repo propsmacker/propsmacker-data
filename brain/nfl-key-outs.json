@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2026-12-31T22:31:23.730Z",
+ "generatedAt": "2027-01-01T00:31:11.171Z",
  "season": 2026,
  "week": 17,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -20,6 +20,15 @@
     "status": "Injured Reserve",
     "lastWeek": 6,
     "isNew": false
+   }
+  ],
+  "SF": [
+   {
+    "n": "Christian McCaffrey",
+    "pos": "RB",
+    "status": "Doubtful",
+    "lastWeek": 16,
+    "isNew": true
    }
   ],
   "ARI": [
