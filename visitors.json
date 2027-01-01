@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T07:30:21Z",
+ "updated": "2027-01-01T08:52:47Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 4,
-  "yesterday": 15,
-  "last7": 75,
-  "last30": 452,
+  "today": 5,
+  "yesterday": 16,
+  "last7": 76,
+  "last30": 453,
   "allTime": 532
  },
  "daily": [
@@ -128,20 +128,20 @@
   },
   {
    "day": "2026-12-31",
-   "visitors": 15
+   "visitors": 16
   }
  ],
  "topPages": [
   {
    "path": "/",
    "title": "Prop$macker",
-   "count": 452
+   "count": 453
   }
  ],
  "referrers": [
   {
    "name": "Direct / unknown",
-   "count": 364
+   "count": 365
   },
   {
    "name": "snapchat",
