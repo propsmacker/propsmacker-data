@@ -2,7 +2,7 @@
  "version": 1,
  "policy": "best-bet-shadow-v1",
  "mode": "shadow_only",
- "updated": "2027-01-01T18:20:00.288Z",
+ "updated": "2027-01-01T22:19:26.105Z",
  "startedOn": "2026-12-21",
  "note": "Best Bet = P$ Strong pick that the market model also likes. Not shown on the site. Replay on held-out Dec 12-20: 43-26 (62.3%, +8.2u) vs other Strong 131-92 (58.7%, +14.6u).",
  "record": {
@@ -105,6 +105,14 @@
     -0.0938
    ],
    "trainedRows": 9837
+  },
+  "2027-01-01": {
+   "w": [
+    -0.1062,
+    1.1724,
+    -0.0725
+   ],
+   "trainedRows": 10244
   }
  },
  "flags": {
@@ -3539,6 +3547,54 @@
    "agrees": false,
    "bestBet": false,
    "ev": -0.011
+  },
+  "nba|401910235|5144126|points|under": {
+   "day": "2027-01-01",
+   "rating": "Good",
+   "side": "under",
+   "agrees": true,
+   "bestBet": false,
+   "ev": 0.0265
+  },
+  "nba|401910235|4277905|points|under": {
+   "day": "2027-01-01",
+   "rating": "Good",
+   "side": "under",
+   "agrees": true,
+   "bestBet": false,
+   "ev": 0.0257
+  },
+  "nba|401910235|4277905|pr|under": {
+   "day": "2027-01-01",
+   "rating": "Good",
+   "side": "under",
+   "agrees": true,
+   "bestBet": false,
+   "ev": 0.0257
+  },
+  "nba|401910235|6440|pr|under": {
+   "day": "2027-01-01",
+   "rating": "Good",
+   "side": "under",
+   "agrees": true,
+   "bestBet": false,
+   "ev": 0.0248
+  },
+  "nba|401910235|6440|points|under": {
+   "day": "2027-01-01",
+   "rating": "Good",
+   "side": "under",
+   "agrees": true,
+   "bestBet": false,
+   "ev": 0.0222
+  },
+  "nba|401910235|5061568|points|under": {
+   "day": "2027-01-01",
+   "rating": "Good",
+   "side": "under",
+   "agrees": true,
+   "bestBet": false,
+   "ev": 0.0248
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "mode": "report_only",
- "updated": "2027-01-01T18:20:11.434Z",
+ "updated": "2027-01-01T22:19:40.150Z",
  "note": "Picks each rule touched since it went live, at the first posted price. evidence needs 50+ picks and is a pointer, not proof. recent = last 14 days. A due rule needs a person to look at it; nothing changes by itself.",
  "due": [],
  "against": [
