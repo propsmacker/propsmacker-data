@@ -2,30 +2,30 @@
  "version": 1,
  "policy": "nfl-seasons-v1",
  "mode": "shadow_only",
- "updated": "2027-01-01T02:40:48+00:00",
+ "updated": "2027-01-01T18:35:57+00:00",
  "startedOn": "2026-12-22",
  "note": "Not shown on the site. New model vs the live NFL rule (Strong + Good) on the same props at the same Hard Rock prices, frozen before kickoff. Replay Dec 3-21: new 170-135 (+11.1u), live rule 69-47 (+12.3u). Switch only if the new model wins on fresh games. Stats: nflverse (CC BY 4.0).",
  "record": {
   "newModel": {
    "won": 59,
-   "lost": 34,
+   "lost": 36,
    "push": 0,
-   "hitRate": 63.4,
-   "units": 16.26
+   "hitRate": 62.1,
+   "units": 14.26
   },
   "newOvers": {
    "won": 17,
-   "lost": 8,
+   "lost": 9,
    "push": 0,
-   "hitRate": 68.0,
-   "units": 6.53
+   "hitRate": 65.4,
+   "units": 5.53
   },
   "newUnders": {
    "won": 42,
-   "lost": 26,
+   "lost": 27,
    "push": 0,
-   "hitRate": 61.8,
-   "units": 9.72
+   "hitRate": 60.9,
+   "units": 8.72
   },
   "liveRule": {
    "won": 12,
@@ -48,8 +48,8 @@
    "hitRate": 55.6,
    "units": -0.05
   },
-  "captured": 476,
-  "graded": 267,
+  "captured": 502,
+  "graded": 286,
   "byWeek": {
    "16": {
     "newModel": {
@@ -100,24 +100,24 @@
    "17": {
     "newModel": {
      "won": 0,
-     "lost": 0,
+     "lost": 2,
      "push": 0,
-     "hitRate": null,
-     "units": 0.0
+     "hitRate": 0.0,
+     "units": -2.0
     },
     "newOvers": {
      "won": 0,
-     "lost": 0,
+     "lost": 1,
      "push": 0,
-     "hitRate": null,
-     "units": 0.0
+     "hitRate": 0.0,
+     "units": -1.0
     },
     "newUnders": {
      "won": 0,
-     "lost": 0,
+     "lost": 1,
      "push": 0,
-     "hitRate": null,
-     "units": 0.0
+     "hitRate": 0.0,
+     "units": -1.0
     },
     "liveRule": {
      "won": 0,
@@ -140,8 +140,8 @@
      "hitRate": null,
      "units": 0.0
     },
-    "captured": 195,
-    "graded": 0
+    "captured": 221,
+    "graded": 19
    }
   },
   "byMarket": {
@@ -154,10 +154,10 @@
    },
    "receptions": {
     "won": 14,
-    "lost": 7,
+    "lost": 8,
     "push": 0,
-    "hitRate": 66.7,
-    "units": 3.94
+    "hitRate": 63.6,
+    "units": 2.94
    },
    "rushingYards": {
     "won": 12,
@@ -168,10 +168,10 @@
    },
    "rushingAttempts": {
     "won": 9,
-    "lost": 4,
+    "lost": 5,
     "push": 0,
-    "hitRate": 69.2,
-    "units": 4.0
+    "hitRate": 64.3,
+    "units": 3.0
    },
    "passingYards": {
     "won": 1,
@@ -5553,7 +5553,7 @@
    "z": 0.5353,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 23
   },
   "nfl|401873156|3915511|completions": {
    "time": "2027-01-01T01:15Z",
@@ -5572,7 +5572,7 @@
    "z": 0.4879,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 36
   },
   "nfl|401873156|3915511|passingYards": {
    "time": "2027-01-01T01:15Z",
@@ -5591,7 +5591,7 @@
    "z": 0.4954,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 410
   },
   "nfl|401873156|2578570|passingYards": {
    "time": "2027-01-01T01:15Z",
@@ -5610,7 +5610,7 @@
    "z": 0.5223,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 328
   },
   "nfl|401873156|3116164|receivingYards": {
    "time": "2027-01-01T01:15Z",
@@ -5629,7 +5629,7 @@
    "z": 0.4495,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 25
   },
   "nfl|401873156|4362628|receivingYards": {
    "time": "2027-01-01T01:15Z",
@@ -5648,7 +5648,7 @@
    "z": 0.4014,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 185
   },
   "nfl|401873156|3116365|receivingYards": {
    "time": "2027-01-01T01:15Z",
@@ -5667,7 +5667,7 @@
    "z": 0.4803,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 12
   },
   "nfl|401873156|4038441|receptions": {
    "time": "2027-01-01T01:15Z",
@@ -5686,7 +5686,7 @@
    "z": 0.5529,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 6
   },
   "nfl|401873156|4429615|receptions": {
    "time": "2027-01-01T01:15Z",
@@ -5705,7 +5705,7 @@
    "z": 0.4317,
    "side": "under",
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 7
   },
   "nfl|401873156|4239993|receptions": {
    "time": "2027-01-01T01:15Z",
@@ -5724,7 +5724,7 @@
    "z": 0.7514,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 7
   },
   "nfl|401873156|4362628|receptions": {
    "time": "2027-01-01T01:15Z",
@@ -5743,7 +5743,7 @@
    "z": 0.2235,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 12
   },
   "nfl|401873156|3116389|rry": {
    "time": "2027-01-01T01:15Z",
@@ -5762,7 +5762,7 @@
    "z": 0.5081,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 35
   },
   "nfl|401873156|4362238|rry": {
    "time": "2027-01-01T01:15Z",
@@ -5781,7 +5781,7 @@
    "z": 0.5943,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 42
   },
   "nfl|401873156|4038441|rry": {
    "time": "2027-01-01T01:15Z",
@@ -5800,7 +5800,7 @@
    "z": 0.5429,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 90
   },
   "nfl|401873156|3116389|rushingAttempts": {
    "time": "2027-01-01T01:15Z",
@@ -5819,7 +5819,7 @@
    "z": 0.6397,
    "side": "over",
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 8
   },
   "nfl|401873156|3043078|rushingAttempts": {
    "time": "2027-01-01T01:15Z",
@@ -5838,7 +5838,7 @@
    "z": 0.5737,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 16
   },
   "nfl|401873156|3116389|rushingYards": {
    "time": "2027-01-01T01:15Z",
@@ -5857,7 +5857,7 @@
    "z": 0.5232,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 22
   },
   "nfl|401873156|3043078|rushingYards": {
    "time": "2027-01-01T01:15Z",
@@ -5876,7 +5876,7 @@
    "z": 0.5297,
    "side": null,
    "at": "2026-12-29T18:20:50+00:00",
-   "actual": null
+   "actual": 109
   },
   "nfl|401873156|4429615|receivingYards": {
    "time": "2027-01-01T01:15Z",
@@ -5895,7 +5895,7 @@
    "z": 0.4568,
    "side": null,
    "at": "2026-12-30T02:38:44+00:00",
-   "actual": null
+   "actual": 120
   },
   "nfl|401873160|4426348|completions": {
    "time": "2027-01-02T21:30Z",
@@ -9239,6 +9239,500 @@
    "z": 0.0718,
    "side": "under",
    "at": "2027-01-01T02:40:48+00:00",
+   "actual": null
+  },
+  "nfl|401873166|4688380|completions": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Cam Ward",
+   "team": "TEN",
+   "opp": "PIT",
+   "k": "completions",
+   "line": 21.5,
+   "over": -120,
+   "under": -110,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 21.99,
+   "z": 0.5247,
+   "side": null,
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873160|5081432|receivingYards": {
+   "time": "2027-01-02T21:30Z",
+   "n": "Antonio Williams",
+   "team": "WSH",
+   "opp": "JAX",
+   "k": "receivingYards",
+   "line": 54.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 51.74,
+   "z": 0.3876,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873163|4036133|receivingYards": {
+   "time": "2027-01-03T18:00Z",
+   "n": "T.J. Hockenson",
+   "team": "MIN",
+   "opp": "NYJ",
+   "k": "receivingYards",
+   "line": 47.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 44.01,
+   "z": 0.3611,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873170|3121023|receivingYards": {
+   "time": "2027-01-03T21:25Z",
+   "n": "Dallas Goedert",
+   "team": "PHI",
+   "opp": "SF",
+   "k": "receivingYards",
+   "line": 30.5,
+   "over": -115,
+   "under": -115,
+   "weather": "moderate",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 27.86,
+   "z": 0.3395,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873165|4426354|receivingYards": {
+   "time": "2027-01-03T18:00Z",
+   "n": "George Pickens",
+   "team": "DAL",
+   "opp": "NYG",
+   "k": "receivingYards",
+   "line": 89.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 70.47,
+   "z": 0.3021,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873165|4360967|receivingYards": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Brevyn Spann-Ford",
+   "team": "DAL",
+   "opp": "NYG",
+   "k": "receivingYards",
+   "line": 29.5,
+   "over": -120,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 24.67,
+   "z": 0.3074,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873165|5083754|receivingYards": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Ryan Flournoy",
+   "team": "DAL",
+   "opp": "NYG",
+   "k": "receivingYards",
+   "line": 50.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 39.18,
+   "z": 0.2704,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873166|4883647|receivingYards": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Elic Ayomanor",
+   "team": "TEN",
+   "opp": "PIT",
+   "k": "receivingYards",
+   "line": 47.5,
+   "over": -115,
+   "under": -120,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 35.25,
+   "z": 0.2493,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873166|4686728|receivingYards": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Gunnar Helm",
+   "team": "TEN",
+   "opp": "PIT",
+   "k": "receivingYards",
+   "line": 31.5,
+   "over": -120,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 30.38,
+   "z": 0.3687,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873166|4431353|receivingYards": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Xavier Restrepo",
+   "team": "TEN",
+   "opp": "PIT",
+   "k": "receivingYards",
+   "line": 38.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 31.15,
+   "z": 0.2918,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873161|3915411|receptions": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Ty Johnson",
+   "team": "BUF",
+   "opp": "MIA",
+   "k": "receptions",
+   "line": 0.5,
+   "over": -847,
+   "under": 450,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 1.98,
+   "z": 0.8097,
+   "side": null,
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873165|4426354|receptions": {
+   "time": "2027-01-03T18:00Z",
+   "n": "George Pickens",
+   "team": "DAL",
+   "opp": "NYG",
+   "k": "receptions",
+   "line": 6.5,
+   "over": -120,
+   "under": -110,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 5.21,
+   "z": 0.2711,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873165|4360967|receptions": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Brevyn Spann-Ford",
+   "team": "DAL",
+   "opp": "NYG",
+   "k": "receptions",
+   "line": 2.5,
+   "over": -210,
+   "under": 150,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 2.54,
+   "z": 0.4117,
+   "side": null,
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873166|4686728|receptions": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Gunnar Helm",
+   "team": "TEN",
+   "opp": "PIT",
+   "k": "receptions",
+   "line": 3.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 2.88,
+   "z": 0.3027,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873165|5083754|receptions": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Ryan Flournoy",
+   "team": "DAL",
+   "opp": "NYG",
+   "k": "receptions",
+   "line": 8.5,
+   "over": 1000,
+   "under": -4000,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 3.09,
+   "z": 0.0112,
+   "side": null,
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873159|3116165|receptions": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Chris Godwin Jr.",
+   "team": "TB",
+   "opp": "LAR",
+   "k": "receptions",
+   "line": 2.5,
+   "over": 110,
+   "under": -145,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 3.09,
+   "z": 0.5387,
+   "side": "over",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873168|4373626|rry": {
+   "time": "2027-01-03T21:05Z",
+   "n": "Tyler Allgeier",
+   "team": "ARI",
+   "opp": "LV",
+   "k": "rry",
+   "line": 40.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 74.44,
+   "z": 0.7795,
+   "side": "over",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873163|4360569|rry": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Jordan Mason",
+   "team": "MIN",
+   "opp": "NYJ",
+   "k": "rry",
+   "line": 52.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 50.33,
+   "z": 0.3764,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873167|4887558|rry": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Emanuel Wilson",
+   "team": "SEA",
+   "opp": "CAR",
+   "k": "rry",
+   "line": 42.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 73.48,
+   "z": 0.7526,
+   "side": "over",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873168|4890973|rry": {
+   "time": "2027-01-03T21:05Z",
+   "n": "Ashton Jeanty",
+   "team": "LV",
+   "opp": "ARI",
+   "k": "rry",
+   "line": 124.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 103.98,
+   "z": 0.3005,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873160|4241985|rushingAttempts": {
+   "time": "2027-01-02T21:30Z",
+   "n": "J.K. Dobbins",
+   "team": "JAX",
+   "opp": "WSH",
+   "k": "rushingAttempts",
+   "line": 9.5,
+   "over": -110,
+   "under": -120,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 11.24,
+   "z": 0.6364,
+   "side": "over",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873167|4887558|rushingAttempts": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Emanuel Wilson",
+   "team": "SEA",
+   "opp": "CAR",
+   "k": "rushingAttempts",
+   "line": 7.5,
+   "over": -125,
+   "under": -105,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 14.02,
+   "z": 0.8973,
+   "side": "over",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873167|4241416|rushingAttempts": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Chuba Hubbard",
+   "team": "CAR",
+   "opp": "SEA",
+   "k": "rushingAttempts",
+   "line": 17.5,
+   "over": -120,
+   "under": -110,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 19.38,
+   "z": 0.5612,
+   "side": null,
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873168|4890973|rushingAttempts": {
+   "time": "2027-01-03T21:05Z",
+   "n": "Ashton Jeanty",
+   "team": "LV",
+   "opp": "ARI",
+   "k": "rushingAttempts",
+   "line": 20.5,
+   "over": -120,
+   "under": -110,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 14.03,
+   "z": 0.1284,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873164|4430807|rushingAttempts": {
+   "time": "2027-01-03T18:00Z",
+   "n": "Bijan Robinson",
+   "team": "ATL",
+   "opp": "NO",
+   "k": "rushingAttempts",
+   "line": 16.5,
+   "over": -130,
+   "under": 100,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 16.62,
+   "z": 0.47,
+   "side": null,
+   "at": "2027-01-01T18:35:57+00:00",
+   "actual": null
+  },
+  "nfl|401873168|4890973|rushingYards": {
+   "time": "2027-01-03T21:05Z",
+   "n": "Ashton Jeanty",
+   "team": "LV",
+   "opp": "ARI",
+   "k": "rushingYards",
+   "line": 77.5,
+   "over": -115,
+   "under": -115,
+   "weather": "none",
+   "live": null,
+   "liveRating": null,
+   "week": 17,
+   "m": 73.52,
+   "z": 0.3629,
+   "side": "under",
+   "at": "2027-01-01T18:35:57+00:00",
    "actual": null
   }
  }
