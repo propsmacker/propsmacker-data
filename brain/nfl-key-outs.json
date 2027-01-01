@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2027-01-01T18:30:45.478Z",
+ "generatedAt": "2027-01-01T20:30:47.955Z",
  "season": 2026,
  "week": 17,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -77,6 +77,15 @@
     "status": "Injured reserve",
     "lastWeek": 8,
     "isNew": false
+   }
+  ],
+  "BUF": [
+   {
+    "n": "DJ Moore",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 16,
+    "isNew": true
    }
   ],
   "PHI": [
@@ -215,6 +224,13 @@
    }
   ],
   "LV": [
+   {
+    "n": "Mike Washington Jr.",
+    "pos": "RB",
+    "status": "Out",
+    "lastWeek": 16,
+    "isNew": true
+   },
    {
     "n": "Michael Mayer",
     "pos": "TE",
