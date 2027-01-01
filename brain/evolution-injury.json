@@ -1,22 +1,22 @@
 {
-  "updated": "2027-01-01T17:39:18.584Z",
+  "updated": "2027-01-01T21:47:14.351Z",
   "version": 1,
   "mode": "shadow_only",
   "coverage": {
-    "logged": 11592,
-    "firstCaptured": 10684,
-    "lastCaptured": 10988,
+    "logged": 11657,
+    "firstCaptured": 10749,
+    "lastCaptured": 11053,
     "missingFirst": 908,
-    "lateStatusChanges": 393,
-    "lateTeammateCountChanges": 4696,
-    "rotationAbsenceFlags": 4758,
+    "lateStatusChanges": 397,
+    "lateTeammateCountChanges": 4815,
+    "rotationAbsenceFlags": 4802,
     "longGapFlags": 128,
-    "ownRiskFlags": 1053
+    "ownRiskFlags": 1058
   },
   "ownStatusCounts": {
-    "not_listed": 8844,
-    "uncertain": 936,
-    "available": 904
+    "not_listed": 8888,
+    "uncertain": 941,
+    "available": 920
   },
   "all": {
     "n": 690,
@@ -57,7 +57,7 @@
     }
   },
   "excluded": {
-    "pending": 933,
+    "pending": 998,
     "invalid": 0,
     "notRiskOrUnpriced": 9061
   },
