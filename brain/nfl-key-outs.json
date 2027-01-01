@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2027-01-01T02:16:14.253Z",
+ "generatedAt": "2027-01-01T10:41:49.830Z",
  "season": 2026,
  "week": 17,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -74,7 +74,7 @@
    {
     "n": "Lamar Jackson",
     "pos": "QB",
-    "status": "Injured Reserve",
+    "status": "Injured reserve",
     "lastWeek": 8,
     "isNew": false
    }
