@@ -11132,5 +11132,456 @@
         "reason": "insufficient_eligible_legs"
       }
     ]
+  },
+  "2027-01-01|nba": {
+    "version": 1,
+    "day": "2027-01-01",
+    "league": "nba",
+    "capturedAt": "2027-01-01T10:42:40.925Z",
+    "sourceAt": "2027-01-01T10:42:40.925Z",
+    "reliabilityAt": "2026-12-31T21:29:32.048Z",
+    "pool": 45,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910240",
+            "pid": "3078576",
+            "name": "Derrick White",
+            "k": "ra",
+            "dir": "under",
+            "line": 10.5,
+            "price": -140,
+            "prob": 0.5952001685393258,
+            "ai": 80,
+            "time": "2027-01-02T02:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910238",
+            "pid": "3917376",
+            "name": "Jaylen Brown",
+            "k": "ra",
+            "dir": "under",
+            "line": 9.5,
+            "price": -135,
+            "prob": 0.592699411333659,
+            "ai": 80,
+            "time": "2027-01-02T01:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910238",
+            "pid": "3917376",
+            "name": "Jaylen Brown",
+            "k": "ra",
+            "dir": "under",
+            "line": 9.5,
+            "price": -135,
+            "prob": 0.592699411333659,
+            "ai": 80,
+            "time": "2027-01-02T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910239",
+            "pid": "4593125",
+            "name": "Santi Aldama",
+            "k": "points",
+            "dir": "under",
+            "line": 15.5,
+            "price": -125,
+            "prob": 0.6061229695431473,
+            "ai": 64,
+            "time": "2027-01-02T01:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910236",
+            "pid": "4066372",
+            "name": "Kevin Huerter",
+            "k": "points",
+            "dir": "over",
+            "line": 8.5,
+            "price": -130,
+            "prob": 0.5823379591836735,
+            "ai": 79,
+            "time": "2027-01-02T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910240",
+            "pid": "4397424",
+            "name": "Neemias Queta",
+            "k": "ra",
+            "dir": "under",
+            "line": 11.5,
+            "price": -130,
+            "prob": 0.5806579591836735,
+            "ai": 79,
+            "time": "2027-01-02T02:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910237",
+            "pid": "4396907",
+            "name": "Darius Garland",
+            "k": "ra",
+            "dir": "under",
+            "line": 8.5,
+            "price": -125,
+            "prob": 0.5644729695431473,
+            "ai": 80,
+            "time": "2027-01-02T00:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910238",
+            "pid": "3917376",
+            "name": "Jaylen Brown",
+            "k": "ra",
+            "dir": "under",
+            "line": 9.5,
+            "price": -135,
+            "prob": 0.592699411333659,
+            "ai": 80,
+            "time": "2027-01-02T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910239",
+            "pid": "4593125",
+            "name": "Santi Aldama",
+            "k": "points",
+            "dir": "under",
+            "line": 15.5,
+            "price": -125,
+            "prob": 0.6061229695431473,
+            "ai": 64,
+            "time": "2027-01-02T01:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910240",
+            "pid": "3078576",
+            "name": "Derrick White",
+            "k": "ra",
+            "dir": "under",
+            "line": 10.5,
+            "price": -140,
+            "prob": 0.5952001685393258,
+            "ai": 80,
+            "time": "2027-01-02T02:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910238",
+            "pid": "1966",
+            "name": "LeBron James",
+            "k": "points",
+            "dir": "over",
+            "line": 16.5,
+            "price": -105,
+            "prob": 0.5485420304568528,
+            "ai": 64,
+            "time": "2027-01-02T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910235",
+            "pid": "5144126",
+            "name": "Will Riley",
+            "k": "points",
+            "dir": "under",
+            "line": 9.5,
+            "price": 100,
+            "prob": 0.5293470408163266,
+            "ai": 68,
+            "time": "2027-01-01T22:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910240",
+            "pid": "4251",
+            "name": "Paul George",
+            "k": "pr",
+            "dir": "under",
+            "line": 27.5,
+            "price": -120,
+            "prob": 0.566078947368421,
+            "ai": 80,
+            "time": "2027-01-02T02:30Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910238",
+            "pid": "3917376",
+            "name": "Jaylen Brown",
+            "k": "ra",
+            "dir": "under",
+            "line": 9.5,
+            "price": -135,
+            "prob": 0.592699411333659,
+            "ai": 80,
+            "time": "2027-01-02T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910239",
+            "pid": "4593125",
+            "name": "Santi Aldama",
+            "k": "points",
+            "dir": "under",
+            "line": 15.5,
+            "price": -125,
+            "prob": 0.6061229695431473,
+            "ai": 64,
+            "time": "2027-01-02T01:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910240",
+            "pid": "3078576",
+            "name": "Derrick White",
+            "k": "ra",
+            "dir": "under",
+            "line": 10.5,
+            "price": -140,
+            "prob": 0.5952001685393258,
+            "ai": 80,
+            "time": "2027-01-02T02:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910239",
+            "pid": "4278594",
+            "name": "Naji Marshall",
+            "k": "points",
+            "dir": "under",
+            "line": 15.5,
+            "price": -105,
+            "prob": 0.6207120304568527,
+            "ai": 56,
+            "time": "2027-01-02T01:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910240",
+            "pid": "4432174",
+            "name": "Cam Thomas",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -110,
+            "prob": 0.577316052631579,
+            "ai": 64,
+            "time": "2027-01-02T02:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910239",
+            "pid": "4593125",
+            "name": "Santi Aldama",
+            "k": "points",
+            "dir": "under",
+            "line": 15.5,
+            "price": -125,
+            "prob": 0.6061229695431473,
+            "ai": 64,
+            "time": "2027-01-02T01:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910235",
+            "pid": "5238230",
+            "name": "Tre Johnson",
+            "k": "points",
+            "dir": "under",
+            "line": 11.5,
+            "price": -115,
+            "prob": 0.57623,
+            "ai": 64,
+            "time": "2027-01-01T22:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910238",
+            "pid": "1966",
+            "name": "LeBron James",
+            "k": "points",
+            "dir": "over",
+            "line": 16.5,
+            "price": -105,
+            "prob": 0.5485420304568528,
+            "ai": 64,
+            "time": "2027-01-02T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910236",
+            "pid": "4712849",
+            "name": "Anthony Black",
+            "k": "ra",
+            "dir": "over",
+            "line": 8.5,
+            "price": 100,
+            "prob": 0.5313070408163265,
+            "ai": 68,
+            "time": "2027-01-02T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910237",
+            "pid": "4684272",
+            "name": "Ja'Kobe Walter",
+            "k": "points",
+            "dir": "under",
+            "line": 12.5,
+            "price": -115,
+            "prob": 0.5711200000000001,
+            "ai": 64,
+            "time": "2027-01-02T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910235",
+            "pid": "5144126",
+            "name": "Will Riley",
+            "k": "points",
+            "dir": "under",
+            "line": 9.5,
+            "price": 100,
+            "prob": 0.5293470408163266,
+            "ai": 68,
+            "time": "2027-01-01T22:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910238",
+            "pid": "5124612",
+            "name": "VJ Edgecombe",
+            "k": "totalRebounds",
+            "dir": "under",
+            "line": 5.5,
+            "price": -135,
+            "prob": 0.609534411333659,
+            "ai": 71,
+            "time": "2027-01-02T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910236",
+            "pid": "4066320",
+            "name": "Desmond Bane",
+            "k": "ra",
+            "dir": "under",
+            "line": 6.5,
+            "price": -115,
+            "prob": 0.55824,
+            "ai": 79,
+            "time": "2027-01-02T00:30Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
+  },
+  "2027-01-01|nhl": {
+    "version": 1,
+    "day": "2027-01-01",
+    "league": "nhl",
+    "capturedAt": "2027-01-01T10:42:43.530Z",
+    "sourceAt": "2027-01-01T10:42:43.530Z",
+    "reliabilityAt": "2026-12-31T21:29:32.048Z",
+    "pool": 6,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893044",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5790990944881891,
+            "ai": 80,
+            "time": "2027-01-01T21:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893042",
+            "pid": "3041970",
+            "name": "Aleksander Barkov",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6035245305832148,
+            "ai": 51,
+            "time": "2027-01-01T19:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893042",
+            "pid": "3041970",
+            "name": "Aleksander Barkov",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6035245305832148,
+            "ai": 51,
+            "time": "2027-01-01T19:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893044",
+            "pid": "4915855",
+            "name": "Arseny Gritsyuk",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -130,
+            "prob": 0.5790990944881891,
+            "ai": 80,
+            "time": "2027-01-01T21:00Z"
+          }
+        ],
+        "reason": null
+      }
+    ]
   }
 }
