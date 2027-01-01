@@ -2,32 +2,32 @@
  "version": 1,
  "policy": "regrade-helps-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-31T21:55:18.218Z",
+ "updated": "2027-01-01T18:20:10.935Z",
  "startedOn": "2026-12-28",
  "note": "Trial rule: the teammate-out regrade can't lower an NBA pick it likes more. Not live. restored = picks that would get their old rating back; if they win and make units, the rule would have helped. stillLowered = picks the regrade likes less, unchanged. Judge on tracked only.",
  "review": {
   "afterRestoredPicks": 30,
-  "soFar": 17,
+  "soFar": 28,
   "ready": false
  },
  "tracked": {
   "restoredFromLean": {
-   "won": 7,
-   "lost": 1,
-   "hitRate": 87.5,
-   "units": 4.6
+   "won": 8,
+   "lost": 2,
+   "hitRate": 80,
+   "units": 4.5
   },
   "restoredToStrong": {
-   "won": 6,
-   "lost": 3,
-   "hitRate": 66.7,
-   "units": 1.7
+   "won": 14,
+   "lost": 4,
+   "hitRate": 77.8,
+   "units": 7.2
   },
   "stillLowered": {
-   "won": 8,
-   "lost": 9,
-   "hitRate": 47.1,
-   "units": -2.8
+   "won": 16,
+   "lost": 11,
+   "hitRate": 59.3,
+   "units": 1.7
   },
   "strongNow": {
    "won": 0,
@@ -36,29 +36,29 @@
    "units": 0
   },
   "strongTrial": {
-   "won": 13,
-   "lost": 4,
-   "hitRate": 76.5,
-   "units": 6.3
+   "won": 22,
+   "lost": 6,
+   "hitRate": 78.6,
+   "units": 11.7
   },
   "goodNow": {
-   "won": 24,
-   "lost": 29,
-   "hitRate": 45.3,
-   "units": -9.2
+   "won": 45,
+   "lost": 40,
+   "hitRate": 52.9,
+   "units": -3
   },
   "goodTrial": {
-   "won": 18,
-   "lost": 26,
-   "hitRate": 40.9,
-   "units": -10.9
+   "won": 31,
+   "lost": 36,
+   "hitRate": 46.3,
+   "units": -10.2
   }
  },
  "trackedRestoredOnePerPlayer": {
-  "won": 9,
-  "lost": 3,
-  "hitRate": 75,
-  "units": 4
+  "won": 15,
+  "lost": 4,
+  "hitRate": 78.9,
+  "units": 7.8
  },
  "byDay": {
   "2026-12-28": {
@@ -191,6 +191,50 @@
     "lost": 4,
     "hitRate": 50,
     "units": -0.7
+   }
+  },
+  "2026-12-31": {
+   "restoredFromLean": {
+    "won": 1,
+    "lost": 1,
+    "hitRate": 50,
+    "units": -0.1
+   },
+   "restoredToStrong": {
+    "won": 8,
+    "lost": 1,
+    "hitRate": 88.9,
+    "units": 5.5
+   },
+   "stillLowered": {
+    "won": 8,
+    "lost": 2,
+    "hitRate": 80,
+    "units": 4.6
+   },
+   "strongNow": {
+    "won": 0,
+    "lost": 0,
+    "hitRate": null,
+    "units": 0
+   },
+   "strongTrial": {
+    "won": 9,
+    "lost": 2,
+    "hitRate": 81.8,
+    "units": 5.4
+   },
+   "goodNow": {
+    "won": 21,
+    "lost": 11,
+    "hitRate": 65.6,
+    "units": 6.2
+   },
+   "goodTrial": {
+    "won": 13,
+    "lost": 10,
+    "hitRate": 56.5,
+    "units": 0.7
    }
   }
  },

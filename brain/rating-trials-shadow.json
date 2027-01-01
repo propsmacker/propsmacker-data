@@ -2,46 +2,46 @@
  "version": 1,
  "policy": "rating-trials-shadow-v1",
  "mode": "shadow_only",
- "updated": "2026-12-31T21:55:15.011Z",
+ "updated": "2027-01-01T18:20:09.185Z",
  "startedOn": "2026-12-26",
  "note": "Two NBA rating changes on trial, not live. Judge them on tracked, not background. tonedSims: best pick per player per day; Now = today's rules, Trial = simulator trusted 25% instead of 35%. trades: every graded prop of a player with 4+ games since a trade; withFix ignores his old-team games and may take the other side.",
  "tonedSims": {
   "tracked": {
    "strongNow": {
-    "won": 22,
-    "lost": 16,
-    "hitRate": 57.9,
-    "units": 1.1
+    "won": 27,
+    "lost": 18,
+    "hitRate": 60,
+    "units": 3.1
    },
    "strongTrial": {
-    "won": 7,
+    "won": 9,
     "lost": 2,
-    "hitRate": 77.8,
-    "units": 3.3
+    "hitRate": 81.8,
+    "units": 4.9
    },
    "goodNow": {
-    "won": 52,
-    "lost": 52,
-    "hitRate": 50,
-    "units": -8.8
+    "won": 69,
+    "lost": 60,
+    "hitRate": 53.5,
+    "units": -2.7
    },
    "goodTrial": {
-    "won": 32,
-    "lost": 32,
-    "hitRate": 50,
-    "units": -5
+    "won": 42,
+    "lost": 39,
+    "hitRate": 51.9,
+    "units": -3.8
    },
    "strongGoodNow": {
-    "won": 74,
-    "lost": 68,
-    "hitRate": 52.1,
-    "units": -7.7
+    "won": 96,
+    "lost": 78,
+    "hitRate": 55.2,
+    "units": 0.4
    },
    "strongGoodTrial": {
-    "won": 39,
-    "lost": 34,
-    "hitRate": 53.4,
-    "units": -1.7
+    "won": 51,
+    "lost": 41,
+    "hitRate": 55.4,
+    "units": 1
    }
   },
   "background": {
@@ -90,21 +90,21 @@
   "noPlayerData": 0,
   "tracked": {
    "asPosted": {
-    "won": 23,
-    "lost": 28,
-    "hitRate": 45.1,
-    "units": -8.5
+    "won": 29,
+    "lost": 35,
+    "hitRate": 45.3,
+    "units": -10.2
    },
    "withFix": {
-    "won": 26,
-    "lost": 25,
-    "hitRate": 51,
-    "units": -2.9
+    "won": 28,
+    "lost": 36,
+    "hitRate": 43.8,
+    "units": -12.4
    },
-   "players": 6,
-   "sideChanged": 9
+   "players": 7,
+   "sideChanged": 15
   },
-  "checkedThrough": "2026-12-29",
+  "checkedThrough": "2026-12-30",
   "flags": {
    "nba|401910190|4437244|assists|under": {
     "n": "Jalen Green",
@@ -831,6 +831,83 @@
     "overNewTeam": 0.654,
     "newTeamGames": 5,
     "oldGamesDropped": 15
+   },
+   "nba|401910232|4278104|points|under": {
+    "n": "Michael Porter Jr.",
+    "team": "NO",
+    "k": "points",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.297,
+    "overNewTeam": 0.244,
+    "newTeamGames": 9,
+    "oldGamesDropped": 11
+   },
+   "nba|401910232|4278104|pr|under": {
+    "n": "Michael Porter Jr.",
+    "team": "NO",
+    "k": "pr",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.304,
+    "overNewTeam": 0.255,
+    "newTeamGames": 9,
+    "oldGamesDropped": 11
+   },
+   "nba|401910232|4278104|totalRebounds|under": {
+    "n": "Michael Porter Jr.",
+    "team": "NO",
+    "k": "totalRebounds",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.455,
+    "overNewTeam": 0.468,
+    "newTeamGames": 9,
+    "oldGamesDropped": 11
+   },
+   "nba|401910232|4437244|pra|under": {
+    "n": "Jalen Green",
+    "team": "NO",
+    "k": "pra",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.427,
+    "overNewTeam": 0.419,
+    "newTeamGames": 12,
+    "oldGamesDropped": 8
+   },
+   "nba|401910232|4437244|pr|under": {
+    "n": "Jalen Green",
+    "team": "NO",
+    "k": "pr",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.453,
+    "overNewTeam": 0.438,
+    "newTeamGames": 12,
+    "oldGamesDropped": 8
+   },
+   "nba|401910232|4437244|points|under": {
+    "n": "Jalen Green",
+    "team": "NO",
+    "k": "points",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.311,
+    "overNewTeam": 0.316,
+    "newTeamGames": 12,
+    "oldGamesDropped": 8
+   },
+   "nba|401910232|4437244|pa|under": {
+    "n": "Jalen Green",
+    "team": "NO",
+    "k": "pa",
+    "side": "under",
+    "newSide": "under",
+    "over": 0.325,
+    "overNewTeam": 0.322,
+    "newTeamGames": 12,
+    "oldGamesDropped": 8
    }
   }
  }
