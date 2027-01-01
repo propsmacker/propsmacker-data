@@ -1,76 +1,25 @@
 {
-  "updated": "2027-01-01T00:35:46.230Z",
+  "updated": "2027-01-01T01:18:55.464Z",
   "leagues": {
     "nba": {
-      "status": "ok",
-      "added": 0,
-      "updated": 6,
-      "rejected": 0,
-      "returned": 6,
-      "diagnostics": {
-        "fixtures": 3,
-        "unmatchedTeams": 0,
-        "missingMarkets": 0,
-        "insufficientHistory": 0,
-        "simulated": 3,
-        "excludedNhlRegulationSpreads": 0,
-        "historySources": {
-          "3": {
-            "available": 25,
-            "used": 25
-          },
-          "13": {
-            "available": 25,
-            "used": 25
-          },
-          "14": {
-            "available": 25,
-            "used": 25
-          },
-          "18": {
-            "available": 25,
-            "used": 25
-          },
-          "21": {
-            "available": 25,
-            "used": 25
-          },
-          "25": {
-            "available": 25,
-            "used": 25
-          }
-        },
-        "generated": 6,
-        "filtered": 0
-      }
-    },
-    "nhl": {
       "status": "ok",
       "added": 0,
       "updated": 2,
       "rejected": 0,
       "returned": 2,
       "diagnostics": {
-        "fixtures": 7,
-        "unmatchedTeams": 5,
+        "fixtures": 1,
+        "unmatchedTeams": 0,
         "missingMarkets": 0,
         "insufficientHistory": 0,
-        "simulated": 2,
-        "excludedNhlRegulationSpreads": 2,
+        "simulated": 1,
+        "excludedNhlRegulationSpreads": 0,
         "historySources": {
-          "3": {
+          "18": {
             "available": 25,
             "used": 25
           },
-          "9": {
-            "available": 25,
-            "used": 25
-          },
-          "13": {
-            "available": 25,
-            "used": 25
-          },
-          "28": {
+          "21": {
             "available": 25,
             "used": 25
           }
@@ -79,12 +28,39 @@
         "filtered": 0
       }
     },
+    "nhl": {
+      "status": "ok",
+      "added": 0,
+      "updated": 1,
+      "rejected": 0,
+      "returned": 1,
+      "diagnostics": {
+        "fixtures": 6,
+        "unmatchedTeams": 5,
+        "missingMarkets": 0,
+        "insufficientHistory": 0,
+        "simulated": 1,
+        "excludedNhlRegulationSpreads": 1,
+        "historySources": {
+          "9": {
+            "available": 25,
+            "used": 25
+          },
+          "13": {
+            "available": 25,
+            "used": 25
+          }
+        },
+        "generated": 1,
+        "filtered": 0
+      }
+    },
     "nfl": {
       "status": "ok",
       "added": 0,
-      "updated": 28,
+      "updated": 26,
       "rejected": 0,
-      "returned": 28,
+      "returned": 26,
       "diagnostics": {
         "fixtures": 14,
         "unmatchedTeams": 0,
@@ -207,7 +183,7 @@
           }
         },
         "generated": 28,
-        "filtered": 0
+        "filtered": 2
       }
     },
     "mlb": {
@@ -225,19 +201,19 @@
       "teamHistories": 0
     },
     "player-data/nfl.json": {
-      "at": "2027-01-01T00:31:05.107Z",
+      "at": "2027-01-01T01:16:22.519Z",
       "teamHistories": 32
     },
     "player-data/nba.json": {
-      "at": "2027-01-01T00:31:05.107Z",
+      "at": "2027-01-01T01:16:22.519Z",
       "teamHistories": 8
     },
     "player-data/nhl.json": {
-      "at": "2027-01-01T00:31:05.107Z",
+      "at": "2027-01-01T01:16:22.519Z",
       "teamHistories": 6
     },
     "player-data/mlb.json": {
-      "at": "2027-01-01T00:31:05.107Z",
+      "at": "2027-01-01T01:16:22.519Z",
       "teamHistories": 0
     }
   }
