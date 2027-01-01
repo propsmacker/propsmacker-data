@@ -1,11 +1,11 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "updated": "2027-01-01T16:03:14.183Z",
-  "newCandidates": 8,
-  "newForecasts": 5,
-  "newUnavailable": 3,
-  "existingCandidates": 172,
-  "existingWithFirstForecast": 145,
+  "updated": "2027-01-01T16:30:41.567Z",
+  "newCandidates": 0,
+  "newForecasts": 0,
+  "newUnavailable": 0,
+  "existingCandidates": 180,
+  "existingWithFirstForecast": 150,
   "existingNowEligible": 0
 }
