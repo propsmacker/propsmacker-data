@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-31T21:29:31.941Z",
+  "updated": "2027-01-01T17:39:12.842Z",
   "version": 1,
   "daysBack": 5,
   "retryDays": 14,
-  "eventsQueried": 33,
+  "eventsQueried": 31,
   "counts": {
     "unverifiedRemoved": 0,
     "nonFinal": 0,
     "unavailableEvent": 0,
     "missingStats": 7,
     "corrections": 0,
-    "verified": 814,
-    "explicitDnp": 18,
+    "verified": 779,
+    "explicitDnp": 25,
     "reviewedInactive": 0,
-    "absentFinal": 39
+    "absentFinal": 38
   },
   "unresolved": [
     {

@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-31T21:29:34.108Z",
+  "updated": "2027-01-01T17:39:15.604Z",
   "version": 1,
   "mode": "shadow_only",
   "rule": "Fixed +/- 3 percentage point adjustment when workload changes at least 20%; direction-aware.",
   "all": {
-    "n": 1121,
-    "events": 61,
+    "n": 1142,
+    "events": 62,
     "weeks": 5,
     "baselineBrier": 0.2401,
     "challengerBrier": 0.2421,
     "improvement": -0.002
   },
   "active": {
-    "n": 605,
-    "events": 61,
+    "n": 610,
+    "events": 62,
     "weeks": 5,
-    "baselineBrier": 0.2392,
-    "challengerBrier": 0.2429,
-    "improvement": -0.0037
+    "baselineBrier": 0.2396,
+    "challengerBrier": 0.2434,
+    "improvement": -0.0038
   },
   "byStat": {
     "rry": {
@@ -29,11 +29,11 @@
       "improvement": -0.0022
     },
     "receivingYards": {
-      "n": 196,
-      "events": 59,
+      "n": 198,
+      "events": 60,
       "weeks": 5,
-      "baselineBrier": 0.2429,
-      "challengerBrier": 0.2464,
+      "baselineBrier": 0.2431,
+      "challengerBrier": 0.2466,
       "improvement": -0.0035
     },
     "rushingYards": {
@@ -53,12 +53,12 @@
       "improvement": -0.004
     },
     "receptions": {
-      "n": 169,
-      "events": 57,
+      "n": 172,
+      "events": 58,
       "weeks": 5,
-      "baselineBrier": 0.2313,
-      "challengerBrier": 0.2344,
-      "improvement": -0.0031
+      "baselineBrier": 0.2326,
+      "challengerBrier": 0.2359,
+      "improvement": -0.0033
     },
     "passingYards": {
       "n": 25,
@@ -86,8 +86,8 @@
     }
   },
   "excluded": {
-    "missingSnapshot": 48,
-    "ungraded": 86,
+    "missingSnapshot": 52,
+    "ungraded": 228,
     "invalid": 0
   },
   "status": "manual_review_required",
