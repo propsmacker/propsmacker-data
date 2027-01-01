@@ -1,124 +1,89 @@
 {
- "day": "2026-12-31",
+ "day": "2027-01-01",
  "starts": [
   [
-   "2026-12-31T18:00:00.000Z",
-   "NBA",
-   "Charlotte Hornets"
-  ],
-  [
-   "2026-12-31T19:00:00.000Z",
+   "2027-01-01T19:00:00.000Z",
    "NHL",
-   "Ottawa Senators"
+   "Nashville Predators"
   ],
   [
-   "2026-12-31T19:00:00.000Z",
+   "2027-01-01T20:00:00.000Z",
    "NHL",
-   "Detroit Red Wings"
+   "Chicago Blackhawks"
   ],
   [
-   "2026-12-31T19:00:00.000Z",
+   "2027-01-01T21:00:00.000Z",
    "NHL",
-   "Tampa Bay Lightning"
+   "San Jose Sharks"
   ],
   [
-   "2026-12-31T19:00:00.000Z",
+   "2027-01-01T21:00:00.000Z",
    "NHL",
-   "Columbus Blue Jackets"
+   "Anaheim Ducks"
   ],
   [
-   "2026-12-31T20:00:00.000Z",
+   "2027-01-01T22:00:00.000Z",
    "NBA",
-   "Atlanta Hawks"
+   "Washington Wizards"
   ],
   [
-   "2026-12-31T20:00:00.000Z",
-   "NBA",
-   "Cleveland Cavaliers"
-  ],
-  [
-   "2026-12-31T20:00:00.000Z",
-   "NBA",
-   "Indiana Pacers"
-  ],
-  [
-   "2026-12-31T20:00:00.000Z",
+   "2027-01-01T23:00:00.000Z",
    "NHL",
-   "Vegas Golden Knights"
+   "Pittsburgh Penguins"
   ],
   [
-   "2026-12-31T21:00:00.000Z",
+   "2027-01-02T00:30:00.000Z",
    "NBA",
-   "Minnesota Timberwolves"
+   "Detroit Pistons"
   ],
   [
-   "2026-12-31T23:00:00.000Z",
+   "2027-01-02T00:30:00.000Z",
    "NBA",
-   "Sacramento Kings"
+   "Toronto Raptors"
   ],
   [
-   "2026-12-31T23:00:00.000Z",
-   "NHL",
-   "Utah Mammoth"
-  ],
-  [
-   "2027-01-01T01:00:00.000Z",
+   "2027-01-02T01:00:00.000Z",
    "NBA",
-   "New Orleans Pelicans"
+   "Milwaukee Bucks"
   ],
   [
-   "2027-01-01T01:00:00.000Z",
+   "2027-01-02T01:30:00.000Z",
    "NBA",
-   "Oklahoma City Thunder"
+   "Houston Rockets"
   ],
   [
-   "2027-01-01T01:00:00.000Z",
-   "NHL",
-   "Calgary Flames"
-  ],
-  [
-   "2027-01-01T01:15:00.000Z",
-   "NFL",
-   "Cincinnati Bengals"
-  ],
-  [
-   "2027-01-01T02:00:00.000Z",
+   "2027-01-02T02:30:00.000Z",
    "NBA",
-   "Phoenix Suns"
-  ],
-  [
-   "2027-01-01T02:00:00.000Z",
-   "NHL",
-   "Dallas Stars"
+   "Utah Jazz"
   ]
  ],
  "pulls": [
   {
-   "at": "2026-12-31T10:00:00.000Z",
+   "at": "2027-01-01T10:00:00.000Z",
    "why": "Morning picks"
   },
   {
-   "at": "2026-12-31T16:00:00.000Z",
-   "why": "Injury and line check"
+   "at": "2027-01-01T16:00:00.000Z",
+   "why": "Keeps lines fresh"
   },
   {
-   "at": "2026-12-31T17:30:00.000Z",
-   "why": "Before 5 games (NBA, NHL)"
+   "at": "2027-01-01T18:30:00.000Z",
+   "why": "Before 2 games (NHL)"
   },
   {
-   "at": "2026-12-31T19:30:00.000Z",
-   "why": "Before 5 games (NBA, NHL)"
+   "at": "2027-01-01T20:30:00.000Z",
+   "why": "Before 3 games (NHL, NBA)"
   },
   {
-   "at": "2026-12-31T22:30:00.000Z",
-   "why": "Before 2 games (NBA, NHL)"
+   "at": "2027-01-02T00:00:00.000Z",
+   "why": "Before 4 games (NBA)"
   },
   {
-   "at": "2027-01-01T00:30:00.000Z",
-   "why": "Before 6 games (NBA, NHL, NFL)"
+   "at": "2027-01-02T02:00:00.000Z",
+   "why": "Before 1 game (NBA)"
   },
   {
-   "at": "2027-01-01T02:15:00.000Z",
+   "at": "2027-01-02T02:15:00.000Z",
    "why": "Keeps lines fresh"
   }
  ]
