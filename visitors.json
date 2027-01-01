@@ -1,13 +1,13 @@
 {
- "updated": "2027-01-01T18:25:47Z",
+ "updated": "2027-01-01T22:25:55Z",
  "source": "GoatCounter",
  "dashboard": "https://propsmacker.goatcounter.com",
  "visitors": {
-  "today": 0,
+  "today": 10,
   "yesterday": 16,
   "last7": 81,
   "last30": 458,
-  "allTime": 535
+  "allTime": 539
  },
  "daily": [
   {
@@ -165,7 +165,7 @@
   }
  ],
  "devices": {
-  "phone": 381,
+  "phone": 385,
   "tablet": 26,
   "computer": 51,
   "unknown": 0
@@ -173,7 +173,7 @@
  "browsers": [
   {
    "name": "Safari",
-   "count": 366
+   "count": 370
   },
   {
    "name": "Chrome",
@@ -191,7 +191,7 @@
  "countries": [
   {
    "name": "United States",
-   "count": 442
+   "count": 446
   },
   {
    "name": "Canada",
