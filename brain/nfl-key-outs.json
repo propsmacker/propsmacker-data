@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2027-01-01T16:28:20.567Z",
+ "generatedAt": "2027-01-01T17:38:44.618Z",
  "season": 2026,
  "week": 17,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -166,7 +166,23 @@
     "isNew": false
    }
   ],
+  "DAL": [
+   {
+    "n": "CeeDee Lamb",
+    "pos": "WR",
+    "status": "Doubtful",
+    "lastWeek": 16,
+    "isNew": true
+   }
+  ],
   "TEN": [
+   {
+    "n": "Carnell Tate",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   },
    {
     "n": "Wan'Dale Robinson",
     "pos": "WR",
