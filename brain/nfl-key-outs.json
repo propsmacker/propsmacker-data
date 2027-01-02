@@ -1,7 +1,7 @@
 {
  "version": 1,
  "policy": "nfl-key-out-v1",
- "generatedAt": "2027-01-01T20:30:47.955Z",
+ "generatedAt": "2027-01-02T00:00:49.233Z",
  "season": 2026,
  "week": 17,
  "source": "nflverse rosters, injury reports and stats (CC BY 4.0) + ESPN injuries",
@@ -26,12 +26,33 @@
    {
     "n": "Christian McCaffrey",
     "pos": "RB",
-    "status": "Doubtful",
+    "status": "Out",
     "lastWeek": 16,
+    "isNew": true
+   },
+   {
+    "n": "Mike Evans",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   },
+   {
+    "n": "Deebo Samuel Sr.",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 15,
     "isNew": true
    }
   ],
   "ARI": [
+   {
+    "n": "Kedon Slovis",
+    "pos": "QB",
+    "status": "Out",
+    "lastWeek": 15,
+    "isNew": true
+   },
    {
     "n": "Gardner Minshew",
     "pos": "QB",
@@ -94,6 +115,13 @@
     "pos": "QB",
     "status": "Injured reserve",
     "lastWeek": 15,
+    "isNew": true
+   },
+   {
+    "n": "DeVonta Smith",
+    "pos": "WR",
+    "status": "Out",
+    "lastWeek": 16,
     "isNew": true
    },
    {
@@ -261,7 +289,7 @@
    {
     "n": "J.J. McCarthy",
     "pos": "QB",
-    "status": "Out",
+    "status": "Injured Reserve",
     "lastWeek": 16,
     "isNew": true
    },
