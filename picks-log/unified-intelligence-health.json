@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "shadow_only",
-  "updated": "2027-01-02T10:44:07.282Z",
+  "updated": "2027-01-02T12:06:09.431Z",
   "coverage": {
     "nba:eligible": 157,
     "nba:unsupported_market": 257,
