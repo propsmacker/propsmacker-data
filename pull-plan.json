@@ -1,90 +1,165 @@
 {
- "day": "2027-01-01",
+ "day": "2027-01-02",
  "starts": [
   [
-   "2027-01-01T19:00:00.000Z",
-   "NHL",
-   "Nashville Predators"
+   "2027-01-02T18:00:00.000Z",
+   "NBA",
+   "Charlotte Hornets"
   ],
   [
-   "2027-01-01T20:00:00.000Z",
+   "2027-01-02T18:00:00.000Z",
    "NHL",
-   "Chicago Blackhawks"
+   "Florida Panthers"
   ],
   [
-   "2027-01-01T21:00:00.000Z",
+   "2027-01-02T20:30:00.000Z",
+   "NHL",
+   "Detroit Red Wings"
+  ],
+  [
+   "2027-01-02T21:30:00.000Z",
+   "NFL",
+   "Jacksonville Jaguars"
+  ],
+  [
+   "2027-01-02T22:00:00.000Z",
+   "NBA",
+   "Denver Nuggets"
+  ],
+  [
+   "2027-01-03T00:00:00.000Z",
+   "NBA",
+   "Indiana Pacers"
+  ],
+  [
+   "2027-01-03T00:00:00.000Z",
+   "NBA",
+   "New Orleans Pelicans"
+  ],
+  [
+   "2027-01-03T00:00:00.000Z",
+   "NHL",
+   "Tampa Bay Lightning"
+  ],
+  [
+   "2027-01-03T00:00:00.000Z",
+   "NHL",
+   "Washington Capitals"
+  ],
+  [
+   "2027-01-03T00:00:00.000Z",
+   "NHL",
+   "Carolina Hurricanes"
+  ],
+  [
+   "2027-01-03T00:00:00.000Z",
+   "NHL",
+   "Columbus Blue Jackets"
+  ],
+  [
+   "2027-01-03T00:00:00.000Z",
+   "NHL",
+   "Minnesota Wild"
+  ],
+  [
+   "2027-01-03T00:00:00.000Z",
+   "NHL",
+   "Winnipeg Jets"
+  ],
+  [
+   "2027-01-03T00:00:00.000Z",
    "NHL",
    "San Jose Sharks"
   ],
   [
-   "2027-01-01T21:00:00.000Z",
+   "2027-01-03T00:30:00.000Z",
+   "NBA",
+   "Atlanta Hawks"
+  ],
+  [
+   "2027-01-03T01:00:00.000Z",
+   "NFL",
+   "Los Angeles Chargers"
+  ],
+  [
+   "2027-01-03T01:00:00.000Z",
+   "NBA",
+   "Chicago Bulls"
+  ],
+  [
+   "2027-01-03T01:00:00.000Z",
+   "NBA",
+   "Oklahoma City Thunder"
+  ],
+  [
+   "2027-01-03T01:00:00.000Z",
    "NHL",
-   "Anaheim Ducks"
+   "Dallas Stars"
   ],
   [
-   "2027-01-01T22:00:00.000Z",
+   "2027-01-03T01:30:00.000Z",
    "NBA",
-   "Washington Wizards"
+   "Golden State Warriors"
   ],
   [
-   "2027-01-01T23:00:00.000Z",
+   "2027-01-03T02:00:00.000Z",
+   "NBA",
+   "Phoenix Suns"
+  ],
+  [
+   "2027-01-03T02:00:00.000Z",
    "NHL",
-   "Pittsburgh Penguins"
+   "Los Angeles Kings"
   ],
   [
-   "2027-01-02T00:30:00.000Z",
+   "2027-01-03T03:00:00.000Z",
    "NBA",
-   "Detroit Pistons"
+   "Portland Trail Blazers"
   ],
   [
-   "2027-01-02T00:30:00.000Z",
-   "NBA",
-   "Toronto Raptors"
+   "2027-01-03T03:00:00.000Z",
+   "NHL",
+   "Vegas Golden Knights"
   ],
   [
-   "2027-01-02T01:00:00.000Z",
-   "NBA",
-   "Milwaukee Bucks"
+   "2027-01-03T03:00:00.000Z",
+   "NHL",
+   "Seattle Kraken"
   ],
   [
-   "2027-01-02T01:30:00.000Z",
-   "NBA",
-   "Houston Rockets"
-  ],
-  [
-   "2027-01-02T02:30:00.000Z",
-   "NBA",
-   "Utah Jazz"
+   "2027-01-03T03:00:00.000Z",
+   "NHL",
+   "Utah Mammoth"
   ]
  ],
  "pulls": [
   {
-   "at": "2027-01-01T10:00:00.000Z",
+   "at": "2027-01-02T10:00:00.000Z",
    "why": "Morning picks"
   },
   {
-   "at": "2027-01-01T16:00:00.000Z",
-   "why": "Keeps lines fresh"
+   "at": "2027-01-02T17:30:00.000Z",
+   "why": "Before 2 games (NBA, NHL)"
   },
   {
-   "at": "2027-01-01T18:30:00.000Z",
-   "why": "Before 2 games (NHL)"
+   "at": "2027-01-02T20:00:00.000Z",
+   "why": "Before 2 games (NHL, NFL)"
   },
   {
-   "at": "2027-01-01T20:30:00.000Z",
-   "why": "Before 3 games (NHL, NBA)"
-  },
-  {
-   "at": "2027-01-02T00:00:00.000Z",
-   "why": "Before 4 games (NBA)"
-  },
-  {
-   "at": "2027-01-02T02:00:00.000Z",
+   "at": "2027-01-02T21:30:00.000Z",
    "why": "Before 1 game (NBA)"
   },
   {
-   "at": "2027-01-02T02:15:00.000Z",
-   "why": "Keeps lines fresh"
+   "at": "2027-01-02T23:30:00.000Z",
+   "why": "Before 14 games (NBA, NHL, NFL)"
+  },
+  {
+   "at": "2027-01-03T01:00:00.000Z",
+   "why": "Before 3 games (NBA, NHL)"
+  },
+  {
+   "at": "2027-01-03T02:30:00.000Z",
+   "why": "Before 4 games (NBA, NHL)"
   }
  ]
 }
