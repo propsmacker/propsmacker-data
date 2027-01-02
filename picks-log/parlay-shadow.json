@@ -11583,5 +11583,765 @@
         "reason": null
       }
     ]
+  },
+  "2027-01-02|nba": {
+    "version": 1,
+    "day": "2027-01-02",
+    "league": "nba",
+    "capturedAt": "2027-01-02T10:42:32.914Z",
+    "sourceAt": "2027-01-02T10:42:32.914Z",
+    "reliabilityAt": "2027-01-01T21:47:07.158Z",
+    "pool": 85,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910244",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 28.5,
+            "price": -125,
+            "prob": 0.5896029695431473,
+            "ai": 80,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910250",
+            "pid": "4431736",
+            "name": "Toumani Camara",
+            "k": "ra",
+            "dir": "over",
+            "line": 6.5,
+            "price": -125,
+            "prob": 0.5781579695431472,
+            "ai": 80,
+            "time": "2027-01-03T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910244",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 28.5,
+            "price": -125,
+            "prob": 0.5896029695431473,
+            "ai": 80,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910246",
+            "pid": "4397014",
+            "name": "Quentin Grimes",
+            "k": "points",
+            "dir": "over",
+            "line": 10.5,
+            "price": -125,
+            "prob": 0.5706329695431472,
+            "ai": 80,
+            "time": "2027-01-03T01:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910246",
+            "pid": "4397014",
+            "name": "Quentin Grimes",
+            "k": "points",
+            "dir": "over",
+            "line": 10.5,
+            "price": -125,
+            "prob": 0.5706329695431472,
+            "ai": 80,
+            "time": "2027-01-03T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910247",
+            "pid": "4277961",
+            "name": "Jaren Jackson Jr.",
+            "k": "pr",
+            "dir": "under",
+            "line": 16.5,
+            "price": -115,
+            "prob": 0.56475,
+            "ai": 80,
+            "time": "2027-01-03T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910244",
+            "pid": "4437244",
+            "name": "Jalen Green",
+            "k": "points",
+            "dir": "over",
+            "line": 14.5,
+            "price": -120,
+            "prob": 0.5618439473684211,
+            "ai": 80,
+            "time": "2027-01-03T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910244",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 28.5,
+            "price": -125,
+            "prob": 0.5896029695431473,
+            "ai": 80,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910246",
+            "pid": "4397014",
+            "name": "Quentin Grimes",
+            "k": "points",
+            "dir": "over",
+            "line": 10.5,
+            "price": -125,
+            "prob": 0.5706329695431472,
+            "ai": 80,
+            "time": "2027-01-03T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910243",
+            "pid": "4432816",
+            "name": "LaMelo Ball",
+            "k": "assists",
+            "dir": "under",
+            "line": 7.5,
+            "price": -150,
+            "prob": 0.6183322052401746,
+            "ai": 79,
+            "time": "2027-01-03T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910246",
+            "pid": "4433136",
+            "name": "Walker Kessler",
+            "k": "points",
+            "dir": "under",
+            "line": 11.5,
+            "price": -105,
+            "prob": 0.5818970304568528,
+            "ai": 64,
+            "time": "2027-01-03T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910244",
+            "pid": "4278104",
+            "name": "Michael Porter Jr.",
+            "k": "pra",
+            "dir": "under",
+            "line": 25.5,
+            "price": -110,
+            "prob": 0.559851052631579,
+            "ai": 71,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910250",
+            "pid": "4065648",
+            "name": "Jayson Tatum",
+            "k": "ra",
+            "dir": "under",
+            "line": 14.5,
+            "price": -135,
+            "prob": 0.6058944113336591,
+            "ai": 70,
+            "time": "2027-01-03T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nba",
+            "eid": "401910244",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 28.5,
+            "price": -125,
+            "prob": 0.5896029695431473,
+            "ai": 80,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910246",
+            "pid": "4397014",
+            "name": "Quentin Grimes",
+            "k": "points",
+            "dir": "over",
+            "line": 10.5,
+            "price": -125,
+            "prob": 0.5706329695431472,
+            "ai": 80,
+            "time": "2027-01-03T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910243",
+            "pid": "4432816",
+            "name": "LaMelo Ball",
+            "k": "assists",
+            "dir": "under",
+            "line": 7.5,
+            "price": -150,
+            "prob": 0.6183322052401746,
+            "ai": 79,
+            "time": "2027-01-03T00:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nba",
+            "eid": "401910246",
+            "pid": "4433136",
+            "name": "Walker Kessler",
+            "k": "points",
+            "dir": "under",
+            "line": 11.5,
+            "price": -105,
+            "prob": 0.5818970304568528,
+            "ai": 64,
+            "time": "2027-01-03T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910243",
+            "pid": "4395712",
+            "name": "Andrew Nembhard",
+            "k": "pra",
+            "dir": "under",
+            "line": 22.5,
+            "price": -105,
+            "prob": 0.5818270304568528,
+            "ai": 64,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910248",
+            "pid": "3975",
+            "name": "Stephen Curry",
+            "k": "assists",
+            "dir": "under",
+            "line": 4.5,
+            "price": 110,
+            "prob": 0.5367498314606742,
+            "ai": 64,
+            "time": "2027-01-03T01:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910246",
+            "pid": "4871145",
+            "name": "Josh Giddey",
+            "k": "points",
+            "dir": "under",
+            "line": 11.5,
+            "price": -125,
+            "prob": 0.6018529695431473,
+            "ai": 64,
+            "time": "2027-01-03T01:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910250",
+            "pid": "4683021",
+            "name": "Deni Avdija",
+            "k": "totalRebounds",
+            "dir": "over",
+            "line": 7.5,
+            "price": 105,
+            "prob": 0.523430588666341,
+            "ai": 69,
+            "time": "2027-01-03T03:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910244",
+            "pid": "4278104",
+            "name": "Michael Porter Jr.",
+            "k": "pra",
+            "dir": "under",
+            "line": 25.5,
+            "price": -110,
+            "prob": 0.559851052631579,
+            "ai": 71,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910245",
+            "pid": "5211175",
+            "name": "Zaccharie Risacher",
+            "k": "points",
+            "dir": "under",
+            "line": 13.5,
+            "price": -105,
+            "prob": 0.5425220304568528,
+            "ai": 69,
+            "time": "2027-01-03T00:30Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910249",
+            "pid": "5203685",
+            "name": "Khaman Maluach",
+            "k": "pr",
+            "dir": "under",
+            "line": 15.5,
+            "price": -130,
+            "prob": 0.6013429591836735,
+            "ai": 64,
+            "time": "2027-01-03T02:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910244",
+            "pid": "3032977",
+            "name": "Giannis Antetokounmpo",
+            "k": "points",
+            "dir": "under",
+            "line": 28.5,
+            "price": -125,
+            "prob": 0.5896029695431473,
+            "ai": 80,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nba",
+            "eid": "401910241",
+            "pid": "3032979",
+            "name": "Dennis Schroder",
+            "k": "pr",
+            "dir": "under",
+            "line": 14.5,
+            "price": -110,
+            "prob": 0.552571052631579,
+            "ai": 79,
+            "time": "2027-01-02T18:00Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
+  },
+  "2027-01-02|nhl": {
+    "version": 1,
+    "day": "2027-01-02",
+    "league": "nhl",
+    "capturedAt": "2027-01-02T10:42:35.512Z",
+    "sourceAt": "2027-01-02T10:42:35.512Z",
+    "reliabilityAt": "2027-01-01T21:47:07.158Z",
+    "pool": 15,
+    "tickets": [
+      {
+        "name": "Safest 2-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893047",
+            "pid": "4352722",
+            "name": "Evan Bouchard",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -220,
+            "prob": 0.6696211434977579,
+            "ai": 59,
+            "time": "2027-01-02T20:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893049",
+            "pid": "4024988",
+            "name": "Tage Thompson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -220,
+            "prob": 0.6652811434977579,
+            "ai": 57,
+            "time": "2027-01-03T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893054",
+            "pid": "3899952",
+            "name": "Kyle Connor",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -180,
+            "prob": 0.6407295305832148,
+            "ai": 62,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893047",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6348495305832148,
+            "ai": 60,
+            "time": "2027-01-02T20:30Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best 3-leg",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893054",
+            "pid": "3899952",
+            "name": "Kyle Connor",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -180,
+            "prob": 0.6407295305832148,
+            "ai": 62,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893047",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6348495305832148,
+            "ai": 60,
+            "time": "2027-01-02T20:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893060",
+            "pid": "5032",
+            "name": "Jordan Eberle",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5884072052401746,
+            "ai": 58,
+            "time": "2027-01-03T03:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893054",
+            "pid": "3899952",
+            "name": "Kyle Connor",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -180,
+            "prob": 0.6407295305832148,
+            "ai": 62,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893047",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6348495305832148,
+            "ai": 60,
+            "time": "2027-01-02T20:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893060",
+            "pid": "5032",
+            "name": "Jordan Eberle",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5884072052401746,
+            "ai": 58,
+            "time": "2027-01-03T03:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Best value",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893056",
+            "pid": "4874740",
+            "name": "Wyatt Johnston",
+            "k": "points",
+            "dir": "over",
+            "line": 1.5,
+            "price": 130,
+            "prob": 0.45360763837638374,
+            "ai": 64,
+            "time": "2027-01-03T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893049",
+            "pid": "4294163",
+            "name": "Rasmus Dahlin",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -115,
+            "prob": 0.53479,
+            "ai": 60,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893055",
+            "pid": "5361709",
+            "name": "Ivar Stenberg",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -140,
+            "prob": 0.5695498197343454,
+            "ai": 57,
+            "time": "2027-01-03T00:00Z"
+          }
+        ],
+        "challenger": [
+          {
+            "lg": "nhl",
+            "eid": "401893054",
+            "pid": "3899952",
+            "name": "Kyle Connor",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -180,
+            "prob": 0.6407295305832148,
+            "ai": 62,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893047",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6348495305832148,
+            "ai": 60,
+            "time": "2027-01-02T20:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893060",
+            "pid": "5032",
+            "name": "Jordan Eberle",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5884072052401746,
+            "ai": 58,
+            "time": "2027-01-03T03:00Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "name": "Hail Mary",
+        "baseline": [
+          {
+            "lg": "nhl",
+            "eid": "401893056",
+            "pid": "4874740",
+            "name": "Wyatt Johnston",
+            "k": "points",
+            "dir": "over",
+            "line": 1.5,
+            "price": 130,
+            "prob": 0.45360763837638374,
+            "ai": 64,
+            "time": "2027-01-03T01:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893049",
+            "pid": "5149186",
+            "name": "Zach Benson",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -155,
+            "prob": 0.631187044198895,
+            "ai": 61,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893055",
+            "pid": "5206628",
+            "name": "Macklin Celebrini",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -135,
+            "prob": 0.5856297524752475,
+            "ai": 57,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893049",
+            "pid": "4294163",
+            "name": "Rasmus Dahlin",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -115,
+            "prob": 0.53479,
+            "ai": 60,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893054",
+            "pid": "3899952",
+            "name": "Kyle Connor",
+            "k": "points",
+            "dir": "under",
+            "line": 1.5,
+            "price": -180,
+            "prob": 0.6407295305832148,
+            "ai": 62,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893055",
+            "pid": "5149155",
+            "name": "Will Smith",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -135,
+            "prob": 0.566939411333659,
+            "ai": 50,
+            "time": "2027-01-03T00:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893047",
+            "pid": "3114727",
+            "name": "Leon Draisaitl",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -180,
+            "prob": 0.6348495305832148,
+            "ai": 60,
+            "time": "2027-01-02T20:30Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893060",
+            "pid": "5032",
+            "name": "Jordan Eberle",
+            "k": "points",
+            "dir": "over",
+            "line": 0.5,
+            "price": -150,
+            "prob": 0.5884072052401746,
+            "ai": 58,
+            "time": "2027-01-03T03:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893048",
+            "pid": "4233594",
+            "name": "Nick Suzuki",
+            "k": "assists",
+            "dir": "over",
+            "line": 0.5,
+            "price": -110,
+            "prob": 0.506021052631579,
+            "ai": 55,
+            "time": "2027-01-02T18:00Z"
+          },
+          {
+            "lg": "nhl",
+            "eid": "401893047",
+            "pid": "3895074",
+            "name": "Connor McDavid",
+            "k": "points",
+            "dir": "over",
+            "line": 1.5,
+            "price": -115,
+            "prob": 0.514035,
+            "ai": 54,
+            "time": "2027-01-02T20:30Z"
+          }
+        ],
+        "challenger": null,
+        "reason": "dependency_research_required"
+      }
+    ]
   }
 }
